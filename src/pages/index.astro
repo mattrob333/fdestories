@@ -1,0 +1,131 @@
+---
+import BrowseDirectory from '../components/BrowseDirectory.astro';
+import FeaturedStory from '../components/FeaturedStory.astro';
+import StoryExplorer from '../components/islands/StoryExplorer';
+import { FEATURED } from '../data/featured';
+import { SITE } from '../data/maintainer';
+import { AI_FILES, PROMPTS } from '../data/prompts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { websiteJsonLd } from '../lib/jsonld';
+import { getPlaybooks } from '../lib/playbooks';
+import { getStories, toExplorerStory } from '../lib/stories';
+import { getTagIndex, toOption } from '../lib/tags';
+import { EXPLORER_PARAMS } from '../lib/url-state';
+
+const [stories, playbooks, index] = await Promise.all([getStories(), getPlaybooks(), getTagIndex()]);
+const byId = new Map(stories.map((s) => [s.id, s]));
+// Stories arrive in evidence order, so the fallback is the strongest-tier newest story.
+const featured = FEATURED.map((id) => byId.get(id)).find(Boolean) ?? stories[0];
+
+const stats = [
+  [stories.length, stories.length === 1 ? 'story' : 'stories'],
+  [playbooks.length, playbooks.length === 1 ? 'playbook' : 'playbooks'],
+  [index.platforms.length, index.platforms.length === 1 ? 'platform' : 'platforms'],
+  [index.industries.length, index.industries.length === 1 ? 'industry' : 'industries'],
+] as const;
+
+const options = {
+  industry: index.industries.map(toOption),
+  problem: index.problems.map(toOption),
+  phase: index.phases.map(toOption),
+  source: index.sources.map(toOption),
+  tier: index.tiers,
+};
+const software = { platforms: index.platforms.map(toOption), types: index.softwareTypes.map(toOption) };
+const initial = stories.slice(0, 24).map(toExplorerStory);
+const homePrompts = PROMPTS.slice(0, 3);
+const pendingScript = `(function(){try{var p=new URLSearchParams(location.search),k=${JSON.stringify(EXPLORER_PARAMS)};for(var i=0;i<k.length;i++){if((p.get(k[i])||'').trim()){var l=document.querySelector('#explorer [data-story-list]');if(l)l.setAttribute('data-pending','');break}}}catch(e){}})();`;
+---
+<BaseLayout
+  title="FDE Stories: what broke in enterprise AI deployments"
+  description={SITE.description}
+  path="/"
+  jsonLd={websiteJsonLd()}
+>
+  <div class="wrap">
+    <section class="hero">
+      <div class="stack-16">
+        <h1 class="h-home">What broke in enterprise AI deployments, and how teams responded</h1>
+        <p class="lede muted measure">
+          Accounts from forward-deployed engineers and the teams around them. Every story links to its source and shows how strong the evidence is. Free and open source.
+        </p>
+        <p class="hero-stat">
+          {stats.map(([n, word], i) => (
+            <Fragment>{i > 0 && ' · '}<b>{n.toLocaleString('en-US')}</b> {word}</Fragment>
+          ))}
+        </p>
+      </div>
+      {featured && <FeaturedStory story={featured} />}
+    </section>
+
+    <section class="ai-bar" aria-labelledby="ai-bar-title">
+      <h2 id="ai-bar-title" class="h3">Point your AI at fdestories.com</h2>
+      <div class="ai-bar-grid">
+        <div>
+          {AI_FILES.map((file, i) => (
+            <div class:list={['copy-row', { 'ai-wide': i > 0 }]}>
+              <p class="truncate">
+                <span class="copy-row-label">{file.name}</span>
+                <a class="mono copy-row-value" style="margin-left: 8px" href={file.path}>{SITE.url}{file.path}</a>
+              </p>
+              <button type="button" class="btn btn-sm" data-copy={`${SITE.url}${file.path}`} aria-label={`Copy the address of ${file.path}`}><span data-copy-label>Copy</span></button>
+            </div>
+          ))}
+        </div>
+        <div>
+          {homePrompts.map((prompt, i) => (
+            <div class:list={['copy-row', { 'ai-wide': i > 0 }]}>
+              <p class="truncate" title={prompt.text}>
+                <span class="copy-row-label">{prompt.tool} prompt</span>
+                <span class="mono copy-row-value" style="margin-left: 8px">{prompt.text}</span>
+              </p>
+              <button type="button" class="btn btn-sm" data-copy={prompt.text} aria-label={`Copy the ${prompt.tool} prompt`}><span data-copy-label>Copy</span></button>
+            </div>
+          ))}
+        </div>
+      </div>
+      <details class="ai-more">
+        <summary>More files and prompts</summary>
+        <div>
+          {AI_FILES.slice(1).map((file) => (
+            <div class="copy-row">
+              <p class="truncate">
+                <span class="copy-row-label">{file.name}</span>
+                <a class="mono copy-row-value" style="margin-left: 8px" href={file.path}>{SITE.url}{file.path}</a>
+              </p>
+              <button type="button" class="btn btn-sm" data-copy={`${SITE.url}${file.path}`} aria-label={`Copy the address of ${file.path}`}><span data-copy-label>Copy</span></button>
+            </div>
+          ))}
+          {homePrompts.slice(1).map((prompt) => (
+            <div class="copy-row">
+              <p class="truncate">
+                <span class="copy-row-label">{prompt.tool} prompt</span>
+                <span class="mono copy-row-value" style="margin-left: 8px">{prompt.text}</span>
+              </p>
+              <button type="button" class="btn btn-sm" data-copy={prompt.text} aria-label={`Copy the ${prompt.tool} prompt`}><span data-copy-label>Copy</span></button>
+            </div>
+          ))}
+        </div>
+      </details>
+      <p style="margin-top: 12px"><a class="link" href="/ai">All six prompts and how to use each file</a></p>
+    </section>
+
+    <section id="explorer" style="padding-top: 48px" aria-labelledby="explorer-title">
+      <h2 id="explorer-title" class="h2" style="margin-bottom: 16px">Find a story</h2>
+      <StoryExplorer
+        client:load
+        initial={initial}
+        total={stories.length}
+        options={options}
+        software={software}
+        dataUrl="/data/explorer.json"
+        searchUrl="/data/search.json"
+      />
+      <script is:inline set:html={pendingScript} />
+    </section>
+
+    <div style="padding-block: 112px">
+      <BrowseDirectory />
+    </div>
+  </div>
+</BaseLayout>

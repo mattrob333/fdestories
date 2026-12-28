@@ -1,0 +1,42 @@
+---
+interface Heading { depth: number; slug: string; text: string }
+interface Props {
+  headings: Heading[];
+  /** "column" sits beside the article. "inline" is the collapsed list on narrow screens. */
+  variant: 'column' | 'inline';
+  /** Show H3 only under the H2 being read. */
+  collapse?: boolean;
+}
+const { headings, variant, collapse = false } = Astro.props;
+
+interface Node extends Heading { children: Heading[] }
+const tree: Node[] = [];
+for (const h of headings) {
+  if (h.depth <= 2 || tree.length === 0) tree.push({ ...h, children: [] });
+  else if (h.depth === 3) tree[tree.length - 1]!.children.push(h);
+}
+---
+{variant === 'column' ? (
+  <nav aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ol class="toc-list" data-toc data-collapse={collapse ? '' : undefined}>
+      {tree.map((h) => (
+        <li>
+          <a href={`#${h.slug}`}>{h.text}</a>
+          {h.children.length > 0 && (
+            <ol>{h.children.map((c) => <li><a href={`#${c.slug}`}>{c.text}</a></li>)}</ol>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+) : (
+  <details class="toc-inline" data-toc-inline>
+    <summary>On this page <span class="muted small nums">{tree.length} sections</span></summary>
+    <nav aria-label="On this page, compact">
+      <ol class="toc-list">
+        {tree.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ol>
+    </nav>
+  </details>
+)}

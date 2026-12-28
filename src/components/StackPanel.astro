@@ -1,0 +1,48 @@
+---
+import type { Story } from '../lib/stories';
+import { storyTags } from '../lib/tags';
+import TagLink from './TagLink.astro';
+
+interface Props { story: Story }
+const tags = storyTags(Astro.props.story);
+---
+<section class="rail-panel" aria-labelledby="stack-title">
+  <h2 id="stack-title" class="rail-title">Stack</h2>
+  <dl>
+    {tags.platforms.length > 0 && (
+      <>
+        <dt>Platforms</dt>
+        <dd class="tag-list">{tags.platforms.map((t) => <TagLink href={t.href} label={t.label} />)}</dd>
+      </>
+    )}
+    {tags.softwareTypes.length > 0 && (
+      <>
+        <dt>Solution types</dt>
+        <dd class="tag-list">{tags.softwareTypes.map((t) => <TagLink href={t.href} label={t.label} />)}</dd>
+      </>
+    )}
+  </dl>
+</section>
+<section class="rail-panel" aria-labelledby="filed-title">
+  <h2 id="filed-title" class="rail-title">Filed under</h2>
+  <dl>
+    {tags.problems.length > 0 && (
+      <>
+        <dt>Problems</dt>
+        <dd class="tag-list">{tags.problems.map((t) => <TagLink href={t.href} label={t.label} />)}</dd>
+      </>
+    )}
+    {tags.industries.length > 0 && (
+      <>
+        <dt>Industries</dt>
+        <dd class="tag-list">{tags.industries.map((t) => <TagLink href={t.href} label={t.label} />)}</dd>
+      </>
+    )}
+    {tags.phases.length > 0 && (
+      <>
+        <dt>Phases</dt>
+        <dd class="tag-list">{tags.phases.map((t) => <TagLink href={t.href} label={t.label} />)}</dd>
+      </>
+    )}
+  </dl>
+</section>

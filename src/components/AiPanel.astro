@@ -1,0 +1,14 @@
+---
+import { FileText } from 'lucide-react';
+
+interface Props { mdHref: string; path: string }
+const { mdHref, path } = Astro.props;
+---
+<section class="rail-panel" aria-labelledby="ai-title">
+  <h2 id="ai-title" class="rail-title">Use with AI</h2>
+  <div class="stack-8" style="margin-top: 12px">
+    <button type="button" class="btn btn-solid btn-block" data-copy-url={mdHref}><span data-copy-label>Copy as Markdown</span></button>
+    <a class="btn btn-block" href={mdHref}><FileText aria-hidden="true" />Open .md</a>
+    <button type="button" class="btn btn-block" data-copy-href={path}><span data-copy-label>Copy link</span></button>
+  </div>
+</section>

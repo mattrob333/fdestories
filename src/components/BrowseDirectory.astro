@@ -1,0 +1,38 @@
+---
+import { getTagIndex, type Tag } from '../lib/tags';
+
+const index = await getTagIndex();
+const byCount = (a: Tag, b: Tag) => b.count - a.count || a.label.localeCompare(b.label, 'en');
+const blocks = [
+  { id: 'browse-problems', title: 'Browse by problem', tags: index.problems },
+  { id: 'browse-software', title: 'Browse by software and platform', tags: [...index.platforms, ...index.softwareTypes].sort(byCount) },
+  { id: 'browse-industries', title: 'Browse by industry', tags: index.industries },
+];
+const TOP = 24;
+---
+<div id="browse">
+  {blocks.map((block) => {
+    const top = block.tags.slice(0, TOP);
+    const rest = block.tags.slice(TOP);
+    return (
+      <section class="browse-block" id={block.id} aria-labelledby={`${block.id}-title`}>
+        <h2 id={`${block.id}-title`} class="h2">{block.title}</h2>
+        <ul class="browse-list">
+          {top.map((t) => (
+            <li><a href={t.href}><span class="browse-name">{t.label}</span><span class="browse-count">{t.count}<span class="sr-only"> {t.count === 1 ? 'story' : 'stories'}</span></span></a></li>
+          ))}
+        </ul>
+        {rest.length > 0 && (
+          <details class="more">
+            <summary><span class="when-closed">Show {rest.length} more</span><span class="when-open">Show fewer</span></summary>
+            <ul class="browse-list">
+              {rest.map((t) => (
+                <li><a href={t.href}><span class="browse-name">{t.label}</span><span class="browse-count">{t.count}<span class="sr-only"> {t.count === 1 ? 'story' : 'stories'}</span></span></a></li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </section>
+    );
+  })}
+</div>

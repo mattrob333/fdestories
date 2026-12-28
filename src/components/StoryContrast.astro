@@ -1,0 +1,25 @@
+---
+import type { Contrast } from '../lib/story-body';
+
+interface Props { contrast: Contrast }
+const { contrast } = Astro.props;
+---
+{contrast && (
+  <section class="contrast" aria-labelledby="expected">
+    <h2 id="expected" class="h2">What they expected vs. what happened</h2>
+    {contrast.kind === 'pair' ? (
+      <div class="contrast-pair">
+        <div>
+          <h3 class="contrast-label">Expected</h3>
+          <p class="lede">{contrast.expected}</p>
+        </div>
+        <div>
+          <h3 class="contrast-label">What happened</h3>
+          <p class="lede">{contrast.happened}</p>
+        </div>
+      </div>
+    ) : (
+      <p class="lede" style="margin-top: 12px">{contrast.text}</p>
+    )}
+  </section>
+)}

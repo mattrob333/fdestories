@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.autopilot/
+.vercel/
+.env*
+__pycache__/
+*.py[cod]
+SITE_SPEC.md

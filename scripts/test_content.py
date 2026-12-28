@@ -1,0 +1,186 @@
+"""Local validation and sync regressions. No GitHub, SSH, build or push calls."""
+import json
+import subprocess
+import tempfile
+import unittest
+from argparse import Namespace
+from pathlib import Path
+from unittest.mock import patch
+
+import autopilot_sync as sync
+import validate_content as gate
+
+
+class EditorialTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.docs, cls.tax, cls.routes = gate.load()
+        cls.path = next(iter(cls.docs))
+        cls.fields, cls.body = cls.docs[cls.path]
+
+    def validate(self, body=None, **kwargs):
+        return gate.validate({**self.fields, **kwargs}, body or self.body, self.path, self.tax, self.routes)
+
+    def test_metadata(self):
+        for key in gate.FIELDS:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                gate.validate({k:v for k,v in self.fields.items() if k != key},
+                              self.body, self.path, self.tax, self.routes)
+        for bad in ({"date": "2025-02-29"}, {"date": "2026-10-24T16:00:31.000Z"},
+                    {"source_type": "unsupported"}, {"url": "ftp://example.org"},
+                    {"training_eligible": True}, {"training_eligible": "false"},
+                    {"key_takeaways": ["partial..."]}, {"summary": "cut off…"},
+                    *({key: ["nonexistent"]} for key in gate.TAGS)):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.validate(**bad)
+
+    def test_secrets_paths_and_links(self):
+        for text in (r"C:\Users\test", "C:/Users/test", "/Users/test", "intake/grok/example",
+                     "<script>alert(1)</script>", "[bad](../entries/wrong.md)",
+                     "[x](/stories/nothing)", "[x](https://fdestories.com/stories/missing.md)",
+                     "[x](#missing)", "[x](javascript:alert(1))",
+                     *(prefix + "x"*22 for prefix in ("sk-", "ghp_", "AIza", "tvly-"))):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                self.validate(body=self.body + "\n" + text)
+        self.validate(body="[link](" + self.path + ".md#context)")
+
+    def test_canonical_identity(self):
+        self.assertEqual(gate.canonical("https://www.example.com/a/?utm_source=someone#foo"),
+                         gate.canonical("http://example.com/a"))
+        self.assertEqual(gate.canonical("https://twitter.com/old/status/123?s=1"),
+                         gate.canonical("https://x.com/new/status/123/photo/1"))
+        with self.assertRaises(ValueError):
+            gate.parse("---\nid: a\nid: b\n---\nbody")
+
+    def test_exports(self):
+        outputs = gate.exports(self.docs, self.tax, "https://example.org")
+        self.assertEqual(outputs["content/index.json"], outputs["public/api/index.json"])
+        data = json.loads(outputs["content/index.json"])
+        ids = {s["id"] for s in data["stories"]}
+        self.assertEqual(len(ids), data["counts"]["stories"])
+        for tags in data["by_tag"].values():
+            self.assertTrue(all(set(values) <= ids for values in tags.values()))
+        for row in data["playbooks"]:
+            self.assertTrue(set(row["cited_story_ids"]) <= ids)
+        for row in data["stories"] + data["playbooks"]:
+            self.assertEqual(outputs["public/llms.txt"].count(row["markdown_url"] + ")"), 1)
+            self.assertTrue(row["html_url"].startswith("https://example.org/"))
+            link = row["html_url"] if row in data["playbooks"] else row["source_url"]
+            self.assertIn(link, outputs["public/llms-full.txt"])
+
+    def test_export_limits(self):
+        docs = {path: row for path, row in self.docs.items() if path.startswith("/playbooks/")}
+        for i in range(502):
+            slug = f"example-{i}"
+            f = dict(self.fields, id=slug, title=slug, date="2025-01-01", evidence_tier="T3")
+            docs["/stories/" + slug] = f, "Useful context. " * 300
+        docs["/stories/example-501"][0]["evidence_tier"] = "T1"
+        docs["/stories/example-500"][0]["date"] = "2026-10-01"
+        out = gate.exports(docs, self.tax, gate.SITE)
+        short = out["public/llms.txt"]
+        self.assertEqual(short.count("/stories/"), 500)
+        self.assertIn("/stories/example-501.md", short)
+        self.assertIn("/stories/example-500.md", short)
+        full = out["public/llms-full.txt"]
+        self.assertLessEqual(len(full.encode()), 2_000_000)
+        self.assertIn("stories omitted", full)
+        self.assertIn("/stories/example-501)", full)
+
+
+def sample():
+    return dict(url="https://x.com/Example/status/12345678", author_handle="@Example",
+                topic="A retry created two support tickets", evidence_tier="T2",
+                text_summary="A linear queue sent the same box through an epic number of steps.",
+                failure_mode="An agent submitted the same ticket twice after a timeout.",
+                fix="Look up the transaction identifier before attempting a second write.",
+                date="2026-10-24T16:00:31.000Z", platforms=["GitHub", "Claude"])
+
+
+class IntakeTests(unittest.TestCase):
+    def setUp(self):
+        self.docs, self.tax, self.routes = gate.load()
+        self.report = dict(examined=0, unchanged=0, quarantined=0)
+        self.changes = {}
+        cache = sync.ROOT / ".autopilot"
+        cache.mkdir(exist_ok=True)
+        temp = tempfile.TemporaryDirectory(dir=cache)
+        self.addCleanup(temp.cleanup)
+        self.out = Path(temp.name)
+        state = patch.object(sync, "STATE", self.out)
+        state.start()
+        self.addCleanup(state.stop)
+
+    def collect(self, items):
+        sync.collect("github", items, self.docs, self.tax, self.routes,
+                     self.changes, self.report, False)
+
+    def test_individual_quarantine(self):
+        item = sample()
+        self.collect([None, {}, {**item, "fix": "/Users/test/private"}, item,
+                      {**item, "topic": "Duplicate with a different title"}])
+        self.assertEqual(len(self.changes), 1)
+        self.assertEqual(self.report["quarantined"], 4)
+        reasons = list((self.out / "quarantine").glob("*.reason.json"))
+        self.assertEqual(len(reasons), 4)
+        for reason in reasons:
+            self.assertNotIn("/Users/", reason.read_text("utf-8"))
+        f, _ = gate.parse(next(iter(self.changes.values())))
+        self.assertEqual(f["date"], "2026-10-24")
+        self.assertEqual(set(f["platforms_used"]), {"github", "anthropic-claude"})
+        self.assertFalse(f["training_eligible"])
+
+    def test_mac_unavailable_and_dry_run(self):
+        args = Namespace(skip_mac=False, dry_run=True, skip_build=True, push=True)
+        with patch.object(sync, "MAC", "host"), patch.object(sync, "REMOTE", "/r/"), \
+             patch.object(sync, "MAC_KEY", "k"), \
+             patch.object(sync, "mac", side_effect=subprocess.TimeoutExpired("ssh", 8)), \
+             patch.object(sync, "github", return_value=[sample()]), \
+             patch.object(sync, "run", return_value="checked") as runner:
+            sync.sync(args, self.report)
+            self.assertEqual(self.report["changes"], 1)
+            self.assertIn("unavailable", self.report["mac"])
+            runner.assert_called_once()
+            self.assertIn("--check", runner.call_args.args[0])
+            self.assertFalse(list(self.out.iterdir()))
+
+    def test_blocklist(self):
+        (self.out / "content").mkdir()
+        (self.out / "content/removed_ids.json").write_text(
+            '["x-formername-12345678", "https://example.org/removed-story?utm_source=x"]', "utf-8")
+        blocked = gate.removals(self.out)
+        self.assertIn("id:x-formername-12345678", blocked)
+        self.assertIn("status:12345678", blocked)
+        self.assertIn("example.org/removed-story", blocked)
+        with patch.object(gate, "removals", return_value=blocked):
+            self.collect([sample()])
+        self.assertEqual(self.report["quarantined"], 1)
+        self.assertFalse(self.changes)
+
+    def test_distiller(self):
+        f, body = next(iter(self.docs.values()))
+        f = {**f, "id": "dist-sample"}
+        raw = gate.render(f, body)
+        raw = "\n".join(line for line in raw.splitlines() if not line.startswith("evidence_tier:"))
+        raw = raw.replace("## Context", "## Context\n\n- **Pipeline:** private\n- **Quality gates:** private\n- **Channel:** private")
+        raw += "\n- **Tier:** `T2`"
+        item = {"id": f["id"], "text": raw, "record": {}}
+        result, text = sync.candidate("mac", item, self.tax)
+        self.assertEqual(result["evidence_tier"], "T2")
+        self.assertNotIn("private", text)
+        item["record"]["evidence_tier"] = "T5"
+        self.assertEqual(sync.candidate("mac", item, self.tax)[0]["evidence_tier"], "T5")
+        item["record"]["evidence_tier"] = "T2-first-hand-practitioner"
+        self.assertEqual(sync.candidate("mac", item, self.tax)[0]["evidence_tier"], "T2")
+
+    def test_build_failure_restores_content(self):
+        args = Namespace(skip_mac=True, dry_run=False, skip_build=False, push=False)
+        (self.out / "package.json").touch()
+        with patch.object(sync, "ROOT", self.out), patch.object(sync, "github", return_value=[sample()]), \
+             patch.object(sync, "run", side_effect=["validated", subprocess.CalledProcessError(1, "bun")]):
+            with self.assertRaises(subprocess.CalledProcessError):
+                sync.sync(args, self.report)
+            self.assertFalse(list(self.out.rglob("*.md")))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,151 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { INDUSTRY_DEFINITIONS, PROBLEMS, SOFTWARE_DEFINITIONS } from '../data/hub-copy';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, collectionJsonLd } from '../lib/jsonld';
+import { tagLabel } from '../lib/labels';
+import { playbooksCiting } from '../lib/playbooks';
+import { getTagIndex, tagHref, type Tag } from '../lib/tags';
+import { listPhrase, plural } from '../lib/text';
+import type { FacetKey } from '../lib/filter';
+import Breadcrumb from './Breadcrumb.astro';
+import StoryList from './StoryList.astro';
+import TagLink from './TagLink.astro';
+
+interface Props { tag: Tag }
+const { tag } = Astro.props;
+const LIMIT = 100;
+
+const base = tag.kind === 'problem' ? 'problems' : tag.kind === 'industry' ? 'industries' : 'software';
+const path = `/${base}/${tag.slug}`;
+const section = {
+  problems: { name: 'Problems', href: '/#browse-problems', facet: 'problem' },
+  industries: { name: 'Industries', href: '/#browse-industries', facet: 'industry' },
+  software: { name: 'Software', href: '/#browse-software', facet: 'software' },
+}[base] as { name: string; href: string; facet: FacetKey };
+
+const heading =
+  tag.kind === 'platform' ? `${tag.label} AI deployment stories`
+  : tag.kind === 'software' ? `${tag.label}: real deployment stories`
+  : tag.kind === 'problem' ? `${tag.label}: AI postmortems and fixes`
+  : `${tag.label} enterprise AI stories`;
+
+// Labels start with a capital. Inside a sentence only acronyms keep it.
+const inline = (label: string) => (/^[A-Z][a-z]/.test(label) ? label[0]!.toLowerCase() + label.slice(1) : label);
+
+const n = tag.count;
+const strong = tag.stories.filter((s) => s.tier === 1 || s.tier === 2).length;
+const definition =
+  tag.kind === 'problem' ? PROBLEMS[tag.slug]?.definition
+  : tag.kind === 'industry' ? INDUSTRY_DEFINITIONS[tag.slug]
+  : tag.kind === 'software' ? SOFTWARE_DEFINITIONS[tag.slug]
+  : undefined;
+const evidence =
+  strong === 0 ? `${plural(n, 'story', 'stories')}. None is independently verified.`
+  : n === 1 ? '1 story, first-hand or independent (T1 or T2).'
+  : strong === n ? `${plural(n, 'story', 'stories')}, all of them first-hand or independent (T1 or T2).`
+  : `${plural(n, 'story', 'stories')}, ${strong} of them first-hand or independent (T1 or T2).`;
+
+const problemCounts = new Map<string, number>();
+for (const s of tag.stories) {
+  for (const p of new Set(s.data.problem_types)) {
+    if (tag.kind === 'problem' && p === tag.slug) continue;
+    problemCounts.set(p, (problemCounts.get(p) ?? 0) + 1);
+  }
+}
+const topProblems = [...problemCounts.entries()]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .slice(0, 2)
+  .map(([slug]) => inline(tagLabel('problem', slug)));
+const common =
+  n >= 3 && topProblems.length === 2
+    ? tag.kind === 'problem'
+      ? `It most often appears with ${listPhrase(topProblems)}.`
+      : `The most common problems are ${listPhrase(topProblems)}.`
+    : undefined;
+const intro = [definition, evidence, common].filter(Boolean).join(' ');
+
+// "Often seen with": the eight tags that share the most stories, from outside this hub's own type.
+const index = await getTagIndex();
+const co = new Map<string, { tag: Tag; shared: number }>();
+for (const s of tag.stories) {
+  const groups: ['problem' | 'industry' | 'platform' | 'software', string[]][] = [
+    ['problem', s.data.problem_types],
+    ['industry', s.data.industries],
+    ['platform', s.data.platforms_used],
+    ['software', s.data.software_types],
+  ];
+  for (const [kind, slugs] of groups) {
+    if (kind === tag.kind) continue;
+    for (const slug of new Set(slugs)) {
+      const other = index.get(kind, slug);
+      if (!other) continue;
+      const key = `${kind}:${slug}`;
+      const hit = co.get(key) ?? { tag: other, shared: 0 };
+      hit.shared += 1;
+      co.set(key, hit);
+    }
+  }
+}
+const oftenWith = [...co.values()]
+  .sort((a, b) => b.shared - a.shared || a.tag.label.localeCompare(b.tag.label, 'en'))
+  .slice(0, 8);
+
+const shownStories = tag.stories.slice(0, LIMIT);
+const playbooks = await playbooksCiting(new Set(tag.stories.map((s) => s.id)));
+const explorer = `/?${section.facet}=${tag.slug}#explorer`;
+const crumbs = [
+  { name: 'Stories', href: '/#explorer' },
+  { name: section.name, href: section.href },
+  { name: tag.label },
+];
+const jsonLd = [
+  collectionJsonLd({ name: heading, description: intro, path, itemPaths: shownStories.map((s) => s.href) }),
+  breadcrumbJsonLd([
+    { name: 'Stories', path: '/' },
+    { name: tag.label, path },
+  ]),
+];
+---
+<BaseLayout title={heading} description={`${heading}. ${intro}`} path={path} jsonLd={jsonLd} current="stories">
+  <div class="wrap page">
+    <Breadcrumb items={crumbs} />
+    <header class="measure stack-16" style="margin-top: 16px">
+      <h1 class="h-page">{heading}</h1>
+      <p class="lede">{intro}</p>
+    </header>
+
+    <section style="margin-top: 40px" aria-labelledby="hub-stories">
+      <h2 id="hub-stories" class="sr-only">Stories</h2>
+      <StoryList stories={shownStories} />
+      <p style="margin-top: 24px">
+        <a class="btn" href={explorer}>
+          {n > LIMIT ? `See all ${n.toLocaleString('en-US')} in the explorer` : 'Open in explorer'}
+          <ArrowRight aria-hidden="true" />
+        </a>
+      </p>
+    </section>
+
+    {oftenWith.length > 0 && (
+      <section style="margin-top: 72px" aria-labelledby="hub-with">
+        <h2 id="hub-with" class="h2">Often seen with</h2>
+        <ul class="tag-list" style="margin-top: 12px">
+          {oftenWith.map(({ tag: t }) => <li><TagLink href={tagHref(t.kind, t.slug)} label={t.label} /></li>)}
+        </ul>
+      </section>
+    )}
+
+    {playbooks.length > 0 && (
+      <section style="margin-top: 48px" aria-labelledby="hub-playbooks">
+        <h2 id="hub-playbooks" class="h2">Playbooks that cite these stories</h2>
+        <ul class="stack-8" style="margin-top: 12px">
+          {playbooks.map((p) => <li><a class="link body-lg" href={p.href}>{p.title}</a></li>)}
+        </ul>
+      </section>
+    )}
+
+    <p class="muted" style="margin-top: 48px">
+      Using an AI tool? Point it at <a class="link mono" href="/llms.txt">https://fdestories.com/llms.txt</a>, which lists every story with a Markdown link.
+    </p>
+  </div>
+</BaseLayout>

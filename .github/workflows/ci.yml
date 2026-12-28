@@ -1,0 +1,26 @@
+name: Validate and build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/validate_content.py
+      - run: git diff --exit-code -- content/index.json public/
+      - run: python -m unittest discover -s scripts -p 'test_*.py'
+      - uses: oven-sh/setup-bun@v2
+        if: hashFiles('package.json') != ''
+        with:
+          bun-version: '1.2.23'
+      - if: hashFiles('package.json') != ''
+        run: bun install --frozen-lockfile
+      - if: hashFiles('package.json') != ''
+        run: bun run build

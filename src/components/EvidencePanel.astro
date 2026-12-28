@@ -1,0 +1,22 @@
+---
+import { SITE } from '../data/maintainer';
+import { tierInfo } from '../data/tiers';
+import type { Story } from '../lib/stories';
+import TierBadge from './TierBadge';
+
+interface Props { story: Story }
+const { story } = Astro.props;
+const info = tierInfo(story.tier);
+const note = story.data.evidence_note?.trim();
+const correction = `${SITE.issues}?title=${encodeURIComponent(`Correction: ${story.id}`)}`;
+---
+<section class="rail-panel stack-8" aria-labelledby="evidence-title">
+  <h2 id="evidence-title" class="rail-title">Evidence</h2>
+  <p><TierBadge tier={story.tier} /></p>
+  <p class="muted">{info.meaning}.</p>
+  {note && <p>{note}</p>}
+  <p class="small">
+    <a class="link" href="/about#evidence">How evidence tiers work</a>
+    <span class="sep"><a class="link" href={correction}>Report a correction</a></span>
+  </p>
+</section>

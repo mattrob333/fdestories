@@ -1,0 +1,13 @@
+---
+import type { Story } from '../lib/stories';
+import StoryList from './StoryList.astro';
+
+interface Props { stories: Story[] }
+const { stories } = Astro.props;
+---
+{stories.length > 0 && (
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title" class="h2">Related stories</h2>
+    <StoryList stories={stories} />
+  </section>
+)}

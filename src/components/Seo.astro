@@ -1,0 +1,40 @@
+---
+import { SITE } from '../data/maintainer';
+import { abs, serializeJsonLd } from '../lib/jsonld';
+import { cut, pageTitle } from '../lib/text';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  type?: 'website' | 'article';
+  markdownHref?: string;
+  jsonLd?: unknown;
+}
+const { title, description, path, type = 'website', markdownHref, jsonLd } = Astro.props;
+const fullTitle = pageTitle(title);
+const desc = cut(description, 155);
+const canonical = abs(path);
+const image = `${SITE.url}/og-default.png`;
+const imageAlt = 'FDE Stories: what broke in enterprise AI deployments, and how teams responded';
+const blocks = jsonLd == null ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
+---
+<title>{fullTitle}</title>
+<meta name="description" content={desc} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+{markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={desc} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={desc} />
+<meta name="twitter:image" content={image} />
+{blocks.map((block) => <script type="application/ld+json" is:inline set:html={serializeJsonLd(block)} />)}

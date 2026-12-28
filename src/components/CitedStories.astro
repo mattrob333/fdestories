@@ -1,0 +1,35 @@
+---
+import type { Story } from '../lib/stories';
+import { tierText } from '../data/tiers';
+
+interface Props { stories: Story[] }
+const { stories } = Astro.props;
+const first = stories.slice(0, 12);
+const rest = stories.slice(12);
+---
+{stories.length > 0 && (
+  <section class="rail-panel" aria-labelledby="cited-title">
+    <h2 id="cited-title" class="rail-title">Stories cited <span class="muted nums">({stories.length})</span></h2>
+    <ul class="stack-12" style="margin-top: 12px">
+      {first.map((s) => (
+        <li>
+          <a class="link" href={s.href}>{s.data.title}</a>
+          <span class="small muted" style="display: block">{s.data.organization} · {tierText(s.tier)}</span>
+        </li>
+      ))}
+    </ul>
+    {rest.length > 0 && (
+      <details class="more">
+        <summary><span class="when-closed">Show {rest.length} more</span><span class="when-open">Show fewer</span></summary>
+        <ul class="stack-12" style="margin-top: 12px">
+          {rest.map((s) => (
+            <li>
+              <a class="link" href={s.href}>{s.data.title}</a>
+              <span class="small muted" style="display: block">{s.data.organization} · {tierText(s.tier)}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+  </section>
+)}

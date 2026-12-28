@@ -1,0 +1,87 @@
+---
+import { SITE } from '../data/maintainer';
+import { TIERS, UNRATED } from '../data/tiers';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const tiers = [...Object.values(TIERS), UNRATED];
+const description =
+  'How FDE Stories is made, what the evidence tiers mean, how the content is licensed, how to ask for a correction, and who maintains it.';
+---
+<BaseLayout title="About FDE Stories" description={description} path="/about" current="about">
+  <div class="wrap page">
+    <div class="page-narrow doc">
+      <header class="stack-16" style="padding-bottom: 32px">
+        <h1 class="h-page">About FDE Stories</h1>
+        <p class="lede muted">A free, open-source library of what broke in enterprise AI deployments and how teams responded.</p>
+      </header>
+
+      <section id="mission" aria-labelledby="mission-title">
+        <h2 id="mission-title">Mission</h2>
+        <p>
+          Teams that put AI into real companies keep meeting the same problems, and most of what they learn stays inside the project. FDE Stories collects public accounts of that work so the next team can find a deployment like its own and see what went wrong and what was tried.
+        </p>
+        <p>
+          Every story links to its original source and says how strong the evidence is. The library is free to read, free to reuse under its licenses, and published in formats that AI tools can read directly.
+        </p>
+      </section>
+
+      <section id="how-stories-are-made" aria-labelledby="made-title">
+        <h2 id="made-title">How stories are made</h2>
+        <p>
+          Software, including AI models, helps to find, summarize, and tag public sources. Automated checks run before a story is published. They confirm, for example, that each story has a source link and uses tags from the shared taxonomy.
+        </p>
+        <p>
+          Summaries can contain errors. A summary is a pointer to the source, not a replacement for it, so check the original before you rely on a detail or a number.
+        </p>
+      </section>
+
+      <section id="evidence" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">Evidence tiers</h2>
+        <p>A tier describes where an account comes from. It does not say whether the account is correct.</p>
+        <div class="table-scroll" role="region" tabindex="0" aria-label="Evidence tiers">
+          <table class="table">
+            <thead><tr><th scope="col">Tier</th><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              {tiers.map((t) => (
+                <tr>
+                  <td class="nums">{t.code || 'None'}</td>
+                  <td style="white-space: nowrap"><span class:list={['tier', { 'tier-strong': t.strong }]}>{t.label}</span></td>
+                  <td>{t.meaning}.</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>Figures in T3 and T4 stories are reported by the vendor. Treat them as claims until an independent source confirms them.</p>
+      </section>
+
+      <section id="licenses" aria-labelledby="licenses-title">
+        <h2 id="licenses-title">Licenses</h2>
+        <ul>
+          <li>The code is under the <a class="link" href={`${SITE.repo}/blob/main/LICENSE`}>MIT license</a>.</li>
+          <li>The original summaries, structure, and taxonomy are under <a class="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See the <a class="link" href={`${SITE.repo}/blob/main/CONTENT_LICENSE.md`}>content license</a>.</li>
+          <li>Original sources belong to their authors and are not relicensed here.</li>
+        </ul>
+        <p>The source code and all content are on <a class="link" href={SITE.repo}>GitHub</a>.</p>
+      </section>
+
+      <section id="corrections" aria-labelledby="corrections-title">
+        <h2 id="corrections-title">Corrections and removal</h2>
+        <p>
+          If a story is wrong, incomplete, or unfair to its source, <a class="link" href={SITE.issues}>open an issue on GitHub</a>. Each story page has a "Report a correction" link that fills in the story's ID.
+        </p>
+        <p>Authors of a source can ask for a correction or for the story to be removed.</p>
+      </section>
+
+      <section id="maintainer" aria-labelledby="maintainer-title">
+        <h2 id="maintainer-title">Maintainer</h2>
+        <p>
+          FDE Stories is maintained by Matt Roberson. He runs <a class="link" href={SITE.tier4}>Tier4 Intelligence</a>, a B2B AI transformation company, and makes <a class="link" href={SITE.dutygraph}>DutyGraph</a>, which maps who does what in your company.
+        </p>
+        <p>
+          Both are commercial products of the maintainer. No story is paid for, and neither company took part in a story unless the story says so.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

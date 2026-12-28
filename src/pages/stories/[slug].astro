@@ -1,0 +1,128 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { ExternalLink, FileText } from 'lucide-react';
+import AiPanel from '../../components/AiPanel.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import EvidencePanel from '../../components/EvidencePanel.astro';
+import MaintainerCard from '../../components/MaintainerCard.astro';
+import RelatedStories from '../../components/RelatedStories.astro';
+import StackPanel from '../../components/StackPanel.astro';
+import StoryContrast from '../../components/StoryContrast.astro';
+import Toc from '../../components/Toc.astro';
+import StudyPanel from '../../components/islands/StudyPanel';
+import { maintainerGroup } from '../../data/maintainer';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { storyJsonLd } from '../../lib/jsonld';
+import { tagLabel } from '../../lib/labels';
+import { getRelated } from '../../lib/related';
+import { getStories, type Story } from '../../lib/stories';
+import { getContrast, ledeRepeatsContext, processStoryHtml } from '../../lib/story-body';
+import { tagHref } from '../../lib/tags';
+import { cut, formatDate } from '../../lib/text';
+
+export async function getStaticPaths() {
+  const [stories, related] = await Promise.all([getStories(), getRelated()]);
+  return stories.map((story) => ({
+    params: { slug: story.id },
+    props: { story, related: related.get(story.id) ?? [] },
+  }));
+}
+
+interface Props { story: Story; related: Story[] }
+const { story, related } = Astro.props;
+const d = story.data;
+
+const rendered = story.entry.rendered;
+if (!rendered) throw new Error(`Story ${story.id} has no rendered body.`);
+const { html, headings } = processStoryHtml(rendered.html, (rendered.metadata?.headings ?? []) as MarkdownHeading[]);
+
+const brief = story.depth === 'brief';
+const contrast = getContrast(story);
+const showLede = !(brief && ledeRepeatsContext(story));
+const tocHeadings = [
+  ...(contrast ? [{ depth: 2, slug: 'expected', text: 'Expected vs. what happened' }] : []),
+  ...headings.filter((h) => h.depth === 2),
+];
+const hasToc = !brief && tocHeadings.length >= 2;
+
+const firstProblem = d.problem_types[0];
+const crumbs = [
+  { name: 'Stories', href: '/#explorer' },
+  ...(firstProblem ? [{ name: tagLabel('problem', firstProblem), href: tagHref('problem', firstProblem) }] : []),
+];
+const sameAsOrg = d.author.trim().toLowerCase() === d.organization.trim().toLowerCase();
+const description = cut(d.summary, 155);
+---
+<ArticleLayout
+  title={d.title}
+  description={d.summary}
+  path={story.href}
+  markdownHref={story.mdHref}
+  jsonLd={storyJsonLd(story, description)}
+  current="stories"
+  brief={brief}
+  hasToc={hasToc}
+>
+  {hasToc && <Toc slot="toc" headings={tocHeadings} variant="column" />}
+
+  <header class="stack-16">
+    <Breadcrumb items={crumbs} />
+    <h1 class="h-page">{d.title}</h1>
+    <div class="stack-8">
+      <p class="byline">
+        By <b>{d.author}</b>{!sameAsOrg && <>, {d.organization}</>}
+        <span class="sep nums">{formatDate(d.date)}</span>
+        <span class="sep">{tagLabel('source', d.source_type)}</span>
+      </p>
+      <p class="small muted">Summary by FDE Stories. The original belongs to its author.</p>
+    </div>
+    <p>
+      <a class="btn" href={d.url} target="_blank" rel="noopener noreferrer">
+        Read the original<ExternalLink aria-hidden="true" /><span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </p>
+    <div class="mobile-actions">
+      <button type="button" class="btn btn-solid" data-copy-url={story.mdHref}><span data-copy-label>Copy as Markdown</span></button>
+      <a class="btn" href={story.mdHref}><FileText aria-hidden="true" />Open .md</a>
+      <button type="button" class="btn" data-save-story={story.id} aria-pressed="false" hidden>Save</button>
+    </div>
+    {showLede && <p class="lede">{d.summary}</p>}
+  </header>
+
+  {hasToc && <Toc headings={tocHeadings} variant="inline" />}
+
+  <div style="margin-top: 32px">
+    <StoryContrast contrast={contrast} />
+    <div class:list={['prose', { 'is-brief': brief }]} set:html={html} />
+  </div>
+
+  {brief && <RelatedStories stories={related} />}
+  <MaintainerCard group={maintainerGroup(d.problem_types)} campaign="story_card" content={story.id} />
+  {!brief && <RelatedStories stories={related} />}
+
+  <Fragment slot="rail">
+    <EvidencePanel story={story} />
+    <AiPanel mdHref={story.mdHref} path={story.href} />
+    <StackPanel story={story} />
+    <StudyPanel client:idle storyId={story.id} />
+  </Fragment>
+</ArticleLayout>
+
+<script>
+  import { onMarksChange, readMarks, storageAvailable, toggleMark } from '../../lib/marks';
+
+  // The Save button under the byline on narrow screens. The rail panel shows the same state.
+  const btn = document.querySelector<HTMLButtonElement>('[data-save-story]');
+  const id = btn?.dataset.saveStory;
+  if (btn && id && storageAvailable()) {
+    const paint = () => {
+      const saved = !!readMarks()[id]?.saved;
+      btn.setAttribute('aria-pressed', String(saved));
+      btn.textContent = saved ? 'Saved' : 'Save';
+    };
+    btn.hidden = false;
+    paint();
+    btn.addEventListener('click', () => { toggleMark(id, 'saved'); });
+    onMarksChange(paint);
+  }
+</script>

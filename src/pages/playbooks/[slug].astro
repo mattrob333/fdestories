@@ -1,0 +1,75 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { FileText } from 'lucide-react';
+import AiPanel from '../../components/AiPanel.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CitedStories from '../../components/CitedStories.astro';
+import MaintainerCard from '../../components/MaintainerCard.astro';
+import Toc from '../../components/Toc.astro';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { breadcrumbJsonLd, playbookJsonLd } from '../../lib/jsonld';
+import { getPlaybooks, labelSlugHeadings, type Playbook } from '../../lib/playbooks';
+import { cut, formatDate, plural } from '../../lib/text';
+
+export async function getStaticPaths() {
+  return (await getPlaybooks()).map((playbook) => ({ params: { slug: playbook.slug }, props: { playbook } }));
+}
+
+interface Props { playbook: Playbook }
+const { playbook } = Astro.props;
+
+const rendered = playbook.entry.rendered;
+if (!rendered) throw new Error(`Playbook ${playbook.slug} has no rendered body.`);
+const { html, labels } = await labelSlugHeadings(rendered.html);
+const headings = ((rendered.metadata?.headings ?? []) as MarkdownHeading[])
+  .filter((h) => h.depth === 2 || h.depth === 3)
+  .map((h) => ({ ...h, text: labels.get(h.slug) ?? h.text }));
+const hasToc = headings.length >= 2;
+const description = cut(playbook.summary, 155);
+const jsonLd = [
+  playbookJsonLd(playbook, description),
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Playbooks', path: '/playbooks' },
+    { name: playbook.title, path: playbook.href },
+  ]),
+];
+---
+<ArticleLayout
+  title={playbook.title}
+  description={playbook.summary}
+  path={playbook.href}
+  markdownHref={playbook.mdHref}
+  jsonLd={jsonLd}
+  current="playbooks"
+  hasToc={hasToc}
+>
+  {hasToc && <Toc slot="toc" headings={headings} variant="column" collapse />}
+
+  <header class="stack-16">
+    <Breadcrumb items={[{ name: 'Playbooks', href: '/playbooks' }, { name: playbook.title }]} />
+    <h1 class="h-page">{playbook.title}</h1>
+    <p class="byline nums">
+      Playbook by FDE Stories
+      <span class="sep">{playbook.minutes} min read</span>
+      {playbook.cited.length > 0 && <span class="sep">{plural(playbook.cited.length, 'story', 'stories')} cited</span>}
+      {playbook.date && <span class="sep">Updated {formatDate(playbook.date)}</span>}
+    </p>
+    <div class="mobile-actions">
+      <button type="button" class="btn btn-solid" data-copy-url={playbook.mdHref}><span data-copy-label>Copy as Markdown</span></button>
+      <a class="btn" href={playbook.mdHref}><FileText aria-hidden="true" />Open .md</a>
+    </div>
+    {playbook.summary && <p class="lede">{playbook.summary}</p>}
+  </header>
+
+  {hasToc && <Toc headings={headings} variant="inline" />}
+
+  <div class="prose" style="margin-top: 32px" set:html={html} />
+
+  <MaintainerCard group="delivery" campaign="playbook_card" content={playbook.slug} />
+
+  <Fragment slot="rail">
+    <AiPanel mdHref={playbook.mdHref} path={playbook.href} />
+    <CitedStories stories={playbook.cited} />
+  </Fragment>
+</ArticleLayout>

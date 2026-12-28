@@ -1,0 +1,32 @@
+---
+import { SITE } from '../data/maintainer';
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="stack-12">
+      <p class="wordmark">FDE Stories</p>
+      <p class="muted">
+        A free, open-source library of what broke in enterprise AI deployments and how teams responded, each account linked to its source.
+      </p>
+      <p class="muted">
+        Maintained by Matt Roberson at <a class="link" href={SITE.tier4}>Tier4 Intelligence</a>, maker of <a class="link" href={SITE.dutygraph}>DutyGraph</a>.
+      </p>
+    </div>
+    <div class="stack-16">
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a class="link mono" href="/llms.txt">/llms.txt</a></li>
+          <li><a class="link mono" href="/llms-full.txt">/llms-full.txt</a></li>
+          <li><a class="link mono" href="/api/index.json">/api/index.json</a></li>
+          <li><a class="link" href={SITE.repo}>GitHub</a></li>
+          <li><a class="link" href="/about#licenses">Licenses</a></li>
+          <li><a class="link" href={SITE.issues}>Report a correction</a></li>
+        </ul>
+      </nav>
+      <label class="switch">
+        <input type="checkbox" class="check" data-shortcuts-toggle checked />
+        <span>Keyboard shortcuts <span class="muted">(<kbd class="kbd">/</kbd> to search, <kbd class="kbd">J</kbd> and <kbd class="kbd">K</kbd> to move through stories)</span></span>
+      </label>
+    </div>
+  </div>
+</footer>

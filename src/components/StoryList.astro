@@ -1,0 +1,14 @@
+---
+import { toExplorerStory, type Story } from '../lib/stories';
+import { getTagIndex } from '../lib/tags';
+import StoryRow from './StoryRow';
+
+interface Props { stories: Story[] }
+const { stories } = Astro.props;
+const index = await getTagIndex();
+const labels: Record<string, string> = {};
+for (const t of [...index.industries, ...index.platforms, ...index.softwareTypes]) labels[t.slug] = t.label;
+---
+<ul class="story-list">
+  {stories.map((s) => <StoryRow story={toExplorerStory(s)} labels={labels} />)}
+</ul>

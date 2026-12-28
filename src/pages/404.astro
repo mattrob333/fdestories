@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found" description="This page does not exist. Search the stories or go back to the home page." path="/404">
+  <div class="wrap page">
+    <div class="measure stack-16">
+      <h1 class="h-page">Page not found</h1>
+      <p class="lede">Nothing lives at this address. The story may have been renamed or removed.</p>
+      <p style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px">
+        <a class="btn btn-solid" href="/?focus=search#explorer">Search the stories</a>
+        <a class="btn" href="/">Go to the home page</a>
+      </p>
+    </div>
+  </div>
+</BaseLayout>

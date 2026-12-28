@@ -1,0 +1,22 @@
+---
+import { MAINTAINER_COPY, maintainerLink, type MaintainerGroup } from '../data/maintainer';
+
+interface Props {
+  group: MaintainerGroup;
+  campaign: 'story_card' | 'playbook_card';
+  /** Story ID or playbook slug, sent as utm_content. */
+  content: string;
+}
+const { group, campaign, content } = Astro.props;
+const copy = MAINTAINER_COPY[group];
+const names = { dutygraph: 'DutyGraph', tier4: 'Tier4 Intelligence' } as const;
+const other = copy.lead === 'dutygraph' ? 'tier4' : 'dutygraph';
+---
+<aside class="maintainer" aria-labelledby="maintainer-title">
+  <h2 id="maintainer-title" class="rail-title">From the maintainer</h2>
+  <p class="body-lg" style="margin-top: 8px">{copy.text}</p>
+  <div class="maintainer-actions">
+    <a class="btn" href={maintainerLink(copy.lead, campaign, content)} rel="noopener">Visit {names[copy.lead]}</a>
+    <a class="link" href={maintainerLink(other, campaign, content)} rel="noopener">{names[other]}</a>
+  </div>
+</aside>

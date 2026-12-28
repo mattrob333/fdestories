@@ -1,0 +1,13 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { getTagIndex, type Tag } from '../../lib/tags';
+
+// One hub for every tag that at least one story uses.
+export async function getStaticPaths() {
+  const index = await getTagIndex();
+  return index.problems.map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
+}
+
+interface Props { tag: Tag }
+---
+<HubPage tag={Astro.props.tag} />

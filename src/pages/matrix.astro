@@ -1,0 +1,356 @@
+---
+import Breadcrumb from '../components/Breadcrumb.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, collectionJsonLd } from '../lib/jsonld';
+import { getStories, type Story } from '../lib/stories';
+import { getTagIndex, type Tag } from '../lib/tags';
+
+const [stories, index] = await Promise.all([getStories(), getTagIndex()]);
+const total = stories.length;
+const isStrong = (s: Story) => s.tier === 1 || s.tier === 2;
+const strongTotal = stories.filter(isStrong).length;
+const strongPct = total ? Math.round((strongTotal / total) * 100) : 0;
+
+interface MatrixRow {
+  slug: string;
+  label: string;
+  href: string;
+  count: number;
+  strong: number;
+  totalPct: number;
+  strongPct: number;
+  sharePct: number;
+}
+
+function makeRows(tags: Tag[], facet: string): MatrixRow[] {
+  const maxCount = Math.max(1, ...tags.map((t) => t.count));
+  return tags.map((t) => {
+    const strong = t.stories.filter(isStrong).length;
+    return {
+      slug: t.slug,
+      label: t.label,
+      href: `/?${facet}=${encodeURIComponent(t.slug)}#explorer`,
+      count: t.count,
+      strong,
+      totalPct: Math.round((t.count / maxCount) * 100),
+      strongPct: Math.round((strong / maxCount) * 100),
+      sharePct: total ? Math.round((t.count / total) * 100) : 0,
+    };
+  });
+}
+
+const problemRows = makeRows(index.problems, 'problem');
+const industryRows = makeRows(index.industries, 'industry');
+const phaseRows = makeRows(index.phases, 'phase');
+const softwareRows = makeRows(index.softwareTypes, 'software');
+const platformRows = makeRows(index.platforms, 'software');
+const sourceRows = makeRows(index.sources, 'source');
+
+const tierStrongBySlug = new Map<string, number>();
+for (const s of stories) {
+  const key = s.tier && s.tier >= 1 && s.tier <= 5 ? `t${s.tier}` : 'unrated';
+  if (isStrong(s)) tierStrongBySlug.set(key, (tierStrongBySlug.get(key) ?? 0) + 1);
+}
+const maxTier = Math.max(1, ...index.tiers.map((t) => t.count));
+const tierRows: MatrixRow[] = index.tiers.map((t) => {
+  const strong = tierStrongBySlug.get(t.slug) ?? 0;
+  return {
+    slug: t.slug,
+    label: t.label,
+    href: `/?tier=${encodeURIComponent(t.slug)}#explorer`,
+    count: t.count,
+    strong,
+    totalPct: Math.round((t.count / maxTier) * 100),
+    strongPct: Math.round((strong / maxTier) * 100),
+    sharePct: total ? Math.round((t.count / total) * 100) : 0,
+  };
+});
+
+const maxProblem = Math.max(1, ...problemRows.map((r) => r.count));
+const maxIndustry = Math.max(1, ...industryRows.map((r) => r.count));
+const maxPhase = Math.max(1, ...phaseRows.map((r) => r.count));
+const maxSoftware = Math.max(1, ...softwareRows.map((r) => r.count));
+const maxPlatform = Math.max(1, ...platformRows.map((r) => r.count));
+const maxSource = Math.max(1, ...sourceRows.map((r) => r.count));
+
+// 2D cross-matrix: top 10 pitfalls x (Cross-industry + top 7 vertical industries)
+const topProblems = index.problems.slice(0, 10);
+const crossInd = index.industries.find((i) => i.slug === 'horizontal-enterprise');
+const vertInds = index.industries.filter((i) => i.slug !== 'horizontal-enterprise').slice(0, 7);
+const heatCols = [...(crossInd ? [crossInd] : []), ...vertInds];
+
+const heatCounts = new Map<string, number>();
+let maxCell = 1;
+for (const p of topProblems) {
+  const pSet = new Set(p.stories.map((s) => s.id));
+  for (const ind of heatCols) {
+    let n = 0;
+    for (const s of ind.stories) {
+      if (pSet.has(s.id)) n += 1;
+    }
+    heatCounts.set(`${p.slug}:${ind.slug}`, n);
+    if (n > maxCell) maxCell = n;
+  }
+}
+
+const heatClass = (n: number) => {
+  if (n <= 0) return 'heat-0';
+  const ratio = n / maxCell;
+  if (ratio >= 0.6) return 'heat-3';
+  if (ratio >= 0.25) return 'heat-2';
+  return 'heat-1';
+};
+
+const topProblem = problemRows[0];
+const description =
+  `Ranked matrix of the most common enterprise AI deployment pitfalls across ${total} source-linked stories, broken down by industry, engagement phase, software category, platform, and evidence tier.`;
+const jsonLd = [
+  collectionJsonLd({
+    name: 'Enterprise AI pitfall matrix',
+    description,
+    path: '/matrix',
+    itemPaths: index.problems.slice(0, 20).map((t) => t.href),
+  }),
+  breadcrumbJsonLd([
+    { name: 'Stories', path: '/' },
+    { name: 'Pitfall matrix', path: '/matrix' },
+  ]),
+];
+
+const cards = [
+  { id: 'ind', title: 'By industry', note: 'Which sectors appear most often', facet: 'industry', rows: industryRows, max: maxIndustry, foldAfter: 14 },
+  { id: 'phase', title: 'Where deployments break', note: 'By engagement phase', facet: 'phase', rows: phaseRows, max: maxPhase, foldAfter: 12 },
+  { id: 'soft', title: 'By software category', note: 'Type of AI system deployed', facet: 'software', rows: softwareRows, max: maxSoftware, foldAfter: 12 },
+  { id: 'plat', title: 'Most mentioned platforms & tools', note: 'Specific products named in stories', facet: 'software', rows: platformRows, max: maxPlatform, foldAfter: 15 },
+  { id: 'tier', title: 'By evidence tier', note: 'Independent vs. vendor-reported', facet: 'tier', rows: tierRows, max: maxTier, foldAfter: 10 },
+  { id: 'src', title: 'By source type', note: 'Format of the original account', facet: 'source', rows: sourceRows, max: maxSource, foldAfter: 10 },
+] as const;
+---
+<BaseLayout title="Enterprise AI pitfall matrix" description={description} path="/matrix" jsonLd={jsonLd} current="matrix">
+  <div class="wrap page" data-matrix-root data-total={total} data-explorer-url="/data/explorer.json" data-mode="strong">
+    <Breadcrumb items={[{ name: 'Stories', href: '/#explorer' }, { name: 'Pitfall matrix' }]} />
+
+    <header class="measure stack-16" style="margin-top: 16px">
+      <h1 class="h-page">Enterprise AI pitfall matrix</h1>
+      <p class="lede muted">
+        Which failure modes, pain points, and blockers show up most often across real enterprise AI deployments. Every bar opens the matching filtered stories.
+      </p>
+    </header>
+
+    <section class="matrix-kpis" style="margin-top: 32px" aria-label="Library summary">
+      <div class="matrix-kpi">
+        <span class="matrix-kpi-label">Stories indexed</span>
+        <span class="matrix-kpi-value">{total.toLocaleString('en-US')}</span>
+        <span class="matrix-kpi-note">{index.problems.length} pitfall categories · {index.platforms.length} tools</span>
+      </div>
+      <div class="matrix-kpi">
+        <span class="matrix-kpi-label">Strong evidence (T1–T2)</span>
+        <span class="matrix-kpi-value">{strongTotal.toLocaleString('en-US')}</span>
+        <span class="matrix-kpi-note">{strongPct}% independent or first-hand</span>
+      </div>
+      <div class="matrix-kpi">
+        <span class="matrix-kpi-label">Most common pitfall</span>
+        <span class="matrix-kpi-value" style="font-size: 1.125rem">{topProblem ? topProblem.label : '—'}</span>
+        <span class="matrix-kpi-note">{topProblem ? `${topProblem.count} stories · ${topProblem.sharePct}% of library` : ''}</span>
+      </div>
+      <div class="matrix-kpi">
+        <span class="matrix-kpi-label">Your studied progress</span>
+        <span class="matrix-kpi-value" id="matrix-studied-value">0 / {total.toLocaleString('en-US')}</span>
+        <span class="matrix-kpi-note" id="matrix-saved-note">0% · 0 saved in this browser</span>
+      </div>
+    </section>
+
+    <div class="matrix-toolbar">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <span class="small muted" style="font-weight: 550">Highlight overlay:</span>
+        <div class="matrix-seg" role="group" aria-label="Bar overlay mode">
+          <button type="button" data-matrix-mode="strong" aria-pressed="true">Strong evidence (T1–T2)</button>
+          <button type="button" data-matrix-mode="studied" aria-pressed="false">My studied progress</button>
+        </div>
+      </div>
+      <div class="matrix-legend">
+        <span><span class="matrix-swatch" style="background: var(--control); opacity: 0.45"></span>Total stories</span>
+        <span><span class="matrix-swatch matrix-swatch-overlay"></span><span id="matrix-legend-overlay">Strong evidence (T1–T2)</span></span>
+      </div>
+    </div>
+
+    <section class="matrix-panel" aria-labelledby="pitfalls-heading">
+      <div class="matrix-panel-head">
+        <h2 id="pitfalls-heading" class="h2">Top enterprise AI pitfalls, ranked</h2>
+        <p class="small muted">Ordered by number of stories mentioning each failure mode. Click any row to read those stories. Stories can carry multiple tags, so counts sum above {total}.</p>
+      </div>
+      <div class="matrix-bars">
+        {problemRows.slice(0, 12).map((row, idx) => (
+          <a
+            class="matrix-row matrix-row-wide"
+            href={row.href}
+            data-facet="problem"
+            data-slug={row.slug}
+            data-count={row.count}
+            data-max={maxProblem}
+            data-strong-pct={row.strongPct}
+            data-strong-text={`${row.strong} T1–T2`}
+          >
+            <span class="matrix-row-main">
+              <span class="matrix-rank">#{idx + 1}</span>
+              <span class="matrix-label">{row.label}</span>
+            </span>
+            <span class="matrix-track" aria-hidden="true">
+              <span class="matrix-bar-total" style={`--total-pct: ${row.totalPct}%`}></span>
+              <span class="matrix-bar-overlay" style={`--fill-pct: ${row.strongPct}%`}></span>
+            </span>
+            <span class="matrix-nums">
+              {row.count} · {row.sharePct}%
+              <span class="matrix-sub">{row.strong} T1–T2</span>
+            </span>
+          </a>
+        ))}
+      </div>
+      {problemRows.length > 12 && (
+        <details class="matrix-more">
+          <summary>Show all {problemRows.length} pitfalls</summary>
+          <div class="matrix-bars">
+            {problemRows.slice(12).map((row, idx) => (
+              <a
+                class="matrix-row matrix-row-wide"
+                href={row.href}
+                data-facet="problem"
+                data-slug={row.slug}
+                data-count={row.count}
+                data-max={maxProblem}
+                data-strong-pct={row.strongPct}
+                data-strong-text={`${row.strong} T1–T2`}
+              >
+                <span class="matrix-row-main">
+                  <span class="matrix-rank">#{idx + 13}</span>
+                  <span class="matrix-label">{row.label}</span>
+                </span>
+                <span class="matrix-track" aria-hidden="true">
+                  <span class="matrix-bar-total" style={`--total-pct: ${row.totalPct}%`}></span>
+                  <span class="matrix-bar-overlay" style={`--fill-pct: ${row.strongPct}%`}></span>
+                </span>
+                <span class="matrix-nums">
+                  {row.count} · {row.sharePct}%
+                  <span class="matrix-sub">{row.strong} T1–T2</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </details>
+      )}
+    </section>
+
+    <section class="matrix-panel" style="margin-top: 24px" aria-labelledby="heat-heading">
+      <div class="matrix-panel-head">
+        <h2 id="heat-heading" class="h2">Pitfalls × Industries</h2>
+        <p class="small muted">Overlap between the top 10 pitfalls and most-covered industries. Click any non-zero cell to open the exact stories matching both.</p>
+      </div>
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Pitfalls by industry overlap matrix">
+        <table class="matrix-heatmap">
+          <thead>
+            <tr>
+              <th scope="col">Pitfall</th>
+              {heatCols.map((ind) => (
+                <th scope="col">{ind.label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {topProblems.map((p) => (
+              <tr>
+                <th scope="row">
+                  <a href={`/?problem=${encodeURIComponent(p.slug)}#explorer`}>{p.label}</a>
+                </th>
+                {heatCols.map((ind) => {
+                  const n = heatCounts.get(`${p.slug}:${ind.slug}`) ?? 0;
+                  const cls = heatClass(n);
+                  return (
+                    <td>
+                      {n > 0 ? (
+                        <a
+                          class:list={['heat-cell', cls]}
+                          href={`/?problem=${encodeURIComponent(p.slug)}&industry=${encodeURIComponent(ind.slug)}#explorer`}
+                          aria-label={`${n} ${n === 1 ? 'story' : 'stories'} about ${p.label} in ${ind.label}`}
+                        >
+                          {n}
+                        </a>
+                      ) : (
+                        <span class="heat-cell heat-0" aria-label={`0 stories about ${p.label} in ${ind.label}`}>·</span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="matrix-grid" style="margin-top: 24px" aria-label="Breakdowns by facet">
+      {cards.map((card) => (
+        <article class="matrix-panel" aria-labelledby={`card-${card.id}`}>
+          <div class="matrix-panel-head">
+            <h2 id={`card-${card.id}`} class="h3">{card.title}</h2>
+            <p class="small muted">{card.note}</p>
+          </div>
+          <div class="matrix-bars">
+            {card.rows.slice(0, card.foldAfter).map((row) => (
+              <a
+                class="matrix-row"
+                href={row.href}
+                data-facet={card.facet}
+                data-slug={row.slug}
+                data-count={row.count}
+                data-max={card.max}
+                data-strong-pct={row.strongPct}
+                data-strong-text={`${row.strong} T1–T2`}
+              >
+                <span class="matrix-label">{row.label}</span>
+                <span class="matrix-nums">
+                  {row.count}
+                  <span class="matrix-sub">{row.strong} T1–T2</span>
+                </span>
+                <span class="matrix-track" aria-hidden="true">
+                  <span class="matrix-bar-total" style={`--total-pct: ${row.totalPct}%`}></span>
+                  <span class="matrix-bar-overlay" style={`--fill-pct: ${row.strongPct}%`}></span>
+                </span>
+              </a>
+            ))}
+          </div>
+          {card.rows.length > card.foldAfter && (
+            <details class="matrix-more">
+              <summary>Show all {card.rows.length}</summary>
+              <div class="matrix-bars">
+                {card.rows.slice(card.foldAfter).map((row) => (
+                  <a
+                    class="matrix-row"
+                    href={row.href}
+                    data-facet={card.facet}
+                    data-slug={row.slug}
+                    data-count={row.count}
+                    data-max={card.max}
+                    data-strong-pct={row.strongPct}
+                    data-strong-text={`${row.strong} T1–T2`}
+                  >
+                    <span class="matrix-label">{row.label}</span>
+                    <span class="matrix-nums">
+                      {row.count}
+                      <span class="matrix-sub">{row.strong} T1–T2</span>
+                    </span>
+                    <span class="matrix-track" aria-hidden="true">
+                      <span class="matrix-bar-total" style={`--total-pct: ${row.totalPct}%`}></span>
+                      <span class="matrix-bar-overlay" style={`--fill-pct: ${row.strongPct}%`}></span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </details>
+          )}
+        </article>
+      ))}
+    </section>
+
+    <script>import '../scripts/matrix-progress';</script>
+  </div>
+</BaseLayout>

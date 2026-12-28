@@ -42,6 +42,7 @@ if (!existsSync(DIST)) {
 const storyIds = stems('content/stories');
 const playbookSlugs = stems('content/playbooks');
 const distFiles = walk(DIST);
+const distSet = new Set(distFiles);
 const htmlFiles = distFiles.filter((f) => f.endsWith('.html'));
 const html = new Map(htmlFiles.map((f) => [f, read(f)]));
 const vercelRaw = read(join(ROOT, 'vercel.json'));
@@ -53,7 +54,7 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
   for (const [base, ids] of [['stories', storyIds], ['playbooks', playbookSlugs]] as const) {
     for (const id of ids) {
       for (const ext of ['.html', '.md']) {
-        if (!existsSync(join(DIST, base, id + ext))) missing.push(`dist/${base}/${id}${ext}`);
+        if (!distSet.has(join(DIST, base, id + ext))) missing.push(`dist/${base}/${id}${ext}`);
       }
     }
   }
@@ -62,7 +63,7 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
 
 // 2. Generated files exist, and the API lists exactly the stories in content/.
 {
-  const missing = ['api/index.json', 'llms.txt', 'llms-full.txt'].filter((f) => !existsSync(join(DIST, f)));
+  const missing = ['api/index.json', 'llms.txt', 'llms-full.txt'].filter((f) => !distSet.has(join(DIST, f)));
   if (missing.length) fail('2. Missing generated files. Run `python scripts/validate_content.py`.', missing.map((f) => `dist/${f}`));
   if (!missing.includes('api/index.json')) {
     try {
@@ -92,14 +93,18 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
     }
     return ids;
   };
+  const resolveCache = new Map<string, string | null>();
   const resolve = (pathname: string): string | null => {
+    if (resolveCache.has(pathname)) return resolveCache.get(pathname)!;
     const clean = decodeURIComponent(pathname).replace(/\/$/, '');
     const candidates = clean === '' ? ['index.html'] : [clean, `${clean}.html`, `${clean}/index.html`];
+    let found: string | null = null;
     for (const c of candidates) {
       const file = join(DIST, c);
-      if (existsSync(file) && statSync(file).isFile()) return file;
+      if (distSet.has(file)) { found = file; break; }
     }
-    return null;
+    resolveCache.set(pathname, found);
+    return found;
   };
   const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/&#x26;/gi, '&').replace(/&#38;/g, '&').replace(/&quot;/g, '"');
   const broken = new Set<string>();

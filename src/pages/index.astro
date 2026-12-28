@@ -1,4 +1,5 @@
 ---
+import { ChevronDown } from 'lucide-react';
 import BrowseDirectory from '../components/BrowseDirectory.astro';
 import FeaturedStory from '../components/FeaturedStory.astro';
 import StoryExplorer from '../components/islands/StoryExplorer';
@@ -58,74 +59,85 @@ const pendingScript = `(function(){try{var p=new URLSearchParams(location.search
       {featured && <FeaturedStory story={featured} />}
     </section>
 
-    <section class="ai-bar" data-prompt-builder aria-labelledby="ai-bar-title">
-      <div class="ai-bar-head">
-        <h2 id="ai-bar-title" class="h3">Point your AI at fdestories.com</h2>
-        <p class="small muted">Give Claude, ChatGPT, or Cursor the library. Describe your project below to fill in the prompts, read them in full, and copy.</p>
-      </div>
-
-      <div class="ai-files-strip" role="list" aria-label="Machine-readable files">
-        {AI_FILES.map((file) => (
-          <div class="ai-file-item" role="listitem">
-            <div class="ai-file-meta">
-              <div class="ai-file-top">
-                <span class="copy-row-label small">{file.name}</span>
-                <button type="button" class="btn btn-sm" data-copy={`${SITE.url}${file.path}`} aria-label={`Copy the address of ${file.path}`}><span data-copy-label>Copy</span></button>
-              </div>
-              <a class="mono ai-file-url" href={file.path}>{SITE.url}{file.path}</a>
-              <span class="small muted">{file.hint}</span>
-            </div>
+    <section aria-labelledby="ai-bar-title">
+      <details class="ai-bar-drawer" data-prompt-builder>
+        <summary class="ai-bar-summary">
+          <div class="ai-bar-summary-main">
+            <span id="ai-bar-title" class="ai-bar-summary-title">Point your AI at fdestories.com</span>
+            <span class="small muted ai-bar-summary-sub">Copy <span class="mono">llms.txt</span> or open customizable prompts for Claude, ChatGPT &amp; Cursor</span>
           </div>
-        ))}
-      </div>
+          <span class="ai-bar-summary-cta">
+            <span class="when-closed">Open prompts</span>
+            <span class="when-open">Hide</span>
+            <ChevronDown aria-hidden="true" className="ai-bar-chevron" />
+          </span>
+        </summary>
 
-      <div class="prompt-input-row">
-        <label for="home-situation" class="small prompt-input-label">Your project or situation <span class="muted">(optional)</span></label>
-        <input
-          id="home-situation"
-          type="text"
-          class="input"
-          data-prompt-input
-          placeholder="e.g., NetSuite month-end close agent, healthcare RAG over clinical notes, or voice bot for claims"
-          autocomplete="off"
-        />
-        <p class="small muted">Fills into the highlighted slot in the prompts below before you copy.</p>
-      </div>
-
-      <div class="ai-prompt-grid">
-        {homePrompts.map((prompt) => {
-          const parts = prompt.placeholder ? prompt.text.split(prompt.placeholder) : [prompt.text];
-          return (
-            <article
-              class="ai-prompt-card"
-              data-prompt-card
-              data-template={prompt.text}
-              data-placeholder={prompt.placeholder ?? ''}
-            >
-              <div class="ai-prompt-head">
-                <span class="tag">{prompt.tool}</span>
-                <button type="button" class="btn btn-sm" data-copy={prompt.text} aria-label={`Copy the ${prompt.tool} prompt`}><span data-copy-label>Copy</span></button>
+        <div class="ai-bar-body">
+          <div class="ai-files-strip" role="list" aria-label="Machine-readable files">
+            {AI_FILES.map((file) => (
+              <div class="ai-file-item" role="listitem">
+                <div class="ai-file-meta">
+                  <div class="ai-file-top">
+                    <span class="copy-row-label small">{file.name}</span>
+                    <button type="button" class="btn btn-sm" data-copy={`${SITE.url}${file.path}`} aria-label={`Copy the address of ${file.path}`}><span data-copy-label>Copy</span></button>
+                  </div>
+                  <a class="mono ai-file-url" href={file.path}>{SITE.url}{file.path}</a>
+                  <span class="small muted">{file.hint}</span>
+                </div>
               </div>
-              <h3 class="ai-prompt-title">{prompt.title}</h3>
-              <p class="small muted">{prompt.goal}</p>
-              <p class="ai-prompt-text mono" data-prompt-preview>
-                {parts.map((part, idx) => (
-                  <Fragment>
-                    {part}
-                    {idx < parts.length - 1 && prompt.placeholder && <span class="prompt-slot">{prompt.placeholder}</span>}
-                  </Fragment>
-                ))}
-              </p>
-            </article>
-          );
-        })}
-      </div>
+            ))}
+          </div>
 
-      <p class="ai-bar-foot"><a class="link" href="/ai">All six prompts and how to use each file</a></p>
+          <div class="prompt-input-row">
+            <label for="home-situation" class="small prompt-input-label">Your project or situation <span class="muted">(optional)</span></label>
+            <input
+              id="home-situation"
+              type="text"
+              class="input"
+              data-prompt-input
+              placeholder="e.g., NetSuite month-end close agent, healthcare RAG over clinical notes, or voice bot for claims"
+              autocomplete="off"
+            />
+            <p class="small muted">Fills into the highlighted slot in the prompts below before you copy.</p>
+          </div>
+
+          <div class="ai-prompt-grid">
+            {homePrompts.map((prompt) => {
+              const parts = prompt.placeholder ? prompt.text.split(prompt.placeholder) : [prompt.text];
+              return (
+                <article
+                  class="ai-prompt-card"
+                  data-prompt-card
+                  data-template={prompt.text}
+                  data-placeholder={prompt.placeholder ?? ''}
+                >
+                  <div class="ai-prompt-head">
+                    <span class="tag">{prompt.tool}</span>
+                    <button type="button" class="btn btn-sm" data-copy={prompt.text} aria-label={`Copy the ${prompt.tool} prompt`}><span data-copy-label>Copy</span></button>
+                  </div>
+                  <h3 class="ai-prompt-title">{prompt.title}</h3>
+                  <p class="small muted">{prompt.goal}</p>
+                  <p class="ai-prompt-text mono" data-prompt-preview>
+                    {parts.map((part, idx) => (
+                      <Fragment>
+                        {part}
+                        {idx < parts.length - 1 && prompt.placeholder && <span class="prompt-slot">{prompt.placeholder}</span>}
+                      </Fragment>
+                    ))}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+
+          <p class="ai-bar-foot"><a class="link" href="/ai">All six prompts and how to use each file</a></p>
+        </div>
+      </details>
       <script>import '../scripts/prompt-builder';</script>
     </section>
 
-    <section id="explorer" style="padding-top: 48px" aria-labelledby="explorer-title">
+    <section id="explorer" style="padding-top: 32px" aria-labelledby="explorer-title">
       <h2 id="explorer-title" class="h2" style="margin-bottom: 16px">Find a story</h2>
       <StoryExplorer
         client:load

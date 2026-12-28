@@ -104,18 +104,50 @@ const description =
         <p class="muted">Every address starts with <span class="mono">{SITE.url}</span>. Sizes are estimates at four bytes per token.</p>
       </section>
 
-      <section id="prompts" aria-labelledby="prompts-title">
+      <section id="prompts" data-prompt-builder aria-labelledby="prompts-title">
         <h2 id="prompts-title">Copy a prompt</h2>
-        <p class="muted">Replace the text in square brackets with your own situation.</p>
-        <div class="prompt-grid">
-          {PROMPTS.map((prompt) => (
-            <article class="prompt-card">
-              <h3 class="h3">{prompt.tool}</h3>
-              <p>{prompt.text}</p>
-              <div><button type="button" class="btn btn-sm" data-copy={prompt.text} aria-label={`Copy the ${prompt.tool} prompt`}><span data-copy-label>Copy</span></button></div>
-            </article>
-          ))}
+        <p class="muted">Describe your project or situation once below, read the full prompt, then copy it into your AI tool.</p>
+        <div class="prompt-input-row">
+          <label for="ai-situation" class="small prompt-input-label">Your project or situation <span class="muted">(optional)</span></label>
+          <input
+            id="ai-situation"
+            type="text"
+            class="input"
+            data-prompt-input
+            placeholder="e.g., NetSuite month-end close agent, healthcare RAG over clinical notes, or voice bot for claims"
+            autocomplete="off"
+          />
+          <p class="small muted">Fills into the highlighted slot in prompts that accept a project description.</p>
         </div>
+        <div class="prompt-grid">
+          {PROMPTS.map((prompt) => {
+            const parts = prompt.placeholder ? prompt.text.split(prompt.placeholder) : [prompt.text];
+            return (
+              <article
+                class="ai-prompt-card"
+                data-prompt-card
+                data-template={prompt.text}
+                data-placeholder={prompt.placeholder ?? ''}
+              >
+                <div class="ai-prompt-head">
+                  <span class="tag">{prompt.tool}</span>
+                  <button type="button" class="btn btn-sm" data-copy={prompt.text} aria-label={`Copy the ${prompt.tool} prompt`}><span data-copy-label>Copy</span></button>
+                </div>
+                <h3 class="ai-prompt-title">{prompt.title}</h3>
+                <p class="small muted">{prompt.goal}</p>
+                <p class="ai-prompt-text mono" data-prompt-preview>
+                  {parts.map((part, idx) => (
+                    <Fragment>
+                      {part}
+                      {idx < parts.length - 1 && prompt.placeholder && <span class="prompt-slot">{prompt.placeholder}</span>}
+                    </Fragment>
+                  ))}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+        <script>import '../scripts/prompt-builder';</script>
       </section>
 
       <section id="mcp" aria-labelledby="mcp-title">

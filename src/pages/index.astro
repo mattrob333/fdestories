@@ -58,56 +58,71 @@ const pendingScript = `(function(){try{var p=new URLSearchParams(location.search
       {featured && <FeaturedStory story={featured} />}
     </section>
 
-    <section class="ai-bar" aria-labelledby="ai-bar-title">
-      <h2 id="ai-bar-title" class="h3">Point your AI at fdestories.com</h2>
-      <div class="ai-bar-grid">
-        <div>
-          {AI_FILES.map((file, i) => (
-            <div class:list={['copy-row', { 'ai-wide': i > 0 }]}>
-              <p class="truncate">
-                <span class="copy-row-label">{file.name}</span>
-                <a class="mono copy-row-value" style="margin-left: 8px" href={file.path}>{SITE.url}{file.path}</a>
-              </p>
-              <button type="button" class="btn btn-sm" data-copy={`${SITE.url}${file.path}`} aria-label={`Copy the address of ${file.path}`}><span data-copy-label>Copy</span></button>
-            </div>
-          ))}
-        </div>
-        <div>
-          {homePrompts.map((prompt, i) => (
-            <div class:list={['copy-row', { 'ai-wide': i > 0 }]}>
-              <p class="truncate" title={prompt.text}>
-                <span class="copy-row-label">{prompt.tool} prompt</span>
-                <span class="mono copy-row-value" style="margin-left: 8px">{prompt.text}</span>
-              </p>
-              <button type="button" class="btn btn-sm" data-copy={prompt.text} aria-label={`Copy the ${prompt.tool} prompt`}><span data-copy-label>Copy</span></button>
-            </div>
-          ))}
-        </div>
+    <section class="ai-bar" data-prompt-builder aria-labelledby="ai-bar-title">
+      <div class="ai-bar-head">
+        <h2 id="ai-bar-title" class="h3">Point your AI at fdestories.com</h2>
+        <p class="small muted">Give Claude, ChatGPT, or Cursor the library. Describe your project below to fill in the prompts, read them in full, and copy.</p>
       </div>
-      <details class="ai-more">
-        <summary>More files and prompts</summary>
-        <div>
-          {AI_FILES.slice(1).map((file) => (
-            <div class="copy-row">
-              <p class="truncate">
-                <span class="copy-row-label">{file.name}</span>
-                <a class="mono copy-row-value" style="margin-left: 8px" href={file.path}>{SITE.url}{file.path}</a>
-              </p>
-              <button type="button" class="btn btn-sm" data-copy={`${SITE.url}${file.path}`} aria-label={`Copy the address of ${file.path}`}><span data-copy-label>Copy</span></button>
+
+      <div class="ai-files-strip" role="list" aria-label="Machine-readable files">
+        {AI_FILES.map((file) => (
+          <div class="ai-file-item" role="listitem">
+            <div class="ai-file-meta">
+              <div class="ai-file-top">
+                <span class="copy-row-label small">{file.name}</span>
+                <button type="button" class="btn btn-sm" data-copy={`${SITE.url}${file.path}`} aria-label={`Copy the address of ${file.path}`}><span data-copy-label>Copy</span></button>
+              </div>
+              <a class="mono ai-file-url" href={file.path}>{SITE.url}{file.path}</a>
+              <span class="small muted">{file.hint}</span>
             </div>
-          ))}
-          {homePrompts.slice(1).map((prompt) => (
-            <div class="copy-row">
-              <p class="truncate">
-                <span class="copy-row-label">{prompt.tool} prompt</span>
-                <span class="mono copy-row-value" style="margin-left: 8px">{prompt.text}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="prompt-input-row">
+        <label for="home-situation" class="small prompt-input-label">Your project or situation <span class="muted">(optional)</span></label>
+        <input
+          id="home-situation"
+          type="text"
+          class="input"
+          data-prompt-input
+          placeholder="e.g., NetSuite month-end close agent, healthcare RAG over clinical notes, or voice bot for claims"
+          autocomplete="off"
+        />
+        <p class="small muted">Fills into the highlighted slot in the prompts below before you copy.</p>
+      </div>
+
+      <div class="ai-prompt-grid">
+        {homePrompts.map((prompt) => {
+          const parts = prompt.placeholder ? prompt.text.split(prompt.placeholder) : [prompt.text];
+          return (
+            <article
+              class="ai-prompt-card"
+              data-prompt-card
+              data-template={prompt.text}
+              data-placeholder={prompt.placeholder ?? ''}
+            >
+              <div class="ai-prompt-head">
+                <span class="tag">{prompt.tool}</span>
+                <button type="button" class="btn btn-sm" data-copy={prompt.text} aria-label={`Copy the ${prompt.tool} prompt`}><span data-copy-label>Copy</span></button>
+              </div>
+              <h3 class="ai-prompt-title">{prompt.title}</h3>
+              <p class="small muted">{prompt.goal}</p>
+              <p class="ai-prompt-text mono" data-prompt-preview>
+                {parts.map((part, idx) => (
+                  <Fragment>
+                    {part}
+                    {idx < parts.length - 1 && prompt.placeholder && <span class="prompt-slot">{prompt.placeholder}</span>}
+                  </Fragment>
+                ))}
               </p>
-              <button type="button" class="btn btn-sm" data-copy={prompt.text} aria-label={`Copy the ${prompt.tool} prompt`}><span data-copy-label>Copy</span></button>
-            </div>
-          ))}
-        </div>
-      </details>
-      <p style="margin-top: 12px"><a class="link" href="/ai">All six prompts and how to use each file</a></p>
+            </article>
+          );
+        })}
+      </div>
+
+      <p class="ai-bar-foot"><a class="link" href="/ai">All six prompts and how to use each file</a></p>
+      <script>import '../scripts/prompt-builder';</script>
     </section>
 
     <section id="explorer" style="padding-top: 48px" aria-labelledby="explorer-title">

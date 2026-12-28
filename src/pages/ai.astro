@@ -63,7 +63,7 @@ const resources = [
 ];
 const mcpConfig = `{ "mcpServers": { "fetch": { "command": "uvx", "args": ["mcp-server-fetch"] } } }`;
 const description =
-  'Give Claude, ChatGPT, Cursor, or any agent the FDE Stories library as Markdown or JSON. Which file to use, six prompts to copy, and rules for citing.';
+  'Give Claude, ChatGPT, Cursor, or any agent the FDE Stories library as Markdown or JSON. Which file to use, seven prompts to copy, and rules for citing.';
 ---
 <BaseLayout title="Point your AI tool at FDE Stories" description={description} path="/ai" current="ai">
   <div class="wrap page">
@@ -124,7 +124,7 @@ const description =
             const parts = prompt.placeholder ? prompt.text.split(prompt.placeholder) : [prompt.text];
             return (
               <article
-                class="ai-prompt-card"
+                class:list={['ai-prompt-card', prompt.wide && 'ai-prompt-card-wide']}
                 data-prompt-card
                 data-template={prompt.text}
                 data-placeholder={prompt.placeholder ?? ''}

@@ -393,7 +393,7 @@
     color: var(--foreground);
     font-size: 0.84rem;
     line-height: 1.55;
-    white-space: normal;
+    white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
   .prompt-slot {
@@ -679,7 +679,7 @@
     background: var(--surface); font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.6; white-space: pre;
   }
   .prompt-grid { display: grid; gap: 14px; }
-  @media (min-width: 900px) { .prompt-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .prompt-grid { grid-template-columns: 1fr 1fr; } .ai-prompt-card-wide { grid-column: 1 / -1; } }
   .doc .ai-prompt-card p { font-size: 0.9375rem; line-height: 1.5; }
   .doc .ai-prompt-card p.ai-prompt-text { font-size: 0.84rem; line-height: 1.55; }
   .doc .prompt-input-row p { font-size: 0.875rem; line-height: 1.45; }

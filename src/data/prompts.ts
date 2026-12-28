@@ -4,6 +4,7 @@ export interface Prompt {
   title: string;
   goal: string;
   placeholder: string | null;
+  wide?: boolean;
   text: string;
 }
 
@@ -55,6 +56,21 @@ export const PROMPTS: Prompt[] = [
     goal: 'Fetches matching story Markdown files and builds a comparison table of root causes, fixes, tiers, and source links.',
     placeholder: '[describe it]',
     text: 'Use the fetch tool to read https://fdestories.com/llms.txt, then fetch the .md file for each story relevant to this situation: [describe it]. Compare the fixes in a table with columns: story, root cause, response, evidence tier, source URL.',
+  },
+  {
+    id: 'P7',
+    tool: 'Claude + Fireflies / Gong',
+    title: 'Debrief a scoping call transcript',
+    goal: 'Pulls your latest Fireflies call (or a pasted Gong/Granola transcript), matches confirmed stack and pain points against FDE Stories, and writes a 1-page diagnostic brief with Call #2 questions and a Week-1 pilot pitch.',
+    placeholder: null,
+    wide: true,
+    text: [
+      '1. Pull my most recent client scoping call transcript from Fireflies (or read the transcript I paste below; if multiple recent calls look like scoping calls, ask me which one).',
+      '2. Extract ONLY what the client actually confirmed (with short quotes/timestamps): industry, company/team context, software/platforms named, current workflow, stated pain points, and constraints. List anything guessed or unconfirmed separately as "Assumptions to verify".',
+      '3. Fetch https://fdestories.com/api/index.json and match the call against platforms_used, software_types, industries, and problem_types.',
+      '4. Open the .md links for the 5–8 closest stories (prioritize T1/T2 independent or first-hand accounts and implemented fixes over vendor marketing), plus https://fdestories.com/playbooks/scoping-call-diagnostic-guide.md and https://fdestories.com/playbooks/pitch-cards-and-objection-handlers.md.',
+      '5. Write a concise 1-page FDE Scoping Debrief with: (a) confirmed facts vs. unconfirmed assumptions, (b) closest real war stories and proven fixes with original source links and T1–T2 vs. T3–T4 evidence labels, (c) hidden traps for their specific stack that the client has not mentioned yet, (d) top 5 diagnostic questions for Call #2 including qualify-out checks where plain code or data hygiene should come first, and (e) a concrete Week-1 read-only or shadow-mode pilot pitch with likely sponsor objections.',
+    ].join('\n'),
   },
 ];
 

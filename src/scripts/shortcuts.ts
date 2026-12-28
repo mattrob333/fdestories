@@ -80,6 +80,9 @@ for (const menu of document.querySelectorAll<HTMLDetailsElement>('details[data-m
   document.addEventListener('click', (e) => {
     if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
   });
+  menu.addEventListener('click', (e) => {
+    if (menu.open && (e.target as Element | null)?.closest?.('a')) menu.open = false;
+  });
   menu.addEventListener('focusout', (e) => {
     if (menu.open && e.relatedTarget instanceof Node && !menu.contains(e.relatedTarget)) menu.open = false;
   });

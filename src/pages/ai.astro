@@ -78,7 +78,7 @@ const description =
       <section id="files" aria-labelledby="files-title">
         <h2 id="files-title">Which file to use</h2>
         <div class="table-scroll" role="region" tabindex="0" aria-label="Files for AI tools">
-          <table class="table">
+          <table class="table ai-files-table">
             <thead>
               <tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col">Best for</th><th scope="col">Size</th></tr>
             </thead>
@@ -88,9 +88,9 @@ const description =
                   <th scope="row" style="background: none; white-space: nowrap">
                     {r.href ? <a class="link mono" href={r.href}>{r.url}</a> : <span class="mono">{r.url}</span>}
                   </th>
-                  <td>{r.holds}</td>
-                  <td>{r.best}</td>
-                  <td class="nums">
+                  <td data-label="What it holds">{r.holds}</td>
+                  <td data-label="Best for">{r.best}</td>
+                  <td class="nums" data-label="Size">
                     {about(r.bytes, r.each)}
                     {tokens(r.bytes) > 200_000 && (
                       <span style="display: block">Too large for many context windows. Start with <span class="mono">llms.txt</span>.</span>

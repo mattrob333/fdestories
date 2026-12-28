@@ -224,18 +224,44 @@ def grok(item, taxonomy):
     return f, summary, problem, fix, check
 
 
+BANNED_SHOW_IDS = ("podcast/2fcpbmjslqh", "podcast/08fwzx8kw7j")
+STOP_WORDS = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "via", "with"}
+
+
+def title_slug(title, max_len=58):
+    s = re.sub(r"['’`\"]+", "", title.lower())
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    if len(s) > max_len:
+        cut = s[:max_len]
+        s = (cut.rsplit("-", 1)[0] if "-" in cut else cut).strip("-")
+    parts = s.split("-")
+    while len(parts) > 3 and parts[-1] in STOP_WORDS:
+        parts.pop()
+    return "-".join(parts) or "enterprise-ai-case"
+
+
 def section(body, names, optional=False):
     section_text = re.search(r"^## (?:" + names + r")[^\n]*\n+(.*?)(?=^## |\Z)", body, re.M | re.S)
     if optional and not section_text:
         return ""
     require(section_text, "missing story section")
     text = section_text[1].strip()
+    text = "\n".join(
+        ln for ln in text.splitlines()
+        if "[check source: number unverified]" not in ln
+        and not re.search(r"No (?:quantified before/after metrics|explicit fix) (?:stated|reported) in the source excerpt\.?", ln, re.I)
+    )
     text = re.sub(r"(?m)^- \*\*(?:Context|Platforms / stack mentioned):\*\*.*$", "", text)
     text = re.sub(r" *\[numbers verified in source\]", "", text)
+    text = re.sub(r" *\[check source:[^\]]*\]", "", text)
+    text = re.sub(r"\bthe source excerpt\b", "the linked source", text, flags=re.I)
+    text = re.sub(r"\bsource excerpt\b", "linked source", text, flags=re.I)
     text = re.sub(r" *\x60\[(?:high|medium|low|critical)\]\x60", "", text)
     text = re.sub(r"(?m)^- \*\*Step:\*\* ", "- ", text)
     text = text.replace(" — Why it worked: ", " — ").replace(" — Tradeoff: ", " Trade-off: ")
     text = text.replace("n/a → ", "").strip()
+    if optional and not text:
+        return ""
     require(0 < len(text) <= 6000, "missing or oversized section")
     gate.clean(text)
     return text
@@ -248,9 +274,25 @@ def distilled(item):
     require(f["id"] == item["id"] and gate.SLUG.fullmatch(f["id"]), "invalid Mac ID")
     if extra.get("url"):
         require(gate.canonical(extra["url"]) == gate.canonical(f["url"]), "acceptance URL mismatch")
+    require(not any(sid in f["url"].lower() for sid in BANNED_SHOW_IDS), "banned synthetic podcast show")
     require(not f.get("is_synthetic") and not f.get("training_eligible"), "unsafe source flags")
+    low_body = body.lower()
+    require(not re.search(r"composite teaching narrative|invented names|hypothetical .{0,25}scenario|fictional host", low_body),
+            "synthetic or hypothetical story")
+    raw_author = str(f.get("author") or "").strip()
+    require(raw_author.lower() not in {"unknown", "podcast_guest", "n/a", "none", ""}, "placeholder author")
+    require(not (re.search(r"linkedin", raw_author, re.I) and re.search(r"github", raw_author, re.I)),
+            "scraped nav-bar author")
+    raw_org = str(f.get("organization") or "").strip()
+    if re.search(r"ex\s*a\.?i|exai", raw_org, re.I):
+        cleaned_org = re.sub(r"\s*/?\s*ex\s*a\.?i(?:\.ai)?\s*/?\s*", " ", raw_org, flags=re.I)
+        cleaned_org = re.sub(r"\s*[-/]\s*$", "", cleaned_org).strip(" -/")
+        f["organization"] = cleaned_org or "Industry Podcast"
+    require(not re.search(r"ex\s*a\.?i|exai", f["organization"], re.I), "exa wrapper organization")
     f["date"] = normalize_date(f["date"])
     f["title"] = prose(f["title"], 175)
+    if f["id"].startswith("dist-"):
+        f["id"] = title_slug(f["title"])
     contrast = extra.get("assumption_vs_reality") or f.pop("assumption_vs_reality", "")
     if contrast:
         f["assumption_vs_reality"] = prose(contrast, 450)
@@ -303,6 +345,12 @@ def collect(source, items, docs, tax, routes, changes, report, dry):
             keys = gate.validate(f, body, path, tax, routes)
             require(not re.search(r"(?im)^# (?!#)|^```", body), "unexpected markup")
             require(not blocked.intersection(keys), "removed story")
+            # Already-published stories (even after slug rename) count as unchanged rather than quarantined dupes.
+            if source == "mac" and not f["id"].startswith("x-"):
+                cu = gate.canonical(f["url"])
+                if cu in seen and seen[cu] != path:
+                    report["unchanged"] += 1
+                    continue
             current = docs.get(path)
             upgrade = (source == "mac" and current and f["id"].startswith("x-")
                        and gate.canonical(current[0]["url"]) == gate.canonical(f["url"]))

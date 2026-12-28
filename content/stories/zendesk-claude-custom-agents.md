@@ -59,4 +59,4 @@ Anthropic's Zendesk customer story describes Zendesk's custom-agent builder: cus
 
 ## Source
 
-[Anthropic (customer story; Abhinay Kathuria, Director of AI/ML, Zendesk)](https://claude.com/customers/zendesk) · Anthropic / Zendesk
+[Anthropic (customer story; Abhinay Kathuria, Director of AI/ML, Zendesk)](https://claude.com/customers/zendesk) · Anthropic / Zendesk · unknown

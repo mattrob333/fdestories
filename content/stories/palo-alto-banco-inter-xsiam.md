@@ -53,4 +53,4 @@ Banco Inter grew to almost 40 million customers in nine years with 34 billion ba
 
 ## Source
 
-[Palo Alto Networks (reporting Lucas Bernardes, Director of Cybersecurity, Banco Inter; Eduardo Batista, PwC)](https://paloaltonetworks.sg/customers/banco-inter-resolves-cases-faster-with-cortex-xsiam) · Palo Alto Networks / Banco Inter
+[Palo Alto Networks (reporting Lucas Bernardes, Director of Cybersecurity, Banco Inter; Eduardo Batista, PwC)](https://paloaltonetworks.sg/customers/banco-inter-resolves-cases-faster-with-cortex-xsiam) · Palo Alto Networks / Banco Inter · unknown

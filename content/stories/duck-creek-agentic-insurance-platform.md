@@ -58,4 +58,4 @@ Duck Creek's 2026 platform blog frames Agentic AI for P&C insurance as moving fr
 
 ## Source
 
-[Duck Creek Technologies](https://www.duckcreek.com/resource/blog/agentic-ai-for-insurance-what-insurers-should-expect-from-an-agentic-ai-platform/) · Duck Creek Technologies
+[Duck Creek Technologies](https://www.duckcreek.com/resource/blog/agentic-ai-for-insurance-what-insurers-should-expect-from-an-agentic-ai-platform/) · Duck Creek Technologies · unknown

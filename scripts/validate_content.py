@@ -23,7 +23,8 @@ FIELDS = ("id", "title", "author", "organization", "date", "url", "source_type",
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]{0,149}")
 MACHINE = re.compile(r"(?i)(?:(?<![a-z])[a-z]:[\\/]|[\\/](?:users|home|private|mnt|tmp)[\\/]|~[\\/])")
 _PRIVATE_BASE = (r"intake[\\/]|intake batch|\.autopilot|(?:^|\s)wave [1-9]\b|"
-                 r"\*\*(?:Channel|Pipeline|Quality gates|Distilled by|Harvest score):\*\*")
+                 r"\*\*(?:Channel|Pipeline|Quality gates|Distilled by|Harvest score):\*\*|"
+                 r"\[check source:|\[numbers verified|source excerpt")
 _PRIVATE_EXTRA = [re.escape(t.strip()) for t in os.environ.get("FDE_PRIVATE_TERMS", "").split(",") if t.strip()]
 PRIVATE = re.compile(r"(?i)" + "|".join([_PRIVATE_BASE, *_PRIVATE_EXTRA]))
 SECRET = re.compile(r"(?i)(?<![a-z0-9])(?:(?:sk-|gh[pousr]_|github_pat_|AIza|tvly-|xox[baprs]-|"
@@ -153,6 +154,12 @@ def validate(fields, body, path, taxonomy, routes, site=SITE):
                 clean(item)
                 require("](" not in item, "metadata must be plain text")
     require(fields["source_type"] in taxonomy["source_types"], "source_type taxonomy violation")
+    require(fields["author"].strip().lower() not in {"unknown", "podcast_guest", "n/a", "none"},
+            "placeholder author")
+    require(not (re.search(r"linkedin", fields["author"], re.I) and re.search(r"github", fields["author"], re.I)),
+            "scraped nav-bar author")
+    require(not re.search(r"ex\s*a\.?i|exai", fields["organization"], re.I),
+            "exa wrapper organization")
     require(fields["evidence_tier"] in {"T1", "T2", "T3", "T4", "T5"}, "invalid evidence tier")
     require(fields["usage_rights_status"] in {"unknown", "licensed", "public-domain", "permission-granted"},
             "invalid rights")
@@ -220,7 +227,6 @@ def exports(docs, taxonomy, site):
     by_tag = {key: {} for key in facets}
     data = {"version": "1.0", "site_url": site, "taxonomy_version": taxonomy["version"], "stories": [], "playbooks": []}
     counts = {kind: sum(p.startswith("/" + kind + "/") for p in docs) for kind in KINDS}
-    counts.update(platforms=len(taxonomy["platforms_used"]), industries=len(taxonomy["industries"]))
     data.update(site=site, counts=counts, license={"code": "MIT", "content": "CC-BY-4.0",
                 "notice": "Original editorial material only. Linked works belong to their respective owners."})
     intro = ["# FDE Stories", "", f"> {counts['stories']} stories and {counts['playbooks']} playbooks "
@@ -296,7 +302,8 @@ def exports(docs, taxonomy, site):
     for tag, items in groups.items():
         if items:
             brief.extend(["### " + tag, "", *items, ""])
-    data.update(total_stories=len(data["stories"]), total_playbooks=len(data["playbooks"]),
+    counts.update(platforms=len(by_tag["platforms_used"]), industries=len(by_tag["industries"]))
+    data.update(counts=counts, total_stories=len(data["stories"]), total_playbooks=len(data["playbooks"]),
                 by_tag=by_tag, tag_counts={k: {t: len(ids) for t, ids in tags.items()}
                                            for k, tags in by_tag.items()})
     # Preserve the timestamp on no-op syncs and clean checkouts.

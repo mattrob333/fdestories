@@ -53,4 +53,4 @@ Great Wolf Lodge hires hundreds of people a year across 20+ locations — housek
 
 ## Source
 
-[Workday (reporting Rachel O'Connell, Chief Human Resources Officer, Great Wolf Lodge)](https://workday.com/en-us/customer-stories/a-h/great-wolf-lodge-conversational-ai-automates-hiring.html) · Workday / Great Wolf Lodge
+[Workday (reporting Rachel O'Connell, Chief Human Resources Officer, Great Wolf Lodge)](https://workday.com/en-us/customer-stories/a-h/great-wolf-lodge-conversational-ai-automates-hiring.html) · Workday / Great Wolf Lodge · unknown

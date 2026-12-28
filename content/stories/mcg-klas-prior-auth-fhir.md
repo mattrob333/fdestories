@@ -58,4 +58,4 @@ MCG's KLAS Points of Light case study documents a payer/provider/HIT-vendor coll
 
 ## Source
 
-[MCG Health (KLAS Points of Light case study: MultiCare Connected Care, Regence, MCG)](https://www.mcg.com/solutions/payers-tpas/klas-case-study-prior-authorization-automation/) · MCG Health
+[MCG Health (KLAS Points of Light case study: MultiCare Connected Care, Regence, MCG)](https://www.mcg.com/solutions/payers-tpas/klas-case-study-prior-authorization-automation/) · MCG Health · unknown

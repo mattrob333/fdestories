@@ -55,4 +55,4 @@ The Center for Civic Futures AI Knowledge Hub pilot page (year added 2026, statu
 
 ## Source
 
-[Center for Civic Futures](https://ai-hub.centerforcivicfutures.org/pilot/new-mexico-intelligent-document-processing-for-medicaid-claims) · Center for Civic Futures
+[Center for Civic Futures](https://ai-hub.centerforcivicfutures.org/pilot/new-mexico-intelligent-document-processing-for-medicaid-claims) · Center for Civic Futures · unknown

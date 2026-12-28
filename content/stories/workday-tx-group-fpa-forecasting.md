@@ -53,4 +53,4 @@ Before Workday, TX Group's finance function was structurally and culturally dive
 
 ## Source
 
-[Workday (reporting TX Group's Group Head of Cloud ERP Planning)](https://workday.com/en-us/customer-stories/q-z/tx-group-pioneered-adaptive-decision-intelligence.html) · Workday / TX Group
+[Workday (reporting TX Group's Group Head of Cloud ERP Planning)](https://workday.com/en-us/customer-stories/q-z/tx-group-pioneered-adaptive-decision-intelligence.html) · Workday / TX Group · unknown

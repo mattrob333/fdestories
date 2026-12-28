@@ -12,31 +12,31 @@ export const TIERS: Record<TierNumber, TierInfo> = {
   1: {
     code: 'T1',
     label: 'Independent',
-    meaning: 'Peer-reviewed, regulatory, or independent research, produced outside the selling organization',
+    meaning: 'Peer-reviewed, regulatory, or independent validation study outside the vendor',
     strong: true,
   },
   2: {
     code: 'T2',
     label: 'First-hand',
-    meaning: 'An engineer or practitioner describes their own work. Figures are self-reported',
+    meaning: 'Named practitioner or team describing their own deployment (figures are self-reported)',
     strong: true,
   },
   3: {
     code: 'T3',
-    label: 'Vendor customer story',
-    meaning: 'A vendor publishes a story about a named customer. Figures are vendor-reported',
+    label: 'Attributed account',
+    meaning: 'Named-customer vendor case study or practitioner interview/podcast (self- or vendor-reported)',
     strong: false,
   },
   4: {
     code: 'T4',
-    label: 'Vendor reference',
-    meaning: 'Product page, reference architecture, survey, or guide from a vendor',
+    label: 'Vendor or community note',
+    meaning: 'Vendor reference architecture, product write-up, survey, or unverified community post',
     strong: false,
   },
   5: {
     code: 'T5',
     label: 'Secondary',
-    meaning: 'Reporting, commentary, or synthesis of other sources',
+    meaning: 'Trade reporting, commentary, or synthesis of other sources',
     strong: false,
   },
 };

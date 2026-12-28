@@ -56,4 +56,4 @@ ERP Today, describing itself as an independent voice in enterprise technology, a
 
 ## Source
 
-[ERP Today Editorial Team](https://erp.today/erp-ai-readiness-s4hana-migration-not-enough/) · ERP Today · 2026-01-01
+[ERP Today Editorial Team](https://erp.today/erp-ai-readiness-s4hana-migration-not-enough/) · ERP Today · unknown

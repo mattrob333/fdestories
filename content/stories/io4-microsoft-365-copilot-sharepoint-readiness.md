@@ -55,4 +55,4 @@ The firm had worked in Microsoft 365 for several years — email, Teams, some si
 
 ## Source
 
-[io4 Technologies](https://io4tech.com/en/case-studies/secure-microsoft-365-copilot-deployment) · io4 Technologies
+[io4 Technologies](https://io4tech.com/en/case-studies/secure-microsoft-365-copilot-deployment) · io4 Technologies · unknown

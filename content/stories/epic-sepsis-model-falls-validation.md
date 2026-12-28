@@ -46,7 +46,7 @@ Fierce Healthcare (2021-06-22) reports the first independent validation of the p
 
 ## Key takeaways
 
-- Independent validation (JAMA Internal Medicine, ~38,500 Michigan Medicine hospitalizations, Dec 2018–Oct 2020): AUC 0.63, well below the 0.76–0.83 range in Epic's internal documentation.
+- Independent validation (JAMA Internal Medicine, ~38,500 Michigan Medicine hospitalizations, Dec 2018–Oct 2019): AUC 0.63, well below the 0.76–0.83 range in Epic's internal documentation.
 - At the adopted threshold: sensitivity 33%, specificity 83%, positive predictive value 12% — the model 'did not identify 67% of patients with sepsis despite generating alerts on 18% of all hospitalized patients, thus creating a large burden of alert fatigue.'
 - It 'identifies only 7% of patients with sepsis who were missed by a clinician' — the incremental value over clinical practice was small.
 - Epic attributed weak performance to poor calibration and the low threshold chosen (wide-net rapid-response use), and said the formula/inputs were available on UserWeb — but the researchers' core point stands: confidential, non-peer-reviewed performance documents may not reflect real-world performance.

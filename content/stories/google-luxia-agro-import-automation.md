@@ -55,4 +55,4 @@ Google Cloud's customer story for Luxia Agro (partner: Nider) describes a struct
 
 ## Source
 
-[Google Cloud (reporting Jorge Burattini and Natalia del Fresno)](https://cloud.google.com/customers/luxia-agro) · Google Cloud / Luxia Agro
+[Google Cloud (reporting Jorge Burattini and Natalia del Fresno)](https://cloud.google.com/customers/luxia-agro) · Google Cloud / Luxia Agro · unknown

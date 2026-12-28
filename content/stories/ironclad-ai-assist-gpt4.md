@@ -55,4 +55,4 @@ OpenAI's Ironclad customer story describes a CLM vendor building generative AI i
 
 ## Source
 
-[OpenAI (reporting Cai GoGwilt, Chief Architect, and Jason Boehmig, CEO, Ironclad)](https://openai.com/index/ironclad/) · OpenAI / Ironclad
+[OpenAI (reporting Cai GoGwilt, Chief Architect, and Jason Boehmig, CEO, Ironclad)](https://openai.com/index/ironclad/) · OpenAI / Ironclad · unknown

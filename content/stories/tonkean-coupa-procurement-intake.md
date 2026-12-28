@@ -55,4 +55,4 @@ Tonkean's customer showcase (first appearing in the July edition of Procurement 
 
 ## Source
 
-[Tonkean (reporting Michael van Keulen, Sagi Eliyahu and Alejandro Fernandez)](https://www.tonkean.com/customer-showcase/coupa) · Tonkean / Coupa
+[Tonkean (reporting Michael van Keulen, Sagi Eliyahu and Alejandro Fernandez)](https://www.tonkean.com/customer-showcase/coupa) · Tonkean / Coupa · unknown

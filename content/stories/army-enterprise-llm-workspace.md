@@ -13,8 +13,8 @@ platforms_used: ["ask-sage", "azure-gov-openai", "aws-bedrock", "google-gemini"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "production-rollout", "adoption-training"]
 summary: "The US Army reports reclassifying 300,000 personnel descriptions in a week. Reading each description by hand made a large change in classification expensive to repeat."
 key_takeaways: ["Define the categories first and send ambiguous descriptions to a reviewer.", "Audit a sample from every category before reusing the labels."]
-evidence_tier: "T1"
-evidence_note: "The Army reports the processing volume. It gives no independent accuracy estimate for the new classifications."
+evidence_tier: "T3"
+evidence_note: "First-party U.S. Army Public Affairs release generated with the platform itself; processing volume is self-reported with no independent accuracy evaluation."
 usage_rights_status: "unknown"
 training_eligible: false
 ---
@@ -51,7 +51,7 @@ The Army article explicitly states the workspace 'utilized provided prompts to a
 
 ## Evidence
 
-**T1** — The Army reports the processing volume. It gives no independent accuracy estimate for the new classifications.
+**T3** — First-party U.S. Army Public Affairs release generated with the platform itself; processing volume is self-reported with no independent accuracy evaluation.
 
 ## Source
 

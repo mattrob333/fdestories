@@ -61,4 +61,4 @@ Morgan Stanley Wealth Management embedded GPT-4 into advisor workflows to give f
 
 ## Source
 
-[OpenAI (customer story with Morgan Stanley)](https://openai.com/customer-stories/morgan-stanley) · OpenAI / Morgan Stanley
+[OpenAI (customer story with Morgan Stanley)](https://openai.com/customer-stories/morgan-stanley) · OpenAI / Morgan Stanley · unknown

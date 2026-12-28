@@ -66,13 +66,6 @@ const tierRows: MatrixRow[] = index.tiers.map((t) => {
   };
 });
 
-const maxProblem = Math.max(1, ...problemRows.map((r) => r.count));
-const maxIndustry = Math.max(1, ...industryRows.map((r) => r.count));
-const maxPhase = Math.max(1, ...phaseRows.map((r) => r.count));
-const maxSoftware = Math.max(1, ...softwareRows.map((r) => r.count));
-const maxPlatform = Math.max(1, ...platformRows.map((r) => r.count));
-const maxSource = Math.max(1, ...sourceRows.map((r) => r.count));
-
 // 2D cross-matrix: top 10 pitfalls x (Cross-industry + top 7 vertical industries)
 const topProblems = index.problems.slice(0, 10);
 const crossInd = index.industries.find((i) => i.slug === 'horizontal-enterprise');
@@ -118,16 +111,16 @@ const jsonLd = [
 ];
 
 const cards = [
-  { id: 'ind', title: 'By industry', note: 'Which sectors appear most often', facet: 'industry', rows: industryRows, max: maxIndustry, foldAfter: 14 },
-  { id: 'phase', title: 'Where deployments break', note: 'By engagement phase', facet: 'phase', rows: phaseRows, max: maxPhase, foldAfter: 12 },
-  { id: 'soft', title: 'By software category', note: 'Type of AI system deployed', facet: 'software', rows: softwareRows, max: maxSoftware, foldAfter: 12 },
-  { id: 'plat', title: 'Most mentioned platforms & tools', note: 'Specific products named in stories', facet: 'software', rows: platformRows, max: maxPlatform, foldAfter: 15 },
-  { id: 'tier', title: 'By evidence tier', note: 'Independent vs. vendor-reported', facet: 'tier', rows: tierRows, max: maxTier, foldAfter: 10 },
-  { id: 'src', title: 'By source type', note: 'Format of the original account', facet: 'source', rows: sourceRows, max: maxSource, foldAfter: 10 },
+  { id: 'ind', title: 'By industry', note: 'Which sectors appear most often', rows: industryRows, foldAfter: 14 },
+  { id: 'phase', title: 'Where deployments break', note: 'By engagement phase', rows: phaseRows, foldAfter: 12 },
+  { id: 'soft', title: 'By software category', note: 'Type of AI system deployed', rows: softwareRows, foldAfter: 12 },
+  { id: 'plat', title: 'Most mentioned platforms & tools', note: 'Specific products named in stories', rows: platformRows, foldAfter: 15 },
+  { id: 'tier', title: 'By evidence tier', note: 'Independent vs. attributed or secondary', rows: tierRows, foldAfter: 10 },
+  { id: 'src', title: 'By source type', note: 'Format of the original account', rows: sourceRows, foldAfter: 10 },
 ] as const;
 ---
 <BaseLayout title="Enterprise AI pitfall matrix" description={description} path="/matrix" jsonLd={jsonLd} current="matrix">
-  <div class="wrap page" data-matrix-root data-total={total} data-explorer-url="/data/explorer.json" data-mode="strong">
+  <div class="wrap page">
     <Breadcrumb items={[{ name: 'Stories', href: '/#explorer' }, { name: 'Pitfall matrix' }]} />
 
     <header class="measure stack-16" style="margin-top: 16px">
@@ -141,7 +134,7 @@ const cards = [
       <div class="matrix-kpi">
         <span class="matrix-kpi-label">Stories indexed</span>
         <span class="matrix-kpi-value">{total.toLocaleString('en-US')}</span>
-        <span class="matrix-kpi-note">{index.problems.length} pitfall categories · {index.platforms.length} tools</span>
+        <span class="matrix-kpi-note">{index.problems.length} pitfall categories</span>
       </div>
       <div class="matrix-kpi">
         <span class="matrix-kpi-label">Strong evidence (T1–T2)</span>
@@ -154,23 +147,17 @@ const cards = [
         <span class="matrix-kpi-note">{topProblem ? `${topProblem.count} stories · ${topProblem.sharePct}% of library` : ''}</span>
       </div>
       <div class="matrix-kpi">
-        <span class="matrix-kpi-label">Your studied progress</span>
-        <span class="matrix-kpi-value" id="matrix-studied-value">0 / {total.toLocaleString('en-US')}</span>
-        <span class="matrix-kpi-note" id="matrix-saved-note">0% · 0 saved in this browser</span>
+        <span class="matrix-kpi-label">Tools &amp; industries</span>
+        <span class="matrix-kpi-value">{index.platforms.length.toLocaleString('en-US')}</span>
+        <span class="matrix-kpi-note">platforms across {index.industries.length} industries</span>
       </div>
     </section>
 
     <div class="matrix-toolbar">
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-        <span class="small muted" style="font-weight: 550">Highlight overlay:</span>
-        <div class="matrix-seg" role="group" aria-label="Bar overlay mode">
-          <button type="button" data-matrix-mode="strong" aria-pressed="true">Strong evidence (T1–T2)</button>
-          <button type="button" data-matrix-mode="studied" aria-pressed="false">My studied progress</button>
-        </div>
-      </div>
+      <span class="small muted">Every bar compares total stories with strong independent or first-hand accounts (T1–T2).</span>
       <div class="matrix-legend">
         <span><span class="matrix-swatch" style="background: var(--control); opacity: 0.45"></span>Total stories</span>
-        <span><span class="matrix-swatch matrix-swatch-overlay"></span><span id="matrix-legend-overlay">Strong evidence (T1–T2)</span></span>
+        <span><span class="matrix-swatch matrix-swatch-overlay"></span>Strong evidence (T1–T2)</span>
       </div>
     </div>
 
@@ -181,16 +168,7 @@ const cards = [
       </div>
       <div class="matrix-bars">
         {problemRows.slice(0, 12).map((row, idx) => (
-          <a
-            class="matrix-row matrix-row-wide"
-            href={row.href}
-            data-facet="problem"
-            data-slug={row.slug}
-            data-count={row.count}
-            data-max={maxProblem}
-            data-strong-pct={row.strongPct}
-            data-strong-text={`${row.strong} T1–T2`}
-          >
+          <a class="matrix-row matrix-row-wide" href={row.href}>
             <span class="matrix-row-main">
               <span class="matrix-rank">#{idx + 1}</span>
               <span class="matrix-label">{row.label}</span>
@@ -211,16 +189,7 @@ const cards = [
           <summary>Show all {problemRows.length} pitfalls</summary>
           <div class="matrix-bars">
             {problemRows.slice(12).map((row, idx) => (
-              <a
-                class="matrix-row matrix-row-wide"
-                href={row.href}
-                data-facet="problem"
-                data-slug={row.slug}
-                data-count={row.count}
-                data-max={maxProblem}
-                data-strong-pct={row.strongPct}
-                data-strong-text={`${row.strong} T1–T2`}
-              >
+              <a class="matrix-row matrix-row-wide" href={row.href}>
                 <span class="matrix-row-main">
                   <span class="matrix-rank">#{idx + 13}</span>
                   <span class="matrix-label">{row.label}</span>
@@ -296,16 +265,7 @@ const cards = [
           </div>
           <div class="matrix-bars">
             {card.rows.slice(0, card.foldAfter).map((row) => (
-              <a
-                class="matrix-row"
-                href={row.href}
-                data-facet={card.facet}
-                data-slug={row.slug}
-                data-count={row.count}
-                data-max={card.max}
-                data-strong-pct={row.strongPct}
-                data-strong-text={`${row.strong} T1–T2`}
-              >
+              <a class="matrix-row" href={row.href}>
                 <span class="matrix-label">{row.label}</span>
                 <span class="matrix-nums">
                   {row.count}
@@ -323,16 +283,7 @@ const cards = [
               <summary>Show all {card.rows.length}</summary>
               <div class="matrix-bars">
                 {card.rows.slice(card.foldAfter).map((row) => (
-                  <a
-                    class="matrix-row"
-                    href={row.href}
-                    data-facet={card.facet}
-                    data-slug={row.slug}
-                    data-count={row.count}
-                    data-max={card.max}
-                    data-strong-pct={row.strongPct}
-                    data-strong-text={`${row.strong} T1–T2`}
-                  >
+                  <a class="matrix-row" href={row.href}>
                     <span class="matrix-label">{row.label}</span>
                     <span class="matrix-nums">
                       {row.count}
@@ -350,7 +301,5 @@ const cards = [
         </article>
       ))}
     </section>
-
-    <script>import '../scripts/matrix-progress';</script>
   </div>
 </BaseLayout>

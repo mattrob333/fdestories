@@ -55,4 +55,4 @@ Riskified's case study (2024) for Ring (an Amazon company): Ring wanted generous
 
 ## Source
 
-[Riskified (reporting Ramiro Rodriguez)](https://www.riskified.com/resources/case-study/ring/) · Riskified / Ring
+[Riskified (reporting Ramiro Rodriguez)](https://www.riskified.com/resources/case-study/ring/) · Riskified / Ring · unknown

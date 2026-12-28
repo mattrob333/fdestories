@@ -53,7 +53,7 @@ Pick one library with an owner who can verify its permissions. Test a restricted
 
 Agree on ten disputed examples and have two people grade them. Compare both model versions on the same cases. Show which errors disappeared and which new ones appeared.
 
-[Distyl found the error in the grading rules](/stories/distyl-no-one-hands-right-answer) · [When to trust a model grader](/stories/x-hamelhusain-2131065566656090355)
+[Distyl found the error in the grading rules](/stories/distyl-no-one-hands-right-answer) · [Calibrating LLM judges with human labels](/stories/x-sahkho-2131060524104249508)
 
 ## What happens when your engineers leave?
 

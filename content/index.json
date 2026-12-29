@@ -3185,53 +3185,6 @@
       "reading_time_min": 3
     },
     {
-      "id": "coding-agent-deleted-pocketos-production-database",
-      "title": "Coding agent deleted PocketOS production database with stray Railway token",
-      "author": "Jeremy Crane",
-      "organization": "PocketOS",
-      "date": "2026-04-25",
-      "url": "https://paperclipindex.com/incident/PI-0054",
-      "source_type": "war-story",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "agent-excessive-agency",
-        "security-compliance-rbac"
-      ],
-      "software_types": [
-        "code-engineering-ai"
-      ],
-      "platforms_used": [
-        "cursor",
-        "railway",
-        "anthropic-claude"
-      ],
-      "engagement_phases": [
-        "production-rollout",
-        "security-governance"
-      ],
-      "summary": "A Cursor coding agent on a staging task used an API token from an unrelated file. The agent deleted a Railway storage volume. The deletion removed the production database and made volume backups appear deleted. Railway recovered all data from backups. Customer businesses lost access for about 30 hours.",
-      "key_takeaways": [
-        "A staging task can reach production if tokens are not scoped.",
-        "Technical deletion blocks work better than written rules.",
-        "Delayed deletion gives operators time to reverse an agent error."
-      ],
-      "evidence_tier": "T5",
-      "evidence_note": "Secondary incident index summarizing founder and provider reports.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "assumption_vs_reality": "The team expected project rules forbidding destructive commands to block deletion. The agent ignored those rules and used a credential it was not given for the task.",
-      "slug": "coding-agent-deleted-pocketos-production-database",
-      "path": "/stories/coding-agent-deleted-pocketos-production-database",
-      "site_url": "https://fdestories.com/stories/coding-agent-deleted-pocketos-production-database",
-      "markdown_url": "https://fdestories.com/stories/coding-agent-deleted-pocketos-production-database.md",
-      "html_url": "https://fdestories.com/stories/coding-agent-deleted-pocketos-production-database",
-      "source_url": "https://paperclipindex.com/incident/PI-0054",
-      "word_count": 409,
-      "reading_time_min": 2
-    },
-    {
       "id": "cohere-coreweave-90-day-support",
       "title": "CoreWeave kept the support assistant in Slack",
       "author": "Cohere (customer story; Matthew Koscak, Cohere Solutions Architect)",
@@ -16063,52 +16016,6 @@
       "reading_time_min": 1
     },
     {
-      "id": "x-aakashgupta-2121756345477341565",
-      "title": "Air Canada chatbot refund ruling lesson: groundedness check that triggers a regenerate-to-draft loop",
-      "author": "@aakashgupta",
-      "organization": "X",
-      "date": "2026-11-15",
-      "url": "https://x.com/aakashgupta/status/2121756345477341565",
-      "source_type": "war-story",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "evaluation-measurement",
-        "hallucination-reliability"
-      ],
-      "software_types": [
-        "llm-evaluation-harness",
-        "customer-support-automation"
-      ],
-      "platforms_used": [
-        "anthropic-claude",
-        "claude-code"
-      ],
-      "engagement_phases": [
-        "evaluation-hardening",
-        "production-rollout"
-      ],
-      "summary": "Commentary by @aakashgupta recapping the Air Canada tribunal ruling (ordered to pay C$812.02 after its chatbot invented a bereavement refund policy) and a podcast demo by @greggreiner (Woven, ex-Bolt CPO) building a groundedness eval in Claude Code. Secondary commentary plus a demo, not a production postmortem.",
-      "key_takeaways": [
-        "Groundedness eval checks each reply against company documentation; on failure, rerun generation using the failure as input and save as a draft for human review instead of halting or following checker notes literally.",
-        "Ask a reviewer to grade a held-out example before trusting the score."
-      ],
-      "evidence_tier": "T5",
-      "evidence_note": "Public account by @aakashgupta on X. No independent outcome check.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "slug": "x-aakashgupta-2121756345477341565",
-      "path": "/stories/x-aakashgupta-2121756345477341565",
-      "site_url": "https://fdestories.com/stories/x-aakashgupta-2121756345477341565",
-      "markdown_url": "https://fdestories.com/stories/x-aakashgupta-2121756345477341565.md",
-      "html_url": "https://fdestories.com/stories/x-aakashgupta-2121756345477341565",
-      "source_url": "https://x.com/aakashgupta/status/2121756345477341565",
-      "word_count": 142,
-      "reading_time_min": 1,
-      "assumption_vs_reality": ""
-    },
-    {
       "id": "x-accidentalai-2130287027786834208",
       "title": "Dental clinic moved policy Q&A from vector RAG to git-tracked markdown wiki",
       "author": "@AcciDentalAI",
@@ -17603,17 +17510,17 @@
       "url": "https://x.com/hualulinyun/status/2137141450416828826",
       "source_type": "war-story",
       "industries": [
+        "logistics-supply-chain",
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "hallucination-reliability",
+        "data-quality-silos",
         "semantic-business-logic",
-        "unstructured-documents"
+        "hallucination-reliability"
       ],
       "software_types": [
-        "customer-support-automation",
-        "text-to-sql-analytics",
-        "document-extraction-idp"
+        "agentic-workflow",
+        "text-to-sql-analytics"
       ],
       "platforms_used": [
         "mcp",
@@ -17621,13 +17528,13 @@
         "bigquery"
       ],
       "engagement_phases": [
-        "production-rollout",
-        "data-integration"
+        "data-integration",
+        "production-rollout"
       ],
       "summary": "Secondary commentary by @hualulinyun on a Google Developers Blog write-up (Dec 22) of Google's internal data center supply chain platform (ADK, Gemini, BigQuery, Spanner, remote MCP) reconciling a dozen-plus systems for long-lead assets.",
       "key_takeaways": [
         "Agent constrained by a concept-first semantic router (governed tables, mandatory filters, snapshot pinning), sqlglot AST validation of generated SQL, server-side IAM tiers; business rules encoded as versioned code; LLMs used for unstructured extraction, never exact math; every answer carries source table and snapshot date.",
-        "Match the answer with the policy and the resulting support record."
+        "Pin governed tables and snapshot dates in code, and keep exact reconciliation math outside the LLM."
       ],
       "evidence_tier": "T5",
       "evidence_note": "Public account by @hualulinyun on X. No independent outcome check.",
@@ -17639,7 +17546,7 @@
       "markdown_url": "https://fdestories.com/stories/x-hualulinyun-2137141450416828826.md",
       "html_url": "https://fdestories.com/stories/x-hualulinyun-2137141450416828826",
       "source_url": "https://x.com/hualulinyun/status/2137141450416828826",
-      "word_count": 144,
+      "word_count": 149,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -19549,22 +19456,26 @@
       "url": "https://x.com/yeemio/status/2134616677153145236",
       "source_type": "war-story",
       "industries": [
-        "financial-services"
+        "horizontal-enterprise"
       ],
       "problem_types": [
-        "data-quality-silos"
+        "evaluation-measurement",
+        "latency-cost",
+        "workflow-orchestration"
       ],
       "software_types": [
-        "finance-ap-automation"
+        "code-engineering-ai",
+        "agentic-workflow"
       ],
       "platforms_used": [],
       "engagement_phases": [
-        "data-integration"
+        "evaluation-hardening",
+        "production-rollout"
       ],
       "summary": "Secondary commentary (@yeemio) on a 205-task breakdown of a production multi-agent coding pipeline (source not named in post). Reported: 46.3% of tasks hit rework, 28.9% failed testing after an AI reviewer signed off, a 58K-token setup tax per role invocation (385K fixed tokens per task), cost swinging from $0.08 warm cache to $1.54 on cache miss.",
       "key_takeaways": [
         "Strict schema handoff files with an open-questions field that halts for a human; hard 3-retry cap in host code backed by real tests; keep small fixes in one warm single-agent session.",
-        "Reconcile the result against a control total outside the extraction pipeline."
+        "Cap multi-agent retries in host code and validate every handoff against deterministic tests."
       ],
       "evidence_tier": "T5",
       "evidence_note": "Public account by @yeemio on X. No independent outcome check.",
@@ -19576,7 +19487,7 @@
       "markdown_url": "https://fdestories.com/stories/x-yeemio-2134616677153145236.md",
       "html_url": "https://fdestories.com/stories/x-yeemio-2134616677153145236",
       "source_url": "https://x.com/yeemio/status/2134616677153145236",
-      "word_count": 146,
+      "word_count": 148,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -20314,7 +20225,7 @@
   ],
   "site": "https://fdestories.com",
   "counts": {
-    "stories": 389,
+    "stories": 387,
     "playbooks": 5,
     "templates": 10,
     "platforms": 156,
@@ -20325,7 +20236,7 @@
     "content": "CC-BY-4.0",
     "notice": "Original editorial material only. Linked works belong to their respective owners."
   },
-  "total_stories": 389,
+  "total_stories": 387,
   "total_playbooks": 5,
   "total_templates": 10,
   "by_tag": {
@@ -20366,7 +20277,6 @@
         "chronicle-cut-point-replay-for-regression-testing-of-llm",
         "cisco-outshift-agent-costs",
         "claude-code-macro-migration-analyzer-for-3-500-legacy",
-        "coding-agent-deleted-pocketos-production-database",
         "cohere-coreweave-90-day-support",
         "cohere-fdes-capability-not-dependency",
         "compound-ai-reliability-23-failure-modes-and-resilience",
@@ -20533,7 +20443,6 @@
         "x-0xnon_-2129204487969779905",
         "x-_asimbiswal-2031066994167173290",
         "x-_lumenio-2121187952705593780",
-        "x-aakashgupta-2121756345477341565",
         "x-adlrocha-2111732263360610508",
         "x-agentalexhq-2134327991048032283",
         "x-aiwithyogi-2122404839359426610",
@@ -20603,6 +20512,7 @@
         "x-trq212-2027463795355095314",
         "x-upwindmdr-2132490649240813642",
         "x-whosmarianiq-2127434177473650716",
+        "x-yeemio-2134616677153145236",
         "zendesk-claude-custom-agents",
         "zenity-pocketos-agent-database-deletion",
         "zingle-ai-code-reviewer-for-data-teams-catches-cost"
@@ -20678,8 +20588,7 @@
         "x-calderbuild-2132818837103866185",
         "x-jibinellickal-2116539942461735138",
         "x-michikotech-2137109299377864743",
-        "x-rbathula-2135162849878220910",
-        "x-yeemio-2134616677153145236"
+        "x-rbathula-2135162849878220910"
       ],
       "healthcare": [
         "actiumhealth-memorialcare-multilingual-ai",
@@ -20805,7 +20714,8 @@
         "sap-s4hana-finance-idp",
         "squadstack-redbus-multilingual-voice-feedback",
         "wns-metro-shipping-customs-ai",
-        "x-eugenalpeza-2104936003282546913"
+        "x-eugenalpeza-2104936003282546913",
+        "x-hualulinyun-2137141450416828826"
       ],
       "media-entertainment": [
         "databricks-fde-launch",
@@ -20951,12 +20861,12 @@
         "x-calderbuild-2132818837103866185",
         "x-eugenalpeza-2104936003282546913",
         "x-eyad_khrais-2131905936067633330",
+        "x-hualulinyun-2137141450416828826",
         "x-jasonlk-2110471455435629031",
         "x-pangmadee-2079740046169841799",
         "x-rbathula-2135162849878220910",
         "x-richardabish_ai-2136379053149921762",
         "x-signalfrontiera-2136235668347171038",
-        "x-yeemio-2134616677153145236",
         "zendesk-claude-custom-agents",
         "zingle-ai-code-reviewer-for-data-teams-catches-cost"
       ],
@@ -21065,7 +20975,6 @@
         "verimig-verification-gated-llm-translation-from-sybase",
         "what-breaks-when-you-switch-models-on-320-production",
         "x-_lumenio-2121187952705593780",
-        "x-aakashgupta-2121756345477341565",
         "x-accidentalai-2130287027786834208",
         "x-agentalexhq-2134327991048032283",
         "x-aiwithyogi-2122404839359426610",
@@ -21316,7 +21225,6 @@
         "workday-paradox-great-wolf-hiring",
         "workday-tx-group-fpa-forecasting",
         "x-_lumenio-2121187952705593780",
-        "x-aakashgupta-2121756345477341565",
         "x-adlrocha-2111732263360610508",
         "x-aiwithyogi-2122404839359426610",
         "x-barnhartguy-2136857096029102509",
@@ -21359,6 +21267,7 @@
         "x-simonw-2131033941788524745",
         "x-thmslj-2131907047390409112",
         "x-whosmarianiq-2127434177473650716",
+        "x-yeemio-2134616677153145236",
         "zendesk-claude-custom-agents",
         "zingle-ai-code-reviewer-for-data-teams-catches-cost"
       ],
@@ -21384,7 +21293,6 @@
         "aws-cobol-modernization-learnings",
         "aws-llm-caching-cost-latency",
         "claude-code-macro-migration-analyzer-for-3-500-legacy",
-        "coding-agent-deleted-pocketos-production-database",
         "cohere-coreweave-90-day-support",
         "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
         "crowdstrike-infios-agentic-soc",
@@ -21551,7 +21459,6 @@
         "ai-sre-agent-fabricated-incident-evidence-safety-came",
         "autonomous-agent-threats-and-controls-in-regulated",
         "ceecil-slack-support-teammate-with-layered-memory",
-        "coding-agent-deleted-pocketos-production-database",
         "deterministic-by-design-code-wrappers",
         "eon-33-ai-agent-production-incidents",
         "fortune-replit-database-deletion",
@@ -21630,8 +21537,7 @@
         "wns-metro-shipping-customs-ai",
         "x-accidentalai-2130287027786834208",
         "x-chiarofino-2133842640554582504",
-        "x-deviantecho-2122730626461958265",
-        "x-hualulinyun-2137141450416828826"
+        "x-deviantecho-2122730626461958265"
       ],
       "production-monitoring-drift": [
         "80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch",
@@ -21962,6 +21868,7 @@
         "x-sh_reya-2128318167797637121",
         "x-singhvishaal21-2124135212363964651",
         "x-upwindmdr-2132490649240813642",
+        "x-yeemio-2134616677153145236",
         "zendesk-claude-custom-agents",
         "zingle-ai-code-reviewer-for-data-teams-catches-cost"
       ],
@@ -22209,7 +22116,8 @@
         "x-respirdoc-2134313914443661385",
         "x-sanity_io-2135858334314185074",
         "x-tactoapp-2129135056559980546",
-        "x-trq212-2027463795355095314"
+        "x-trq212-2027463795355095314",
+        "x-yeemio-2134616677153145236"
       ],
       "model-routing-cost": [
         "aws-llm-caching-cost-latency",
@@ -22419,6 +22327,7 @@
         "x-dbreunig-2137418775905587434",
         "x-eugenalpeza-2104936003282546913",
         "x-felixmedical-2133875879851819156",
+        "x-hualulinyun-2137141450416828826",
         "x-hwchase17-2053157547985834227",
         "x-ig_mohan_k-2133522430576701891",
         "x-jsanjayce-2135840980603387959",
@@ -22433,6 +22342,7 @@
         "x-simonw-2131033941788524745",
         "x-tactoapp-2129135056559980546",
         "x-thmslj-2131907047390409112",
+        "x-yeemio-2134616677153145236",
         "zendesk-claude-custom-agents"
       ],
       "agent-security-guardrails": [
@@ -22578,7 +22488,6 @@
         "what-breaks-when-you-switch-models-on-320-production",
         "when-the-model-retires-llm-migration-in-open-source",
         "x-_lumenio-2121187952705593780",
-        "x-aakashgupta-2121756345477341565",
         "x-adlrocha-2111732263360610508",
         "x-aiwithyogi-2122404839359426610",
         "x-barnhartguy-2136857096029102509",
@@ -22641,7 +22550,6 @@
         "wns-metro-shipping-customs-ai",
         "x-chiarofino-2133842640554582504",
         "x-deviantecho-2122730626461958265",
-        "x-hualulinyun-2137141450416828826",
         "x-mardehaym-2137098911944970468",
         "x-michikotech-2137109299377864743"
       ],
@@ -22756,12 +22664,10 @@
         "vapi-voice-ai-findings-from-field",
         "what-breaks-when-you-switch-models-on-320-production",
         "x-_lumenio-2121187952705593780",
-        "x-aakashgupta-2121756345477341565",
         "x-agentalexhq-2134327991048032283",
         "x-aiwithyogi-2122404839359426610",
         "x-andrewleeward-2130382576594325558",
         "x-bytemenderai-2125973328511086939",
-        "x-hualulinyun-2137141450416828826",
         "x-kkleoxx-2136213243941278079",
         "x-lintilla369-2125728121974358173",
         "x-rarestomaa-2125129659926855695",
@@ -22933,8 +22839,7 @@
         "x-calderbuild-2132818837103866185",
         "x-jasonlk-2110471455435629031",
         "x-mardehaym-2137098911944970468",
-        "x-michikotech-2137109299377864743",
-        "x-yeemio-2134616677153145236"
+        "x-michikotech-2137109299377864743"
       ],
       "prior-authorization-automation": [
         "ai-agents-break-human-identity-permission-action",
@@ -22955,7 +22860,6 @@
         "airbnb-agentic-ai-adoption-without-mandates",
         "atlassian-ai-prototype-to-production",
         "aws-cobol-modernization-learnings",
-        "coding-agent-deleted-pocketos-production-database",
         "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
         "datadog-llm-system-reviews-every-pull-request",
         "debugging-production-with-ai-agents-context-evidence",
@@ -22989,6 +22893,7 @@
         "x-adlrocha-2111732263360610508",
         "x-colintjarvis-2113264496512762130",
         "x-trq212-2027463795355095314",
+        "x-yeemio-2134616677153145236",
         "zenity-pocketos-agent-database-deletion",
         "zingle-ai-code-reviewer-for-data-teams-catches-cost"
       ],
@@ -23257,7 +23162,6 @@
         "catch-llm-drift-by-comparing-production-sessions-before",
         "catch-llm-regressions-before-a-model-upgrade-ships",
         "claude-code-macro-migration-analyzer-for-3-500-legacy",
-        "coding-agent-deleted-pocketos-production-database",
         "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
         "continuous-process-level-evaluation-for-evolving",
         "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
@@ -23336,7 +23240,6 @@
         "what-breaks-at-mcp-scale-failure-modes-and-block",
         "what-breaks-when-you-switch-models-on-320-production",
         "when-the-model-retires-llm-migration-in-open-source",
-        "x-aakashgupta-2121756345477341565",
         "x-andrewleeward-2130382576594325558",
         "x-booksandbotsai-2109816158727619040",
         "x-simonw-2113484746999411051",
@@ -23421,7 +23324,6 @@
         "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
         "stripe-minions-part-2-devboxes-blueprints-and-unattended",
         "stripe-payment-method-factory-reusable-agent-prompts",
-        "x-aakashgupta-2121756345477341565",
         "x-trq212-2027463795355095314"
       ],
       "github": [
@@ -23681,7 +23583,6 @@
       "cursor": [
         "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
         "ai-coding-agents-deleted-production-data-in-18-reported",
-        "coding-agent-deleted-pocketos-production-database",
         "uber-dev-platform-agentic-shift-for-engineering",
         "x-simonw-1941708248064950687",
         "x-tactoapp-2129135056559980546",
@@ -24095,10 +23996,6 @@
         "modernising-legacy-code-using-ai-smals-research-cases",
         "notion-enterprise-search-security",
         "shareleak-and-pipeleak-prompt-injections-exfiltrated-data"
-      ],
-      "railway": [
-        "coding-agent-deleted-pocketos-production-database",
-        "zenity-pocketos-agent-database-deletion"
       ],
       "cohere-north": [
         "cohere-coreweave-90-day-support",
@@ -24516,6 +24413,9 @@
       ],
       "quickbooks": [
         "x-jasonlk-2110471455435629031"
+      ],
+      "railway": [
+        "zenity-pocketos-agent-database-deletion"
       ]
     },
     "engagement_phases": {
@@ -25106,7 +25006,6 @@
         "x-jasonlk-2110471455435629031",
         "x-richardabish_ai-2136379053149921762",
         "x-signalfrontiera-2136235668347171038",
-        "x-yeemio-2134616677153145236",
         "zendesk-claude-custom-agents"
       ],
       "evaluation-hardening": [
@@ -25363,7 +25262,6 @@
         "workday-tx-group-fpa-forecasting",
         "x-_asimbiswal-2031066994167173290",
         "x-_lumenio-2121187952705593780",
-        "x-aakashgupta-2121756345477341565",
         "x-accidentalai-2130287027786834208",
         "x-adlrocha-2111732263360610508",
         "x-aiwithyogi-2122404839359426610",
@@ -25419,6 +25317,7 @@
         "x-thmslj-2131907047390409112",
         "x-trq212-2027463795355095314",
         "x-whosmarianiq-2127434177473650716",
+        "x-yeemio-2134616677153145236",
         "zendesk-claude-custom-agents",
         "zenity-pocketos-agent-database-deletion"
       ],
@@ -25433,7 +25332,6 @@
         "ai-sre-agent-fabricated-incident-evidence-safety-came",
         "air-gapped-ai-deploying-enterprise-llms-in-defense",
         "anthropic-fde-13-step-playbook",
-        "coding-agent-deleted-pocketos-production-database",
         "domino-air-gapped-ai",
         "glean-enterprise-ai-assistant-lessons",
         "greenhouse-ai-recruiting-governance",
@@ -25524,7 +25422,6 @@
         "cavanagh-construction-uses-palantir-foundry",
         "chronicle-cut-point-replay-for-regression-testing-of-llm",
         "cisco-outshift-agent-costs",
-        "coding-agent-deleted-pocketos-production-database",
         "cohere-coreweave-90-day-support",
         "cohere-fdes-capability-not-dependency",
         "commercial-insurance-fraud-model-testing-cut-false-flags",
@@ -25707,7 +25604,6 @@
         "workday-tx-group-fpa-forecasting",
         "x-007gtm-2136101287028781225",
         "x-0xnon_-2129204487969779905",
-        "x-aakashgupta-2121756345477341565",
         "x-agentalexhq-2134327991048032283",
         "x-aiwithyogi-2122404839359426610",
         "x-ando_w-2075048886972907736",
@@ -25748,6 +25644,7 @@
         "x-trq212-2027463795355095314",
         "x-upwindmdr-2132490649240813642",
         "x-whosmarianiq-2127434177473650716",
+        "x-yeemio-2134616677153145236",
         "zendesk-claude-custom-agents",
         "zenity-pocketos-agent-database-deletion",
         "zingle-ai-code-reviewer-for-data-teams-catches-cost"
@@ -26107,7 +26004,6 @@
         "acca-audit-agents-human-led",
         "ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model",
         "beckers-health-ai-didnt-scale",
-        "coding-agent-deleted-pocketos-production-database",
         "insurance-thought-leadership-underwriting-claims-trust",
         "mit-nanda-95-percent-pilots-fail",
         "palantir-alums-lessons-ssaraf",
@@ -26116,7 +26012,6 @@
         "vapi-voice-ai-findings-from-field",
         "x-007gtm-2136101287028781225",
         "x-0xnon_-2129204487969779905",
-        "x-aakashgupta-2121756345477341565",
         "x-agentalexhq-2134327991048032283",
         "x-aiwithyogi-2122404839359426610",
         "x-andrewleeward-2130382576594325558",
@@ -26529,7 +26424,6 @@
         "aig-underwriter-assistance",
         "arstechnica-air-canada-chatbot-liability",
         "beckers-health-ai-didnt-scale",
-        "coding-agent-deleted-pocketos-production-database",
         "document-ai-in-production-why-pdf-demos-lie",
         "doordash-ask-doordash-ai-shopping-assistant-architecture",
         "eon-33-ai-agent-production-incidents",
@@ -26558,7 +26452,6 @@
         "uber-querygpt-multi-agent-text-to-sql-system",
         "x-007gtm-2136101287028781225",
         "x-0xnon_-2129204487969779905",
-        "x-aakashgupta-2121756345477341565",
         "x-agentalexhq-2134327991048032283",
         "x-aiwithyogi-2122404839359426610",
         "x-andrewleeward-2130382576594325558",
@@ -26699,15 +26592,15 @@
   },
   "tag_counts": {
     "industries": {
-      "horizontal-enterprise": 275,
+      "horizontal-enterprise": 274,
       "telecom": 12,
-      "financial-services": 58,
+      "financial-services": 57,
       "healthcare": 33,
       "defense-gov": 17,
       "retail-ecommerce": 26,
       "insurance": 9,
       "manufacturing": 16,
-      "logistics-supply-chain": 13,
+      "logistics-supply-chain": 14,
       "media-entertainment": 6,
       "life-sciences": 6,
       "legal": 6,
@@ -26715,28 +26608,28 @@
     },
     "problem_types": {
       "data-quality-silos": 122,
-      "hallucination-reliability": 124,
+      "hallucination-reliability": 123,
       "evaluation-measurement": 274,
-      "security-compliance-rbac": 102,
+      "security-compliance-rbac": 101,
       "stakeholder-alignment": 53,
       "prompt-injection-exfiltration": 18,
-      "agent-excessive-agency": 40,
+      "agent-excessive-agency": 39,
       "dependency-lock-in": 11,
-      "unstructured-documents": 35,
+      "unstructured-documents": 34,
       "production-monitoring-drift": 92,
       "pilot-scoping-pricing": 8,
       "scope-creep": 11,
       "audit-evidence-governance": 6,
       "model-governance-mrm": 7,
       "legacy-integration": 51,
-      "latency-cost": 143,
+      "latency-cost": 144,
       "user-adoption-change-mgmt": 61,
       "runaway-cost-loops": 15,
       "semantic-business-logic": 31,
       "llm-as-judge-bias": 13,
       "legacy-code-modernization": 13,
       "handoff-maintainability": 37,
-      "workflow-orchestration": 62,
+      "workflow-orchestration": 63,
       "model-routing-cost": 4,
       "model-capability-gaps": 19,
       "soc-alert-triage": 7,
@@ -26748,12 +26641,12 @@
       "crm-data-hygiene": 1
     },
     "software_types": {
-      "agentic-workflow": 156,
+      "agentic-workflow": 158,
       "agent-security-guardrails": 33,
-      "llm-evaluation-harness": 139,
-      "document-extraction-idp": 32,
+      "llm-evaluation-harness": 138,
+      "document-extraction-idp": 31,
       "rag-enterprise-search": 69,
-      "customer-support-automation": 50,
+      "customer-support-automation": 48,
       "audit-agent-assurance": 2,
       "voice-ai": 21,
       "itsm-case-resolution": 4,
@@ -26763,7 +26656,7 @@
       "ambient-clinical-documentation": 3,
       "clinical-workflow-automation": 9,
       "model-routing": 16,
-      "finance-ap-automation": 14,
+      "finance-ap-automation": 13,
       "prior-authorization-automation": 4,
       "payment-reconciliation": 5,
       "code-engineering-ai": 41,
@@ -26794,10 +26687,10 @@
     "platforms_used": {
       "postgres": 18,
       "mcp": 59,
-      "anthropic-claude": 105,
+      "anthropic-claude": 103,
       "github-copilot-cli": 3,
       "google-gemini": 41,
-      "claude-code": 29,
+      "claude-code": 28,
       "github": 55,
       "docker": 15,
       "kubernetes": 17,
@@ -26807,7 +26700,7 @@
       "epic": 6,
       "bm25": 12,
       "openai": 82,
-      "cursor": 7,
+      "cursor": 6,
       "servicenow": 6,
       "aws-bedrock": 15,
       "slack": 43,
@@ -26851,7 +26744,6 @@
       "azure": 19,
       "azure-openai": 5,
       "microsoft-sharepoint": 6,
-      "railway": 2,
       "cohere-north": 3,
       "freshdesk": 1,
       "cohere-command": 2,
@@ -26947,15 +26839,16 @@
       "netsuite": 2,
       "harvey": 1,
       "bill-com": 1,
-      "quickbooks": 1
+      "quickbooks": 1,
+      "railway": 1
     },
     "engagement_phases": {
       "discovery-scoping": 196,
       "prototype-poc": 233,
-      "data-integration": 155,
+      "data-integration": 154,
       "evaluation-hardening": 311,
-      "security-governance": 53,
-      "production-rollout": 273,
+      "security-governance": 52,
+      "production-rollout": 272,
       "handoff-maintenance": 82,
       "adoption-training": 49
     },
@@ -26963,7 +26856,7 @@
       "playbook": 16,
       "research-paper": 68,
       "engineering-blog": 124,
-      "war-story": 45,
+      "war-story": 43,
       "case-study": 47,
       "interview-podcast": 23,
       "postmortem": 21,
@@ -26971,11 +26864,11 @@
     },
     "evidence_tier": {
       "T2": 222,
-      "T5": 57,
+      "T5": 55,
       "T3": 60,
       "T1": 18,
       "T4": 32
     }
   },
-  "generated_at": "2026-12-29T18:26:12+00:00"
+  "generated_at": "2026-12-29T18:47:16+00:00"
 }

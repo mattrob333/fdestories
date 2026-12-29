@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import autopilot_sync as sync
+import editorial_audit as audit
 import validate_content as gate
 
 
@@ -290,6 +291,27 @@ class IntakeTests(unittest.TestCase):
         text_done, sig_done = sync.next_pipeline_stats(self.out, {"processed": 2000, "total_candidates": 2000, "rejected": 1600}, False)
         self.assertTrue(sig_done)
         self.assertEqual(json.loads(text_done)["sources_in_queue"], 0)
+
+    def test_editorial_audit_flags_dupes_and_commentary(self):
+        base_body = (
+            "## Context\n\nDetails here.\n\n## What went wrong\n\nSomething broke.\n\n"
+            "## Key takeaways\n\n- Check tokens.\n\n## Evidence\n\n**T5** — Report.\n\n## Source\n\n[A](https://example.org)\n"
+        )
+        stories = {
+            "zenity-pocketos-agent-database-deletion": (
+                {"id": "zenity-pocketos-agent-database-deletion", "title": "A staging task deleted the PocketOS production database", "organization": "PocketOS", "evidence_tier": "T5", "url": "https://example.org/1", "summary": "PocketOS incident.", "problem_types": ["agent-excessive-agency"], "software_types": ["agentic-workflow"]},
+                base_body,
+            ),
+            "coding-agent-deleted-pocketos-production-database": (
+                {"id": "coding-agent-deleted-pocketos-production-database", "title": "Coding agent deleted PocketOS production database with stray Railway token", "organization": "PocketOS", "evidence_tier": "T5", "url": "https://example.org/2", "summary": "Secondary commentary plus a demo, not a production postmortem.", "problem_types": ["agent-excessive-agency"], "software_types": ["finance-ap-automation"]},
+                base_body,
+            ),
+        }
+        rep = audit.audit_stories(stories)
+        codes = {fl["code"] for item in rep["flags"] for fl in item["flags"]}
+        self.assertIn("POSSIBLE_DUPE", codes)
+        self.assertIn("COMMENTARY", codes)
+        self.assertIn("TAG_MISMATCH", codes)
 
 
 if __name__ == "__main__":

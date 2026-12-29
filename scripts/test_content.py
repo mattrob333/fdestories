@@ -165,8 +165,13 @@ class IntakeTests(unittest.TestCase):
         raw += "\n- **Tier:** `T2`"
         strict_rec = {
             "pipeline_version": "v3-strict",
+            "publish_ready": True,
             "ml_strict_pass": True,
-            "has_concrete_method_or_fix": True,
+            "critic_approved": True,
+            "has_real_system_context": True,
+            "has_concrete_problem": True,
+            "has_concrete_solution": True,
+            "has_concrete_outcome": True,
             "has_implemented_fix": True,
             "is_promotional_or_vendor_pitch": False,
             "is_opinion_only": False,
@@ -174,15 +179,34 @@ class IntakeTests(unittest.TestCase):
             "is_hypothetical_or_composite": False,
             "is_academic_benchmark_only": False,
             "is_consumer_or_non_enterprise": False,
+            "is_group_debate_thread": False,
             "is_synthetic": False,
         }
         # Legacy v2 record (missing v3-strict) must be rejected
         with self.assertRaises(ValueError):
             sync.candidate("mac", {"id": f["id"], "text": raw, "record": {}}, self.tax)
-        # Opinion/promo flags must be rejected
+        # Missing/false critic_approved or publish_ready must be rejected
+        for req in ("critic_approved", "publish_ready", *sync.STRICT_POSITIVE_FLAGS):
+            with self.subTest(missing_req=req), self.assertRaises(ValueError):
+                sync.candidate("mac", {"id": f["id"], "text": raw, "record": {**strict_rec, req: False}}, self.tax)
+        # Opinion/promo/debate flags must be rejected
         for flag in sync.STRICT_NEGATIVE_FLAGS:
             with self.subTest(flag=flag), self.assertRaises(ValueError):
                 sync.candidate("mac", {"id": f["id"], "text": raw, "record": {**strict_rec, flag: True}}, self.tax)
+        # Reddit anonymous post caps at T4 and derives r/<subreddit>; Exa caps at T3 and requires real org
+        rf = {**f, "url": "https://www.reddit.com/r/LocalLLaMA/comments/abc123/real_build/", "organization": "reddit.com"}
+        r_raw = "\n".join(line for line in gate.render(rf, body).splitlines() if not line.startswith("evidence_tier:")) + "\n- **Tier:** `T2`"
+        r_res, _ = sync.candidate("mac", {"id": rf["id"], "text": r_raw, "record": dict(strict_rec)}, self.tax)
+        self.assertEqual(r_res["evidence_tier"], "T4")
+        self.assertEqual(r_res["organization"], "r/LocalLLaMA")
+        ef = {**f, "url": "https://exa.ai/library/podcast/xyz123/episode/abc456", "organization": "Latent Space"}
+        e_raw = "\n".join(line for line in gate.render(ef, body).splitlines() if not line.startswith("evidence_tier:")) + "\n- **Tier:** `T2`"
+        e_res, _ = sync.candidate("mac", {"id": ef["id"], "text": e_raw, "record": dict(strict_rec)}, self.tax)
+        self.assertEqual(e_res["evidence_tier"], "T3")
+        with self.assertRaises(ValueError):
+            ef_bad = {**ef, "organization": "exa.ai"}
+            e_bad_raw = "\n".join(line for line in gate.render(ef_bad, body).splitlines() if not line.startswith("evidence_tier:")) + "\n- **Tier:** `T3`"
+            sync.candidate("mac", {"id": ef_bad["id"], "text": e_bad_raw, "record": dict(strict_rec)}, self.tax)
         # Valid v3-strict passes and sets How they fixed it
         item = {"id": f["id"], "text": raw, "record": dict(strict_rec)}
         result, text = sync.candidate("mac", item, self.tax)
@@ -203,7 +227,6 @@ class IntakeTests(unittest.TestCase):
     def test_strict_editorial_rules(self):
         path, (fields, body) = next(iter(self.docs.items()))
         for bad in (
-            {"url": "https://exa.ai/library/podcast/abc/episode/def"},
             {"organization": "exa.ai"},
             {"organization": "ex a.ai - Eye On A.I."},
             {"organization": "someblog.dev"},
@@ -211,9 +234,14 @@ class IntakeTests(unittest.TestCase):
             {"author": "LinkedIn X Bluesky WhatsApp Email"},
             {"author": "podcast_guest"},
             {"evidence_tier": "T1", "url": "https://arxiv.org/abs/2601.12345"},
+            {"evidence_tier": "T1", "url": "https://exa.ai/library/podcast/abc/episode/def", "organization": "Latent Space"},
+            {"evidence_tier": "T1", "url": "https://www.reddit.com/r/LocalLLaMA/comments/abc/test/", "organization": "r/LocalLLaMA"},
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 gate.validate({**fields, **bad}, body, path, self.tax, self.routes)
+        # Valid T3 exa.ai with real org and valid T4 reddit with r/<subreddit> pass
+        gate.validate({**fields, "evidence_tier": "T3", "url": "https://exa.ai/library/podcast/abc/episode/def", "organization": "Latent Space"}, body, path, self.tax, self.routes)
+        gate.validate({**fields, "evidence_tier": "T4", "url": "https://www.reddit.com/r/LocalLLaMA/comments/abc/test/", "organization": "r/LocalLLaMA"}, body, path, self.tax, self.routes)
         for bad_body in ("This worked engagement at Widget Co shows...", "A composite teaching narrative."):
             with self.subTest(bad_body=bad_body), self.assertRaises(ValueError):
                 gate.validate(fields, body + "\n" + bad_body, path, self.tax, self.routes)

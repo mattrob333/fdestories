@@ -57,7 +57,7 @@ SYNTHETIC_BODY = re.compile(
     r"worked engagement|widget co|acme corp|financepro|fictional host|pokemon rag)\b"
 )
 T1_BANNED_HOSTS = {
-    "arxiv.org", "x.com", "twitter.com", "reddit.com", "dev.to", "medium.com",
+    "arxiv.org", "exa.ai", "x.com", "twitter.com", "reddit.com", "dev.to", "medium.com",
     "towardsdatascience.com", "youtube.com", "youtu.be", "substack.com",
     "github.com", "news.ycombinator.com",
 }
@@ -194,7 +194,6 @@ def validate(fields, body, path, taxonomy, routes, site=SITE):
     require(not (BARE_DOMAIN.fullmatch(org_low) and org_low not in BRAND_DOMAIN_ALLOWLIST),
             "raw-domain organization")
     url_host = (urlsplit(fields["url"]).hostname or "").lower().removeprefix("www.")
-    require(not url_host.endswith("exa.ai"), "banned exa.ai source URL")
     require(fields["evidence_tier"] in {"T1", "T2", "T3", "T4", "T5"}, "invalid evidence tier")
     if fields["evidence_tier"] == "T1":
         require(url_host not in T1_BANNED_HOSTS and not url_host.endswith(".substack.com"),

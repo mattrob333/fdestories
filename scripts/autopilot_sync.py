@@ -106,10 +106,13 @@ for folder, pattern in [('entries','dist-*.md'), ('base_entries','x-*.md')]:
             continue
         extra = {k:row.get(k) for k in (
             'url','summary','evidence_note','assumption_vs_reality','evidence_tier',
-            'pipeline_version','ml_strict_pass','has_concrete_method_or_fix','has_implemented_fix',
+            'pipeline_version','publish_ready','ml_strict_pass',
+            'has_real_system_context','has_concrete_problem','has_concrete_solution',
+            'has_concrete_outcome','has_implemented_fix',
             'is_promotional_or_vendor_pitch','is_opinion_only','is_tutorial_or_101',
             'is_hypothetical_or_composite','is_academic_benchmark_only',
-            'is_consumer_or_non_enterprise','is_synthetic'
+            'is_consumer_or_non_enterprise','is_group_debate_thread','is_synthetic',
+            'critic_approved','critic_model'
         )}
         print(json.dumps({'id':p.stem,'text':text,'record':extra}))
 """
@@ -230,17 +233,21 @@ def grok(item, taxonomy):
     return f, summary, problem, fix, check
 
 
-BANNED_SHOW_IDS = ("podcast/2fcpbmjslqh", "podcast/08fwzx8kw7j")
+BANNED_SHOW_IDS = ("podcast/2fcpbmjslqh", "podcast/08fwzx8kw7j", "podcast/lh8wx2dzpns")
 BANNED_HOSTS = (
-    "exa.ai", "case-studies.ai", "howpremium.com", "teachyou.ai", "velsof.com",
+    "case-studies.ai", "howpremium.com", "teachyou.ai", "velsof.com",
     "bitcot.com", "entrans.ai", "terraris.ai", "simorconsulting.com", "kanerika.com",
     "softwareseni.com", "buildmvpfast.com", "thegenacademy.substack.com",
 )
 BANNED_URL_SUBSTRINGS = ("ijaiml",)
+STRICT_POSITIVE_FLAGS = (
+    "has_real_system_context", "has_concrete_problem",
+    "has_concrete_solution", "has_concrete_outcome",
+)
 STRICT_NEGATIVE_FLAGS = (
     "is_promotional_or_vendor_pitch", "is_opinion_only", "is_tutorial_or_101",
     "is_hypothetical_or_composite", "is_academic_benchmark_only",
-    "is_consumer_or_non_enterprise", "is_synthetic",
+    "is_consumer_or_non_enterprise", "is_group_debate_thread", "is_synthetic",
 )
 TITLE_STOP = {
     "with", "from", "that", "this", "into", "over", "after", "when", "enterprise",
@@ -322,8 +329,10 @@ def distilled(item):
     require(not any(sub in f["url"].lower() for sub in BANNED_URL_SUBSTRINGS), "banned source journal")
     require(not f.get("is_synthetic") and not f.get("training_eligible"), "unsafe source flags")
     require(extra.get("pipeline_version") == "v3-strict", "requires v3-strict pipeline")
-    require(extra.get("ml_strict_pass") is True, "requires ml_strict_pass")
-    require(extra.get("has_concrete_method_or_fix") is True, "requires concrete method or fix")
+    require(extra.get("publish_ready") is True, "requires publish_ready")
+    require(extra.get("critic_approved") is True, "requires critic_approved")
+    for pos in STRICT_POSITIVE_FLAGS:
+        require(extra.get(pos) is True, f"completeness gate failed: {pos}")
     for neg in STRICT_NEGATIVE_FLAGS:
         require(extra.get(neg) is False, f"strict gate failed: {neg}")
     low_body = body.lower()
@@ -340,8 +349,19 @@ def distilled(item):
         f["organization"] = cleaned_org or "Independent Engineering"
     require(not gate.EXA_ORG.search(f["organization"]), "exa wrapper organization")
     org_low = f["organization"].strip().lower()
-    if org_low in gate.BANNED_ORGS or (gate.BARE_DOMAIN.fullmatch(org_low) and org_low not in gate.BRAND_DOMAIN_ALLOWLIST):
+    if url_host == "reddit.com" or url_host.endswith(".reddit.com"):
+        m_sub = re.search(r"/r/([a-z0-9_]+)", f["url"], re.I)
+        if m_sub and (not org_low or org_low in gate.BANNED_ORGS or org_low == "independent engineering"
+                      or (gate.BARE_DOMAIN.fullmatch(org_low) and org_low not in gate.BRAND_DOMAIN_ALLOWLIST)):
+            f["organization"] = f"r/{m_sub.group(1)}"
+            org_low = f["organization"].lower()
+    elif org_low in gate.BANNED_ORGS or (gate.BARE_DOMAIN.fullmatch(org_low) and org_low not in gate.BRAND_DOMAIN_ALLOWLIST):
         f["organization"] = "Independent Engineering"
+        org_low = "independent engineering"
+    if url_host == "exa.ai" or url_host.endswith(".exa.ai"):
+        require(bool(f["organization"].strip()) and not gate.EXA_ORG.search(f["organization"])
+                and org_low not in {"industry podcast", "independent engineering", "unknown", "n/a", "none"},
+                "exa podcast requires real show or company org")
     if url_host in {"arxiv.org", "doi.org", "dl.acm.org", "aclanthology.org"}:
         f["source_type"] = "research-paper"
     f["date"] = normalize_date(f["date"])
@@ -370,6 +390,10 @@ def distilled(item):
     f["evidence_tier"] = m_tier.group(1).upper() if m_tier else raw_tier
     if url_host == "arxiv.org" and f["evidence_tier"] == "T1":
         f["evidence_tier"] = "T2"
+    if (url_host == "exa.ai" or url_host.endswith(".exa.ai")) and f["evidence_tier"] in {"T1", "T2"}:
+        f["evidence_tier"] = "T3"
+    if (url_host == "reddit.com" or url_host.endswith(".reddit.com")) and f["evidence_tier"] in {"T1", "T2", "T3"}:
+        f["evidence_tier"] = "T4"
     f["evidence_note"] = prose(extra.get("evidence_note") or f.get("evidence_note")
                                or "Source-linked practitioner account. Results have no independent verification here.")
     require(isinstance(f["key_takeaways"], list) and f["key_takeaways"], "missing takeaways")

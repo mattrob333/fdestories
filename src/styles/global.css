@@ -1078,6 +1078,58 @@
     gap: 8px;
     align-items: center;
   }
+  .template-steps {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  @media (min-width: 820px) { .template-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+  .template-step-card {
+    display: grid;
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .template-howto {
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    padding: 18px 20px;
+    display: grid;
+    gap: 16px;
+  }
+  .template-howto-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .template-howto-grid { display: grid; gap: 18px; }
+  @media (min-width: 780px) {
+    .template-howto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+    .template-howto-col:first-child { padding-right: 20px; }
+    .template-howto-col + .template-howto-col { padding-left: 20px; border-left: 1px solid var(--border); }
+  }
+  @media (max-width: 779px) {
+    .template-howto-col + .template-howto-col { padding-top: 16px; border-top: 1px solid var(--border); }
+  }
+  .template-howto-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .template-howto-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .template-howto-actions .btn { white-space: normal; text-align: center; }
+  .template-prompt-preview > summary { display: inline-flex; align-items: center; }
+  .template-prompt-preview .ai-prompt-text { margin-top: 8px; background: var(--background); }
+  .template-preview-label {
+    margin-top: 28px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (pointer: coarse) { .template-prompt-preview > summary { min-height: 44px; } }
   .legal-notice {
     margin-top: 24px;
     padding: 12px 16px;

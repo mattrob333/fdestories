@@ -1,7 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
 import { ArrowLeft, ArrowRight, Download, FileText } from 'lucide-react';
-import AiPanel from '../../components/AiPanel.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import CitedStories from '../../components/CitedStories.astro';
 import MaintainerCard from '../../components/MaintainerCard.astro';
@@ -36,6 +35,7 @@ const headings = ((rendered.metadata?.headings ?? []) as MarkdownHeading[])
   .filter((h) => h.depth === 2 || h.depth === 3);
 const hasToc = headings.length >= 2;
 const description = cut(template.summary, 155);
+const combinedPrefix = `${template.aiPrompt.replace(/^Fetch https:\/\/\S+\.\s*/i, 'Use the FDE Stories template pasted below. ')}\n\n---\nPaste your scoping call transcript or notes here:\n[PASTE NOTES HERE]\n\n---\nTemplate:`;
 const jsonLd = [
   templateJsonLd(template, description),
   breadcrumbJsonLd([
@@ -67,22 +67,53 @@ const jsonLd = [
       {template.cited.length > 0 && <span class="sep">{plural(template.cited.length, 'story', 'stories')} cited</span>}
     </p>
     {template.summary && <p class="lede">{template.summary}</p>}
-    <div class="template-hero-actions">
-      <button type="button" class="btn btn-solid" data-copy-url={template.mdHref}>
-        <span data-copy-label>Copy as Markdown</span>
-      </button>
-      <a class="btn" href={template.mdHref} download={`${template.slug}.md`}>
-        <Download aria-hidden="true" />Download .md
-      </a>
-      <button type="button" class="btn" data-copy={template.aiPrompt}>
-        <span data-copy-label>Copy &ldquo;Fill with AI&rdquo; prompt</span>
-      </button>
-      {template.downloadExtras.map((extra) => (
-        <a class="btn" href={extra.href} download>
-          <FileText aria-hidden="true" />{extra.label}
-        </a>
-      ))}
-    </div>
+    <section class="template-howto" aria-labelledby="howto-title">
+      <div class="template-howto-head">
+        <h2 id="howto-title" class="h3">How to use this template</h2>
+        <p class="small muted">This page is a read-only preview—you do not type into it here.</p>
+      </div>
+      <div class="template-howto-grid">
+        <div class="template-howto-col">
+          <p class="eyebrow">Option 1 · Fastest</p>
+          <p class="small"><strong>Fill it with Claude, ChatGPT, or Cursor</strong></p>
+          <p class="small muted">
+            Copy the prompt + template, paste it into your AI tool, and paste your scoping transcript or notes underneath. It fills every <span class="mono">[bracket]</span> and flags gaps as <span class="mono">[Verify on Call #2]</span>.
+          </p>
+          <div class="template-howto-actions">
+            <button type="button" class="btn btn-solid btn-sm" data-copy-url={template.mdHref} data-copy-prefix={combinedPrefix}>
+              <span data-copy-label>Copy prompt + full template</span>
+            </button>
+            <button type="button" class="btn btn-sm" data-copy={template.aiPrompt}>
+              <span data-copy-label>Copy prompt only (URL fetch)</span>
+            </button>
+          </div>
+          <details class="template-prompt-preview">
+            <summary class="btn-text small">Read the AI prompt before copying</summary>
+            <p class="ai-prompt-text mono">{combinedPrefix}</p>
+          </details>
+        </div>
+        <div class="template-howto-col">
+          <p class="eyebrow">Option 2 · Manual</p>
+          <p class="small"><strong>Edit it in your own doc tool</strong></p>
+          <p class="small muted">
+            Copy or download the Markdown, paste it into Notion, Google Docs, Word, Confluence, or Obsidian, and replace each <span class="mono">[bracketed]</span> placeholder.
+          </p>
+          <div class="template-howto-actions">
+            <button type="button" class="btn btn-sm" data-copy-url={template.mdHref}>
+              <span data-copy-label>Copy Markdown</span>
+            </button>
+            <a class="btn btn-sm" href={template.mdHref} download={`${template.slug}.md`}>
+              <Download aria-hidden="true" />Download .md
+            </a>
+            {template.downloadExtras.map((extra) => (
+              <a class="btn btn-sm" href={extra.href} download>
+                <FileText aria-hidden="true" />{extra.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
     {template.legalNotice && (
       <aside class="legal-notice" role="note">
         <strong>Operational starter template — not legal advice.</strong> Have qualified legal and security counsel review before signing or relying on clauses.
@@ -92,7 +123,8 @@ const jsonLd = [
 
   {hasToc && <Toc headings={headings} variant="inline" />}
 
-  <div class="prose" style="margin-top: 32px" set:html={rendered.html} />
+  <p class="eyebrow template-preview-label">Template preview · Copy above to edit</p>
+  <div class="prose" style="margin-top: 20px" set:html={rendered.html} />
 
   <nav class="template-pager" aria-label="Adjacent templates">
     {prev ? (
@@ -116,15 +148,16 @@ const jsonLd = [
   />
 
   <Fragment slot="rail">
-    <AiPanel mdHref={template.mdHref} path={template.href} />
-    <section class="rail-panel" aria-labelledby="fill-ai-title">
-      <h2 id="fill-ai-title" class="rail-title">Fill with AI</h2>
-      <p class="small muted" style="margin-top: 8px">Paste your scoping transcript or notes below this prompt in Claude or ChatGPT.</p>
-      <p class="ai-prompt-text mono" style="margin-top: 10px">{template.aiPrompt}</p>
-      <div style="margin-top: 10px">
-        <button type="button" class="btn btn-sm btn-block" data-copy={template.aiPrompt}>
-          <span data-copy-label>Copy prompt</span>
-        </button>
+    <section class="rail-panel" aria-labelledby="quick-links-title">
+      <h2 id="quick-links-title" class="rail-title">Quick links</h2>
+      <div class="stack-8" style="margin-top: 12px">
+        <a class="btn btn-block" href={template.mdHref}><FileText aria-hidden="true" />Open raw .md</a>
+        <button type="button" class="btn btn-block" data-copy-href={template.href}><span data-copy-label>Copy link</span></button>
+        {template.downloadExtras.map((extra) => (
+          <a class="btn btn-block" href={extra.href} download>
+            <Download aria-hidden="true" />{extra.label}
+          </a>
+        ))}
       </div>
     </section>
     <CitedStories stories={template.cited} />

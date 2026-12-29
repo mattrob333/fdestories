@@ -53,7 +53,8 @@ async function fetchText(url: string): Promise<string> {
 async function copyUrl(btn: HTMLElement, url: string) {
   // Safari rejects a clipboard write that happens after an awaited fetch, so the
   // promise itself goes into the ClipboardItem while the click is still "active".
-  const text = fetchText(url);
+  const prefix = btn.dataset.copyPrefix;
+  const text = fetchText(url).then((body) => (prefix ? `${prefix}\n\n${body}` : body));
   text.catch(() => {});
   try {
     if (typeof ClipboardItem !== 'undefined' && navigator.clipboard?.write) {

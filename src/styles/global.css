@@ -269,22 +269,19 @@
   }
   .eyebrow-accent { color: var(--accent); }
   .tier {
-    display: inline-flex; align-items: center; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
     padding: 2px 8px; border-radius: 999px;
     font-size: 0.75rem; font-weight: 600; line-height: 1.4;
     border: 1px solid var(--border); background: var(--surface);
     color: var(--muted-foreground); font-variant-numeric: tabular-nums;
   }
-  .tier-strong {
-    color: var(--studied);
-    border-color: color-mix(in srgb, var(--studied) 35%, var(--border));
-    background: color-mix(in srgb, var(--studied) 11%, transparent);
+  .tier-strong::before, .tier-mid::before {
+    content: ""; width: 6px; height: 6px; border-radius: 999px; flex: none;
   }
-  .tier-mid {
-    color: var(--accent);
-    border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
-  }
+  .tier-strong { color: var(--foreground); }
+  .tier-strong::before { background: var(--studied); }
+  .tier-mid { color: var(--muted-foreground); }
+  .tier-mid::before { background: var(--accent); }
   .tier-muted { color: var(--muted-foreground); }
   .tag {
     display: inline-flex; align-items: center; max-width: 100%;
@@ -308,35 +305,32 @@
     width: fit-content;
     max-width: 100%;
     padding: 8px 12px;
-    border: 1px solid color-mix(in srgb, var(--studied) 32%, var(--border));
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: color-mix(in srgb, var(--studied) 7%, var(--surface));
+    background: var(--surface);
     color: var(--muted-foreground);
     font-size: 0.8125rem;
     line-height: 1.4;
     font-variant-numeric: tabular-nums;
   }
   .hero-pulse:hover, .hero-pulse:focus-visible {
-    background: color-mix(in srgb, var(--studied) 12%, var(--hover));
-    border-color: color-mix(in srgb, var(--studied) 50%, var(--border));
+    background: var(--hover);
+    border-color: var(--control);
     color: var(--foreground);
   }
   .hero-pulse b { color: var(--foreground); font-weight: 600; }
-  .hero-pulse span > b:first-child { color: var(--studied); }
   .pulse-dot {
     flex: none;
     width: 8px;
     height: 8px;
     border-radius: 999px;
     background: var(--studied);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--studied) 22%, transparent);
   }
   .featured {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 2px solid var(--accent);
+    border: 1px solid color-mix(in srgb, var(--control) 45%, var(--border));
     border-radius: 8px;
-    padding: 20px 22px;
+    padding: 22px 24px;
   }
   .featured-title { font-size: 1.5rem; line-height: 1.25; font-weight: 650; text-wrap: balance; }
   .featured-title a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -348,7 +342,6 @@
   .ai-bar-drawer {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -990,34 +983,47 @@
   .field-tool-card {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 16px 18px;
+    gap: 8px;
+    padding: 18px 20px;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--surface);
     min-width: 0;
   }
-  .field-tool-card.is-accent { border-top: 2px solid color-mix(in srgb, var(--accent) 65%, var(--border)); }
-  .field-tool-card.is-alert { border-top: 2px solid color-mix(in srgb, var(--alert) 65%, var(--border)); }
-  .field-tool-card.is-verified { border-top: 2px solid color-mix(in srgb, var(--studied) 65%, var(--border)); }
   .field-tool-card:hover, .field-tool-card:focus-visible {
     background: var(--hover);
     border-color: var(--control);
   }
-  .field-tool-label {
+  .field-tool-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .field-tool-icon {
+    width: 28px;
+    height: 28px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--foreground);
+    flex: none;
+  }
+  .field-tool-icon svg { width: 15px; height: 15px; flex: none; }
+  .field-tool-card:hover .field-tool-icon,
+  .field-tool-card:focus-visible .field-tool-icon {
+    color: var(--accent);
+    border-color: var(--control);
+  }
+  .field-tool-label {
     font-size: 0.75rem;
     font-weight: 650;
     color: var(--muted-foreground);
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
-  .field-tool-label svg { width: 14px; height: 14px; flex: none; }
-  .field-tool-card.is-accent .field-tool-label { color: var(--accent); }
-  .field-tool-card.is-alert .field-tool-label { color: var(--alert); }
-  .field-tool-card.is-verified .field-tool-label { color: var(--studied); }
   .field-tool-title {
     font-size: 1rem;
     line-height: 1.3;
@@ -1075,16 +1081,13 @@
   .legal-notice {
     margin-top: 24px;
     padding: 12px 16px;
-    border: 1px solid var(--control);
-    border-left: 3px solid var(--accent);
-    border-radius: 6px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
     background: var(--surface);
     font-size: 0.9375rem;
     line-height: 1.5;
     color: var(--foreground);
   }
-  .prose section[data-kind="problems"] > h2 { padding-left: 12px; border-left: 3px solid var(--alert); }
-  .prose section[data-kind="fixes"] > h2 { padding-left: 12px; border-left: 3px solid var(--studied); }
   .template-phase-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1167,7 +1170,7 @@
     background: var(--background);
   }
   .readiness-check-item.is-checked {
-    border-color: var(--studied);
+    border-color: var(--control);
     background: var(--surface);
   }
   .readiness-check-label {
@@ -1187,14 +1190,10 @@
   }
   .readiness-score-card {
     border: 1px solid var(--border);
-    border-top: 3px solid var(--border);
     border-radius: 8px;
     padding: 20px;
     background: var(--surface);
   }
-  .readiness-score-card.is-good { border-top-color: var(--studied); }
-  .readiness-score-card.is-warn { border-top-color: var(--accent); }
-  .readiness-score-card.is-risk { border-top-color: var(--alert); }
   .readiness-band.is-good { color: var(--studied); }
   .readiness-band.is-warn { color: var(--accent); }
   .readiness-band.is-risk { color: var(--alert); }
@@ -1289,8 +1288,8 @@
     border-radius: 6px;
     border: 1px solid var(--border);
   }
-  .drill-badge.is-correct { color: var(--studied); border-color: var(--studied); }
-  .drill-badge.is-wrong { color: var(--saved); border-color: var(--saved); }
+  .drill-badge.is-correct { color: var(--studied); border-color: var(--control); }
+  .drill-badge.is-wrong { color: var(--saved); border-color: var(--control); }
   .drill-options { display: grid; gap: 8px; }
   .drill-option {
     display: flex;
@@ -1308,8 +1307,8 @@
     line-height: 1.45;
   }
   .drill-option:hover:not(:disabled) { background: var(--hover); border-color: var(--control); }
-  .drill-option.is-right { border-color: var(--studied); background: var(--background); font-weight: 600; }
-  .drill-option.is-picked-wrong { border-color: var(--saved); background: var(--background); }
+  .drill-option.is-right { border-color: var(--control); background: var(--background); font-weight: 600; }
+  .drill-option.is-picked-wrong { border-color: var(--control); background: var(--background); }
   .drill-letter {
     flex: none;
     display: inline-flex;
@@ -1342,7 +1341,7 @@
     background: var(--background);
   }
   .course-day.is-done {
-    border-color: var(--studied);
+    border-color: var(--control);
     background: var(--surface);
   }
   .course-day-head {

@@ -1,6 +1,6 @@
 # FDE Stories
 
-> 343 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
+> 358 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
 
 ## How to use this
 
@@ -516,6 +516,63 @@ A client shipped an 80-prompt LLM pipeline to extract data from commercial real 
 
 ---
 
+### [A2A-Attack: Adversarial Evaluation of 127 Production Enterprise AI Agents](https://fdestories.com/stories/a2a-attack-adversarial-evaluation-of-127-production)
+
+T2, telecom, evaluation-measurement, prompt-injection-exfiltration, agent-excessive-agency, security-compliance-rbac, llm-evaluation-harness, rag-enterprise-search, agentic-workflow, customer-support-automation, evaluation-hardening, security-governance, production-rollout
+
+Source: [Runmin Zhang, Huanhuan Zhang, Yuzhuo Wu, Yaoming Jia, Yan Li, Kewei Zhao, Guanzi Liu](https://doi.org/10.1109/iccea69962.2026.11743606) · 2026-05-01
+
+T2 — Named first-hand authors from China Unicom Global report evaluation of their production agents.
+
+The team expected static question-answering benchmarks and limited manual red-teaming to assess agent security. In reality, adaptive attacks succeeded 84% of the time and reduced task success under adversarial conditions.
+
+#### Context
+
+The team built A2A-Attack to test enterprise AI agents with adaptive, multi-turn attacks. Attacking LLM agents interacted with target agents under a fixed interaction budget. The team evaluated 127 production agents across 6 production scenarios.
+
+#### What went wrong
+
+- **Existing evaluations relied on static question-answering benchmarks and limited manual red-teaming.** — *Root cause:* Static tests do not capture realistic adaptive attacks or end-to-end task impact.
+- **RAG agents showed context poisoning.** — *Root cause:* Architecture-specific failure mode identified in agent-type ablation.
+- **Workflow agents showed state mismanagement.** — *Root cause:* Architecture-specific failure mode identified in agent-type ablation.
+- **Composite agents showed cross-component escalation.** — *Root cause:* Architecture-specific failure mode identified in agent-type ablation.
+
+#### How they fixed it
+
+- **Built A2A-Attack as an agent-to-agent adversarial evaluation framework with standardized interaction traces.** — It provided a unified protocol for business security and business robustness.
+- **Used multi-model, temperature-diverse attack generation and a structured attack taxonomy aligned with OWASP Top 10 for LLM Applications.** — It aimed to ensure broad vulnerability coverage.
+- **Measured both security attack success and downstream end-to-end task performance.** — It captured impact beyond security alone.
+
+#### Measured outcomes and stack
+
+- **Overall attack success rate on security suite**: 84% *(first-hand)*
+- **Task success rate (BTSR) under adversarial conditions**: 88% → 76% *(first-hand)*
+- **Stack:** models=LLM-based attacking agents, LLM-based target enterprise AI agents | orchestration/RAG=Model-based QA agents, RAG agents, Workflow agents, Composite enterprise agents | enterprise=n/a
+
+#### Playbook steps
+
+- Define a fixed interaction budget for adversarial testing.
+- Run LLM attacking agents against target agents in multi-turn sessions.
+- Record standardized interaction traces.
+- Score business security and end-to-end task robustness separately.
+- Ablate by agent type to find architecture-specific failure modes.
+- **Trap / anti-pattern:** Rely only on static question-answering benchmarks.
+- **Trap / anti-pattern:** Rely only on limited manual red-teaming.
+- **Trap / anti-pattern:** Test security without measuring downstream task performance.
+- **Ask on scoping call:** Which production agent types are in scope: QA, RAG, workflow, or composite?
+- **Ask on scoping call:** What interaction budget defines a realistic attack?
+- **Ask on scoping call:** How will security success and task success be measured separately?
+
+#### Key takeaways
+
+- Adaptive agent-to-agent attacks exposed high vulnerability in production agents.
+
+- Failure modes differ by architecture: RAG, workflow, and composite agents fail differently.
+
+- Security testing must include end-to-end task impact.
+
+---
+
 ### [Get the sponsor’s signature before the first build](https://fdestories.com/stories/abhinav-bhatia-fde-discovery)
 
 T2, horizontal-enterprise, pilot-scoping-pricing, stakeholder-alignment, evaluation-measurement, data-quality-silos, scope-creep, agentic-workflow, discovery-scoping, prototype-poc, data-integration
@@ -640,6 +697,74 @@ MemorialCare is a nonprofit health system in Orange County and Los Angeles Count
 - ActiumHealth reports 100% of inbound ambulatory volume to the patient navigation center handled within 8 weeks of contract signature, at nearly 150K calls every month.
 - MemorialCare's Chief Strategy Officer Laurie Sicaeros commented: "Implementation of ActiumHealth has been both smooth and seamless."
 - The page itself discloses that a MemorialCare affiliate is a current investor in ActiumHealth and that quotes/content reflect individual experience and do not constitute a product endorsement.
+
+---
+
+### [Adaptive Ticket Routing with Retrieval-Augmented In-Context Learning at CERT-EU](https://fdestories.com/stories/adaptive-ticket-routing-with-retrieval-augmented)
+
+T1, defense-gov, production-monitoring-drift, security-compliance-rbac, evaluation-measurement, itsm-case-resolution, rag-enterprise-search, github, bm25, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+
+Source: [Alex Diaz-Santos, Krzysztof Socha](https://doi.org/10.1145/3770855.3818313) · 2026-08-08
+
+T1 — Peer-reviewed ACM KDD conference paper reporting a production deployment.
+
+The team expected routing policies to require constant rule maintenance or periodic retraining. The retrieval system adapted continuously from routine analyst behaviour without retraining or dedicated annotation.
+
+#### Context
+
+CERT-EU deployed an on-premises ticket routing system. The system retrieved similar successfully routed tickets as demonstrations. It learned from analyst corrections and from predictions left unchanged past a time threshold. Assisted routing gave a 2x speedup. Selective autonomy for high-confidence queues gave a 22x speedup.
+
+#### What went wrong
+
+- **Rule-based routing required constant maintenance.** — *Root cause:* Routing policies are organisation-specific and evolve continuously.
+- **Supervised classifiers suffered concept drift and required periodic retraining.** — *Root cause:* Routing policies changed over time.
+- **Sensitive data prevented cloud-based AI services.** — *Root cause:* Regulated environment and strict data-sovereignty constraints.
+- **Annotation capacity was limited and misrouting carried significant cost.** — *Root cause:* Limited analyst time for labelling in a regulated operations setting.
+
+#### How they fixed it
+
+- **Retrieved similar successfully routed tickets as demonstrations instead of training a static model.** — Predictions were grounded in accumulated organisational expertise. Trade-off: Predictions were constrained to queues present in retrieved demonstrations.
+- **Captured analyst corrections as error signals.** — Everyday workflow became supervision at zero incremental annotation cost.
+- **Interpreted predictions unchanged beyond a calibrated time threshold as implicit confirmation.** — The system learned continuously without dedicated annotation. Trade-off: Required calibration of the time threshold.
+- **Used an on-premises LLM only to resolve conflicts when demonstrations disagreed.** — The system ran entirely on-premises and adapted without retraining. Trade-off: LLM use was limited to conflict cases.
+
+#### Measured outcomes and stack
+
+- **Weighted F1 over six months**: 86.3% *(first-hand)*
+- **Tickets in production deployment**: 1900 *(first-hand)*
+- **Assisted routing speedup**: 2x *(first-hand)*
+- **Selective autonomy speedup**: 22x *(first-hand)*
+- **Improvement over supervised baselines**: +4.5 points *(first-hand)*
+- **Improvement over zero-shot LLM inference**: +15 points *(first-hand)*
+- **Stack:** models=On-premises LLM, model name not stated | orchestration/RAG=Retrieval-augmented in-context learning, Temporal feedback learning | enterprise=Ticket queues
+
+#### Playbook steps
+
+- Store successfully routed tickets as retrievable demonstrations.
+- Retrieve similar historical tickets for each new ticket.
+- Constrain predictions to queues present in retrieved demonstrations.
+- Use an on-premises LLM only when demonstrations disagree.
+- Capture analyst corrections as error signals.
+- Treat predictions unchanged past a calibrated threshold as implicit confirmation.
+- **Trap / anti-pattern:** Do not rely on static rules when routing policies evolve continuously.
+- **Trap / anti-pattern:** Do not require periodic retraining when concept drift is expected.
+- **Trap / anti-pattern:** Do not send sensitive regulated data to cloud AI services.
+- **Trap / anti-pattern:** Do not depend on dedicated annotation when analyst capacity is limited.
+- **Ask on scoping call:** Which queues exist, and how often do routing policies change?
+- **Ask on scoping call:** Can the system run entirely on-premises?
+- **Ask on scoping call:** What time threshold safely indicates implicit analyst confirmation?
+- **Ask on scoping call:** Which queues qualify for selective autonomy?
+- **Ask on scoping call:** How will misrouting cost be measured?
+
+#### Key takeaways
+
+- Retrieved demonstrations can replace a static trained model for evolving routing policies.
+
+- Analyst corrections and unchanged predictions can provide supervision without extra annotation.
+
+- Constraining predictions to demonstrated queues limits unsupported routing choices.
+
+- On-premises deployment addresses data-sovereignty constraints in regulated settings.
 
 ---
 
@@ -1539,6 +1664,65 @@ The roundup lists at least eighteen publicly reported incidents and near misses 
 - Backups must sit outside agent delete rights.
 
 - Enforce read-only and freeze states in tooling.
+
+---
+
+### [AI-Driven Accounts Payable Invoice Processing](https://fdestories.com/stories/ai-driven-accounts-payable-invoice-processing)
+
+T1, horizontal-enterprise, retail-ecommerce, unstructured-documents, workflow-orchestration, semantic-business-logic, data-quality-silos, finance-ap-automation, document-extraction-idp, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+
+Source: [Tarun Tater, Neelamadhav Gantayat, Sampath Dechu, Hussain Jagirdar, Harshit Rawat, Meena Guptha, Surbhi Gupta, Łukasz Strąk, Shashi Kiran, Sivakumar Narayanan](https://doi.org/10.1609/aaai.v36i11.21506) · 2022-06-28
+
+T1 — Published in Proceedings of the AAAI Conference on Artificial Intelligence.
+
+The team expected fully automatic invoice processing without manual intervention to be difficult. The deployed system processed 76% of invoices with low or no manual intervention.
+
+#### Context
+
+IBM built an AI-based end-to-end invoice processing system for accounts payable. The system automates vendor identification, PO and non-PO line-item matching, accounting code identification, and tax code identification. The system is deployed in production for two clients.
+
+#### What went wrong
+
+- **Invoice steps were mostly manual, labor-intensive, and error-prone.** — *Root cause:* No single platform enabled touch-less invoice processing from ingestion to payment.
+- **Catalog mismatch between buyers and sellers used different terminology for the same item.** — *Root cause:* Separate buyer and seller catalogs caused line-item description mismatches.
+- **Clients had varying invoice processing setups and conditional steps.** — *Root cause:* No easily configurable system existed for different clients.
+
+#### How they fixed it
+
+- **Built AI-enabled micro-services for multiple steps in the invoice processing pipeline.** — Modules could be configured to an individual client's requirements with minimal effort.
+- **Added a semantic similarity module to match invoice line items to PO and goods receipt for three-way matching.** — It addressed catalog terminology differences during line-item matching.
+- **Added automatic tuning of confidence thresholds based on agent feedback.** — Feedback could incorporate inter-agent agreement and fine-tune models.
+
+#### Measured outcomes and stack
+
+- **Invoices processed**: ~80k invoices *(first-hand)*
+- **Invoices with low or no manual intervention**: 76% *(first-hand)*
+- **Invoices for multinational electronics distributor**: more than 70k invoices *(first-hand)*
+- **Stack:** models=n/a | orchestration/RAG=AI-enabled micro-services, flow authoring tool with drag and drop UI, semantic similarity module, hybrid classifier using information retrieval and rules | enterprise=ERP
+
+#### Playbook steps
+
+- Map invoice steps: vendor identification, PO line-item matching, non-PO accounting code identification, and tax code identification.
+- Build AI modules for each pipeline step as micro-services.
+- Use a configurable flow authoring tool to support different client designs.
+- Add semantic similarity matching for invoice, PO, and goods receipt.
+- Use a hybrid information retrieval and rule-based classifier for tax and accounting ledger prediction.
+- Tune confidence thresholds from agent feedback.
+- **Trap / anti-pattern:** Assume one size fits all for invoice processing across clients.
+- **Trap / anti-pattern:** Rely only on automation scripts for high cognitive load tasks.
+- **Trap / anti-pattern:** Ignore catalog terminology differences between buyers and sellers.
+- **Ask on scoping call:** Is the invoice PO-based or non-PO-based?
+- **Ask on scoping call:** Which ERP and data stores must the system retrieve data from?
+- **Ask on scoping call:** What conditional business rules apply for this client?
+- **Ask on scoping call:** What confidence threshold triggers manual review?
+
+#### Key takeaways
+
+- AI modules can automate multiple manual AP steps, not only data entry.
+
+- Configurability is required because client invoice setups vary.
+
+- Agent feedback can tune confidence thresholds over time.
 
 ---
 
@@ -2691,6 +2875,61 @@ The SynCA pipeline used gpt-4o-mini as a final faithfulness judge. The judge agr
 
 ---
 
+### [Automated Sepsis-3 surveillance across ten Swedish inpatient facilities](https://fdestories.com/stories/automated-sepsis-3-surveillance-across-ten-swedish)
+
+T1, healthcare, evaluation-measurement, data-quality-silos, clinical-workflow-automation, github, discovery-scoping, data-integration, evaluation-hardening, production-rollout
+
+Source: [Andreas Winroth](https://www.tandfonline.com/doi/full/10.1080/23744235.2026.2720196) · 2026-08-24
+
+T1 — Peer-reviewed prospective cohort study in a journal with DOI and PMID.
+
+The team expected an algorithm built in one region to transfer to another region. Validation showed high sensitivity and specificity in the new region, supporting transferability.
+
+#### Context
+
+The team implemented a Sepsis-3 algorithm developed in one Swedish region across ten inpatient facilities in another region. The algorithm used electronic health record data to identify sepsis events in all adult admissions. Blinded expert chart review validated the algorithm in a random sample of 700 patients.
+
+#### What went wrong
+
+- **Cross-regional portability of a sepsis algorithm was unproven.** — *Root cause:* Algorithm was developed in one region and had not been tested in routine care at scale in another region.
+- **Manual sepsis identification does not scale to large populations.** — *Root cause:* Manual review is impractical for large-scale identification of sepsis events.
+
+#### How they fixed it
+
+- **Applied objective Sepsis-3 criteria using ICD-10 codes, blood chemistry, medication data, and SOFA score change.** — Validation against blinded expert review showed sensitivity of 90.5% and specificity of 98.4%. Trade-off: Missing values were considered normal, which may affect classification.
+- **Validated classifications against blinded expert chart review in a random sample.** — The reference standard provided independent diagnostic accuracy estimates. Trade-off: Manual review covered only 700 patients from 82,112 admissions.
+
+#### Measured outcomes and stack
+
+- **Sensitivity in validation sample**: 90.5% *(independent)*
+- **Specificity in validation sample**: 98.4% *(independent)*
+- **Sepsis incidence**: 850/100,000 population/year *(independent)*
+- **Sepsis events identified**: 5,101 *(independent)*
+- **Stack:** models=n/a | orchestration/RAG=Automated Sepsis-3 surveillance algorithm | enterprise=Electronic health records, Regional health records
+
+#### Playbook steps
+
+- Define suspected infection with blood culture sampling and at least two antimicrobial doses.
+- Derive baseline SOFA from prior 12-month admissions.
+- Run the algorithm on all adult admissions across facilities.
+- Validate a random sample against blinded expert chart review.
+- Report sensitivity, specificity, incidence, and 30-day mortality.
+- **Trap / anti-pattern:** Do not assume a locally developed clinical algorithm transfers without prospective validation.
+- **Trap / anti-pattern:** Do not treat missing values as normal without documenting the assumption.
+- **Ask on scoping call:** Which data sources provide diagnoses, labs, medications, and blood cultures?
+- **Ask on scoping call:** How will baseline SOFA be derived for patients with no prior admissions?
+- **Ask on scoping call:** Who will perform blinded reference-standard review?
+
+#### Key takeaways
+
+- Automated Sepsis-3 surveillance achieved 90.5% sensitivity and 98.4% specificity in a new region.
+
+- Hospital-onset sepsis had higher 30-day mortality than community-onset sepsis.
+
+- Objective criteria enabled surveillance across three acute hospitals and seven rural facilities.
+
+---
+
 ### [Read the COBOL before translating it](https://fdestories.com/stories/aws-cobol-modernization-learnings)
 
 T4, financial-services, defense-gov, manufacturing, horizontal-enterprise, legacy-code-modernization, legacy-integration, evaluation-measurement, security-compliance-rbac, code-engineering-ai, aws-transform, discovery-scoping, prototype-poc, data-integration, evaluation-hardening, production-rollout
@@ -3187,6 +3426,64 @@ The author replayed production inputs through Sonnet 5 and Sonnet 5.5. Determini
 - Per-route diffs in CI surface changes a single average hides.
 
 - Production logs make a better golden set than invented prompts.
+
+---
+
+### [Cavanagh Construction Uses Palantir Foundry to Consolidate 15-20 Daily Systems](https://fdestories.com/stories/cavanagh-construction-uses-palantir-foundry)
+
+T3, manufacturing, data-quality-silos, legacy-integration, user-adoption-change-mgmt, stakeholder-alignment, agentic-workflow, palantir-foundry, palantir-aip, microsoft-sharepoint, discovery-scoping, prototype-poc, data-integration, production-rollout
+
+Source: [Joe Patrois](https://exa.ai/library/podcast/8jcm8jls6jl/episode/dn4bp8w8s66) · 2026-07-28
+
+T3 — Named first-hand guest describes Cavanagh Construction implementation.
+
+The team expected adding software would solve integration problems. In reality, separate systems added complexity and did not talk to each other. Consolidation through Foundry addressed the assimilation problem.
+
+#### Context
+
+Cavanagh Construction ran 15 to 20 software systems for daily project operations. The team used Palantir Foundry to consolidate data and build operational workflows. Field workers adopted the new app at a high rate.
+
+#### What went wrong
+
+- **15 to 20 daily software systems did not integrate.** — *Root cause:* Each vendor solution worked alone but added complexity without connecting data.
+- **ERP system was painful for daily operations.** — *Root cause:* Operations staff had to do work inside a system designed for other functions.
+- **Field adoption of new apps was uncertain.** — *Root cause:* Construction workers and truck drivers were not expected to log into apps.
+
+#### How they fixed it
+
+- **Used Palantir Foundry ontology to stitch data together in an on-site boot camp.** — The demo showed consolidated data and workflows that operations could use. Trade-off: Required willingness to change existing ways of working.
+- **Removed ERP from operations piece by piece and fed operational tools into the ERP.** — Operations got tools that fit field work while the ERP kept back-office processing. Trade-off: ERP still runs for functions it does best.
+- **Built tools around the most effective way to work, then improved data as a result.** — Better operational tools produced better data as a side effect. Trade-off: Focus shifted from data quality first to helping operations first.
+
+#### Measured outcomes and stack
+
+- **Construction workers logging into app**: 97 *(first-hand)*
+- **Daily operational software systems**: 15 to 20 → n/a *(first-hand)*
+- **Total software systems across organization**: 30 to 40 → n/a *(first-hand)*
+- **Stack:** models=n/a | orchestration/RAG=Palantir Foundry ontology | enterprise=ERP system retained for back-office functions
+
+#### Playbook steps
+
+- Start with an on-site boot camp to stitch existing data and show the ontology.
+- Simplify operations first and build tools around field work.
+- Remove the ERP from daily operations piece by piece.
+- Feed operational tool data into the ERP for back-office processing.
+- Measure field adoption before expanding scope.
+- **Trap / anti-pattern:** Recreating current processes in an expensive new solution.
+- **Trap / anti-pattern:** Treating software as the solution instead of change management and simplification.
+- **Trap / anti-pattern:** Adding one more software system to fix integration problems.
+- **Ask on scoping call:** How many software systems do operations use each day?
+- **Ask on scoping call:** Which ERP tasks block field work?
+- **Ask on scoping call:** Are teams willing to change how they work, not just move data?
+- **Ask on scoping call:** What field workflow would prove value in a boot camp demo?
+
+#### Key takeaways
+
+- Consolidated data made field adoption possible.
+
+- Help operations first and data quality follows.
+
+- Keep the ERP for back-office work and remove it from operations.
 
 ---
 
@@ -4340,6 +4637,73 @@ Microsoft built DeepTriage to recommend the responsible team for Azure incidents
 
 ---
 
+### [Deploying automated ticket router across IBM enterprise](https://fdestories.com/stories/deploying-automated-ticket-router-across-ibm-enterprise)
+
+T1, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, data-quality-silos, workflow-orchestration, itsm-case-resolution, databricks-lakehouse, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+
+Source: [Samuel Ackerman, Lincoln Alexander, Margaret Bennett, Donglin Chen, Eitan Farchi, Autumn Houseknecht, Padmanabhan Santhanam](https://doi.org/10.1002/aaai.12079) · 2023-03-01
+
+T1 — Peer-reviewed AI Magazine journal paper with named IBM authors.
+
+The team expected each mission might need its own machine learning team due to different technical content. A common process and metrics worked across missions without a dedicated team for each mission.
+
+#### Context
+
+IBM used NLP to route live client tickets to support personnel across 67 support missions. A centralized team provided common machine learning infrastructure and practices. The paper reports processes, quality, and drift monitoring, with detail from the z/OS mission.
+
+
+
+- **Other tools mentioned:** TF-IDF, LR, SVM
+
+#### What went wrong
+
+- **Support missions used different skill labels and domain terminology.** — *Root cause:* Each mission supports a product family with unique domain knowledge and technical terms.
+- **Routing accuracy must reach the right team first time.** — *Root cause:* Missions range from a few to over 800 support professionals and from a few to more than 100 skill labels.
+- **Deployed model behavior can drift.** — *Root cause:* Software products change often between versions and need more recent training data.
+
+#### How they fixed it
+
+- **Use one centralized team with common machine learning infrastructure and practices.** — Common processes and metrics applied despite vast differences in technical content. Trade-off: Missions still need local skill-label and process decisions.
+- **Vectorize ticket text with TF-IDF and train LR and SVM models with stochastic gradient descent.** — Ticket text uses specific technical terms rather than varying synonyms. Trade-off: Semantic embeddings were not selected for ticket text.
+- **Pick the predicted skill from the model with the highest confidence level.** — Selection used prediction and model training performance. Trade-off: Confidence selection depends on model calibration.
+- **Allow a human in the loop to correct the predicted skill if needed.** — Routing process can correct predictions before final assignment. Trade-off: Human review adds operational effort.
+- **Monitor deployed models to detect drifts in routing behavior.** — Drift detection was a stated deployment aspect. Trade-off: Monitoring requires ongoing measurement.
+
+#### Measured outcomes and stack
+
+- **Live client tickets routed annually**: more than one million *(first-hand)*
+- **Support missions covered**: 67 *(first-hand)*
+- **Stack:** models=LR, SVM | orchestration/RAG=TF-IDF vectorization, Stochastic gradient descent learning, Highest-confidence model selection | enterprise=n/a
+
+#### Playbook steps
+
+- Define skill labels for each support mission.
+- Collect recent training data for software products.
+- Vectorize ticket text with TF-IDF.
+- Train LR and SVM models with stochastic gradient descent.
+- Select the prediction with the highest confidence level.
+- Allow human correction of the predicted skill.
+- **Trap / anti-pattern:** Assume one skill-label set fits all product families.
+- **Trap / anti-pattern:** Use historical data without checking product version changes.
+- **Trap / anti-pattern:** Deploy without drift monitoring.
+- **Trap / anti-pattern:** Require a dedicated machine learning team for every mission.
+- **Ask on scoping call:** How many teams and skill labels does each mission have?
+- **Ask on scoping call:** How often does the product change between versions?
+- **Ask on scoping call:** Can a human correct a predicted skill?
+- **Ask on scoping call:** What common metrics will define routing quality?
+
+#### Key takeaways
+
+- Central infrastructure can support many missions with different technical content.
+
+- Ticket text favors TF-IDF over semantic embeddings in this case.
+
+- Drift monitoring is required after deployment.
+
+- Local skill-label definitions remain mission-specific.
+
+---
+
 ### [Deterministic by Design: Code Wrappers for a Conversational Travel Agent](https://fdestories.com/stories/deterministic-by-design-code-wrappers)
 
 T3, horizontal-enterprise, hallucination-reliability, legacy-integration, semantic-business-logic, agent-excessive-agency, evaluation-measurement, agentic-workflow, mcp, langgraph, git, prototype-poc, data-integration, evaluation-hardening, production-rollout
@@ -5361,6 +5725,65 @@ Dropbox Dash uses retrieval-augmented generation for enterprise search. A traine
 
 ---
 
+### [Duplex Conversation for Telephone Customer Service at Alibaba](https://fdestories.com/stories/duplex-conversation-for-telephone-customer-service)
+
+T2, retail-ecommerce, latency-cost, user-adoption-change-mgmt, production-monitoring-drift, voice-ai, customer-support-automation, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+
+Source: [Ting-En Lin, Yuchuan Wu, Fei Huang, Luo Si, Jian Sun, Yongbin Li](https://arxiv.org/abs/2205.15060) · 2022-08-12
+
+T2 — Peer-reviewed KDD 2022 paper with Alibaba production deployment and A/B results.
+
+The team expected half-duplex telephone agents to wait for silence before responding. Full-duplex handling of overlaps, hesitation, and barge-ins was required for human-like turn-taking.
+
+#### Context
+
+Alibaba built Duplex Conversation as a multi-turn, multimodal spoken dialogue system for telephone agents. The system handles user state detection, backchannel selection, and barge-in detection to support full-duplex turn-taking. The team deployed the system in Alibaba intelligent customer service and reported production lessons.
+
+#### What went wrong
+
+- **Agents could not take turns with small gaps and overlaps like humans.** — *Root cause:* Half-duplex systems wait for a fixed silence threshold before responding.
+- **User hesitation and barge-in interrupted normal end-of-turn detection.** — *Root cause:* Single silence threshold could not distinguish turn-switch, turn-keep, and hesitation states.
+- **Limited labeled data reduced model generalization.** — *Root cause:* Spoken dialogue training data required unlabeled data use.
+
+#### How they fixed it
+
+- **Split turn-taking into user state detection, backchannel selection, and barge-in detection.** — Each subtask handled a distinct duplex interaction pattern. Trade-off: Three subtasks require separate thresholds and decision logic.
+- **Used IPU, VAD, and timeout thresholds to classify turn-switch, turn-keep, and hesitation.** — The table maps silence duration to backchannel, end-of-turn, or ASR concatenation actions. Trade-off: Threshold tuning is required for different silence durations.
+- **Applied semi-supervised learning with multimodal data augmentation to unlabeled data.** — The paper reports consistent improvements over baselines on three subtasks. Trade-off: Augmentation adds pipeline complexity.
+
+#### Measured outcomes and stack
+
+- **Response latency reduction in online A/B experiments**: 50% reduction *(first-hand)*
+- **Stack:** models=n/a | orchestration/RAG=user state detection, backchannel selection, barge-in detection, semi-supervised learning with multimodal data augmentation | enterprise=Alibaba intelligent customer service
+
+#### Playbook steps
+
+- Define simplex, half-duplex, and full-duplex behavior for the target channel.
+- Separate user state detection, backchannel selection, and barge-in detection.
+- Set IPU, VAD, and timeout thresholds for turn-switch, turn-keep, and hesitation.
+- Train with semi-supervised learning and multimodal data augmentation.
+- Evaluate each subtask against baselines before deployment.
+- Deploy to telephone customer service and run online A/B tests.
+- **Trap / anti-pattern:** Use one silence threshold for all turn-taking decisions.
+- **Trap / anti-pattern:** Ignore barge-in and hesitation as separate states.
+- **Trap / anti-pattern:** Deploy without subtask-level baseline comparison.
+- **Ask on scoping call:** Does the channel allow simultaneous two-way speech?
+- **Ask on scoping call:** What silence thresholds define end-of-turn for this use case?
+- **Ask on scoping call:** How much labeled spoken dialogue data is available?
+- **Ask on scoping call:** How will barge-in and hesitation be measured in A/B tests?
+
+#### Key takeaways
+
+- Full-duplex turn-taking needs separate state, backchannel, and barge-in logic.
+
+- Threshold-based state handling can support hesitation without ending the turn.
+
+- Semi-supervised augmentation helped generalization on unlabeled multimodal data.
+
+- Online A/B testing showed a 50% response latency reduction.
+
+---
+
 ### [When planners made the forecast worse](https://fdestories.com/stories/e2open-demand-sensing-fva)
 
 T4, manufacturing, logistics-supply-chain, forecast-accuracy, evaluation-measurement, data-quality-silos, workflow-orchestration, user-adoption-change-mgmt, demand-sensing-forecasting, decision-intelligence-platform, e2open-demand-sensing, discovery-scoping, prototype-poc, data-integration, evaluation-hardening, production-rollout, adoption-training
@@ -5706,6 +6129,70 @@ ERP Today, describing itself as an independent voice in enterprise technology, a
 
 ---
 
+### [Eval predicted 15% cheaper; production cost 2.1x due to cache misses](https://fdestories.com/stories/eval-predicted-15-cheaper-production-cost-2-1x-due)
+
+T2, horizontal-enterprise, latency-cost, evaluation-measurement, recruiting-conversational-ai, llm-evaluation-harness, model-routing, evaluation-hardening, production-rollout, handoff-maintenance
+
+Source: [Shahriar Tajbakhsh](https://fillmore.ai/blog/eval-vs-prod) · unknown
+
+T2 — First-hand account from the team that ran the model change and rollback.
+
+The team expected a cheaper per-token price and equal eval quality to mean lower production cost. Production showed 77% cache hits instead of 95 to 97%, and about 1.8 times the context, so cost rose sharply.
+
+#### Context
+
+The team moved triage tasks to a newer model after a blind eval showed equal quality and about 15% lower cost per task. Production cost rose to 2.1 times the previous level because the new endpoint cached far fewer input tokens and sessions carried larger context. The team rolled back within an hour and now watches live cache hit rate, context per call, round trips, and cost per session before wider rollout.
+
+#### What went wrong
+
+- **New model endpoint cached poorly in production.** — *Root cause:* Cache behavior depends on endpoint routing, replicas, prefix lifetime, and competing load, not on model weights alone.
+- **Production context was larger than eval cases showed.** — *Root cause:* Eval ran each frozen case once; real sessions accumulate context through tool results and retries.
+- **Offline eval could not predict endpoint cache-read cost.** — *Root cause:* Eval sent a few dozen sessions to a quiet endpoint, unlike production load.
+
+#### How they fixed it
+
+- **Rolled triage back to the previous model within an hour using a single setting.** — Live per-session metrics showed the problem quickly and rollback required one value change. Trade-off: Gave up the expected eval saving until endpoint behavior could be verified live.
+- **Kept the newer model available only for tasks that request it by name.** — Prevented the poorly caching endpoint from becoming the default for triage. Trade-off: Reduced automatic use of the newer model.
+- **Changed rollout criteria to watch cache hit rate, context per call, round trips, and cost per session on live traffic.** — These four queries exposed the cost problem in under an hour. Trade-off: Added a production observation step after eval approval.
+- **Attributed cost by the endpoint that actually served each call, not the task name.** — Fallbacks would otherwise hide which endpoint drove cost. Trade-off: Required call-level attribution when sessions can fall back to another model.
+
+#### Measured outcomes and stack
+
+- **Triage cost per session**: $0.73 → $1.56 *(first-hand)*
+- **Prompt cache hit rate on new endpoint**: 95 to 97% → 77% *(first-hand)*
+- **Context size in production sessions**: baseline → about 1.8 times *(first-hand)*
+- **Cost per session-hour after default model change**: baseline → 36% drop *(first-hand)*
+- **Stack:** models=n/a | orchestration/RAG=Blind evaluation harness with frozen production cases and cross-family judges | enterprise=n/a
+
+#### Playbook steps
+
+- Freeze real production cases and run candidate models with the real system prompt and skills.
+- Score anonymized results with judges from different model families.
+- Record eval cost per task, but treat it as a quiet-endpoint estimate.
+- Roll out to one task type first.
+- Watch cache hit rate, context per call, round trips, and cost per session against the prior day.
+- Keep rollback to one setting change.
+- **Trap / anti-pattern:** Trusting list price as a production cost prediction.
+- **Trap / anti-pattern:** Comparing raw token volume across models with different tokenizers.
+- **Trap / anti-pattern:** Assuming an eval pass proves endpoint cache behavior under load.
+- **Trap / anti-pattern:** Making a model the default without a one-change rollback path.
+- **Ask on scoping call:** Which task type will be the first live canary?
+- **Ask on scoping call:** What cache hit rate and cost per session trigger rollback?
+- **Ask on scoping call:** Can cost be attributed by serving endpoint when fallback occurs?
+- **Ask on scoping call:** How will context growth over long sessions be measured live?
+
+#### Key takeaways
+
+- Quality is a model property; cache behavior is an endpoint-under-load property.
+
+- Agent cost depends on round trips, context size, and cache-read rate.
+
+- An eval earns the right to run a live experiment; the first hour of traffic decides.
+
+- Compare dollars or per-session cost, never raw token volume.
+
+---
+
 ### [Experimental Assessment of AI Systems for Contract Analysis and Risk Detection](https://fdestories.com/stories/experimental-assessment-of-ai-systems-for-contract)
 
 T1, legal, hallucination-reliability, evaluation-measurement, unstructured-documents, latency-cost, model-capability-gaps, contract-review-redlining, clm-contract-intelligence, llm-evaluation-harness, openai-gpt-4, anthropic-claude, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
@@ -5989,6 +6476,69 @@ The post opens with a hypothetical production failure: a frontier-model judge wi
 - Research-synthesis post: the bias effect sizes are from cited peer-reviewed studies, not Fiddler experiments; the in-environment Centor Models positioning is vendor product framing.
 - The most reusable facts are procedural: reasoning-before-verdict, both-orders pairwise, tie-excluded agreement reporting, and deterministic-first grading.
 - Judge placement is an architecture decision: external frontier judges are async and sampled; full-traffic scoring needs a small in-environment evaluator.
+
+---
+
+### [Field Experiment on GitHub Copilot Productivity at Microsoft and Accenture](https://fdestories.com/stories/field-experiment-on-github-copilot-productivity)
+
+T2, horizontal-enterprise, evaluation-measurement, user-adoption-change-mgmt, code-engineering-ai, github, openai-gpt-4, openai, glean, replit, evaluation-hardening, production-rollout
+
+Source: [Kevin Zheyuan Cui, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, Tobias Salz](https://doi.org/10.21428/e4baedd9.3ad85f1c) · 2024-03-27
+
+T2 — Named authors report first-hand randomized field experiments at Microsoft and Accenture.
+
+The team expected large productivity gains from a GPT-4-class coding assistant. Results were positive but imprecise, with low compliance at Microsoft and organizational changes at Accenture.
+
+#### Context
+
+Researchers ran two randomized field experiments with 1,974 software developers. A random subset received access to GitHub Copilot. Treated developers completed more pull requests per week than controls.
+
+
+
+- **Other tools mentioned:** GitHub Copilot
+
+#### What went wrong
+
+- **Low initial uptake of Copilot at Microsoft reduced treatment contrast.** — *Root cause:* Low compliance in the Microsoft experiment.
+- **Control group gained access shortly after treatment uptake rose.** — *Root cause:* Experimental access expanded beyond the treatment period.
+- **Accenture analysis used only a random subset of experimental data.** — *Root cause:* Internal organizational changes at Accenture.
+- **Estimates were not very precise and reached significance only under certain weighting.** — *Root cause:* Both experiments were poorly powered.
+
+#### How they fixed it
+
+- **Used randomized assignment of Copilot access across developers.** — Random assignment supported comparison of treated and control developers. Trade-off: Randomization did not prevent later control-group access or low uptake.
+- **Measured pull requests per week as the primary productivity outcome.** — Pull requests provided a measurable output for software developers. Trade-off: Pull request count does not capture code quality or task difficulty.
+
+#### Measured outcomes and stack
+
+- **Pull requests per week at Microsoft**: 12.92% to 21.83% more *(first-hand)*
+- **Pull requests per week at Accenture**: 7.51% to 8.69% more *(first-hand)*
+- **Microsoft experiment sample size**: 1,663 developers *(first-hand)*
+- **Accenture experiment sample size**: 311 developers *(first-hand)*
+- **Stack:** models=GPT-4 | orchestration/RAG=n/a | enterprise=GitHub
+
+#### Playbook steps
+
+- Randomly assign tool access to a treatment group and hold a control group.
+- Track adoption separately from assignment.
+- Measure a concrete output such as pull requests per week.
+- Protect the control group from early access during the measurement window.
+- Report results by specification and note power limits.
+- **Trap / anti-pattern:** Allow control users to adopt the tool before the experiment ends.
+- **Trap / anti-pattern:** Assume assignment equals adoption.
+- **Trap / anti-pattern:** Report a single productivity estimate without compliance and power caveats.
+- **Ask on scoping call:** What output metric will prove productivity change for this developer population?
+- **Ask on scoping call:** How will the team prevent control-group access during the trial?
+- **Ask on scoping call:** What adoption rate is required for a powered comparison?
+- **Ask on scoping call:** How will organizational changes affect the sample?
+
+#### Key takeaways
+
+- Copilot access was associated with more pull requests per week in both experiments.
+
+- Low compliance and early control access weakened the Microsoft estimate.
+
+- Preliminary results were suggestive, not precise.
 
 ---
 
@@ -8585,6 +9135,67 @@ An engineer used Claude Code to diagnose thousands of Python processes on a lapt
 
 ---
 
+### [LinkedIn Enterprise Text-to-SQL Chatbot with Knowledge Graph](https://fdestories.com/stories/linkedin-enterprise-text-to-sql-chatbot-with-knowledge)
+
+T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, semantic-business-logic, data-quality-silos, text-to-sql-analytics, glean, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+
+Source: [Albert Y. Chen](https://arxiv.org/abs/2507.14372) · 2025-07-18
+
+T2 — Named LinkedIn authors report first-hand internal deployment; source is an arXiv preprint of a workshop paper.
+
+Benchmark progress suggested enterprise Text-to-SQL would deploy easily. In practice, large dynamic schemas and semantic ambiguity limited accuracy to 53% correct or close to correct on an internal benchmark.
+
+#### Context
+
+LinkedIn built an internal chatbot for product managers, engineers, and operations teams. The system uses a knowledge graph to retrieve enterprise context before query generation. The agent writes SQL and automatically corrects hallucinations and syntax errors.
+
+#### What went wrong
+
+- **Benchmark accuracy did not translate to enterprise settings.** — *Root cause:* Large enterprise schemas and semantic ambiguity.
+- **Generated queries contained hallucinations and syntax errors.** — *Root cause:* Missing or stale enterprise semantics in generation context.
+- **Relevant tables were hard to identify across teams and product areas.** — *Root cause:* Dynamic data lake with many tables and varied user access patterns.
+
+#### How they fixed it
+
+- **Built a knowledge graph indexing database metadata, historical query logs, wikis, and code.** — Retrieved up-to-date semantics for query generation and validation. Trade-off: Requires ongoing indexing to keep semantics current.
+- **Applied clustering to identify relevant tables for each team or product area.** — Narrowed context selection to tables relevant to the user. Trade-off: Rarely accessed tables were filtered out to reduce noise.
+- **Added automatic correction for hallucinations and syntax errors after query generation.** — Reduced invalid queries before presentation to users. Trade-off: Adds a correction step after initial generation.
+- **Built an interactive chatbot for discovery, query writing, and debugging with rich UI elements.** — Encouraged follow-up chats across user intents. Trade-off: Requires UI support for follow-up interaction.
+
+#### Measured outcomes and stack
+
+- **Weekly users**: over 300 *(first-hand)*
+- **Responses correct or close to correct on internal benchmark**: 53% *(first-hand)*
+- **Stack:** models=n/a | orchestration/RAG=knowledge graph retrieval and ranking, Text-to-SQL agent with query correction | enterprise=data lake, database metadata, historical query logs, wikis, code
+
+#### Playbook steps
+
+- Index database metadata, historical query logs, wikis, and code into a knowledge graph.
+- Cluster users and product areas to relevant tables.
+- Retrieve and rank knowledge graph context for each user query.
+- Generate SQL, then automatically correct hallucinations and syntax errors.
+- Present results in an interactive chatbot that supports discovery, writing, and debugging.
+- Run expert review on an internal benchmark and ablation studies on knowledge graph components.
+- **Trap / anti-pattern:** Do not assume public benchmark accuracy predicts enterprise accuracy.
+- **Trap / anti-pattern:** Do not rely on schema alone; add descriptions, joins, example queries, and domain knowledge.
+- **Trap / anti-pattern:** Do not include rarely accessed intermediate tables without filtering.
+- **Ask on scoping call:** Which product areas and user groups need table access?
+- **Ask on scoping call:** What sources define current semantics: metadata, query logs, wikis, and code?
+- **Ask on scoping call:** How will expert review define correct or close to correct?
+- **Ask on scoping call:** Which tables are certified or high quality for consumers?
+
+#### Key takeaways
+
+- Enterprise Text-to-SQL needs a knowledge graph, not schema alone.
+
+- Clustering by team and product area narrows relevant tables.
+
+- Automatic correction is required after generation.
+
+- Internal expert evaluation showed only 53% correct or close to correct.
+
+---
+
 ### [LinkedIn GenAI Agent Stack: Multi-Agent Orchestration on Messaging Infrastructure](https://fdestories.com/stories/linkedin-genai-agent-stack-multi-agent-orchestration)
 
 T2, horizontal-enterprise, workflow-orchestration, production-monitoring-drift, evaluation-measurement, handoff-maintainability, agentic-workflow, recruiting-conversational-ai, mcp, langchain, langgraph, langsmith, jira, github, prototype-poc, data-integration, evaluation-hardening, production-rollout
@@ -8762,6 +9373,72 @@ LiteCycle's case study (published October 25, 2026 per search metadata) for Phim
 - The pilot mapped seven real shipments deliberately spanning the shape of the work, and the acceptance bar was set upfront: at least 90% of critical fields processed correctly.
 - Each extracted field carries a confidence score and its source (file, page, location), and doubtful cases — e.g., a supplier commodity code that doesn't match the correct EU code — are flagged for the specialist.
 - The division of labour is explicit: AI takes over retyping, the customs specialist checks and decides what goes into Softpak.
+
+---
+
+### [LLM-Assisted Retro-Documentation for Legacy COBOL Applications in Banking](https://fdestories.com/stories/llm-assisted-retro-documentation-for-legacy-cobol)
+
+T2, financial-services, legacy-code-modernization, hallucination-reliability, evaluation-measurement, handoff-maintainability, model-governance-mrm, llm-evaluation-harness, github, discovery-scoping, prototype-poc, evaluation-hardening, security-governance
+
+Source: [Mahdi Latreche, Elouan Marsot, Emma Asma Daumas, Azzedine Idir Ait Said, Damien Droisy, Mariam Barry](https://dl.acm.org/doi/full/10.1145/3786170.3788390) · 2026-04-12
+
+T2 — First-hand report by named BNP Paribas authors on a large-scale implementation.
+
+The team expected a single LLM to be sufficient for faithful documentation. Single-LLM setups maximized factual fidelity, but orchestrated multi-LLM setups better captured business semantics needed for COBOL-to-Java migration.
+
+#### Context
+
+BNP Paribas built an orchestrated multi-LLM pipeline to generate functional and technical documentation from COBOL source code. The pipeline ran in secure, air-gapped environments without fine-tuning. It combined expert-validated pre-processing, structured prompts, and hybrid LLM-as-a-Judge plus human review.
+
+
+
+- **Other tools mentioned:** COBOL, Java, IBM watsonx Code Assistant for Z, bloopai, COBOLEval
+
+#### What went wrong
+
+- **Scarcity of COBOL experts driven by retirements.** — *Root cause:* Expert developers retire and newer talent views COBOL as obsolete.
+- **Missing or outdated functional documentation.** — *Root cause:* Documentation is not updated after code changes or incident resolutions.
+- **Fine-tuning was infeasible on proprietary legacy code.** — *Root cause:* Scarcity and confidentiality of legacy code and documentation prevent curating large, high-quality datasets.
+- **LLM hallucination is unacceptable for critical business logic.** — *Root cause:* Generative models can produce inaccurate statements about production-aligned behavior.
+
+#### How they fixed it
+
+- **Generate retro-documentation directly from COBOL source code.** — Source code provides production-aligned evidence when documentation is stale. Trade-off: Requires strict fidelity checks to avoid hallucinated business rules.
+- **Use zero-fine-tuning, expert-validated pre-processing and structured prompts.** — Approach fits confidential, data-scarce, air-gapped constraints. Trade-off: Limits adaptation to proprietary code compared with fine-tuning.
+- **Evaluate with hybrid LLM-as-a-Judge and human review.** — Review assesses fidelity, readability, and business relevance together. Trade-off: Human review adds expert time and cost.
+- **Compare single-LLM and orchestrated multi-LLM configurations.** — Comparison exposed the fidelity versus business-semantics trade-off. Trade-off: Multi-LLM setups add orchestration complexity and cost.
+
+#### Measured outcomes and stack
+
+- **Stack:** models=n/a | orchestration/RAG=Orchestrated multi-LLM pipeline, Structured prompt engineering, Expert-validated pre-processing | enterprise=COBOL mainframes, Legacy core banking system
+
+#### Playbook steps
+
+- Validate pre-processing with COBOL experts before generation.
+- Use structured prompts for functional and technical documentation.
+- Run generation in air-gapped environments for confidential code.
+- Score outputs for fidelity, readability, and business relevance.
+- Combine LLM-as-a-Judge scores with human expert review.
+- Select single-LLM for maximum factual fidelity or multi-LLM for business semantics.
+- **Trap / anti-pattern:** Do not rely on BLEU or ROUGE alone; they correlate weakly with human judgment for generative tasks.
+- **Trap / anti-pattern:** Do not treat migration-focused COBOL tools as substitutes for regulatory retro-documentation.
+- **Trap / anti-pattern:** Do not accept hallucinated business logic for critical banking systems.
+- **Trap / anti-pattern:** Do not assume fine-tuning is possible when proprietary code is scarce and confidential.
+- **Ask on scoping call:** Is documentation missing, outdated, or both for the target COBOL components?
+- **Ask on scoping call:** Can code and documentation leave an air-gapped environment?
+- **Ask on scoping call:** Which experts can validate pre-processing and review business semantics?
+- **Ask on scoping call:** Does the use case prioritize factual fidelity or business abstraction?
+- **Ask on scoping call:** Which governance rules require auditable documentation, such as BCBS 239 or SOX ITGC?
+
+#### Key takeaways
+
+- Single-LLM configurations maximize factual fidelity in the reported experience.
+
+- Orchestrated multi-LLM setups better interpret and capture business semantics.
+
+- Zero-fine-tuning design can fit regulated, confidential, data-scarce environments.
+
+- Hybrid evaluation is needed because fidelity, readability, and business relevance differ.
 
 ---
 
@@ -9184,6 +9861,66 @@ The study tracked a personal-assistant agent runtime in production since March 2
 - Human observation caught most failures in this system.
 
 - Latency tracks failure mechanism, not code complexity.
+
+---
+
+### [Machine Learning Routes U.S. Navy Support Requests](https://fdestories.com/stories/machine-learning-routes-u-s-navy-support-requests)
+
+T1, defense-gov, workflow-orchestration, latency-cost, evaluation-measurement, customer-support-automation, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+
+Source: [Michael Powell, Jamison A Rotz, Kevin Dermit O'Malley](https://doi.org/10.1609/aaai.v34i08.7023) · 2020-04-03
+
+T1 — Peer-reviewed AAAI conference paper reporting a Navy pilot deployment.
+
+The team expected manual reading and routing by agents. The deployed system automated categorization and routing with a reported 2% error rate in internal tests.
+
+#### Context
+
+The U.S. Navy deployed NLP and machine learning at a fleet support center. The system categorized plain-text support requests and routed them to the correct provider. A pilot reduced agent time on tickets, assignment time, and closure time.
+
+
+
+- **Other tools mentioned:** TF-IDF, support vector machine (SVM) classifiers
+
+#### What went wrong
+
+- **Agents manually read and analyzed text requests for routing.** — *Root cause:* Manual input and coding into CRM systems were required.
+- **Support centers processed more than 1,000 requests each day, mostly by email.** — *Root cause:* Demand grew as technology advanced and service desks needed frequent integration.
+
+#### How they fixed it
+
+- **Built a five-step pipeline: archive documents, generate word and phrase library, vectorize requests with TF-IDF, compute similarity scores, then classify and route with SVM classifiers.** — Similarity to SOP memos, FAQs, knowledge articles, and closed requests matched incoming requests to providers. Trade-off: Depends on quality and coverage of the document archive.
+
+#### Measured outcomes and stack
+
+- **Time agents spend on tickets**: 35% decrease *(first-hand)*
+- **Time required to assign tickets**: 74% decrease *(first-hand)*
+- **Time to close tickets**: 60% decrease *(first-hand)*
+- **Ticket volume reduction at full deployment**: 35% reduction *(first-hand)*
+- **Error rate in internal tests**: 2% *(first-hand)*
+- **Stack:** models=support vector machine (SVM) classifiers | orchestration/RAG=TF-IDF vectorization, similarity scoring against document archive | enterprise=NAVY 311 CRM / Distance Support
+
+#### Playbook steps
+
+- Collect SOP memos, FAQs, knowledge articles, and previously closed support requests into an archive.
+- Generate a library of words and phrases from the archive.
+- Vectorize each incoming request with TF-IDF.
+- Compute similarity scores against archive documents.
+- Use SVM classifiers to categorize and route the request.
+- Pilot at one support center and measure agent, assignment, and closure time.
+- **Trap / anti-pattern:** Do not rely on generic vendor APIs alone when routing needs center-specific business rules.
+- **Trap / anti-pattern:** Do not assume full-deployment volume gains from pilot results without testing error rate at scale.
+- **Ask on scoping call:** What document sources exist for SOPs, FAQs, and closed tickets?
+- **Ask on scoping call:** What categories and provider organizations must the system route to?
+- **Ask on scoping call:** What error rate is acceptable before full deployment?
+
+#### Key takeaways
+
+- A TF-IDF plus SVM pipeline can automate text ticket categorization and routing.
+
+- Pilot metrics showed large reductions in assignment and closure time.
+
+- Archive quality drives similarity matching and routing accuracy.
 
 ---
 
@@ -10181,6 +10918,71 @@ The project builds a RAG pipeline for messy, multi-document mortgage loan files.
 
 ---
 
+### [n8n-Orchestrated LLM Agent for Wazuh Alert Triage in a University SOC](https://fdestories.com/stories/n8n-orchestrated-llm-agent-for-wazuh-alert-triage)
+
+T2, horizontal-enterprise, soc-alert-triage, evaluation-measurement, production-monitoring-drift, soc-triage-automation, agentic-workflow, n8n, openai, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+
+Source: [Mahesa Rama Aditya](https://doi.org/10.1109/citsm71915.2026.11769378) · 2026-09-01
+
+T2 — IEEE conference case study with named first-hand authors and a labeled alert sample.
+
+The team expected custom-coded SOC automation to be hard to reproduce in a low-resource setting. A no-code n8n agent achieved high recall, but reputation-based enrichment failed for events with no externally resolvable indicator.
+
+#### Context
+
+The team adapted a commercial no-code LLM SOC agent built on n8n for a university SOC. The agent used a locally hosted LLM and threat intelligence from VirusTotal and AbuseIPDB to triage Wazuh alerts. The team replayed 296 labeled alerts from a five-month baseline of 7,377 high-severity alerts.
+
+
+
+- **Other tools mentioned:** Wazuh, VirusTotal, AbuseIPDB
+
+#### What went wrong
+
+- **Alert fatigue from high-severity alerts dominated by false positives.** — *Root cause:* SIEM platforms generate large alert volumes in resource-constrained environments.
+- **Existing LLM SOC approaches relied on custom-coded, tightly integrated architectures.** — *Root cause:* Custom integration made reproduction and adoption difficult in low-resource settings.
+- **Reputation-based enrichment had a boundary for events with no externally resolvable indicator.** — *Root cause:* Threat intelligence lookup requires an external indicator to resolve.
+
+#### How they fixed it
+
+- **Adapted a commercially available no-code LLM-based AI SOC agent built on n8n.** — The team evaluated it against analyst ground truth on a stratified sample. Trade-off: No-code approach reduced implementation complexity but depended on a commercial agent.
+- **Enriched alerts with dual-source threat intelligence from VirusTotal and AbuseIPDB.** — The system preserved 121 of 125 genuine alerts in the sample. Trade-off: Enrichment only helps when an externally resolvable indicator exists.
+
+#### Measured outcomes and stack
+
+- **Recall**: 96.80 percent *(first-hand)*
+- **Precision**: 72.02 percent *(first-hand)*
+- **F1-score**: 82.59 percent *(first-hand)*
+- **Genuine alerts preserved**: 125 genuine alerts → 121 preserved *(first-hand)*
+- **Mean end-to-end processing time**: 15.89 seconds per alert *(first-hand)*
+- **Estimated false-positive determinations**: 7,377 high-severity alerts → approximately 55 percent *(first-hand)*
+- **Stack:** models=locally hosted LLM (model not named) | orchestration/RAG=n8n workflow automation | enterprise=Wazuh SIEM, VirusTotal, AbuseIPDB
+
+#### Playbook steps
+
+- Collect a baseline of high-severity alerts from the SIEM.
+- Label a capped stratified sample against analyst ground truth.
+- Replay the sample through the n8n-orchestrated LLM agent.
+- Enrich alerts with VirusTotal and AbuseIPDB where indicators exist.
+- Measure recall, precision, F1-score, and processing time.
+- Extrapolate population-weighted false-positive rates to estimate triage burden reduction.
+- **Trap / anti-pattern:** Do not assume reputation enrichment covers alerts with no externally resolvable indicator.
+- **Trap / anti-pattern:** Do not rely on custom-coded, tightly integrated architectures when low-resource adoption is required.
+- **Trap / anti-pattern:** Do not judge triage quality on volume alone; measure recall against analyst ground truth.
+- **Ask on scoping call:** What share of high-severity alerts carry an externally resolvable indicator?
+- **Ask on scoping call:** Can analysts label a stratified sample as ground truth?
+- **Ask on scoping call:** Is a locally hosted LLM acceptable for alert data?
+- **Ask on scoping call:** What recall level is required before false-positive determinations reduce triage work?
+
+#### Key takeaways
+
+- A no-code n8n LLM agent delivered high-recall triage support with low implementation complexity.
+
+- Precision lagged recall, so false-positive determinations still need analyst review.
+
+- Reputation-based enrichment fails at the boundary of alerts without resolvable indicators.
+
+---
+
 ### [How Nationwide prepares customer letters](https://fdestories.com/stories/nationwide-azure-openai-customer-letters)
 
 T5, financial-services, insurance, data-quality-silos, user-adoption-change-mgmt, evaluation-measurement, legacy-integration, copilot-assistant, rag-enterprise-search, customer-support-automation, azure-openai, azure-databricks, teradata-vantagecloud, discovery-scoping, data-integration, prototype-poc, production-rollout, adoption-training
@@ -10614,6 +11416,70 @@ OCC Bulletin 2026-13 (April 17, 2026), signed by James M. Gallagher, announces i
 - 'Generative AI and agentic AI models are novel and rapidly evolving. As such, they are not within the scope of this guidance' — and the guidance is 'expected to be most relevant to banking organizations with over $30 billion in total assets.' The agencies plan a future request for information on AI, including generative and agentic AI.
 - Vendor and third-party products get explicit treatment: validation of these products is part of the guidance — a bank cannot outsource validation to the vendor.
 - The guidance 'does not set forth enforceable standards or prescriptive requirements; accordingly, non-compliance... will not result in supervisory criticism' — but it frames what examiners will ask about.
+
+---
+
+### [ODIA: Distillation to Accelerate LLM Function Calling in a Music App](https://fdestories.com/stories/odia-distillation-to-accelerate-llm-function-calling)
+
+T2, media-entertainment, latency-cost, model-capability-gaps, agentic-workflow, fine-tuning-mlops, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+
+Source: [Huixian ZHANG, Jingsheng Yang, Hao Xiang Li, Yuhao He, Franck Gong](https://arxiv.org/abs/2507.08877) · 2025-07-10
+
+T2 — Named ByteDance authors report a production deployment; source is an arXiv preprint, not peer-reviewed.
+
+The team expected generic inference speedups to solve function-calling latency. In practice, function calling took 1-2 seconds and reached 2-3 seconds at P90, so they needed query-specific distillation and routing.
+
+#### Context
+
+ByteDance deployed ODIA to speed LLM function calling in a music application. The system routes simple queries from production traffic to smaller distilled models. The smaller model handled 60% of traffic with negligible accuracy loss.
+
+
+
+- **Other tools mentioned:** ODIA
+
+#### What went wrong
+
+- **Function calling latency reached 1-2 seconds normally and 2-3 seconds at P90 during peak traffic.** — *Root cause:* Large LLM inference for function selection and parameter generation acted as a black-box intermediate step.
+- **Generic acceleration methods such as quantization and optimized serving gave limited gains for function calling.** — *Root cause:* Function calling has task-specific routing and parameter needs, not only token generation speed.
+
+#### How they fixed it
+
+- **Automatically identified simple queries from production traffic and distilled knowledge from larger models to smaller ones.** — Simple queries could be handled by smaller models without large accuracy loss. Trade-off: Requires production trace collection and filtering to build training data.
+- **Added online routing with an Intent Classification model under 100ms and a Parameter Generation model under 300ms.** — Allowed fast handling of eligible traffic while keeping the large model for other queries. Trade-off: Adds a routing layer and two specialized models to maintain.
+- **Built an offline pipeline that joins online traces with business tables, filters function-calling records, and retrains models.** — Enabled improvement with minimal human intervention. Trade-off: Requires continuous data collection and model updating.
+
+#### Measured outcomes and stack
+
+- **Expected response latency reduction**: 45% *(first-hand)*
+- **Median response latency reduction**: 78% *(first-hand)*
+- **Traffic handled by smaller model**: 60% *(first-hand)*
+- **Typical function-calling latency before**: 1-2 seconds → n/a *(first-hand)*
+- **P90 latency during high traffic before**: 2-3 seconds → n/a *(first-hand)*
+- **Stack:** models=Large LLM for function calling, Smaller distilled model, Intent Classification model, Parameter Generation model | orchestration/RAG=Online query routing, Offline training pipeline using production traces | enterprise=Music application tools and APIs
+
+#### Playbook steps
+
+- Measure baseline function-calling latency, including P90 during peak traffic.
+- Collect production traces and join them with business tables.
+- Filter traces to identify simple queries suitable for distillation.
+- Distill knowledge from the large model to smaller intent and parameter models.
+- Route eligible queries online to the smaller models and keep the large model for the rest.
+- Retrain and evaluate models continuously from new production data.
+- **Trap / anti-pattern:** Do not assume quantization or generic serving gains will fix function-calling latency.
+- **Trap / anti-pattern:** Do not route write-action or complex queries to approximate matching without accuracy checks.
+- **Trap / anti-pattern:** Do not rely on a static distilled model without production data refresh.
+- **Ask on scoping call:** What share of production function calls are simple and repeatable?
+- **Ask on scoping call:** What latency budget applies at P90 during peak traffic?
+- **Ask on scoping call:** Can production traces be joined with business data for filtering?
+- **Ask on scoping call:** What accuracy loss is acceptable for the smaller model?
+
+#### Key takeaways
+
+- Production traffic can identify simple queries for targeted distillation.
+
+- Routing simple queries to smaller models cut median latency by 78% in the reported deployment.
+
+- Continuous trace collection supports model updates with minimal human intervention.
 
 ---
 
@@ -15470,6 +16336,67 @@ Uber replaced a single RAG text-to-SQL call with four specialized agents. The ag
 - Token management required architecture, not just a larger context window.
 
 - Component-level evaluation made failures debuggable.
+
+---
+
+### [UniFi cut AI agent costs 95% by consolidating sub-agents and using prompt caching](https://fdestories.com/stories/unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents)
+
+T3, horizontal-enterprise, runaway-cost-loops, latency-cost, llm-as-judge-bias, evaluation-measurement, agentic-workflow, llm-caching, llm-evaluation-harness, langsmith, openai, openai-gpt-4, anthropic-claude, langchain, azure, notion-ai, prototype-poc, evaluation-hardening, production-rollout
+
+Source: [Connor Heggie](https://exa.ai/library/podcast/hyr9htrmv6x/episode/q5nr1vrkfjz) · 2026-08-13
+
+T3 — Named co-founder and CTO gives first-hand account on podcast.
+
+The team expected many sub-agents to work at scale. In reality, sub-agent calls cost too much and caused cache misses. A single main agent with controlled forking worked better.
+
+#### Context
+
+UniFi built web research agents for go-to-market search. The team replaced many expensive sub-agents with one smarter main agent. The team reached about a 95% cache hit rate and cut costs by 90 to 95% in two weeks before launch.
+
+
+
+- **Other tools mentioned:** Temporal, Responses API
+
+#### What went wrong
+
+- **Many sub-agents made the system too expensive.** — *Root cause:* Each sub-agent call added cost across thousands of rows.
+- **Forking too many sub-agents caused full cache misses.** — *Root cause:* Spinning up about twenty forks lost the cached context.
+- **LLM-as-a-judge used the same model distribution as the agent.** — *Root cause:* Similar models produced mode collapse and groupthink-like agreement.
+
+#### How they fixed it
+
+- **Move from many sub-agents to one smarter main agent.** — Fewer agent calls reduced cost before launch. Trade-off: Main agent must handle planning and tool use directly.
+- **Use the Responses API and pass the previous response ID for fork sub-agents.** — Retained thinking trace and routing improved quality and cache reuse. Trade-off: Fork count must stay limited to preserve cache hits.
+- **Use a different, adversarial model as judge.** — Different distribution reduced agreement bias. Trade-off: Judge selection requires testing against the agent model.
+
+#### Measured outcomes and stack
+
+- **AI agent cost optimization**: 90-95% reduction *(first-hand)*
+- **Prompt cache hit rate**: about 95% *(first-hand)*
+- **Pipeline powered**: $900 million *(first-hand)*
+- **Stack:** models=GPT-4.0, o1, GPT-5.5 | orchestration/RAG=LangSmith tracing, Temporal backend, OpenAI Responses API, Prompt caching | enterprise=n/a
+
+#### Playbook steps
+
+- Consolidate sub-agents into one main agent where possible.
+- Use Responses API and pass previous response ID for forks.
+- Limit fork sub-agents to about ten to fifteen to protect cache.
+- Track cache hit rate as a core cost metric.
+- Pick a judge model from a different distribution than the agent.
+- **Trap / anti-pattern:** Spinning up twenty fork sub-agents and losing the full context cache.
+- **Trap / anti-pattern:** Using the same model family for agent and judge.
+- **Trap / anti-pattern:** Assuming model providers will solve prompt caching for your traffic distribution.
+- **Ask on scoping call:** How many sub-agent calls run per row or per task?
+- **Ask on scoping call:** What cache hit rate do you need to stay inside plan limits?
+- **Ask on scoping call:** Which model will judge outputs, and is it different from the agent model?
+
+#### Key takeaways
+
+- Sub-agent count drives cost more than single-call price.
+
+- Prompt caching needs application-level control of forks and response IDs.
+
+- Judge models should be adversarial, not similar to the agent.
 
 ---
 

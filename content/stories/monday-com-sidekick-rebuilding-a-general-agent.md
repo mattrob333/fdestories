@@ -2,7 +2,7 @@
 id: "monday-com-sidekick-rebuilding-a-general-agent"
 title: "monday.com Sidekick: Rebuilding a General Agent with Subagents and Sandboxes"
 author: "Omri Bruchim"
-organization: "langchain.com"
+organization: "LangChain"
 date: "2026-08-11"
 url: "https://www.langchain.com/blog/building-monday-com-sidekick-why-capable-agents-need-more-than-just-tools"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ monday.com built Sidekick as one general-purpose agent with a growing tool list.
 - **Long workflows were fragile and observability was difficult.** — *Root cause:* One reasoning loop handled planning, tool choice, execution, and response.
 - **Latency and cost grew with complexity.** — *Root cause:* The agent explored unnecessary tools or repeated calls without structure.
 
-## How to respond
+## How they fixed it
 
 - **Split work into orchestration, permission-aware retrieval, specialized subagents, bounded tools, and sandboxes.** — Boundaries separated planning, domain reasoning, tool use, and execution. Trade-off: More components to design and coordinate.
 - **Used a 3-tier tool classification with tiled tool discovery. The agent explicitly activates tools to unlock full schema.** — Reduced upfront schema load and narrowed available tools per task. Trade-off: Adds an activation step before tool use.
@@ -79,4 +79,4 @@ monday.com built Sidekick as one general-purpose agent with a growing tool list.
 
 ## Source
 
-[Omri Bruchim](https://www.langchain.com/blog/building-monday-com-sidekick-why-capable-agents-need-more-than-just-tools) · langchain.com · 2026-08-11
+[Omri Bruchim](https://www.langchain.com/blog/building-monday-com-sidekick-why-capable-agents-need-more-than-just-tools) · LangChain · 2026-08-11

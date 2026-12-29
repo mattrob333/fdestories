@@ -2,7 +2,7 @@
 id: "production-agent-fleet-cost-cache-writes-dominated-model"
 title: "Production Agent Fleet Cost: Cache Writes Dominated Model Routing"
 author: "Kiran"
-organization: "kiranvarakantham.com"
+organization: "Independent Engineering"
 date: "unknown"
 url: "https://www.kiranvarakantham.com/work/llm-cost-architecture"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ Cache writes were 62.9% of spend, not model price. Perfect model routing would s
 - **No trustworthy quality baseline for routing decisions.** — *Root cause:* Only 0.78% of production traces carried any user feedback.
 - **Mid-thread model switch discards warm prompt cache.** — *Root cause:* Prompt caches are per-model and cold write averaged 45,659 tokens.
 
-## How to respond
+## How they fixed it
 
 - **Replaced per-request model routing with execution budget of model, reasoning effort, tool ceiling, and context policy.** — Effort and tool ceiling attack output length and loop length, where spend occurs. Trade-off: Budgets are coarser and may give easy tasks an expensive budget.
 - **Recommended roughly 150 lines of middleware instead of a router service.** — Cache breakpoints must be placed after routing, not before. Trade-off: Middleware placement depends on ordering constraints against existing stack.
@@ -87,4 +87,4 @@ Cache writes were 62.9% of spend, not model price. Perfect model routing would s
 
 ## Source
 
-[Kiran](https://www.kiranvarakantham.com/work/llm-cost-architecture) · kiranvarakantham.com · unknown
+[Kiran](https://www.kiranvarakantham.com/work/llm-cost-architecture) · Independent Engineering · unknown

@@ -2,7 +2,7 @@
 id: "rl-fine-tuning-gemma-4-for-bigquery-conversational"
 title: "RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics"
 author: "Sravan Bodapati, Shashwat Singh Jamwal, Ganesh Kumar Gella, Tianshu Bao, Weiren Yu"
-organization: "developers.googleblog.com"
+organization: "Google"
 date: "2026-12-18"
 url: "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/"
 source_type: "engineering-blog"
@@ -34,7 +34,7 @@ Google teams used reinforcement learning to tune Gemma 4 31B for multi-turn BigQ
 - **Naive length penalties reduced accuracy.** — *Root cause:* Model traded correctness for brevity.
 - **Synchronous RL loop would leave TPUs idle while waiting for SQL results.** — *Root cause:* Agent must wait for each SQL result before continuing.
 
-## How to respond
+## How they fixed it
 
 - **Used two-pool GRPO reward with Pool C for correct rollouts and Pool W for partial shaping.** — Pool C scores stayed above Pool W scores. Model could not gain by answering quickly and wrongly. Trade-off: Complex reward design required tuning to prevent gaming.
 - **Ran training as three disaggregated GKE JobSets: rollout workers, trainer, and CPU orchestrator.** — Rollout workers executed SQL asynchronously on host CPU while TPUs kept generating. Trade-off: Added distributed orchestration complexity.
@@ -81,4 +81,4 @@ Google teams used reinforcement learning to tune Gemma 4 31B for multi-turn BigQ
 
 ## Source
 
-[Sravan Bodapati, Shashwat Singh Jamwal, Ganesh Kumar Gella, Tianshu Bao, Weiren Yu](https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/) · developers.googleblog.com · 2026-12-18
+[Sravan Bodapati, Shashwat Singh Jamwal, Ganesh Kumar Gella, Tianshu Bao, Weiren Yu](https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/) · Google · 2026-12-18

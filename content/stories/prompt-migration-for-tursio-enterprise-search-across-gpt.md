@@ -5,7 +5,7 @@ author: "Shivani Tripathi, Pushpanjali Nema, Aditya Halder, Shi Qiao, Alekh Jind
 organization: "Tursio Inc."
 date: "2025-07-08"
 url: "https://arxiv.org/abs/2507.05573"
-source_type: "case-study"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "evaluation-measurement", "hallucination-reliability", "model-capability-gaps"]
 software_types: ["rag-enterprise-search", "text-to-sql-analytics", "prompt-regression-testing"]
@@ -33,7 +33,7 @@ Tursio built enterprise search on GPT-4-32k in 2023. Successive GPT deprecations
 - **Generated SQL used incorrect column names and misread semantics.** — *Root cause:* Model inferred non-existent columns and misinterpreted fields such as TIMES_LATE.
 - **Deprecation windows shortened sharply.** — *Root cause:* GPT-4.5-preview shutdown window was three months versus one year for GPT-4-32k.
 
-## How to respond
+## How they fixed it
 
 - **Created a systematic prompt migration framework.** — Framework treated prompt changes as managed migrations across model versions.
 - **Built a migration testbed for prompt redesign.** — Testbed allowed comparison and validation before production rollout.

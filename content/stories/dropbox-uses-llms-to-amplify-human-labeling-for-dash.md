@@ -2,7 +2,7 @@
 id: "dropbox-uses-llms-to-amplify-human-labeling-for-dash"
 title: "Dropbox uses LLMs to amplify human labeling for Dash search relevance"
 author: "Dmitriy Meyerzon"
-organization: "dropbox.tech"
+organization: "Dropbox"
 date: "2026-02-26"
 url: "https://dropbox.tech/machine-learning/llm-human-labeling-improving-search-relevance-dropbox-dash"
 source_type: "engineering-blog"
@@ -75,4 +75,4 @@ Dropbox Dash uses retrieval-augmented generation for enterprise search. A traine
 
 ## Source
 
-[Dmitriy Meyerzon](https://dropbox.tech/machine-learning/llm-human-labeling-improving-search-relevance-dropbox-dash) · dropbox.tech · 2026-02-26
+[Dmitriy Meyerzon](https://dropbox.tech/machine-learning/llm-human-labeling-improving-search-relevance-dropbox-dash) · Dropbox · 2026-02-26

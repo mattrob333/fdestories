@@ -2,7 +2,7 @@
 id: "fin-ai-code-review-agent-approves-over-78-of-prs"
 title: "Fin AI code review agent approves over 78% of PRs"
 author: "Kesha"
-organization: "Fin.ai Ideas"
+organization: "Fin.ai"
 date: "2026-12-03"
 url: "https://ideas.fin.ai/p/from-ai-code-review-to-pr-approval"
 source_type: "engineering-blog"
@@ -81,4 +81,4 @@ Fin built an LLM code review agent that approves PRs only after all review steps
 
 ## Source
 
-[Kesha](https://ideas.fin.ai/p/from-ai-code-review-to-pr-approval) · Fin.ai Ideas · 2026-12-03
+[Kesha](https://ideas.fin.ai/p/from-ai-code-review-to-pr-approval) · Fin.ai · 2026-12-03

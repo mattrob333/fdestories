@@ -2,7 +2,7 @@
 id: "teaching-databricks-genie-field-jargon-for-plant-operators"
 title: "Teaching Databricks Genie Field Jargon for Plant Operators"
 author: "Roberto Coluccio"
-organization: "community.databricks.com"
+organization: "Databricks Community"
 date: "2024-10-30"
 url: "https://community.databricks.com/t5/technical-blog/an-example-of-ai-coworker-for-people-who-have-never-queried-data/ba-p/175076"
 source_type: "engineering-blog"
@@ -34,7 +34,7 @@ The author built a Genie coworker for bottling plant operators who never query d
 - **Agent blamed upstream bottle supply instead of machine jams.** — *Root cause:* Without crew definitions, the agent used wrong assumptions on the same data.
 - **Terms like 'last night' and 'micro-stop' hid time windows and filters.** — *Root cause:* Rules and scopes are business logic disguised as words.
 
-## How to respond
+## How they fixed it
 
 - **Split jargon into aliases, rules, and scopes.** — Each type maps to a different Genie layer: ontology, semantic layer, or agent examples. Trade-off: Requires collecting and validating terms with target users first.
 - **Encoded crew definitions so 'old filler' resolved to machine FIL-03 and 'starving' included jam codes.** — The agent answered that the old filler was mostly jamming, not starving. Trade-off: Definitions must be maintained per plant.
@@ -77,4 +77,4 @@ The author built a Genie coworker for bottling plant operators who never query d
 
 ## Source
 
-[Roberto Coluccio](https://community.databricks.com/t5/technical-blog/an-example-of-ai-coworker-for-people-who-have-never-queried-data/ba-p/175076) · community.databricks.com · 2024-10-30
+[Roberto Coluccio](https://community.databricks.com/t5/technical-blog/an-example-of-ai-coworker-for-people-who-have-never-queried-data/ba-p/175076) · Databricks Community · 2024-10-30

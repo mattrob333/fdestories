@@ -5,7 +5,7 @@ author: "Aravind Sasidharan Pillai"
 organization: "Cox Automotive Inc"
 date: "2026-07-06"
 url: "https://arxiv.org/abs/2608.26157"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["hallucination-reliability", "security-compliance-rbac", "evaluation-measurement", "latency-cost", "semantic-business-logic"]
 software_types: ["text-to-sql-analytics", "llm-evaluation-harness"]

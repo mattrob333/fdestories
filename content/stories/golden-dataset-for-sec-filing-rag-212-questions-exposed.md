@@ -2,7 +2,7 @@
 id: "golden-dataset-for-sec-filing-rag-212-questions-exposed"
 title: "Golden Dataset for SEC Filing RAG: 212 Questions Exposed Retrieval and Generation Failures"
 author: "Roland Utz"
-organization: "rolandutz.com"
+organization: "Independent Engineering"
 date: "unknown"
 url: "https://www.rolandutz.com/blog/RAG-series-7"
 source_type: "engineering-blog"
@@ -32,7 +32,7 @@ Roland Utz built a 212-question golden dataset for Filing Desk, a RAG system ove
 - **Fallback routed about 19% of queries to web search.** — *Root cause:* Web results mixed news and adjusted non-GAAP figures with GAAP filing numbers.
 - **About one in five numeric answers was wrong even when correct chunk was in top 5.** — *Root cause:* Generation misread tables: prior-year column, thousands as millions, segment subtotal as total.
 
-## How to respond
+## How they fixed it
 
 - **Built golden dataset with evidence paths instead of flat expected chunk lists.** — Best-path scoring accepts either a single filing with both years or two filings together. Trade-off: More complex schema and scoring, but handles interchangeable evidence.
 - **Scored retrieval and generation separately, per category.** — Prevented blaming retriever for generation table errors and exposed reranker regression hidden by average. Trade-off: Requires reference answers and evidence labels for each entry.
@@ -82,4 +82,4 @@ Roland Utz built a 212-question golden dataset for Filing Desk, a RAG system ove
 
 ## Source
 
-[Roland Utz](https://www.rolandutz.com/blog/RAG-series-7) · rolandutz.com · unknown
+[Roland Utz](https://www.rolandutz.com/blog/RAG-series-7) · Independent Engineering · unknown

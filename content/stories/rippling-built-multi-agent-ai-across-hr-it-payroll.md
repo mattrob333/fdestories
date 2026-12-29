@@ -2,7 +2,7 @@
 id: "rippling-built-multi-agent-ai-across-hr-it-payroll"
 title: "Rippling built multi-agent AI across HR, IT, payroll, and finance in 6 months"
 author: "Sofia Sulikowski"
-organization: "langchain.com"
+organization: "LangChain"
 date: "2026-06-01"
 url: "https://www.langchain.com/blog/how-rippling-went-ai-native-across-every-product-in-6-months-with-deep-agents-and-langsmith"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ Rippling built Rippling AI as a supervisor agent coordinating 5 to 7 specialized
 - **LLMs hallucinated when reciting long alphanumeric IDs across tool calls.** — *Root cause:* Raw entity strings passed between agent steps.
 - **Production regressions needed detection and repair at scale.** — *Root cause:* Multi-agent system across many domains and products.
 
-## How to respond
+## How they fixed it
 
 - **Used dynamic skill injection. A search step identified the domain first, then injected a domain-scoped skill.** — Reduced context size by 100 to 500x. Trade-off: Requires a semantic layer and re-rankers to prune context.
 - **Used sandboxed code execution for write operations to normalize inputs into internal tool formats.** — Kept data normalization reliable and auditable. Trade-off: Separates LLM reasoning from deterministic formatting code.
@@ -85,4 +85,4 @@ Rippling built Rippling AI as a supervisor agent coordinating 5 to 7 specialized
 
 ## Source
 
-[Sofia Sulikowski](https://www.langchain.com/blog/how-rippling-went-ai-native-across-every-product-in-6-months-with-deep-agents-and-langsmith) · langchain.com · 2026-06-01
+[Sofia Sulikowski](https://www.langchain.com/blog/how-rippling-went-ai-native-across-every-product-in-6-months-with-deep-agents-and-langsmith) · LangChain · 2026-06-01

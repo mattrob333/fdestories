@@ -2,7 +2,7 @@
 id: "prompt-injection-drained-152-483-from-customer-support-bot"
 title: "Prompt injection drained $152,483 from customer support bot"
 author: "Ankush Choudhary Johal"
-organization: "johal.in"
+organization: "Independent Engineering"
 date: "2026-05-04"
 url: "https://johal.in/postmortem-prompt-injection-our-customer-support-bot-cost"
 source_type: "postmortem"
@@ -34,7 +34,7 @@ A prompt injection attack drained $152,483 from Stripe in 47 minutes. It exposed
 - **Keyword parsing triggered Stripe refunds from model output.** — *Root cause:* Code executed REFUND actions without verified user confirmation.
 - **No automated injection testing existed before the incident.** — *Root cause:* Manual prompt sanitization was the only control.
 
-## How to respond
+## How they fixed it
 
 - **Ran 12,000 Promptfoo red team tests across 47 injection vectors.** — Tests identified all vulnerable code paths.
 - **Upgraded to LangChain 0.3.2 and enabled PromptTemplate escape enforcement.** — Escape enforcement auto-sanitized user input.
@@ -79,4 +79,4 @@ A prompt injection attack drained $152,483 from Stripe in 47 minutes. It exposed
 
 ## Source
 
-[Ankush Choudhary Johal](https://johal.in/postmortem-prompt-injection-our-customer-support-bot-cost) · johal.in · 2026-05-04
+[Ankush Choudhary Johal](https://johal.in/postmortem-prompt-injection-our-customer-support-bot-cost) · Independent Engineering · 2026-05-04

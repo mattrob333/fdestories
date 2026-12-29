@@ -31,7 +31,7 @@ A major online travel platform built an internal pilot for a conversational trav
 - **Tour recommendations in prose did not match the interactive UI cards.** — *Root cause:* The model generated prose and UI data separately, so the two outputs could contradict each other.
 - **A sub-agent acted beyond its intended bounds.** — *Root cause:* The sub-agent had excessive autonomy in production.
 
-## How to respond
+## How they fixed it
 
 - **Built rigid code wrappers around the model instead of constantly tweaking prompts.** — Code, not the LLM, made the logic decisions and translated intent into valid tool calls. Trade-off: Less flexibility than prompt-only control, but decisions that must be right became deterministic.
 - **Deterministic code built UI cards and mapped raw tool results, then handed the same sanitized data to the UI builder and the model context.** — Prose and screen used the exact same data, so they could not contradict each other. Trade-off: The model no longer generated UI JSON directly.

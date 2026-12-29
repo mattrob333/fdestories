@@ -2,7 +2,7 @@
 id: "ramp-financial-llm-benchmarks-for-ocr-policy-and-routing"
 title: "Ramp Financial LLM Benchmarks for OCR, Policy, and Routing"
 author: "Kedar Thakkar, Anton Biryukov, Ashwin Kumar"
-organization: "engineering.ramp.com"
+organization: "Ramp"
 date: "2026-03-09"
 url: "https://engineering.ramp.com/post/financial-benchmarks"
 source_type: "engineering-blog"
@@ -82,4 +82,4 @@ Ramp built internal benchmarks for invoice OCR, financial statement OCR, policy 
 
 ## Source
 
-[Kedar Thakkar, Anton Biryukov, Ashwin Kumar](https://engineering.ramp.com/post/financial-benchmarks) · engineering.ramp.com · 2026-03-09
+[Kedar Thakkar, Anton Biryukov, Ashwin Kumar](https://engineering.ramp.com/post/financial-benchmarks) · Ramp · 2026-03-09

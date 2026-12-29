@@ -2,7 +2,7 @@
 id: "ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model"
 title: "AI Agent Cost $0.90 Per Run Reduced to $0.12 With Model Tiering and Budgets"
 author: "Randhir Jassal"
-organization: "prepstack.co.in"
+organization: "PrepStack"
 date: "2026-11-29"
 url: "https://prepstack.co.in/blog/ai-production-scenario-2-agent-cost-explosion"
 source_type: "war-story"
@@ -82,4 +82,4 @@ The Mattrx Insights agent cost $0.90 per run in pilot. The team found unbounded 
 
 ## Source
 
-[Randhir Jassal](https://prepstack.co.in/blog/ai-production-scenario-2-agent-cost-explosion) · prepstack.co.in · 2026-11-29
+[Randhir Jassal](https://prepstack.co.in/blog/ai-production-scenario-2-agent-cost-explosion) · PrepStack · 2026-11-29

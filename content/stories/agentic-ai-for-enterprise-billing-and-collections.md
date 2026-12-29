@@ -2,7 +2,7 @@
 id: "agentic-ai-for-enterprise-billing-and-collections"
 title: "Agentic AI for Enterprise Billing and Collections at a Telecom Provider"
 author: "Pankaj Nalavade"
-organization: "edgevelocity.net"
+organization: "EdgeVelocity"
 date: "2026-09-04"
 url: "https://edgevelocity.net/insights/agentic-ai-enterprise-billing-case-study/"
 source_type: "case-study"
@@ -34,7 +34,7 @@ The team built three coordinating agents for billing and collections email. A cl
 - **Staff feared agents would misfire on customer-facing responses.** — *Root cause:* Low trust in AI accuracy and concern about role replacement.
 - **Billing operations leads feared bots would break month-end close.** — *Root cause:* No proof RPA would preserve SAP data integrity.
 
-## How to respond
+## How they fixed it
 
 - **Split work into Classifier, Validator, and Response agents with one job each.** — Easier to govern, test, and explain to risk and compliance.
 - **Grounded every response in live account data and compliance requirements via RAG.** — Prevented answering from memory and supported hallucination mitigation.
@@ -86,4 +86,4 @@ The team built three coordinating agents for billing and collections email. A cl
 
 ## Source
 
-[Pankaj Nalavade](https://edgevelocity.net/insights/agentic-ai-enterprise-billing-case-study/) · edgevelocity.net · 2026-09-04
+[Pankaj Nalavade](https://edgevelocity.net/insights/agentic-ai-enterprise-billing-case-study/) · EdgeVelocity · 2026-09-04

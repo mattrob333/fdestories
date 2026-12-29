@@ -2,7 +2,7 @@
 id: "ceecil-slack-support-teammate-with-layered-memory"
 title: "CEEcil: Slack support teammate with layered memory and cost-tiered routing"
 author: "Jonathan Devlin"
-organization: "coinbase.com"
+organization: "Independent Engineering"
 date: "2026-08-28"
 url: "https://www.coinbase.com/blog/ceecil-engineering-a-support-teammate-with-human-memory"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ Coinbase built CEEcil as a Slack-mentionable support system for its engineering 
 - **Models invent facts when given free rein.** — *Root cause:* Cheap paths asked a model for facts instead of using APIs or retrieved pages.
 - **Knowledge base answers could be stale.** — *Root cause:* Compiled corpus did not refresh like operational context.
 
-## How to respond
+## How they fixed it
 
 - **Route requests through a cost-ordered ladder: API lookup, then retrieval, then full agent runtime.** — Deterministic paths return the same answer and cost tracks question difficulty. Trade-off: More moving parts and self-maintained routing logic.
 - **Split system into a Go service body and an agent runtime brain.** — Go owns ingest, routing, memory, corpus, workers, state, kill switches, and posting. Trade-off: Brain cannot publish directly to Slack.
@@ -82,4 +82,4 @@ Coinbase built CEEcil as a Slack-mentionable support system for its engineering 
 
 ## Source
 
-[Jonathan Devlin](https://www.coinbase.com/blog/ceecil-engineering-a-support-teammate-with-human-memory) · coinbase.com · 2026-08-28
+[Jonathan Devlin](https://www.coinbase.com/blog/ceecil-engineering-a-support-teammate-with-human-memory) · Independent Engineering · 2026-08-28

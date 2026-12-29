@@ -35,7 +35,7 @@ Stripe built Kai as an internal company agent. Kai uses projects to set context,
 - **Agents brute-forced data queries when uncertain.** — *Root cause:* Data warehouse needed to handle high-volume agent queries.
 - **Users needed expensive models for jobs that did not need them.** — *Root cause:* Model choice was not set by workload context.
 
-## How to respond
+## How they fixed it
 
 - **Created projects to define purpose, default model, and safety controls.** — Few knowledgeable owners set cost, performance, and latency choices once. Trade-off: Requires project owners to set boundaries in advance.
 - **Added tool policies and human-in-the-loop confirmation for sensitive tools.** — Sensitive actions require confirmation without blocking all tool use. Trade-off: Adds friction for sensitive actions only.

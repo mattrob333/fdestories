@@ -2,7 +2,7 @@
 id: "shipping-an-ai-mentor-that-hallucinates-to-production"
 title: "Shipping an AI Mentor that Hallucinates to Production"
 author: "Miłosz Smółka"
-organization: "threedots.tech"
+organization: "Independent Engineering"
 date: "2025-08-06"
 url: "https://threedots.tech/post/ai-agent-that-lies/"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ The team added an AI Mentor to a Go learning platform to help stuck students. Th
 - **Race conditions, retries, ordering, and BigQuery latency in streaming flow.** — *Root cause:* Frontend, Pub/Sub, and SSE handler coordination.
 - **Prompt context trade-off between cost and instruction following.** — *Root cause:* Too much context raised cost and reduced compliance; too little caused useless answers.
 
-## How to respond
+## How they fixed it
 
 - **Used event-driven flow instead of a single HTTP handler.** — Failures and delays stayed hidden behind one user response. Trade-off: Added race, retry, and ordering complexity.
 - **Built a Go eval script with cache and retry, run sequentially from cheapest workers.** — Reduced cost and avoided restarting long runs after errors. Trade-off: Slower tests.
@@ -79,4 +79,4 @@ The team added an AI Mentor to a Go learning platform to help stuck students. Th
 
 ## Source
 
-[Miłosz Smółka](https://threedots.tech/post/ai-agent-that-lies/) · threedots.tech · 2025-08-06
+[Miłosz Smółka](https://threedots.tech/post/ai-agent-that-lies/) · Independent Engineering · 2025-08-06

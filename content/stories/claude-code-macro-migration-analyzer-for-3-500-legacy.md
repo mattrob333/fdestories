@@ -2,7 +2,7 @@
 id: "claude-code-macro-migration-analyzer-for-3-500-legacy"
 title: "Claude Code Macro Migration Analyzer for 3,500 Legacy Spreadsheets"
 author: "Kawula Dave"
-organization: "checkyourlogs.net"
+organization: "Independent Engineering"
 date: "2026-07-03"
 url: "https://checkyourlogs.net/using-claude-code-to-help-migrate-years-of-legacy-spreadsheets-to-sharepoint-and-pinpoint-the-bad-code-buried-inside-them/"
 source_type: "engineering-blog"
@@ -34,7 +34,7 @@ A client had roughly 3,500 macro-enabled Excel files blocking a file-share to Sh
 - **Macros assumed on-premises drives, databases, COM automation, and local file I/O.** — *Root cause:* Code written for desktop Office and file shares had no web equivalent.
 - **Manual review of each workbook was estimated to take months.** — *Root cause:* No off-the-shelf tool answered usage, cloud readiness, effort, and blocker questions.
 
-## How to respond
+## How they fixed it
 
 - **Built a local Electron app to extract and decompress VBA from modern and legacy formats.** — It made sealed code readable without sending spreadsheet data off the machine. Trade-off: Required a from-scratch MS-OVBA implementation.
 - **Scored files green, yellow, orange, or red by worst finding and estimated hours from band and code volume.** — Project managers got an actionable verdict and budget input per file. Trade-off: Estimates depend on editable base hours and hourly rate.
@@ -77,4 +77,4 @@ A client had roughly 3,500 macro-enabled Excel files blocking a file-share to Sh
 
 ## Source
 
-[Kawula Dave](https://checkyourlogs.net/using-claude-code-to-help-migrate-years-of-legacy-spreadsheets-to-sharepoint-and-pinpoint-the-bad-code-buried-inside-them/) · checkyourlogs.net · 2026-07-03
+[Kawula Dave](https://checkyourlogs.net/using-claude-code-to-help-migrate-years-of-legacy-spreadsheets-to-sharepoint-and-pinpoint-the-bad-code-buried-inside-them/) · Independent Engineering · 2026-07-03

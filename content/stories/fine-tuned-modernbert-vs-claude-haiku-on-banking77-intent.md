@@ -2,7 +2,7 @@
 id: "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent"
 title: "Fine-tuned ModernBERT vs Claude Haiku on Banking77 intent classification"
 author: "olioli9586"
-organization: "github.com"
+organization: "Independent Engineering"
 date: "unknown"
 url: "https://github.com/olioli9586/tunebench"
 source_type: "engineering-blog"
@@ -34,7 +34,7 @@ The author compared TF-IDF, ModernBERT, Qwen3 LoRA, and Claude Haiku on 3,080 he
 - **First int8 file scored 93.6% on Apple CPU but 77.4% on deployed demo.** — *Root cause:* ONNX Runtime on x86 CPUs without VNNI clamped overflowing 16-bit sums from signed 8-bit weights.
 - **Remaining errors overlapped between fine-tuned model and Claude.** — *Root cause:* Ambiguous intent families and annotator label limits in Banking77.
 
-## How to respond
+## How they fixed it
 
 - **Added 10 TF-IDF-retrieved labeled examples to Claude prompts.** — Accuracy rose 12 points, from 81.9% to 94.3%. Trade-off: Prompt grew by about 350 tokens and cost rose 4%.
 - **Switched int8 weights to 7-bit weights that cannot overflow.** — Demo accuracy rose from 77.4% to 91.3%, matching a Xeon with VNNI. Trade-off: Plain int8 accuracy depends on CPU kernels.
@@ -83,4 +83,4 @@ The author compared TF-IDF, ModernBERT, Qwen3 LoRA, and Claude Haiku on 3,080 he
 
 ## Source
 
-[olioli9586](https://github.com/olioli9586/tunebench) · github.com · unknown
+[olioli9586](https://github.com/olioli9586/tunebench) · Independent Engineering · unknown

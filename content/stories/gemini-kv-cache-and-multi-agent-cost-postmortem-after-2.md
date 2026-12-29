@@ -2,7 +2,7 @@
 id: "gemini-kv-cache-and-multi-agent-cost-postmortem-after-2"
 title: "Gemini KV Cache and Multi-Agent Cost Postmortem After 2.79B Token Day"
 author: "LeoGray"
-organization: "leogray.net"
+organization: "Independent Engineering"
 date: "2026-12-03"
 url: "https://leogray.net/blog/gemini-kv-cache-and-multi-agent-cost/"
 source_type: "postmortem"
@@ -82,4 +82,4 @@ The author split planning to Gemini and execution to Codex to save quota. Daily 
 
 ## Source
 
-[LeoGray](https://leogray.net/blog/gemini-kv-cache-and-multi-agent-cost/) · leogray.net · 2026-12-03
+[LeoGray](https://leogray.net/blog/gemini-kv-cache-and-multi-agent-cost/) · Independent Engineering · 2026-12-03

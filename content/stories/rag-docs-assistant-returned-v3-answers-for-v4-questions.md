@@ -2,7 +2,7 @@
 id: "rag-docs-assistant-returned-v3-answers-for-v4-questions"
 title: "RAG docs assistant returned v3 answers for v4 questions"
 author: "Daniel Tran"
-organization: "hibug.me"
+organization: "Independent Engineering"
 date: "2025-09-02"
 url: "https://www.hibug.me/rag-confident-wrong-answers-chunking"
 source_type: "engineering-blog"
@@ -81,4 +81,4 @@ A docs assistant answered v4 questions with v3 configuration. Fixed-size chunkin
 
 ## Source
 
-[Daniel Tran](https://www.hibug.me/rag-confident-wrong-answers-chunking) · hibug.me · 2025-09-02
+[Daniel Tran](https://www.hibug.me/rag-confident-wrong-answers-chunking) · Independent Engineering · 2025-09-02

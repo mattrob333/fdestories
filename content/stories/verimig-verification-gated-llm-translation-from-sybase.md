@@ -2,7 +2,7 @@
 id: "verimig-verification-gated-llm-translation-from-sybase"
 title: "VeriMig: Verification-Gated LLM Translation from Sybase ASE to SQL Server"
 author: "Prasad Manda, Sharath Chandra Kampili, Pramod Begur Nagaraj"
-organization: "arxiv.org"
+organization: "Independent Research"
 date: "2026-12-02"
 url: "https://arxiv.org/html/2612.04670"
 source_type: "research-paper"
@@ -34,7 +34,7 @@ VeriMig translates ASE Transact-SQL to SQL Server with four verification gates. 
 - **No ASE server was available for ground truth.** — *Root cause:* Expected behaviour came from reviewed reference translations and documented ASE semantics.
 - **Held-out procedures performed much worse than development cases.** — *Root cause:* Generalisation gap for smaller local models.
 
-## How to respond
+## How they fixed it
 
 - **Added a checklist of known dialect differences to the prompt.** — It exposed silent traps before generation. Trade-off: Checklist improved all five local models, but repair gains were not significant overall.
 - **Used four gates: deployment, residual lint, differential execution, and data reconciliation.** — Hidden reference checks measured true agreement. Trade-off: Differential and reconciliation gates did not feed repair, to avoid reference leakage.
@@ -81,4 +81,4 @@ VeriMig translates ASE Transact-SQL to SQL Server with four verification gates. 
 
 ## Source
 
-[Prasad Manda, Sharath Chandra Kampili, Pramod Begur Nagaraj](https://arxiv.org/html/2612.04670) · arxiv.org · 2026-12-02
+[Prasad Manda, Sharath Chandra Kampili, Pramod Begur Nagaraj](https://arxiv.org/html/2612.04670) · Independent Research · 2026-12-02

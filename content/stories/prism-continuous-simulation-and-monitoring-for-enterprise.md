@@ -2,7 +2,7 @@
 id: "prism-continuous-simulation-and-monitoring-for-enterprise"
 title: "PRISM: Continuous Simulation and Monitoring for Enterprise Prompt Reliability"
 author: "Keshava Chaitanya, Jahnavi Gundakaram"
-organization: "Yellow.ai / arxiv.org"
+organization: "Yellow.ai"
 date: "2026-05-15"
 url: "https://arxiv.org/abs/2605.15665"
 source_type: "research-paper"
@@ -78,4 +78,4 @@ PRISM treats prompt engineering as continuous reliability work. It generates tes
 
 ## Source
 
-[Keshava Chaitanya, Jahnavi Gundakaram](https://arxiv.org/abs/2605.15665) · Yellow.ai / arxiv.org · 2026-05-15
+[Keshava Chaitanya, Jahnavi Gundakaram](https://arxiv.org/abs/2605.15665) · Yellow.ai · 2026-05-15

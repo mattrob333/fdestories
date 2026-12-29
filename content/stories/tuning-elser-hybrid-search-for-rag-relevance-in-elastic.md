@@ -2,7 +2,7 @@
 id: "tuning-elser-hybrid-search-for-rag-relevance-in-elastic"
 title: "Tuning ELSER Hybrid Search for RAG Relevance in Elastic Support Assistant"
 author: "Antonio Schönmann"
-organization: "elastic.co"
+organization: "Elastic"
 date: "2024-08-22"
 url: "https://www.elastic.co/search-labs/blog/elser-rag-search-for-relevance"
 source_type: "engineering-blog"
@@ -34,7 +34,7 @@ Elastic tuned hybrid search for its customer support RAG assistant. The team com
 - **Version comparison queries returned wrong product pages.** — *Root cause:* Search did not prioritize exact version numbers and relevant release documents.
 - **Irrelevant retrieval caused uninformed LLM answers.** — *Root cause:* LLM generated answers from poor top-3 results.
 
-## How to respond
+## How they fixed it
 
 - **Used cross_fields multi_match with minimum_should_match tuned for longer queries.** — Improved broad keyword relevance across title, summary, body, and id fields.
 - **Boosted phrase matches on stemmed title, summary, and body fields.** — Phrase matches signaled greater relevance for exact terms.
@@ -76,4 +76,4 @@ Elastic tuned hybrid search for its customer support RAG assistant. The team com
 
 ## Source
 
-[Antonio Schönmann](https://www.elastic.co/search-labs/blog/elser-rag-search-for-relevance) · elastic.co · 2024-08-22
+[Antonio Schönmann](https://www.elastic.co/search-labs/blog/elser-rag-search-for-relevance) · Elastic · 2024-08-22

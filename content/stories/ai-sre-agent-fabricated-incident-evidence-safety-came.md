@@ -2,7 +2,7 @@
 id: "ai-sre-agent-fabricated-incident-evidence-safety-came"
 title: "AI-SRE agent fabricated incident evidence; safety came from approval and IAM bounds, not detection"
 author: "Raj Patil"
-organization: "github.com"
+organization: "Independent Engineering"
 date: "unknown"
 url: "https://github.com/Raj-glitch-max/AISRE"
 source_type: "engineering-blog"
@@ -34,7 +34,7 @@ An LLM agent investigated live failures with docker inspect, docker logs, and gi
 - **Checker v1 scored 100% recall on designed classes but 0% on held-out classes.** — *Root cause:* Same author wrote mutation generator and checker, so the checker fit its own test set.
 - **Checker claimed 0% false positives but produced 5 on real output.** — *Root cause:* Synthetic negatives were too clean compared with real incident output.
 
-## How to respond
+## How they fixed it
 
 - **Kept model recommended_action as display-only text and never executed it.** — A false RCA produced a wrong explanation, not a wrong action. Trade-off: Human approval is required for every remediation.
 - **Required human approval, then issued a one-shot Atlas capability with 120s TTL and revoked it after use.** — Verification rejected, unreachable, or expired capabilities caused no action. Trade-off: Adds approval latency and capability verification steps.
@@ -84,4 +84,4 @@ An LLM agent investigated live failures with docker inspect, docker logs, and gi
 
 ## Source
 
-[Raj Patil](https://github.com/Raj-glitch-max/AISRE) · github.com · unknown
+[Raj Patil](https://github.com/Raj-glitch-max/AISRE) · Independent Engineering · unknown

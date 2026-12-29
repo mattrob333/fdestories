@@ -2,10 +2,10 @@
 id: "chronicle-cut-point-replay-for-regression-testing-of-llm"
 title: "Chronicle: Cut-Point Replay for Regression Testing of LLM Agents"
 author: "Tisha Chawla, Susheem Koul"
-organization: "Microsoft / arxiv.org"
+organization: "Microsoft"
 date: "2026-01-01"
 url: "https://arxiv.org/abs/2609.20625"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "production-monitoring-drift", "hallucination-reliability"]
 software_types: ["agentic-workflow", "llm-evaluation-harness", "prompt-regression-testing"]
@@ -78,4 +78,4 @@ Chronicle records LLM agent runs at non-deterministic boundaries as immutable en
 
 ## Source
 
-[Tisha Chawla, Susheem Koul](https://arxiv.org/abs/2609.20625) · Microsoft / arxiv.org · 2026-01-01
+[Tisha Chawla, Susheem Koul](https://arxiv.org/abs/2609.20625) · Microsoft · 2026-01-01

@@ -5,7 +5,7 @@ author: "Ahmad Ridwan Fauzi"
 organization: "Results in Engineering"
 date: "2026-09-23"
 url: "https://doi.org/10.1016/j.rineng.2026.113136"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["manufacturing"]
 problem_types: ["evaluation-measurement", "model-capability-gaps", "data-quality-silos"]
 software_types: ["rag-enterprise-search", "llm-evaluation-harness"]
@@ -34,7 +34,7 @@ The study tested LLMs on 195 metallurgical failure cases across nine categories.
 - **Default dense retrieval returned duplicate references for 74.4% of queries.** — *Root cause:* Duplicate references in the default setup.
 - **BM25 lexical retrieval also failed to outperform non-RAG.** — *Root cause:* Penalty was not confined to dense retrieval.
 
-## How to respond
+## How they fixed it
 
 - **Tested a filtered dense RAG pipeline that removed duplicate references.** — It isolated duplicate-reference effects, but did not restore non-RAG performance. Trade-off: Filtered RAG scored 64.1%, lower than default RAG at 69.2%.
 - **Validated automated evaluation with three independent expert evaluators.** — It checked evaluator reliability for both output types. Trade-off: Expert agreement was 70.0% for non-RAG and 84.0% for RAG outputs.

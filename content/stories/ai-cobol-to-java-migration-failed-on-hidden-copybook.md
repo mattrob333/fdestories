@@ -2,7 +2,7 @@
 id: "ai-cobol-to-java-migration-failed-on-hidden-copybook"
 title: "AI COBOL to Java Migration Failed on Hidden COPYBOOK Dependency; Knowledge Graph Fix"
 author: "Ashutosh Singhal"
-organization: "veriprajna.com"
+organization: "Veriprajna"
 date: "2026-02-05"
 url: "https://veriprajna.com/blog/ai-cobol-java-migration-knowledge-graphs"
 source_type: "engineering-blog"
@@ -83,4 +83,4 @@ AI translated COBOL to Java that compiled and passed unit tests, then corrupted 
 
 ## Source
 
-[Ashutosh Singhal](https://veriprajna.com/blog/ai-cobol-java-migration-knowledge-graphs) · veriprajna.com · 2026-02-05
+[Ashutosh Singhal](https://veriprajna.com/blog/ai-cobol-java-migration-knowledge-graphs) · Veriprajna · 2026-02-05

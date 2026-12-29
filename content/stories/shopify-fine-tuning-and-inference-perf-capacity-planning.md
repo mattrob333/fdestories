@@ -33,7 +33,7 @@ Shopify fine-tuned open models on improved task trajectories to beat frontier ba
 - **Benchmark numbers were corrupted by sampling variance, dataset drift, unseeded cache hits, and client/server token drift.** — *Root cause:* Unpinned datasets, unseeded prefixes, temperature differences, and mismatched tokenizers changed load and cache behavior.
 - **Multi-turn agentic workloads had growing history, tool waits, and high prefill to decode ratios.** — *Root cause:* Pulse alternated model and tool calls while conversation history grew across turns.
 
-## How to respond
+## How they fixed it
 
 - **Used conversation_replay to preserve turn order, growing context, tool waits, and concurrency.** — Replay exercised the full conversation shape instead of isolated single requests. Trade-off: Required version-pinned configuration and measured workload distributions.
 - **Sized replicas from measured safe tasks per hour per replica and held the quality bar fixed during tuning.** — Capacity planning used useful throughput, latency SLOs, and cost per completed job. Trade-off: Required controlled experiments and fleet-scale validation.

@@ -2,7 +2,7 @@
 id: "longitudinal-taxonomy-of-silent-failures-in-a-production"
 title: "Longitudinal Taxonomy of Silent Failures in a Production LLM Agent Runtime"
 author: "Wei Wu"
-organization: "arxiv.org"
+organization: "Independent Research"
 date: "2026-06-12"
 url: "https://arxiv.org/abs/2606.14589"
 source_type: "research-paper"
@@ -73,4 +73,4 @@ The study tracked a personal-assistant agent runtime in production since March 2
 
 ## Source
 
-[Wei Wu](https://arxiv.org/abs/2606.14589) · arxiv.org · 2026-06-12
+[Wei Wu](https://arxiv.org/abs/2606.14589) · Independent Research · 2026-06-12

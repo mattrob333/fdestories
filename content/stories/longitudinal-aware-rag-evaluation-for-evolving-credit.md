@@ -5,7 +5,7 @@ author: "Kyosuke Morita, Jack Sanderson, Holly Hewitt"
 organization: "Lloyds Banking Group"
 date: "2026-01-01"
 url: "https://doi.org/10.18653/2026.emnlp-industry.40"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["financial-services"]
 problem_types: ["evaluation-measurement", "unstructured-documents", "latency-cost"]
 software_types: ["rag-enterprise-search", "llm-evaluation-harness"]
@@ -33,7 +33,7 @@ The team deployed a RAG system for credit policy question answering in April 202
 - **Static test sets decay as the corpus is revised.** — *Root cause:* Revisions change thresholds, narrow scopes, and restructure tables.
 - **Scores across corpus versions cannot separate system drift from corpus drift.** — *Root cause:* Conventional evaluation does not stratify by how gold-supporting provisions changed.
 
-## How to respond
+## How they fixed it
 
 - **Built a change-type taxonomy: Stable, Evolved, Added, Removed.** — Deterministic subsection alignment made explicit which scores remain comparable across releases.
 - **Built a versioned, class-stratified synthetic QA pipeline.** — The pipeline keeps the test set current at revision cadence.

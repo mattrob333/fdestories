@@ -2,7 +2,7 @@
 id: "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5"
 title: "Migrating a production AI agent from Claude Opus to GPT-5.6"
 author: "Lorenzo Gentile"
-organization: "ploy.ai"
+organization: "Ploy"
 date: "2026-07-09"
 url: "https://ploy.ai/blog/migrating-a-production-ai-agent-to-gpt-5-6"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ Ploy migrated its production website-building agent from Claude Opus 4.8 to GPT-
 - **GPT-5.6 appeared about 50% more expensive due to prompt caching differences.** — *Root cause:* Implicit partial-prefix caching was dropped; new conversations re-billed the 29K-token static prefix.
 - **Implicit minScore default of 1.0 failed defensible designs.** — *Root cause:* Dataset omitted minScore threshold and fallback was not flagged.
 
-## How to respond
+## How they fixed it
 
 - **Fixed eval harness first, then reran redesign suite.** — Removed harness assumptions that penalized correct parallel behavior. Trade-off: Required triaging every failure against full traces before trusting pass rates.
 - **Rewrote optional tool properties as required but nullable with anyOf [T, null] for OpenAI models, then stripped nulls before validation.** — Gave the model an explicit unused value instead of invented defaults. Trade-off: Added a provider-boundary schema transform; tool implementations stayed unchanged.
@@ -84,4 +84,4 @@ Ploy migrated its production website-building agent from Claude Opus 4.8 to GPT-
 
 ## Source
 
-[Lorenzo Gentile](https://ploy.ai/blog/migrating-a-production-ai-agent-to-gpt-5-6) · ploy.ai · 2026-07-09
+[Lorenzo Gentile](https://ploy.ai/blog/migrating-a-production-ai-agent-to-gpt-5-6) · Ploy · 2026-07-09

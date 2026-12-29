@@ -2,10 +2,10 @@
 id: "semantic-layer-document-improves-text-to-sql-accuracy"
 title: "Semantic Layer Document Improves Text-to-SQL Accuracy by 17-23 Points"
 author: "Michael Rumiantsau, Ivan Fokeev"
-organization: "arxiv.org"
+organization: "Independent Research"
 date: "2026-04-28"
 url: "https://arxiv.org/abs/2604.25149"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["retail-ecommerce"]
 problem_types: ["semantic-business-logic", "hallucination-reliability", "evaluation-measurement"]
 software_types: ["text-to-sql-analytics", "llm-evaluation-harness"]
@@ -73,4 +73,4 @@ The authors tested three frontier LLMs on 100 natural-language questions over a 
 
 ## Source
 
-[Michael Rumiantsau, Ivan Fokeev](https://arxiv.org/abs/2604.25149) · arxiv.org · 2026-04-28
+[Michael Rumiantsau, Ivan Fokeev](https://arxiv.org/abs/2604.25149) · Independent Research · 2026-04-28

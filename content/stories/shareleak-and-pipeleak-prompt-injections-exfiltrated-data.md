@@ -2,7 +2,7 @@
 id: "shareleak-and-pipeleak-prompt-injections-exfiltrated-data"
 title: "ShareLeak and PipeLeak prompt injections exfiltrated data despite patches"
 author: "Louis Columbus"
-organization: "venturebeat.com"
+organization: "VentureBeat"
 date: "2026-04-15"
 url: "https://venturebeat.com/security/microsoft-salesforce-copilot-agentforce-prompt-injection-cve-agent-remediation-playbook"
 source_type: "engineering-blog"
@@ -80,4 +80,4 @@ Capsule Security found ShareLeak in Copilot Studio and PipeLeak in Salesforce Ag
 
 ## Source
 
-[Louis Columbus](https://venturebeat.com/security/microsoft-salesforce-copilot-agentforce-prompt-injection-cve-agent-remediation-playbook) · venturebeat.com · 2026-04-15
+[Louis Columbus](https://venturebeat.com/security/microsoft-salesforce-copilot-agentforce-prompt-injection-cve-agent-remediation-playbook) · VentureBeat · 2026-04-15

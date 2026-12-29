@@ -34,7 +34,7 @@ The study rebuilt AWS CardDemo COBOL programs from AI-generated documentation. I
 - **Thin-wiki matches came largely from model memory of public CardDemo source.** — *Root cause:* Public codebase allowed recall instead of documentation-driven rebuild.
 - **One confirmatory build differed on two units of one screen.** — *Root cause:* Build reproduced a catalogued legacy PF8 behavior on the last page.
 
-## How to respond
+## How they fixed it
 
 - **Created a screen specification with 17 program pages, batch pages, and a catalogue of 150 legacy defects.** — Two fresh builds passed every condition on frozen inputs. Trade-off: Required development builds to develop and freeze the inputs.
 - **Changed business rules by editing documentation, then rebuilt.** — CR2 matched the edited legacy program on every record in 3 of 3 builds. Trade-off: Rule changes depended on documentation completeness.

@@ -61,12 +61,6 @@ Map calls and data dependencies before generating a specification. Keep an exper
 
 [Read the COBOL before translating it](/stories/aws-cobol-modernization-learnings) · [Morgan Stanley used AI to describe legacy code](/stories/morgan-stanley-devgen-ai) · [Thoughtworks mapped a 15-million-line mainframe](/stories/thoughtworks-automotive-mainframe-modernization)
 
-## Field service
-
-Store the latest approved work order with a visible timestamp. Preserve changes locally when a device loses its connection and check for conflicts on reconnect. Stop when safety information is stale.
-
-[What a field crew needs before a job safety briefing](/stories/aws-field-workforce-safety-multi-agent) · [When a field technician loses connectivity](/stories/ibm-maximo-field-service-ai-workforce)
-
 ## Agent tools
 
 Give each tool one purpose and a narrow identity. Set time and step limits. Record successful changes outside the chat and make recovery independent of the agent’s credentials.

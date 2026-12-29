@@ -2,7 +2,7 @@
 id: "silent-instruction-overrides-across-15-enterprise"
 title: "Silent Instruction Overrides Across 15 Enterprise Language Models"
 author: "Waseem AlShikh"
-organization: "arxiv.org"
+organization: "Independent Research"
 date: "2026-12-02"
 url: "https://arxiv.org/abs/2612.03914"
 source_type: "research-paper"
@@ -73,4 +73,4 @@ The study ran 2,175 live API evaluations across 145 enterprise prompts and 15 mo
 
 ## Source
 
-[Waseem AlShikh](https://arxiv.org/abs/2612.03914) · arxiv.org · 2026-12-02
+[Waseem AlShikh](https://arxiv.org/abs/2612.03914) · Independent Research · 2026-12-02

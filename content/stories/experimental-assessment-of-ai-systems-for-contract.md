@@ -5,7 +5,7 @@ author: "Tatiana Suplicy Barbosa, Douglas De Castro, Anand Kumar Singh, Salvator
 organization: "Qubahan Techno Journal"
 date: "2025-01-04"
 url: "https://doi.org/10.48161/qtj.v5n1a81"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["legal"]
 problem_types: ["hallucination-reliability", "evaluation-measurement", "unstructured-documents", "latency-cost", "model-capability-gaps"]
 software_types: ["contract-review-redlining", "clm-contract-intelligence", "llm-evaluation-harness"]
@@ -35,7 +35,7 @@ The study benchmarked rule-based, XGBoost, Legal-BERT, and LLM systems on 5,247 
 - **LLM decision inconsistency on identical inputs** — *Root cause:* GPT-4 Jaccard similarity was 0.81 and decision variation was 14.7%
 - **Rule-based failure on complex contracts** — *Root cause:* F1 was 0.812 on NDAs but 0.432 on M&A contracts
 
-## How to respond
+## How they fixed it
 
 - **Introduced False-Negative Risk Penalty and Severity-Weighted F1 metrics** — Metrics capture asymmetric cost of missing legal risks
 - **Proposed three-tier human-in-the-loop deployment framework** — Reduced attorney review time by 64% while maintaining 99.7% risk coverage Trade-off: Requires human review tiers

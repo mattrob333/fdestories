@@ -34,7 +34,7 @@ Nubank used the Snowglobe simulator to screen Card Delivery and Card Management 
 - **Live experiments exposed customers to agent failures.** — *Root cause:* A/B tests measure production outcomes only after customer exposure.
 - **CX agents must detect intent, follow operational policies, and use tools reliably.** — *Root cause:* Complex regulated-industry workflows increase failure modes.
 
-## How to respond
+## How they fixed it
 
 - **Used hypothesis-driven simulation to screen candidate agents before deployment.** — Simulated and production version-level binary evaluator scores showed high correlation across 4 deployed versions. Trade-off: Simulator fidelity must be validated against production scores.
 - **Answered tool calls with a mock tool layer and synthetic customer personas.** — Multi-step agentic workflows ran without customer exposure. Trade-off: Mock tools do not invoke production backends.

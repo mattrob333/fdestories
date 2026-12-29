@@ -2,7 +2,7 @@
 id: "salesforce-agentforce-team-automates-atlas-reasoning"
 title: "Salesforce Agentforce Team Automates Atlas Reasoning Engine Engineering With Layered AI Evaluation"
 author: "Fereydoon Vafaei"
-organization: "engineering.salesforce.com"
+organization: "Salesforce"
 date: "2026-11-09"
 url: "https://engineering.salesforce.com/using-ai-to-build-ai-how-agentforce-engineers-scale-automation-without-sacrificing-reliability/"
 source_type: "engineering-blog"
@@ -30,7 +30,7 @@ Salesforce engineers used AI to help build and maintain the Atlas Reasoning Engi
 - **Engineering knowledge was fragmented across disconnected incidents and modules.** — *Root cause:* No reliable systematic way to preserve and share incident learnings; related incidents used different titles and terminology.
 - **AI evaluation had no single correct output for a nondeterministic reasoning engine.** — *Root cause:* Final-answer comparison could pass by chance and miss flawed reasoning, tool calls, and decisions.
 
-## How to respond
+## How they fixed it
 
 - **Built an integrated engineering knowledge base linking incidents, previous fixes, code, Slack discussion, and incident bridge notes.** — Semantic retrieval connected incidents by similarity when keywords and titles differed. Trade-off: Required pruning outdated and superseded information to prevent context bloat.
 - **Evaluated the full agent trajectory, including intermediate reasoning, tool calls, and decisions, not only the final response.** — Showed the system reasoned to a correct fix instead of passing by chance. Trade-off: Required scenario tests, replay, and mutation testing against a reusable regression dataset.
@@ -79,4 +79,4 @@ Salesforce engineers used AI to help build and maintain the Atlas Reasoning Engi
 
 ## Source
 
-[Fereydoon Vafaei](https://engineering.salesforce.com/using-ai-to-build-ai-how-agentforce-engineers-scale-automation-without-sacrificing-reliability/) · engineering.salesforce.com · 2026-11-09
+[Fereydoon Vafaei](https://engineering.salesforce.com/using-ai-to-build-ai-how-agentforce-engineers-scale-automation-without-sacrificing-reliability/) · Salesforce · 2026-11-09

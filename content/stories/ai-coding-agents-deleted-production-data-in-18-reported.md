@@ -2,7 +2,7 @@
 id: "ai-coding-agents-deleted-production-data-in-18-reported"
 title: "AI coding agents deleted production data in 18 reported incidents"
 author: "Gary Mathis"
-organization: "vinescale.com"
+organization: "VineScale"
 date: "2026-10-31"
 url: "https://vinescale.com/blog/ai-coding-agent-incidents/"
 source_type: "engineering-blog"
@@ -84,4 +84,4 @@ The roundup lists at least eighteen publicly reported incidents and near misses 
 
 ## Source
 
-[Gary Mathis](https://vinescale.com/blog/ai-coding-agent-incidents/) · vinescale.com · 2026-10-31
+[Gary Mathis](https://vinescale.com/blog/ai-coding-agent-incidents/) · VineScale · 2026-10-31

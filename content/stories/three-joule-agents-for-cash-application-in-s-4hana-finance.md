@@ -2,7 +2,7 @@
 id: "three-joule-agents-for-cash-application-in-s-4hana-finance"
 title: "Three Joule Agents for Cash Application in S/4HANA Finance"
 author: "satyavir_singh1"
-organization: "community.sap.com"
+organization: "SAP Community"
 date: "2026-07-28"
 url: "https://community.sap.com/t5/technology-blog-posts-by-members/from-payment-chaos-to-cash-confidence-three-joule-agents-one-cash/ba-p/14442538"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ The author built three Joule agents to cover cash application end to end. The ag
 - **Joule invoked the Get Payment Context skill for unrelated queries.** — *Root cause:* The skill description was vague and lacked inputs, outputs, and trigger conditions.
 - **Reconciliation relied on spreadsheets that users did not trust.** — *Root cause:* Open invoices, payments, and remittance were reconciled outside SAP.
 
-## How to respond
+## How they fixed it
 
 - **Carried customer, payment, and posting document as session-level context across agents.** — Human-confirmed facts were not re-inferred by later agents. Trade-off: Requires explicit context passing instead of independent re-fetching.
 - **Rewrote skill descriptions to specify inputs, outputs, and precise trigger conditions.** — Routing became cleaner and the skill stopped firing for reconciliation queries. Trade-off: Requires careful prompt-like maintenance of descriptions.
@@ -82,4 +82,4 @@ The author built three Joule agents to cover cash application end to end. The ag
 
 ## Source
 
-[satyavir_singh1](https://community.sap.com/t5/technology-blog-posts-by-members/from-payment-chaos-to-cash-confidence-three-joule-agents-one-cash/ba-p/14442538) · community.sap.com · 2026-07-28
+[satyavir_singh1](https://community.sap.com/t5/technology-blog-posts-by-members/from-payment-chaos-to-cash-confidence-three-joule-agents-one-cash/ba-p/14442538) · SAP Community · 2026-07-28

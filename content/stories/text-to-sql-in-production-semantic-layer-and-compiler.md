@@ -2,7 +2,7 @@
 id: "text-to-sql-in-production-semantic-layer-and-compiler"
 title: "Text-to-SQL in Production: Semantic Layer and Compiler Over Raw SQL"
 author: "Dinesh Chandra"
-organization: "datalane-data.blog"
+organization: "Independent Engineering"
 date: "2026-05-06"
 url: "https://www.datalane-data.blog/blog/text-to-sql-in-production/"
 source_type: "engineering-blog"
@@ -83,4 +83,4 @@ The author shipped text-to-SQL twice. The first version generated SQL directly a
 
 ## Source
 
-[Dinesh Chandra](https://www.datalane-data.blog/blog/text-to-sql-in-production/) · datalane-data.blog · 2026-05-06
+[Dinesh Chandra](https://www.datalane-data.blog/blog/text-to-sql-in-production/) · Independent Engineering · 2026-05-06

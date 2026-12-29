@@ -5,7 +5,7 @@ author: "Phuong Thao Pham, Vivek Jain, Lukas Dauterman, Justin Ormont, Navendu J
 organization: "Microsoft"
 date: "2020-08-20"
 url: "https://arxiv.org/abs/2012.03665"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["data-quality-silos", "production-monitoring-drift", "evaluation-measurement"]
 software_types: ["sre-incident-investigation"]

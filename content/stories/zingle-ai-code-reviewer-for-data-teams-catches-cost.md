@@ -2,7 +2,7 @@
 id: "zingle-ai-code-reviewer-for-data-teams-catches-cost"
 title: "Zingle AI code reviewer for data teams catches cost and lineage risks in PRs"
 author: "UvrajSB"
-organization: "hn/news.ycombinator.com"
+organization: "Zingle"
 date: "2025-11-14"
 url: "https://news.ycombinator.com/item?id=45931748"
 source_type: "community-discussion"
@@ -80,4 +80,4 @@ Zingle reviews SQL, dbt, Airflow, and Spark changes in GitHub PRs. It predicts w
 
 ## Source
 
-[UvrajSB](https://news.ycombinator.com/item?id=45931748) · hn/news.ycombinator.com · 2025-11-14
+[UvrajSB](https://news.ycombinator.com/item?id=45931748) · Zingle · 2025-11-14

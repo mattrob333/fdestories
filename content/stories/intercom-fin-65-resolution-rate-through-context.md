@@ -2,7 +2,7 @@
 id: "intercom-fin-65-resolution-rate-through-context"
 title: "Intercom Fin: 65% Resolution Rate Through Context Engineering and Production A/B Tests"
 author: "Nathan Labenz"
-organization: "cognitiverevolution.ai"
+organization: "The Cognitive Revolution"
 date: "2025-10-04"
 url: "https://www.cognitiverevolution.ai/the-customer-service-revolution-building-fin-with-eoghan-mccabe-fergal-reid-of-intercom/"
 source_type: "interview-podcast"
@@ -33,7 +33,7 @@ Intercom built Fin as an AI customer service agent. The team reports a 65% resol
 - **Offline evals cannot capture messy human communication perfectly.** — *Root cause:* Human communication is messy and resolution differences as small as 0.1 percentage point matter.
 - **Model intelligence was not the main bottleneck.** — *Root cause:* GPT-4 was already intelligent enough for most customer service work.
 
-## How to respond
+## How they fixed it
 
 - **Optimized retrieval, re-ranking, prompting, and workflow design through many rounds.** — Delivered most of the greater-than-30-percentage-point resolution increase since launch. Trade-off: Requires continuous experimentation and production testing.
 - **Ran massively overpowered A/B tests in production.** — Detected resolution changes of a tenth of a percentage point. Trade-off: Requires very large deployment scale to detect small changes.
@@ -75,4 +75,4 @@ Intercom built Fin as an AI customer service agent. The team reports a 65% resol
 
 ## Source
 
-[Nathan Labenz](https://www.cognitiverevolution.ai/the-customer-service-revolution-building-fin-with-eoghan-mccabe-fergal-reid-of-intercom/) · cognitiverevolution.ai · 2025-10-04
+[Nathan Labenz](https://www.cognitiverevolution.ai/the-customer-service-revolution-building-fin-with-eoghan-mccabe-fergal-reid-of-intercom/) · The Cognitive Revolution · 2025-10-04

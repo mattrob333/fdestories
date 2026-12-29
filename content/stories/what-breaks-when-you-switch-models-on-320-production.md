@@ -2,7 +2,7 @@
 id: "what-breaks-when-you-switch-models-on-320-production"
 title: "What breaks when you switch models on 320 production-style items"
 author: "KH Labs"
-organization: "khlabs.dev"
+organization: "KH Labs"
 date: "unknown"
 url: "https://www.khlabs.dev/research/model-migration/"
 source_type: "research-paper"
@@ -83,4 +83,4 @@ KH Labs ran one old model and seven replacements on the same 320 production-styl
 
 ## Source
 
-[KH Labs](https://www.khlabs.dev/research/model-migration/) · khlabs.dev · unknown
+[KH Labs](https://www.khlabs.dev/research/model-migration/) · KH Labs · unknown

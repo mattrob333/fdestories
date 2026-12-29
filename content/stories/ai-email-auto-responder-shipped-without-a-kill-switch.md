@@ -2,7 +2,7 @@
 id: "ai-email-auto-responder-shipped-without-a-kill-switch"
 title: "AI Email Auto-Responder Shipped Without a Kill Switch"
 author: "Alex Welcing"
-organization: "alexwelcing.com"
+organization: "Independent Engineering"
 date: "2025-08-04"
 url: "https://alexwelcing.com/articles/ai-kill-switch-postmortem"
 source_type: "postmortem"
@@ -81,4 +81,4 @@ A fine-tuned LLM email auto-responder shipped without a kill switch. A Friday mo
 
 ## Source
 
-[Alex Welcing](https://alexwelcing.com/articles/ai-kill-switch-postmortem) · alexwelcing.com · 2025-08-04
+[Alex Welcing](https://alexwelcing.com/articles/ai-kill-switch-postmortem) · Independent Engineering · 2025-08-04

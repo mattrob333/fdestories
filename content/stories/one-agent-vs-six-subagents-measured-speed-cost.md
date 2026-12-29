@@ -2,7 +2,7 @@
 id: "one-agent-vs-six-subagents-measured-speed-cost"
 title: "One agent vs six subagents: measured speed, cost, and quality loss"
 author: "Rubén Rangel"
-organization: "dev.to"
+organization: "DEV Community"
 date: "2026-12-27"
 url: "https://dev.to/rubenerangel/one-agent-or-six-my-ai-flow-was-slow-and-expensive-so-i-measured-it-before-changing-it-355j"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ The author compared a six-subagent flow with a single agent plus reviewer over 2
 - **Replayed tasks leaked solutions through git history, memory, transcripts, plans, and other sandboxes.** — *Root cause:* Solved tasks remained accessible on the same machine.
 - **Skills initially contained hints learned from baseline runs.** — *Root cause:* Task-specific lessons were written into reusable skills.
 
-## How to respond
+## How they fixed it
 
 - **Ran each task twice per flow in isolated sandboxes built from the parent commit.** — Hidden tests from the original commits provided a fixed quality check. Trade-off: Required a fence hook to block access to the real repo and other sandboxes.
 - **Set a win rule before running: 10/10 behavior, at least 30% time or token reduction, and no more interventions.** — It prevented post-hoc justification of a faster but weaker flow. Trade-off: The rule rejected both the single-agent and hybrid flows.
@@ -83,4 +83,4 @@ The author compared a six-subagent flow with a single agent plus reviewer over 2
 
 ## Source
 
-[Rubén Rangel](https://dev.to/rubenerangel/one-agent-or-six-my-ai-flow-was-slow-and-expensive-so-i-measured-it-before-changing-it-355j) · dev.to · 2026-12-27
+[Rubén Rangel](https://dev.to/rubenerangel/one-agent-or-six-my-ai-flow-was-slow-and-expensive-so-i-measured-it-before-changing-it-355j) · DEV Community · 2026-12-27

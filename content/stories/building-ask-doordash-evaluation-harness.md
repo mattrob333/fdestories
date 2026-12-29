@@ -35,7 +35,7 @@ DoorDash built an evaluation harness for Ask DoorDash, an agentic ordering exper
 - **Past sessions could not be replayed against a modified agent.** — *Root cause:* Changes could not be vetted safely on real users.
 - **Grocery agent leaked reasoning and system-oriented language to users.** — *Root cause:* Prompt design mixed internal skill language with user-facing communication rules.
 
-## How to respond
+## How they fixed it
 
 - **Defined each goal as a rubric with binary criteria aggregated into a session-level score.** — Rubrics gave repeatable grading for open-ended goals. Trade-off: Criteria needed specificity for consistent grading and generality for valid alternative paths.
 - **Reconstructed sessions into criterion-specific transcript views for the judge.** — Each judge received only the evidence needed for its rubric item. Trade-off: Different criteria needed different execution evidence without unrelated trace noise.

@@ -2,7 +2,7 @@
 id: "retry-after-stream-start-timeout-re-bills-full"
 title: "Retry after stream-start timeout re-bills full conversation due to lost cache_control"
 author: "khjkj93-jpg"
-organization: "GitHub"
+organization: "Independent Engineering"
 date: "unknown"
 url: "https://github.com/code-yeongyu/senpi/issues/723"
 source_type: "postmortem"
@@ -32,7 +32,7 @@ A 244K-token turn exceeded a 30-second stream-start timeout. Retries dropped cac
 - **Retries with cache_control moved breakpoint positions, so cache_read stayed pinned while cache_write re-billed the growing conversation.** — *Root cause:* Retry path rebuilt the message list and shifted breakpoint positions.
 - **Retries were capped at 30,000ms even though the documented stream-start default was 90s.** — *Root cause:* Retry cap used min(configured, streamRetryTimeoutMs) with streamRetryTimeoutMs defaulting to 30000.
 
-## How to respond
+## How they fixed it
 
 - **Retry the byte-identical request and preserve cache_control and stable breakpoint positions.** — A retried turn would cost a cache read, not a full-price write.
 - **Set retry.provider.streamStartTimeoutMs to 180000 in agent settings.** — Local mitigation reported by the reporter.
@@ -73,4 +73,4 @@ A 244K-token turn exceeded a 30-second stream-start timeout. Retries dropped cac
 
 ## Source
 
-[khjkj93-jpg](https://github.com/code-yeongyu/senpi/issues/723) · GitHub · unknown
+[khjkj93-jpg](https://github.com/code-yeongyu/senpi/issues/723) · Independent Engineering · unknown

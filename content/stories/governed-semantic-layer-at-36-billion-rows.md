@@ -2,7 +2,7 @@
 id: "governed-semantic-layer-at-36-billion-rows"
 title: "Governed Semantic Layer at 36 Billion Rows"
 author: "Atul Upadhyay"
-organization: "medium.com"
+organization: "Medium"
 date: "2026-09-29"
 url: "https://medium.com/@atulatul_69582/from-data-chaos-to-ai-ready-analytics-building-a-semantic-layer-at-multi-billion-row-scale-e678f0fc8601"
 source_type: "engineering-blog"
@@ -33,7 +33,7 @@ The team replaced conflicting KPI definitions with one governed semantic layer. 
 - **Microsoft Fabric Direct Lake was guardrail-bound by model complexity and capacity sizing.** — *Root cause:* Direct Lake performance limits required a planned fallback.
 - **Hallucination still appeared on edge cases in all three AI assistants tested.** — *Root cause:* A semantic layer reduces risk but does not erase it.
 
-## How to respond
+## How they fixed it
 
 - **Built a medallion architecture in Databricks with Bronze, Silver, and Gold Delta tables.** — Gold tables provided curated business-level aggregates ready for consumption.
 - **Mirrored Gold tables into OneLake with no data duplication and exposed them through Power BI Semantic Models on Direct Lake.** — All consumption channels referenced the same metric definitions. Trade-off: DirectQuery was designed as a planned fallback.
@@ -81,4 +81,4 @@ The team replaced conflicting KPI definitions with one governed semantic layer. 
 
 ## Source
 
-[Atul Upadhyay](https://medium.com/@atulatul_69582/from-data-chaos-to-ai-ready-analytics-building-a-semantic-layer-at-multi-billion-row-scale-e678f0fc8601) · medium.com · 2026-09-29
+[Atul Upadhyay](https://medium.com/@atulatul_69582/from-data-chaos-to-ai-ready-analytics-building-a-semantic-layer-at-multi-billion-row-scale-e678f0fc8601) · Medium · 2026-09-29

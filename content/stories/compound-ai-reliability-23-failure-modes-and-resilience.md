@@ -2,10 +2,10 @@
 id: "compound-ai-reliability-23-failure-modes-and-resilience"
 title: "Compound AI Reliability: 23 Failure Modes and Resilience Patterns from 150 Incidents"
 author: "Rudrendu Kumar Paul, Sourav Nandy"
-organization: "arxiv.org"
+organization: "Independent Research"
 date: "2026-10-01"
 url: "https://arxiv.org/abs/2610.02503"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "hallucination-reliability", "workflow-orchestration", "data-quality-silos", "latency-cost"]
 software_types: ["rag-enterprise-search", "agentic-workflow", "llm-evaluation-harness"]
@@ -80,4 +80,4 @@ The paper analyzes 150 production incident reports from compound AI systems. It 
 
 ## Source
 
-[Rudrendu Kumar Paul, Sourav Nandy](https://arxiv.org/abs/2610.02503) · arxiv.org · 2026-10-01
+[Rudrendu Kumar Paul, Sourav Nandy](https://arxiv.org/abs/2610.02503) · Independent Research · 2026-10-01

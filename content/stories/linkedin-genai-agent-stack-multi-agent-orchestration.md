@@ -35,7 +35,7 @@ LinkedIn extended its GenAI application platform to build multi-agent systems. T
 - **Agent observability was harder than traditional distributed systems.** — *Root cause:* Agents use dynamic LLM reasoning, interact with many downstream systems, and handle real user data.
 - **Messaging system lacked agent-specific delivery features.** — *Root cause:* Existing messaging did not provide server-to-client push, cross-device state sync, incremental streaming, or agent error fallbacks.
 
-## How to respond
+## How they fixed it
 
 - **Defined agents with a standard gRPC service schema and platform proto3 options, then registered them via a build plugin into the skill registry.** — Reused the existing service-to-service communication mechanism and gave developers a consistent way to define agents. Trade-off: Requires developers to annotate definitions and use the build plugin.
 - **Built multi-agent orchestration on the existing messaging system using message sequences with FIFO delivery, message history lookup, parallel threads, persistent retries, and eventual delivery.** — Reused proven resilience and end-user delivery mechanisms instead of building orchestration from scratch. Trade-off: Required adding missing push, sync, streaming, and fallback features.

@@ -2,7 +2,7 @@
 id: "catch-llm-regressions-before-a-model-upgrade-ships"
 title: "Catch LLM regressions before a model upgrade ships"
 author: "Lukas Babaliauskas"
-organization: "evalshift.dev"
+organization: "EvalShift"
 date: "2026-10-12"
 url: "https://www.evalshift.dev/blog/llm-regression-testing-model-upgrade"
 source_type: "engineering-blog"
@@ -85,4 +85,4 @@ The author replayed production inputs through Sonnet 5 and Sonnet 5.5. Determini
 
 ## Source
 
-[Lukas Babaliauskas](https://www.evalshift.dev/blog/llm-regression-testing-model-upgrade) · evalshift.dev · 2026-10-12
+[Lukas Babaliauskas](https://www.evalshift.dev/blog/llm-regression-testing-model-upgrade) · EvalShift · 2026-10-12

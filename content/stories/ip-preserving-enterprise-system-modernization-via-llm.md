@@ -34,7 +34,7 @@ The team modernized a port terminal operating system with over 22,000 source fil
 - **Local models failed structured output generation.** — *Root cause:* Two of seven candidates failed to emit parseable JSON at all.
 - **Extraction quality varied by model size and prompt.** — *Root cause:* Size did not predict success; the 70B DeepSeek-R1 scored 0.20.
 
-## How to respond
+## How they fixed it
 
 - **Split the pipeline at a trust boundary: local extraction, cloud generation from specification only.** — Proprietary source code stayed entirely on-premises. Trade-off: Cloud models never access legacy code, limiting direct code-level generation.
 - **Use a two-pass LLM extraction into structural, behavioral, process, and presentation views.** — It covered 48 bounded contexts and produced 228 specification files. Trade-off: Requires manual intervention at automation boundaries.

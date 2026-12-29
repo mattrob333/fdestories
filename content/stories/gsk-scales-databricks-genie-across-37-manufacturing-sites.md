@@ -31,7 +31,7 @@ GSK Global Supply Chain moved Databricks Genie from proof-of-concept to producti
 - **Answer quality drift from long plain-text instructions in Genie spaces.** — *Root cause:* Models rederived business logic and context degraded with instruction sequences.
 - **Stakeholder skepticism and adoption barriers.** — *Root cause:* Pilot results did not prove reliability for regulated production use.
 
-## How to respond
+## How they fixed it
 
 - **Modeled business logic in the data layer with materialized views, joins, and gold tables.** — The model no longer rederived process logic on each query. Trade-off: Requires upfront data modeling work.
 - **Routed simple queries to SQL tools and a semantic cache before escalating to Genie.** — Genie handled only complex multi-hop questions. Trade-off: Adds routing and cache maintenance complexity.

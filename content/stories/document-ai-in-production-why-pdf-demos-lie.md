@@ -2,7 +2,7 @@
 id: "document-ai-in-production-why-pdf-demos-lie"
 title: "Document AI in Production: Why PDF Demos Lie"
 author: "Tian Pan"
-organization: "tianpan.co"
+organization: "Independent Engineering"
 date: "2026-04-17"
 url: "https://tianpan.co/blog/2026/04/17/document-ai-production-pdf-pipeline"
 source_type: "engineering-blog"
@@ -86,4 +86,4 @@ Clean PDF demos hide production failures. Real traffic includes multi-column lay
 
 ## Source
 
-[Tian Pan](https://tianpan.co/blog/2026/04/17/document-ai-production-pdf-pipeline) · tianpan.co · 2026-04-17
+[Tian Pan](https://tianpan.co/blog/2026/04/17/document-ai-production-pdf-pipeline) · Independent Engineering · 2026-04-17

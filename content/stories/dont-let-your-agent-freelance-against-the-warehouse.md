@@ -2,7 +2,7 @@
 id: "dont-let-your-agent-freelance-against-the-warehouse"
 title: "Don't let your agent freelance against the warehouse: semantic layers and progressive disclosure for Text-to-SQL"
 author: "Felix Huthmacher"
-organization: "medium.com"
+organization: "Medium"
 date: "2026-06-23"
 url: "https://medium.com/@fhuthmacher/dont-let-your-agent-freelance-against-the-warehouse-e52b3d6d163a"
 source_type: "engineering-blog"
@@ -82,4 +82,4 @@ Agents fail on enterprise Text-to-SQL for two reasons. They do not know business
 
 ## Source
 
-[Felix Huthmacher](https://medium.com/@fhuthmacher/dont-let-your-agent-freelance-against-the-warehouse-e52b3d6d163a) · medium.com · 2026-06-23
+[Felix Huthmacher](https://medium.com/@fhuthmacher/dont-let-your-agent-freelance-against-the-warehouse-e52b3d6d163a) · Medium · 2026-06-23

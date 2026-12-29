@@ -30,7 +30,7 @@ DoorDash built Decoupled Search Grounding (DSG) to separate reasoning from retri
 - **Repeated queries across agents paid for duplicate searches.** — *Root cause:* No shared interception point existed for query reuse.
 - **Native search induced verbose outputs that broke JSON, enum, and Boolean contracts.** — *Root cause:* Search results entered the generation stream instead of a structured tool boundary.
 
-## How to respond
+## How they fixed it
 
 - **Built a shared gateway that separates reasoning from retrieval.** — Teams could change models or providers without replacing the other layer. Trade-off: Added a new shared layer and third-party provider dependency.
 - **Added exact and semantic caching behind the gateway with per-provider entries and TTLs.** — A warm shared cache served repeated queries across workloads. Trade-off: Cache freshness required TTL tuning for recency-sensitive queries.

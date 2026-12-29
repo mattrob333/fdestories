@@ -2,7 +2,7 @@
 id: "documind-evaluation-first-rag-with-ci-retrieval-gate"
 title: "DocuMind: Evaluation-First RAG with CI Retrieval Gate"
 author: "Amr Mohammed"
-organization: "amr-mohammed.com"
+organization: "Independent Engineering"
 date: "unknown"
 url: "https://www.amr-mohammed.com/documind"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ DocuMind is a retrieval-augmented generation system built around measurement. It
 - **CI gate failed on a false alarm at recall@3.** — *Root cause:* Embedding non-determinism at the tightest cutoff and a baseline measured outside CI.
 - **Direct reranker order hurt single-hop recall.** — *Root cause:* Reranker disrupted an already strong first stage.
 
-## How to respond
+## How they fixed it
 
 - **Added FlashRank reranking and fused dense and reranked orders with Reciprocal Rank Fusion.** — Both rankings kept influence and neither could unilaterally sink a result. Trade-off: Single-hop recall@3 fell from 0.93 to 0.90 while multi-hop improved.
 - **Tuned candidate count to 12 instead of 20.** — A wider net gave the cross-encoder more distractors than signal. Trade-off: Narrower candidate set limits recall ceiling.
@@ -86,4 +86,4 @@ DocuMind is a retrieval-augmented generation system built around measurement. It
 
 ## Source
 
-[Amr Mohammed](https://www.amr-mohammed.com/documind) · amr-mohammed.com · unknown
+[Amr Mohammed](https://www.amr-mohammed.com/documind) · Independent Engineering · unknown

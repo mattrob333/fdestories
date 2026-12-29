@@ -2,10 +2,10 @@
 id: "stop-means-stop-enforcement-gap-in-agent-framework"
 title: "Stop Means Stop: Enforcement Gap in Agent-Framework Control Primitives"
 author: "Sajjad Khan"
-organization: "arxiv.org"
+organization: "Independent Research"
 date: "2026-01-01"
 url: "https://arxiv.org/abs/2607.14166"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["agent-excessive-agency", "prompt-injection-exfiltration", "evaluation-measurement", "security-compliance-rbac", "production-monitoring-drift"]
 software_types: ["agentic-workflow", "agent-security-guardrails", "llm-evaluation-harness"]
@@ -13,7 +13,7 @@ platforms_used: ["openai", "anthropic-claude", "google-gemini", "github"]
 engagement_phases: ["discovery-scoping", "evaluation-hardening", "security-governance", "production-rollout"]
 summary: "Six widely used open-source agent frameworks failed barrier semantics for approval gates, cancellation, and timeouts. A sibling leak let a sibling branch execute a gated effect during an approval pause. An environment-external gate, SOUNDGATE, blocked measured violations on all six frameworks while allowing legitimate effects."
 key_takeaways: ["Approval gates failed in five of six frameworks tested.", "Live models leaked in 215 of 1,200 runs on unmodified frameworks.", "An external gate blocked measured violations without framework rewrites.", "Formal verification plus differential conformance supported the gate claim."]
-evidence_tier: "T1"
+evidence_tier: "T2"
 evidence_note: "Independent peer-reviewed research published in IEEE Access with reproducible probes and formal verification."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -34,7 +34,7 @@ Six widely used open-source agent frameworks failed barrier semantics for approv
 - **Replay double-execution** — *Root cause:* An effect before a resume point executed twice.
 - **Cancellation orphans and timeout zombies** — *Root cause:* Tool effects landed after cancellation or timeout was reported.
 
-## How to respond
+## How they fixed it
 
 - **Placed SOUNDGATE outside the framework as a complete-mediation gate for every side effect.** — Enforcement did not depend on each framework control-flow implementation. Trade-off: Requires all side effects to pass through the external gate.
 - **Enforced hold-until-decided, reject-cancels, dedup-on-replay, and fence-on-cancel.** — Each property mapped directly to a measured violation class.
@@ -77,8 +77,8 @@ Six widely used open-source agent frameworks failed barrier semantics for approv
 
 ## Evidence
 
-**T1** — Independent peer-reviewed research published in IEEE Access with reproducible probes and formal verification.
+**T2** — Independent peer-reviewed research published in IEEE Access with reproducible probes and formal verification.
 
 ## Source
 
-[Sajjad Khan](https://arxiv.org/abs/2607.14166) · arxiv.org · 2026-01-01
+[Sajjad Khan](https://arxiv.org/abs/2607.14166) · Independent Research · 2026-01-01

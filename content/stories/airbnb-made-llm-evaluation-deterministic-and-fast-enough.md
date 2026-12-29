@@ -2,7 +2,7 @@
 id: "airbnb-made-llm-evaluation-deterministic-and-fast-enough"
 title: "Airbnb made LLM evaluation deterministic and fast enough for same-day micro-adapter fixes"
 author: "Baharak Saberidokht"
-organization: "airbnb.tech"
+organization: "Airbnb"
 date: "2026-07-27"
 url: "https://airbnb.tech/ai-ml/from-weeks-to-a-day-how-we-made-llm-evaluation-fast-enough-to-iterate-on/"
 source_type: "engineering-blog"
@@ -33,7 +33,7 @@ Airbnb built four layers for production LLM evaluation. Layer 1 separates data n
 - **Component-level checks passed while production behavior still surprised the team.** — *Root cause:* Seams between components were not exercised under realistic combined conditions.
 - **Full retraining took weeks, so bugs persisted until the next release.** — *Root cause:* Fixes required broad model retraining instead of scoped patches.
 
-## How to respond
+## How they fixed it
 
 - **Cached references by sample identifier and reference-generation configuration, and cached judge scores by sample, model output, judge configuration, and metric.** — Identical inputs returned cached results, making evaluation deterministic and comparable across runs. Trade-off: Cache keys must capture every configuration change that affects output.
 - **Built micro adapters as small LoRA patches layered on an existing shared adapter without modifying its weights.** — Each patch learned only the minimal correction for one bug and shipped behind regression and human-review gates. Trade-off: Stacked patches interact, so lifecycle rules are required to prevent drift.
@@ -79,4 +79,4 @@ Airbnb built four layers for production LLM evaluation. Layer 1 separates data n
 
 ## Source
 
-[Baharak Saberidokht](https://airbnb.tech/ai-ml/from-weeks-to-a-day-how-we-made-llm-evaluation-fast-enough-to-iterate-on/) · airbnb.tech · 2026-07-27
+[Baharak Saberidokht](https://airbnb.tech/ai-ml/from-weeks-to-a-day-how-we-made-llm-evaluation-fast-enough-to-iterate-on/) · Airbnb · 2026-07-27

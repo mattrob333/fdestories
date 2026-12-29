@@ -2,7 +2,7 @@
 id: "ai-agents-funded-separately-from-sap-and-servicenow"
 title: "AI agents funded separately from SAP and ServiceNow platforms stall in production"
 author: "Vipin Jain"
-organization: "cio.com"
+organization: "CIO.com"
 date: "2026-11-20"
 url: "https://www.cio.com/article/4251456/claude-copilot-and-agentforce-are-ready-are-your-sap-and-servicenow-platforms-ready.html"
 source_type: "engineering-blog"
@@ -87,4 +87,4 @@ AI agent pilots often receive funding while the SAP and ServiceNow platform work
 
 ## Source
 
-[Vipin Jain](https://www.cio.com/article/4251456/claude-copilot-and-agentforce-are-ready-are-your-sap-and-servicenow-platforms-ready.html) · cio.com · 2026-11-20
+[Vipin Jain](https://www.cio.com/article/4251456/claude-copilot-and-agentforce-are-ready-are-your-sap-and-servicenow-platforms-ready.html) · CIO.com · 2026-11-20

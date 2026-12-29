@@ -2,7 +2,7 @@
 id: "orderguard-refund-agent-silently-approved-refunds-sentry"
 title: "OrderGuard refund agent silently approved refunds; Sentry tracing exposed token and verdict failures"
 author: "Yubo Wang"
-organization: "dev.to"
+organization: "DEV Community"
 date: "2026-12-26"
 url: "https://dev.to/yubowang/my-refund-agent-told-the-customer-not-eligible-then-silently-approved-64-sentry-caught-it-4c22"
 source_type: "engineering-blog"
@@ -34,7 +34,7 @@ OrderGuard is a Python refund and SLA triage agent using Llama 3.3 70B and four 
 - **lookup_order returned ok true with order null for unprefixed IDs, forcing extra LLM round-trips.** — *Root cause:* Tool did not normalize IDs missing the ORD- prefix or raise an error.
 - **fetch_shipment_events dumped 120 raw telemetry pings into context.** — *Root cause:* Tool returned unprojected carrier webhook payloads.
 
-## How to respond
+## How they fixed it
 
 - **Normalized order IDs server-side before lookup.** — Eliminated duplicate lookup calls.
 - **Projected fetch_shipment_events to six load-bearing fields plus raw_events_omitted count.** — Shrank max payload and cut conversation tokens.
@@ -78,4 +78,4 @@ OrderGuard is a Python refund and SLA triage agent using Llama 3.3 70B and four 
 
 ## Source
 
-[Yubo Wang](https://dev.to/yubowang/my-refund-agent-told-the-customer-not-eligible-then-silently-approved-64-sentry-caught-it-4c22) · dev.to · 2026-12-26
+[Yubo Wang](https://dev.to/yubowang/my-refund-agent-told-the-customer-not-eligible-then-silently-approved-64-sentry-caught-it-4c22) · DEV Community · 2026-12-26

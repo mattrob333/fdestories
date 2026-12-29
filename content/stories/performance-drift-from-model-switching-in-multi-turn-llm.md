@@ -13,7 +13,7 @@ platforms_used: ["openai", "anthropic-claude", "google-gemini", "github", "huggi
 engagement_phases: ["evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "The paper measures drift when one model continues a multi-turn dialogue started by another model. A single final-turn handoff changed Multi-IF strict success by -8 to +13 percentage points. The same handoff changed CoQA F1 by about +/-4 points. Drift was directional and not predicted by single-model scores."
 key_takeaways: ["A single-turn model handoff can cause significant directional drift.", "Drift size can match the gap between common model tiers.", "Prefix influence and suffix susceptibility explain about 70% of drift variance."]
-evidence_tier: "T1"
+evidence_tier: "T2"
 evidence_note: "Independent university and bank research preprint accepted at ICLR 2026 CAO Workshop."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -72,7 +72,7 @@ The paper measures drift when one model continues a multi-turn dialogue started 
 
 ## Evidence
 
-**T1** — Independent university and bank research preprint accepted at ICLR 2026 CAO Workshop.
+**T2** — Independent university and bank research preprint accepted at ICLR 2026 CAO Workshop.
 
 ## Source
 

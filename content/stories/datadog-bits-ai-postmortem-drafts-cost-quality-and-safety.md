@@ -33,7 +33,7 @@ Datadog built a Bits AI feature to draft postmortems from Incident Management me
 - **Users could mistake AI drafts for final postmortems.** — *Root cause:* Postmortem writing is a discovery process, not only document production.
 - **Structured fields became outdated quickly.** — *Root cause:* Manual fields such as Customer Impact required continuous updating.
 
-## How to respond
+## How they fixed it
 
 - **Combined structured Datadog metadata with unstructured Slack discussions and prioritized information by context.** — Captured full incident scope and reduced reliance on static fields. Trade-off: Required integration and prompt design for diverse inputs.
 - **Lowered model temperature and adjusted LLM parameters.** — Reduced false or irrelevant information. Trade-off: Reduced creative variation to improve reliability.

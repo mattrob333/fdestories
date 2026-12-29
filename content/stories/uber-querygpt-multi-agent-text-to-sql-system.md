@@ -2,7 +2,7 @@
 id: "uber-querygpt-multi-agent-text-to-sql-system"
 title: "Uber QueryGPT Multi-Agent Text-to-SQL System"
 author: "Rick Radewagen"
-organization: "getdot.ai"
+organization: "Dot"
 date: "2024-09-23"
 url: "https://www.getdot.ai/blog/uber-querygpt-data-agent"
 source_type: "engineering-blog"
@@ -30,7 +30,7 @@ Uber replaced a single RAG text-to-SQL call with four specialized agents. The ag
 - **Tables with 200+ columns consumed massive token counts and exceeded limits.** — *Root cause:* Full schemas sent to the model without pruning.
 - **Model generated queries referencing non-existent tables and columns.** — *Root cause:* Domain ambiguity and hallucination in open-ended generation.
 
-## How to respond
+## How they fixed it
 
 - **Split work into Intent, Table, Column Prune, and QueryGPT agents.** — Each agent handled one narrow task and passed refined signals forward. Trade-off: More components to build and debug individually.
 - **Organized SQL samples and tables into business-domain workspaces.** — Reduced search space and improved relevance over universal retrieval. Trade-off: Requires upfront curation per domain.
@@ -78,4 +78,4 @@ Uber replaced a single RAG text-to-SQL call with four specialized agents. The ag
 
 ## Source
 
-[Rick Radewagen](https://www.getdot.ai/blog/uber-querygpt-data-agent) · getdot.ai · 2024-09-23
+[Rick Radewagen](https://www.getdot.ai/blog/uber-querygpt-data-agent) · Dot · 2024-09-23

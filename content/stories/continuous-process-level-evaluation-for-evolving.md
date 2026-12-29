@@ -34,7 +34,7 @@ The paper tests outcome-only evaluation for evolving enterprise agent skills. It
 - **Failed checks were difficult to attribute to root causes.** — *Root cause:* One run could fail multiple dependent checks.
 - **Specification sensitivity varied by model and harness.** — *Root cause:* The same specification variant behaved differently across models and harnesses.
 
-## How to respond
+## How they fixed it
 
 - **Combined outcome-level and process-level checks in a continuous evaluation framework.** — It detected deviations in runs that passed final numerical checks. Trade-off: Requires per-run ground truth and trajectory checks beyond final outputs.
 - **Materialized reusable template tests with runtime-resolved placeholders.** — Templates provided reusable regression coverage across evaluated configurations. Trade-off: Longitudinal validation under actual API evolution remains future work.

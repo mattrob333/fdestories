@@ -2,7 +2,7 @@
 id: "dropbox-dash-production-ai-search-with-knowledge-graphs"
 title: "Dropbox Dash: Production AI Search with Knowledge Graphs, MCP, and DSPy"
 author: "Josh Clemm"
-organization: "zenml.io"
+organization: "ZenML"
 date: "unknown"
 url: "https://www.zenml.io/llmops-database/building-production-scale-ai-search-with-knowledge-graphs-mcp-and-dspy"
 source_type: "case-study"
@@ -35,7 +35,7 @@ Dropbox built Dash to search work content across 50+ SaaS applications. The syst
 - **Graph databases caused latency and hybrid retrieval problems.** — *Root cause:* Query patterns did not fit a traditional graph database design.
 - **Each connected app defined people differently.** — *Root cause:* No canonical person ID existed across apps.
 
-## How to respond
+## How they fixed it
 
 - **Built a context engine with custom connectors that handle each app's API quirks, rate limits, and ACL systems.** — It brought content into one accessible place with permission enforcement. Trade-off: Requires tremendous custom engineering work.
 - **Chose index-based retrieval with company-wide connectors and enriched datasets.** — Query performance was very fast and offline ranking experiments improved recall. Trade-off: Freshness, storage cost, and storage architecture decisions remain complex.
@@ -86,4 +86,4 @@ Dropbox built Dash to search work content across 50+ SaaS applications. The syst
 
 ## Source
 
-[Josh Clemm](https://www.zenml.io/llmops-database/building-production-scale-ai-search-with-knowledge-graphs-mcp-and-dspy) · zenml.io · unknown
+[Josh Clemm](https://www.zenml.io/llmops-database/building-production-scale-ai-search-with-knowledge-graphs-mcp-and-dspy) · ZenML · unknown

@@ -33,6 +33,34 @@ SECRET = re.compile(r"(?i)(?<![a-z0-9])(?:(?:sk-|gh[pousr]_|github_pat_|AIza|tvl
 LINK = re.compile(r"\]\(\s*<?([^\s)>]+)>?|\]\s*:\s*<?([^\s>]+)>?", re.M)
 ACTIVE = re.compile(r"(?i)<[!/?a-z][^>]*>|!\[|(?:javascript|file|data|vbscript):(?:/|[^\s])")
 STATUS = re.compile(r"/(?:i/web/|[\w]+/)status(?:es)?/(\d+)(?:/.*)?", re.I)
+EXA_ORG = re.compile(r"(?i)\bex\s*a\.?\s*a?i\b|\bexai\b")
+BARE_DOMAIN = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)+$")
+BRAND_DOMAIN_ALLOWLIST = {
+    "booking.com", "monday.com", "bill.com", "yellow.ai", "cio.com",
+    "t3.gg", "fin.ai", "scale.com", "g2.com", "datatalks.club", "dlthub.com",
+}
+BANNED_ORGS = {
+    "unknown", "n/a", "none", "industry podcast", "blog editor", "arxiv.org",
+    "doi.org", "dev.to", "medium.com", "towardsdatascience.com", "github.com",
+    "reddit.com", "youtube.com", "linkedin.com", "substack.com", "case-studies.ai",
+}
+BANNED_AUTHORS = {
+    "unknown", "anonymous", "staff", "admin", "editorial team", "engineering team",
+    "blog editor", "podcast_guest", "guest", "host", "n/a", "none",
+}
+SOCIAL_NAV_TOKENS = {
+    "linkedin", "github", "bluesky", "whatsapp", "twitter", "facebook", "email",
+    "share", "subscribe", "follow", "website", "youtube", "instagram", "tiktok",
+}
+SYNTHETIC_BODY = re.compile(
+    r"(?i)\b(?:composite teaching narrative|hypothetical .{0,25}scenario|"
+    r"worked engagement|widget co|acme corp|financepro|fictional host|pokemon rag)\b"
+)
+T1_BANNED_HOSTS = {
+    "arxiv.org", "x.com", "twitter.com", "reddit.com", "dev.to", "medium.com",
+    "towardsdatascience.com", "youtube.com", "youtu.be", "substack.com",
+    "github.com", "news.ycombinator.com",
+}
 
 
 def require(condition, message):
@@ -154,13 +182,24 @@ def validate(fields, body, path, taxonomy, routes, site=SITE):
                 clean(item)
                 require("](" not in item, "metadata must be plain text")
     require(fields["source_type"] in taxonomy["source_types"], "source_type taxonomy violation")
-    require(fields["author"].strip().lower() not in {"unknown", "podcast_guest", "n/a", "none"},
-            "placeholder author")
-    require(not (re.search(r"linkedin", fields["author"], re.I) and re.search(r"github", fields["author"], re.I)),
-            "scraped nav-bar author")
-    require(not re.search(r"ex\s*a\.?i|exai", fields["organization"], re.I),
-            "exa wrapper organization")
+    author_clean = fields["author"].strip()
+    author_low = author_clean.lower()
+    require(author_low not in BANNED_AUTHORS, "placeholder author")
+    nav_hits = {t for t in re.findall(r"[a-z]+", author_low) if t in SOCIAL_NAV_TOKENS}
+    require(len(nav_hits) < 2, "scraped nav-bar author")
+    org_clean = fields["organization"].strip()
+    org_low = org_clean.lower()
+    require(not EXA_ORG.search(org_clean), "exa wrapper organization")
+    require(org_low not in BANNED_ORGS, "raw-domain or placeholder organization")
+    require(not (BARE_DOMAIN.fullmatch(org_low) and org_low not in BRAND_DOMAIN_ALLOWLIST),
+            "raw-domain organization")
+    url_host = (urlsplit(fields["url"]).hostname or "").lower().removeprefix("www.")
+    require(not url_host.endswith("exa.ai"), "banned exa.ai source URL")
     require(fields["evidence_tier"] in {"T1", "T2", "T3", "T4", "T5"}, "invalid evidence tier")
+    if fields["evidence_tier"] == "T1":
+        require(url_host not in T1_BANNED_HOSTS and not url_host.endswith(".substack.com"),
+                "T1 tier not allowed on " + url_host)
+    require(not SYNTHETIC_BODY.search(body), "synthetic or composite narrative")
     require(fields["usage_rights_status"] in {"unknown", "licensed", "public-domain", "permission-granted"},
             "invalid rights")
     require(not fields["training_eligible"] or fields["usage_rights_status"] != "unknown",

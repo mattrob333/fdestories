@@ -2,7 +2,7 @@
 id: "linkedin-sql-bot-practical-text-to-sql-in-darwin"
 title: "LinkedIn SQL Bot: Practical Text-to-SQL in DARWIN"
 author: "Albert Chen"
-organization: "linkedin.com"
+organization: "LinkedIn"
 date: "2024-12-09"
 url: "https://www.linkedin.com/blog/engineering/ai/practical-text-to-sql-for-data-analytics"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ LinkedIn built SQL Bot to turn natural language questions into SQL inside DARWIN
 - **Tables were deprecated or replaced over time.** — *Root cause:* Source of truth changed as tables were replaced.
 - **Early metrics did not prove semantic correctness.** — *Root cause:* Recall and syntax checks missed wrong business logic.
 
-## How to respond
+## How they fixed it
 
 - **Certified descriptions for hundreds of important tables with domain experts and AI-generated annotations.** — Better descriptions improved retrieval of the right tables. Trade-off: Required expert time across product areas.
 - **Filtered tables by access popularity, then inferred defaults from org chart and Independent Component Analysis of access history.** — Results matched the user's business use case. Trade-off: Personalization needed user override controls.
@@ -85,4 +85,4 @@ LinkedIn built SQL Bot to turn natural language questions into SQL inside DARWIN
 
 ## Source
 
-[Albert Chen](https://www.linkedin.com/blog/engineering/ai/practical-text-to-sql-for-data-analytics) · linkedin.com · 2024-12-09
+[Albert Chen](https://www.linkedin.com/blog/engineering/ai/practical-text-to-sql-for-data-analytics) · LinkedIn · 2024-12-09

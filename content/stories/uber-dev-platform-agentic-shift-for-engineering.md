@@ -33,7 +33,7 @@ Uber Dev Platform used agentic AI to shift engineers from toil to creative work.
 - **AI cost moved from self-funded budget to CFO approval.** — *Root cause:* GPU and memory costs were high, and token use needed control.
 - **Code review notifications created noise.** — *Root cause:* Reviews needed attention only when relevant, with the right owner and availability.
 
-## How to respond
+## How they fixed it
 
 - **Built Minions to plan with a stronger model and execute with lower-cost models.** — It separated planning from execution and matched model cost to task. Trade-off: The infrastructure must decide model choice to reduce friction while controlling cost.
 - **Used peer promoters to share wins between engineers.** — Engineers trust other engineers more than directors. Trade-off: Top-down directives raised tracked metrics but were less successful than peer sharing.

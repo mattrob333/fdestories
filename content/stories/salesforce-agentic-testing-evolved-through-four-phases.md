@@ -35,7 +35,7 @@ Salesforce rebuilt Service Cloud agent testing in four phases. The team moved fr
 - **Single-turn tests passed while full journeys failed.** — *Root cause:* A later turn could fail after an earlier turn succeeded.
 - **Agents retrieved the wrong similar knowledge article.** — *Root cause:* Retrieval among similar documents remained weak despite grounding and prompts.
 
-## How to respond
+## How they fixed it
 
 - **Validated each step, traces, retrieved metrics, and actual goal completion.** — Tests confirmed work was done, not only reported as done. Trade-off: Testing work doubled because task completion and conversation quality needed separate checks.
 - **Built an agent-to-agent framework to generate dynamic voice scenarios and handoffs.** — Test agents followed developing intent and changed actions mid-conversation. Trade-off: Programmatic scenario generation could not cover accents, noise, frustration, and interruptions.

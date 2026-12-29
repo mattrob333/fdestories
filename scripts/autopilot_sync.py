@@ -104,7 +104,13 @@ for folder, pattern in [('entries','dist-*.md'), ('base_entries','x-*.md')]:
             continue
         if row.get('is_synthetic'):
             continue
-        extra = {k:row.get(k) for k in ('url','summary','evidence_note','assumption_vs_reality','evidence_tier')}
+        extra = {k:row.get(k) for k in (
+            'url','summary','evidence_note','assumption_vs_reality','evidence_tier',
+            'pipeline_version','ml_strict_pass','has_concrete_method_or_fix','has_implemented_fix',
+            'is_promotional_or_vendor_pitch','is_opinion_only','is_tutorial_or_101',
+            'is_hypothetical_or_composite','is_academic_benchmark_only',
+            'is_consumer_or_non_enterprise','is_synthetic'
+        )}
         print(json.dumps({'id':p.stem,'text':text,'record':extra}))
 """
 
@@ -225,7 +231,43 @@ def grok(item, taxonomy):
 
 
 BANNED_SHOW_IDS = ("podcast/2fcpbmjslqh", "podcast/08fwzx8kw7j")
+BANNED_HOSTS = (
+    "exa.ai", "case-studies.ai", "howpremium.com", "teachyou.ai", "velsof.com",
+    "bitcot.com", "entrans.ai", "terraris.ai", "simorconsulting.com", "kanerika.com",
+    "softwareseni.com", "buildmvpfast.com", "thegenacademy.substack.com",
+)
+BANNED_URL_SUBSTRINGS = ("ijaiml",)
+STRICT_NEGATIVE_FLAGS = (
+    "is_promotional_or_vendor_pitch", "is_opinion_only", "is_tutorial_or_101",
+    "is_hypothetical_or_composite", "is_academic_benchmark_only",
+    "is_consumer_or_non_enterprise", "is_synthetic",
+)
+TITLE_STOP = {
+    "with", "from", "that", "this", "into", "over", "after", "when", "enterprise",
+    "agent", "agents", "production", "deployment", "deployments", "using", "based",
+    "system", "systems", "model", "models", "your", "their", "what", "when", "where",
+    "about", "through", "without", "more", "than", "before", "under", "between",
+}
 STOP_WORDS = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "via", "with"}
+
+
+def title_tokens(title):
+    return {t for t in re.findall(r"[a-z0-9]{4,}", (title or "").lower()) if t not in TITLE_STOP}
+
+
+def is_near_duplicate_title(title, existing_titles, threshold=0.50):
+    w1 = title_tokens(title)
+    if len(w1) < 3:
+        return False
+    for other in existing_titles:
+        w2 = title_tokens(other)
+        if len(w2) < 3:
+            continue
+        inter = len(w1 & w2)
+        union = len(w1 | w2)
+        if union and (inter / union) >= threshold:
+            return True
+    return False
 
 
 def title_slug(title, max_len=58):
@@ -275,20 +317,33 @@ def distilled(item):
     if extra.get("url"):
         require(gate.canonical(extra["url"]) == gate.canonical(f["url"]), "acceptance URL mismatch")
     require(not any(sid in f["url"].lower() for sid in BANNED_SHOW_IDS), "banned synthetic podcast show")
+    url_host = (urlsplit(f["url"]).hostname or "").lower().removeprefix("www.")
+    require(not any(url_host == bh or url_host.endswith("." + bh) for bh in BANNED_HOSTS), "banned source domain")
+    require(not any(sub in f["url"].lower() for sub in BANNED_URL_SUBSTRINGS), "banned source journal")
     require(not f.get("is_synthetic") and not f.get("training_eligible"), "unsafe source flags")
+    require(extra.get("pipeline_version") == "v3-strict", "requires v3-strict pipeline")
+    require(extra.get("ml_strict_pass") is True, "requires ml_strict_pass")
+    require(extra.get("has_concrete_method_or_fix") is True, "requires concrete method or fix")
+    for neg in STRICT_NEGATIVE_FLAGS:
+        require(extra.get(neg) is False, f"strict gate failed: {neg}")
     low_body = body.lower()
-    require(not re.search(r"composite teaching narrative|invented names|hypothetical .{0,25}scenario|fictional host", low_body),
+    require(not re.search(r"composite teaching narrative|invented names|hypothetical .{0,25}scenario|fictional host|widget co|worked engagement|pokemon rag", low_body),
             "synthetic or hypothetical story")
     raw_author = str(f.get("author") or "").strip()
-    require(raw_author.lower() not in {"unknown", "podcast_guest", "n/a", "none", ""}, "placeholder author")
-    require(not (re.search(r"linkedin", raw_author, re.I) and re.search(r"github", raw_author, re.I)),
-            "scraped nav-bar author")
+    require(raw_author.lower() not in gate.BANNED_AUTHORS, "placeholder author")
+    nav_hits = {t for t in re.findall(r"[a-z]+", raw_author.lower()) if t in gate.SOCIAL_NAV_TOKENS}
+    require(len(nav_hits) < 2, "scraped nav-bar author")
     raw_org = str(f.get("organization") or "").strip()
-    if re.search(r"ex\s*a\.?i|exai", raw_org, re.I):
-        cleaned_org = re.sub(r"\s*/?\s*ex\s*a\.?i(?:\.ai)?\s*/?\s*", " ", raw_org, flags=re.I)
+    if gate.EXA_ORG.search(raw_org):
+        cleaned_org = re.sub(r"\s*/?\s*ex\s*a\.?\s*a?i(?:\.ai)?\s*/?\s*", " ", raw_org, flags=re.I)
         cleaned_org = re.sub(r"\s*[-/]\s*$", "", cleaned_org).strip(" -/")
-        f["organization"] = cleaned_org or "Industry Podcast"
-    require(not re.search(r"ex\s*a\.?i|exai", f["organization"], re.I), "exa wrapper organization")
+        f["organization"] = cleaned_org or "Independent Engineering"
+    require(not gate.EXA_ORG.search(f["organization"]), "exa wrapper organization")
+    org_low = f["organization"].strip().lower()
+    if org_low in gate.BANNED_ORGS or (gate.BARE_DOMAIN.fullmatch(org_low) and org_low not in gate.BRAND_DOMAIN_ALLOWLIST):
+        f["organization"] = "Independent Engineering"
+    if url_host in {"arxiv.org", "doi.org", "dl.acm.org", "aclanthology.org"}:
+        f["source_type"] = "research-paper"
     f["date"] = normalize_date(f["date"])
     f["title"] = prose(f["title"], 175)
     if f["id"].startswith("dist-"):
@@ -313,6 +368,8 @@ def distilled(item):
     raw_tier = str(extra.get("evidence_tier") or f.get("evidence_tier") or (tier and tier[1]) or "").strip()
     m_tier = re.match(r"^(T[1-5])(?:-[a-z0-9-]+)?$", raw_tier, re.I)
     f["evidence_tier"] = m_tier.group(1).upper() if m_tier else raw_tier
+    if url_host == "arxiv.org" and f["evidence_tier"] == "T1":
+        f["evidence_tier"] = "T2"
     f["evidence_note"] = prose(extra.get("evidence_note") or f.get("evidence_note")
                                or "Source-linked practitioner account. Results have no independent verification here.")
     require(isinstance(f["key_takeaways"], list) and f["key_takeaways"], "missing takeaways")
@@ -325,8 +382,10 @@ def candidate(source, item, tax):
     f, ctx, problem, fix, check = grok(item, tax) if source == "github" else distilled(item)
     f.update(usage_rights_status="unknown", training_eligible=False)
     require(f["url"].startswith("https://"), "HTTPS source required")
-    reported = (source == "mac" and re.search(r"(?m)^## How they fixed it", item["text"])) or (
-        source == "github" and item.get("fix_implemented") is True)
+    reported = (source == "mac" and (
+        item["record"].get("has_implemented_fix") is True
+        or bool(re.search(r"(?m)^## How they fixed it", item["text"]))
+    )) or (source == "github" and item.get("fix_implemented") is True)
     heading = "How they fixed it" if reported else "How to respond"
     body = (f"## Context\n\n{ctx}\n\n## What went wrong\n\n{problem}\n\n## {heading}\n\n{fix}"
             f"\n\n## Key takeaways\n\n{check}\n\n## Evidence\n\n**{f['evidence_tier']}** — {f['evidence_note']}"
@@ -334,10 +393,15 @@ def candidate(source, item, tax):
     return gate.parse(gate.render(f, body))
 
 
-def collect(source, items, docs, tax, routes, changes, report, dry):
+def collect(source, items, docs, tax, routes, changes, report, dry, max_new=0):
     seen = {key: path for path, (f, _) in docs.items() for key in gate.identities(f)}
+    titles = {path: f["title"] for path, (f, _) in docs.items() if path.startswith("/stories/")}
     blocked = gate.removals()
+    added_here = 0
     for raw in items:
+        if max_new > 0 and added_here >= max_new:
+            report["capped"] = report.get("capped", 0) + 1
+            continue
         report["examined"] += 1
         try:
             f, body = candidate(source, raw, tax)
@@ -359,6 +423,9 @@ def collect(source, items, docs, tax, routes, changes, report, dry):
                 continue
             require(all(k not in seen or (upgrade and seen[k] == path) for k in keys),
                     "duplicate ID or canonical URL")
+            if not current:
+                other_titles = [t for p, t in titles.items() if p != path]
+                require(not is_near_duplicate_title(f["title"], other_titles), "near-duplicate title")
             file = ROOT / ("content" + path + ".md")
             if current and upgrade:
                 require(len(body.split()) >= len(current[1].split()), "upgrade would remove story detail")
@@ -369,6 +436,9 @@ def collect(source, items, docs, tax, routes, changes, report, dry):
             docs[path] = f, body
             routes[path] = gate.anchors(body)
             seen.update(dict.fromkeys(keys, path))
+            titles[path] = f["title"]
+            if not current:
+                added_here += 1
         except (KeyError, TypeError, ValueError, AttributeError, IndexError, RecursionError,
                 subprocess.SubprocessError) as exc:
             reason = str(exc) if isinstance(exc, ValueError) else "invalid candidate: " + type(exc).__name__
@@ -404,7 +474,8 @@ def sync(args, report):
             report[source] = "disabled"
             continue
         try:
-            collect(source, fetch(), docs, tax, routes, changes, report, args.dry_run)
+            cap = args.max_mac if source == "mac" else 0
+            collect(source, fetch(), docs, tax, routes, changes, report, args.dry_run, max_new=cap)
             report[source] = "ok"
         except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as exc:
             report[source] = "unavailable: " + type(exc).__name__
@@ -448,6 +519,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("dry-run", "push", "skip-build", "skip-mac"):
         parser.add_argument("--" + flag, action="store_true")
+    parser.add_argument("--max-mac", type=int, default=15, help="Max new Mac stories per sync run (0 = unlimited)")
     args = parser.parse_args()
     STATE.mkdir(exist_ok=True)
     lock = STATE / "sync.lock"

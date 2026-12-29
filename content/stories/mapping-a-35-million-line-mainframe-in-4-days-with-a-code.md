@@ -2,7 +2,7 @@
 id: "mapping-a-35-million-line-mainframe-in-4-days-with-a-code"
 title: "Mapping a 35-Million-Line Mainframe in 4 Days with a Code Graph"
 author: "Stephen Chin, Neeraj Deshmukh"
-organization: "ai.engineer"
+organization: "AI Engineer"
 date: "2026-11-06"
 url: "https://ai.engineer/talks/oWqsBuhRRZ4-we-mapped-35-million-line-mainframe"
 source_type: "interview-podcast"
@@ -33,7 +33,7 @@ Speakers mapped a 35-million-line mainframe in 4 days by building a knowledge gr
 - **Agent translated interest formula but missed precision, account update, transaction output, and batch contract.** — *Root cause:* Vector search finds similar code and misses dependencies; longer context reduced accuracy.
 - **One-cent rounding difference between COBOL and Java versions.** — *Root cause:* Java HALF_UP rounding differed from COBOL behavior.
 
-## How to respond
+## How they fixed it
 
 - **Built code graph linking programs, jobs, copybooks, and records with source evidence.** — Graph follows pointers directly along dependency chains. Trade-off: Requires graph refresh on every merge.
 - **Ran parity harness with versioned fixtures and controlled clock; required zero differences.** — Side-by-side test caught one-cent difference both versions compiled. Trade-off: More compute spent on validation than generation.
@@ -76,4 +76,4 @@ Speakers mapped a 35-million-line mainframe in 4 days by building a knowledge gr
 
 ## Source
 
-[Stephen Chin, Neeraj Deshmukh](https://ai.engineer/talks/oWqsBuhRRZ4-we-mapped-35-million-line-mainframe) · ai.engineer · 2026-11-06
+[Stephen Chin, Neeraj Deshmukh](https://ai.engineer/talks/oWqsBuhRRZ4-we-mapped-35-million-line-mainframe) · AI Engineer · 2026-11-06

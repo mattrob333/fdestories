@@ -31,7 +31,7 @@ Databricks improved internal Genie accuracy by fixing data and business definiti
 - **Engineering and finance defined usage differently.** — *Root cause:* Multiple Genie Spaces referenced conflicting metric definitions.
 - **Accuracy could erode as tables and semantics changed.** — *Root cause:* No production-grade regression testing monitored Genie answers.
 
-## How to respond
+## How they fixed it
 
 - **Standardized trustworthy table names, added column descriptions, and validated semantics.** — Routing Genie against the curated layer raised accuracy into the mid 60s.
 - **Defined metrics, formulas, source tables, joins, and dimensions in Unity Catalog metric views.** — Genie queried authoritative definitions instead of guessing from table names.

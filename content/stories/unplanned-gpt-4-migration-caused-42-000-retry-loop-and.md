@@ -35,7 +35,7 @@ The team replaced a regex document parser with a GPT-4 pipeline for 50,000 daily
 - **Vector search leaked data across tenants.** — *Root cause:* Retrieval query had no org_id filter before prompt construction.
 - **Stale help documentation and silent misrouting went undetected.** — *Root cause:* Traditional uptime monitoring did not check semantic correctness.
 
-## How to respond
+## How they fixed it
 
 - **Added exponential backoff with jitter and a hard retry cap.** — Prevents immediate repeated calls after 429 or validation errors. Trade-off: Requires retry policy redesign for all LLM calls.
 - **Built a circuit breaker to route back to legacy regex engine above 5% error rate.** — Provides deterministic fallback instead of queuing failed requests. Trade-off: Legacy system must stay running in parallel.

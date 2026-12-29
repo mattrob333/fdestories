@@ -5,7 +5,7 @@ author: "Mukul Chhabra, Luigi Medrano, Arush Verma"
 organization: "Dell Technologies"
 date: "2026-02-23"
 url: "https://arxiv.org/abs/2602.20379"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "llm-as-judge-bias", "hallucination-reliability"]
 software_types: ["rag-enterprise-search", "llm-evaluation-harness"]

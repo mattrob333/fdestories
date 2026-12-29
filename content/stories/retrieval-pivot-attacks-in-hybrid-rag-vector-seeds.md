@@ -2,7 +2,7 @@
 id: "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds"
 title: "Retrieval Pivot Attacks in Hybrid RAG: Vector Seeds to Graph Expansion Leakage"
 author: "Scott Thornton"
-organization: "arxiv.org"
+organization: "Independent Research"
 date: "2026-02-09"
 url: "https://arxiv.org/abs/2602.08668"
 source_type: "research-paper"
@@ -72,4 +72,4 @@ Hybrid RAG combines vector search with knowledge graph expansion. A retrieved se
 
 ## Source
 
-[Scott Thornton](https://arxiv.org/abs/2602.08668) · arxiv.org · 2026-02-09
+[Scott Thornton](https://arxiv.org/abs/2602.08668) · Independent Research · 2026-02-09

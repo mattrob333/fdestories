@@ -2,7 +2,7 @@
 id: "langchain-rebuilt-its-chatbot-using-docs-knowledge-base"
 title: "LangChain Rebuilt Its Chatbot Using Docs, Knowledge Base, and Codebase Subagents"
 author: "Liam Bush"
-organization: "langchain.com"
+organization: "LangChain"
 date: "2025-11-05"
 url: "https://www.langchain.com/blog/rebuilding-chat-langchain"
 source_type: "engineering-blog"
@@ -34,7 +34,7 @@ LangChain rebuilt chat.langchain.com after support engineers did not use the ori
 - **Original public tool chunked documents, generated embeddings, and stored them in a vector database.** — *Root cause:* Docs required constant reindexing and citations and context were fragmented.
 - **Simple and code-heavy questions needed different architectures.** — *Root cause:* Most questions used docs and knowledge base, while the remainder required codebase analysis.
 
-## How to respond
+## How they fixed it
 
 - **Built an internal Deep Agent with separate docs, knowledge base, and codebase subagents feeding a main orchestrator.** — Engineers loved it and it saved hours every week on complex debugging. Trade-off: More orchestration overhead than a single agent.
 - **Used createAgent as default mode for simple docs questions.** — Most documentation questions handled with 3-6 tool calls in seconds. Trade-off: No planning phase or orchestration overhead.
@@ -76,4 +76,4 @@ LangChain rebuilt chat.langchain.com after support engineers did not use the ori
 
 ## Source
 
-[Liam Bush](https://www.langchain.com/blog/rebuilding-chat-langchain) · langchain.com · 2025-11-05
+[Liam Bush](https://www.langchain.com/blog/rebuilding-chat-langchain) · LangChain · 2025-11-05

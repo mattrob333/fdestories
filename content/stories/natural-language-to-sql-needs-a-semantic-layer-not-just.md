@@ -2,7 +2,7 @@
 id: "natural-language-to-sql-needs-a-semantic-layer-not-just"
 title: "Natural language to SQL needs a semantic layer, not just a model"
 author: "Matthew Hooson"
-organization: "measurelab.co.uk"
+organization: "Measurelab"
 date: "2025-11-28"
 url: "https://www.measurelab.co.uk/insights/blog/the-promise-and-reality-of-natural-language-to-sql/"
 source_type: "engineering-blog"
@@ -78,4 +78,4 @@ Natural language to SQL can generate plausible SQL quickly. It often uses the wr
 
 ## Source
 
-[Matthew Hooson](https://www.measurelab.co.uk/insights/blog/the-promise-and-reality-of-natural-language-to-sql/) · measurelab.co.uk · 2025-11-28
+[Matthew Hooson](https://www.measurelab.co.uk/insights/blog/the-promise-and-reality-of-natural-language-to-sql/) · Measurelab · 2025-11-28

@@ -2,7 +2,7 @@
 id: "ai-agent-evaluation-pipeline-with-braintrust-and-github"
 title: "AI Agent Evaluation Pipeline With Braintrust and GitHub Actions"
 author: "ToolBrain team"
-organization: "toolbrain.net"
+organization: "ToolBrain"
 date: "2026-05-18"
 url: "https://toolbrain.net/blog/build-log-eval-pipeline-braintrust/"
 source_type: "engineering-blog"
@@ -30,7 +30,7 @@ The team built a CI/CD evaluation pipeline for a LangChain customer support agen
 - **CI timeout on large eval runs over 45 minutes.** — *Root cause:* Test dataset grew past 200 cases without parallel execution.
 - **New order modification tool had zero test cases for 10 days.** — *Root cause:* Test dataset did not exercise new tool path.
 
-## How to respond
+## How they fixed it
 
 - **Pinned judge model version and added weekly calibration check with known-hallucinated examples.** — Restored scorer calibration after prompt change. Trade-off: Requires about 2 hours per week for calibration review.
 - **Added max_concurrency=8, batched eval into 3 groups, reduced CI set to 100 cases.** — Reduced PR check time so developers waited for results. Trade-off: Full 417-case set runs only in offline experiments.
@@ -75,4 +75,4 @@ The team built a CI/CD evaluation pipeline for a LangChain customer support agen
 
 ## Source
 
-[ToolBrain team](https://toolbrain.net/blog/build-log-eval-pipeline-braintrust/) · toolbrain.net · 2026-05-18
+[ToolBrain team](https://toolbrain.net/blog/build-log-eval-pipeline-braintrust/) · ToolBrain · 2026-05-18

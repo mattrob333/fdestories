@@ -32,7 +32,7 @@ StoneGate Specialty Insurance routed too many clean claims to SIU review. Techni
 - **Same claim could receive two different scores before and after deployment.** — *Root cause:* Four versions of feature logic existed in Snowflake SQL, notebooks, Airflow, and FastAPI preprocessing.
 - **Releases had no shadow traffic, canary, or business-outcome gate.** — *Root cause:* Model changes moved from notebook signoff to EKS with a Jenkins job and Slack approval.
 
-## How to respond
+## How they fixed it
 
 - **Built a Python and Pytest harness that tested precision, recall, false-positive rate, and queue impact at the operating threshold.** — Tests became versioned, diffable, and runnable in GitHub Actions. Trade-off: Required masked production claims and synthetic edge cases instead of notebook-only checks.
 - **Packaged preprocessing in Docker and moved shared transforms into a single Python library.** — Feature logic in CI matched production scoring. Trade-off: Rebuilding the shared preprocessing layer extended the engagement to 14 weeks.

@@ -34,7 +34,7 @@ Airbnb replaced a single blended responder with Dynamic Response. A large orches
 - **Structured-action hallucination occurred in the blended baseline.** — *Root cause:* The model could produce action language without typed action IDs and membership checks.
 - **Orchestrator latency threatened the 10-second end-to-end P90 budget.** — *Root cause:* Large-model serving used tensor plus expert parallelism on H100 GPUs.
 
-## How to respond
+## How they fixed it
 
 - **Split the system into an orchestrator for decisions and a smaller generator for wording.** — Each orchestration step became a structured, logged event that could be localized and gated. Trade-off: Adds a second model call and requires a stable context contract.
 - **Use typed entity selection and typed action IDs with a membership check.** — Selection moved to a precision-first operating point and removed observed structured-action hallucination on replayed turns. Trade-off: Requires backend validation of IDs, reason codes, and source membership before generation.

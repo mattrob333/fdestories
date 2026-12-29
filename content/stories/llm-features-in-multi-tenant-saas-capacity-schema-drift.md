@@ -2,7 +2,7 @@
 id: "llm-features-in-multi-tenant-saas-capacity-schema-drift"
 title: "LLM features in multi-tenant SaaS: capacity, schema drift, and caching gaps"
 author: "Pedro Trindade"
-organization: "ubbin.com"
+organization: "Ubbin"
 date: "2026-05-07"
 url: "https://ubbin.com/why-your-agent-works-on-tuesday-notes-from-a-small-team-building-llm-features-into-a-multi-tenant-saas/"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ The team ships LLM features into GFoundry, a multi-tenant B2B SaaS for talent ma
 - **Prompt cache misses increase cost and drain rate limits faster.** — *Root cause:* Cache behaviour was not understood and not monitored as a first-class signal.
 - **Observability is adopted ahead of evaluations.** — *Root cause:* Teams instrument agents before defining assertions for correct behaviour.
 
-## How to respond
+## How they fixed it
 
 - **Put queueing and budgeting between the application and the model provider.** — It isolates tenant load from direct provider calls. Trade-off: Adds backpressure and latency controls inside the system.
 - **Hand-author tool schemas until generation is trusted.** — It held up so far and avoids untested generated schemas. Trade-off: Hand-authoring does not scale to a large tool catalogue.
@@ -88,4 +88,4 @@ The team ships LLM features into GFoundry, a multi-tenant B2B SaaS for talent ma
 
 ## Source
 
-[Pedro Trindade](https://ubbin.com/why-your-agent-works-on-tuesday-notes-from-a-small-team-building-llm-features-into-a-multi-tenant-saas/) · ubbin.com · 2026-05-07
+[Pedro Trindade](https://ubbin.com/why-your-agent-works-on-tuesday-notes-from-a-small-team-building-llm-features-into-a-multi-tenant-saas/) · Ubbin · 2026-05-07

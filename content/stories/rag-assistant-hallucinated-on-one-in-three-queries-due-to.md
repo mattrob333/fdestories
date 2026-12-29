@@ -2,7 +2,7 @@
 id: "rag-assistant-hallucinated-on-one-in-three-queries-due-to"
 title: "RAG Assistant Hallucinated on One in Three Queries Due to Eval Distribution Gap"
 author: "Mohak Deep Singh"
-organization: "mohakdeepsingh.dev"
+organization: "Independent Engineering"
 date: "2026-06-09"
 url: "https://mohakdeepsingh.dev/blog/how-a-rag-system-i-built-was-hallucinating-every-third-query"
 source_type: "postmortem"
@@ -32,7 +32,7 @@ A RAG knowledge assistant indexed about 2,800 internal documents for pre-sales a
 - **Offline eval overestimated retrieval quality.** — *Root cause:* The 47-question eval set used internal document vocabulary, unlike real customer-facing queries.
 - **Query-document vocabulary gap reduced retrieval relevance.** — *Root cause:* Users asked in customer language while documents used product and engineering terms.
 
-## How to respond
+## How they fixed it
 
 - **Added a cosine similarity threshold of 0.70 for this corpus.** — Blocked marginal retrievals from reaching the generator. Trade-off: Threshold is corpus-specific and must be calibrated per deployment.
 - **Added a cross-encoder reranker as a second retrieval stage.** — Sorted candidates by a more accurate relevance judgment than bi-encoder scores. Trade-off: Added roughly 180ms latency per query.
@@ -75,4 +75,4 @@ A RAG knowledge assistant indexed about 2,800 internal documents for pre-sales a
 
 ## Source
 
-[Mohak Deep Singh](https://mohakdeepsingh.dev/blog/how-a-rag-system-i-built-was-hallucinating-every-third-query) · mohakdeepsingh.dev · 2026-06-09
+[Mohak Deep Singh](https://mohakdeepsingh.dev/blog/how-a-rag-system-i-built-was-hallucinating-every-third-query) · Independent Engineering · 2026-06-09

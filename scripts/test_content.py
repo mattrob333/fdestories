@@ -130,7 +130,7 @@ class IntakeTests(unittest.TestCase):
         self.assertFalse(f["training_eligible"])
 
     def test_mac_unavailable_and_dry_run(self):
-        args = Namespace(skip_mac=False, dry_run=True, skip_build=True, push=True)
+        args = Namespace(skip_mac=False, dry_run=True, skip_build=True, push=True, max_mac=15)
         with patch.object(sync, "MAC", "host"), patch.object(sync, "REMOTE", "/r/"), \
              patch.object(sync, "MAC_KEY", "k"), \
              patch.object(sync, "mac", side_effect=subprocess.TimeoutExpired("ssh", 8)), \
@@ -158,22 +158,68 @@ class IntakeTests(unittest.TestCase):
 
     def test_distiller(self):
         f, body = next(iter(self.docs.values()))
-        f = {**f, "id": "dist-sample"}
+        f = {**f, "id": "dist-sample", "url": "https://engineering.example.com/unique-postmortem-case", "title": "Unique Postmortem Case Title Here"}
         raw = gate.render(f, body)
         raw = "\n".join(line for line in raw.splitlines() if not line.startswith("evidence_tier:"))
         raw = raw.replace("## Context", "## Context\n\n- **Pipeline:** private\n- **Quality gates:** private\n- **Channel:** private")
         raw += "\n- **Tier:** `T2`"
-        item = {"id": f["id"], "text": raw, "record": {}}
+        strict_rec = {
+            "pipeline_version": "v3-strict",
+            "ml_strict_pass": True,
+            "has_concrete_method_or_fix": True,
+            "has_implemented_fix": True,
+            "is_promotional_or_vendor_pitch": False,
+            "is_opinion_only": False,
+            "is_tutorial_or_101": False,
+            "is_hypothetical_or_composite": False,
+            "is_academic_benchmark_only": False,
+            "is_consumer_or_non_enterprise": False,
+            "is_synthetic": False,
+        }
+        # Legacy v2 record (missing v3-strict) must be rejected
+        with self.assertRaises(ValueError):
+            sync.candidate("mac", {"id": f["id"], "text": raw, "record": {}}, self.tax)
+        # Opinion/promo flags must be rejected
+        for flag in sync.STRICT_NEGATIVE_FLAGS:
+            with self.subTest(flag=flag), self.assertRaises(ValueError):
+                sync.candidate("mac", {"id": f["id"], "text": raw, "record": {**strict_rec, flag: True}}, self.tax)
+        # Valid v3-strict passes and sets How they fixed it
+        item = {"id": f["id"], "text": raw, "record": dict(strict_rec)}
         result, text = sync.candidate("mac", item, self.tax)
         self.assertEqual(result["evidence_tier"], "T2")
         self.assertNotIn("private", text)
+        self.assertIn("## How they fixed it", text)
         item["record"]["evidence_tier"] = "T5"
         self.assertEqual(sync.candidate("mac", item, self.tax)[0]["evidence_tier"], "T5")
         item["record"]["evidence_tier"] = "T2-first-hand-practitioner"
         self.assertEqual(sync.candidate("mac", item, self.tax)[0]["evidence_tier"], "T2")
+        # Near-duplicate title rejected in collect()
+        dup_item = {**sample(), "url": "https://x.com/Other/status/99999999", "author_handle": "@Other",
+                    "topic": "Stripe Security Agents: Threat Modeling and Routing Guardrails"}
+        self.collect([dup_item])
+        self.assertEqual(self.report["quarantined"], 1)
+        self.assertFalse(self.changes)
+
+    def test_strict_editorial_rules(self):
+        path, (fields, body) = next(iter(self.docs.items()))
+        for bad in (
+            {"url": "https://exa.ai/library/podcast/abc/episode/def"},
+            {"organization": "exa.ai"},
+            {"organization": "ex a.ai - Eye On A.I."},
+            {"organization": "someblog.dev"},
+            {"organization": "arxiv.org"},
+            {"author": "LinkedIn X Bluesky WhatsApp Email"},
+            {"author": "podcast_guest"},
+            {"evidence_tier": "T1", "url": "https://arxiv.org/abs/2601.12345"},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                gate.validate({**fields, **bad}, body, path, self.tax, self.routes)
+        for bad_body in ("This worked engagement at Widget Co shows...", "A composite teaching narrative."):
+            with self.subTest(bad_body=bad_body), self.assertRaises(ValueError):
+                gate.validate(fields, body + "\n" + bad_body, path, self.tax, self.routes)
 
     def test_build_failure_restores_content(self):
-        args = Namespace(skip_mac=True, dry_run=False, skip_build=False, push=False)
+        args = Namespace(skip_mac=True, dry_run=False, skip_build=False, push=False, max_mac=15)
         (self.out / "package.json").touch()
         with patch.object(sync, "ROOT", self.out), patch.object(sync, "github", return_value=[sample()]), \
              patch.object(sync, "run", side_effect=["validated", subprocess.CalledProcessError(1, "bun")]):

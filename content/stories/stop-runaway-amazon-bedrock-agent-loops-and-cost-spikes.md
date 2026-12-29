@@ -2,7 +2,7 @@
 id: "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes"
 title: "Stop Runaway Amazon Bedrock Agent Loops and Cost Spikes"
 author: "Binod Prasad Joshi"
-organization: "builder.aws.com"
+organization: "AWS"
 date: "2026-06-26"
 url: "https://builder.aws.com/content/3FemiD2KFjeKbKBfOuXWze0ILIF/woke-up-to-a-dollar10000-aws-bill-how-to-stop-runaway-amazon-bedrock-agent-loops-before-they-drain-your-wallet"
 source_type: "engineering-blog"
@@ -34,7 +34,7 @@ Autonomous Bedrock agents can retry failed tool calls and keep running after use
 - **Context window grew with every failed iteration.** — *Root cause:* Previous steps, outputs, and errors were carried forward into short-term memory.
 - **Sessions continued after the user closed the browser.** — *Root cause:* Background planning continued until a platform timeout.
 
-## How to respond
+## How they fixed it
 
 - **Wrap agent invocation in a runtime monitor with max turns and max session budget in USD.** — The supervisor terminates execution outside the LLM when a threshold is crossed. Trade-off: Hard caps can stop legitimate long tasks.
 - **Set tool timeouts, retry limits, and low idle session timeouts.** — Each external call and session gets a bounded execution window. Trade-off: Tight limits may require task redesign.
@@ -78,4 +78,4 @@ Autonomous Bedrock agents can retry failed tool calls and keep running after use
 
 ## Source
 
-[Binod Prasad Joshi](https://builder.aws.com/content/3FemiD2KFjeKbKBfOuXWze0ILIF/woke-up-to-a-dollar10000-aws-bill-how-to-stop-runaway-amazon-bedrock-agent-loops-before-they-drain-your-wallet) · builder.aws.com · 2026-06-26
+[Binod Prasad Joshi](https://builder.aws.com/content/3FemiD2KFjeKbKBfOuXWze0ILIF/woke-up-to-a-dollar10000-aws-bill-how-to-stop-runaway-amazon-bedrock-agent-loops-before-they-drain-your-wallet) · AWS · 2026-06-26

@@ -2,10 +2,10 @@
 id: "pre-registered-fail-plausible-observer-for-production-llm"
 title: "Pre-Registered Fail-Plausible Observer for Production LLM Agent Runtime"
 author: "Wei Wu"
-organization: "arxiv.org"
+organization: "Independent Research"
 date: "2026-10-05"
 url: "https://arxiv.org/abs/2610.05981"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["hallucination-reliability", "production-monitoring-drift", "evaluation-measurement", "agent-excessive-agency"]
 software_types: ["llm-evaluation-harness", "sre-incident-investigation"]
@@ -31,7 +31,7 @@ The team built a two-layer observer to detect fail-plausible failures in a produ
 - **The observer produced ten silent failures of its own.** — *Root cause:* The judge inherited the taxonomy it judged and hallucinated a defect in its first week.
 - **Held-out recall on novel patterns was 0/4.** — *Root cause:* Deterministic signals were distilled from known postmortems and did not generalize to new patterns.
 
-## How to respond
+## How they fixed it
 
 - **Used deterministic signals before semantic judging and required sabotage validation for each rule.** — Each detector was proven load-bearing by disabling it and confirming the guarded incident slipped through. Trade-off: Rules only cover patterns already seen in postmortems.
 - **Required LLM judge verdicts to cite verbatim evidence or be discarded.** — The grounding rule was added after the observer hallucinated a defect. Trade-off: Ungrounded verdicts were downgraded to clean, which can hide real defects.
@@ -83,4 +83,4 @@ The team built a two-layer observer to detect fail-plausible failures in a produ
 
 ## Source
 
-[Wei Wu](https://arxiv.org/abs/2610.05981) · arxiv.org · 2026-10-05
+[Wei Wu](https://arxiv.org/abs/2610.05981) · Independent Research · 2026-10-05

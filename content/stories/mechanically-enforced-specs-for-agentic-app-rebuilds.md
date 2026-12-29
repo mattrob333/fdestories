@@ -2,10 +2,10 @@
 id: "mechanically-enforced-specs-for-agentic-app-rebuilds"
 title: "Mechanically-Enforced Specs for Agentic App Rebuilds"
 author: "Parker Fawcett"
-organization: "arxiv.org"
+organization: "Independent Research"
 date: "2026-10-29"
 url: "https://arxiv.org/html/2608.23616"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "hallucination-reliability", "model-capability-gaps", "workflow-orchestration", "handoff-maintainability"]
 software_types: ["code-engineering-ai", "llm-evaluation-harness", "prompt-regression-testing"]
@@ -85,4 +85,4 @@ The report tests contract locking for AI agent app rebuilds. It finds structural
 
 ## Source
 
-[Parker Fawcett](https://arxiv.org/html/2608.23616) · arxiv.org · 2026-10-29
+[Parker Fawcett](https://arxiv.org/html/2608.23616) · Independent Research · 2026-10-29

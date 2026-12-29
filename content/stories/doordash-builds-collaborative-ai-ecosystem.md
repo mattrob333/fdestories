@@ -35,7 +35,7 @@ DoorDash built an internal agentic platform to unify knowledge spread across wik
 - **Agents needed correct tables and accurate filtering for dimensional attributes.** — *Root cause:* Schema discovery and column values were not obvious to the model.
 - **Generated SQL could be incorrect, inefficient, or return empty or zero-value results.** — *Root cause:* LLM-generated queries required correctness and performance checks without exposing sensitive data.
 
-## How to respond
+## How they fixed it
 
 - **Started with deterministic workflows as directed graphs for certified, high-stakes recurring reports.** — Workflows provided reliability, speed, and auditability for routine operations. Trade-off: Rigid and pre-defined with no improvisation.
 - **Built a retrieval engine combining best-match-25 keyword search with dense semantic search and reciprocal rank fusion re-ranking.** — The search grounded retrieval-augmented generation in fast and accurate context.

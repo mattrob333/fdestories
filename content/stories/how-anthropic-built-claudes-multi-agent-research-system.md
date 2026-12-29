@@ -30,7 +30,7 @@ Anthropic built Claude Research with a lead agent that plans work and spawns par
 - **Agents chose SEO-optimized content farms over authoritative sources.** — *Root cause:* No source quality heuristics in prompts.
 - **Agents used excessive tokens.** — *Root cause:* Multi-agent parallelism increased token consumption.
 
-## How to respond
+## How they fixed it
 
 - **Required detailed subagent instructions with objective, output format, tools, and boundaries.** — Subagents received a clear division of labor. Trade-off: Lead agent must spend more effort writing task descriptions.
 - **Embedded effort scaling rules in prompts by query complexity.** — Lead agent allocated agents and tool calls more efficiently. Trade-off: Rules must be tuned for simple, comparison, and complex tasks.

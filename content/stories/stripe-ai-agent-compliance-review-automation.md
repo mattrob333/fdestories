@@ -2,7 +2,7 @@
 id: "stripe-ai-agent-compliance-review-automation"
 title: "Stripe AI Agent Compliance Review Automation"
 author: "Hassan Tariq, Chrissy, Christopher"
-organization: "zenml.io"
+organization: "ZenML"
 date: "unknown"
 url: "https://www.zenml.io/llmops-database/ai-agent-powered-compliance-review-automation-for-financial-services"
 source_type: "case-study"
@@ -30,7 +30,7 @@ Stripe built ReAct agents on Amazon Bedrock to automate research for Enhanced Du
 - **Jurisdiction switching increased errors and load.** — *Root cause:* Risk rules and thresholds varied by jurisdiction.
 - **Unbounded agents could rabbit-hole on low-priority areas.** — *Root cause:* Agents lacked structure to cover all regulatory requirements.
 
-## How to respond
+## How they fixed it
 
 - **Decomposed reviews into bite-sized DAG tasks with rails.** — Tasks fit agent working memory and enabled human evaluation. Trade-off: Requires task design and orchestration.
 - **Used ReAct thought-action-observation loops with tool calling.** — Agents could access many signals across jurisdictions. Trade-off: Needs tool governance and audit logging.
@@ -73,4 +73,4 @@ Stripe built ReAct agents on Amazon Bedrock to automate research for Enhanced Du
 
 ## Source
 
-[Hassan Tariq, Chrissy, Christopher](https://www.zenml.io/llmops-database/ai-agent-powered-compliance-review-automation-for-financial-services) · zenml.io · unknown
+[Hassan Tariq, Chrissy, Christopher](https://www.zenml.io/llmops-database/ai-agent-powered-compliance-review-automation-for-financial-services) · ZenML · unknown

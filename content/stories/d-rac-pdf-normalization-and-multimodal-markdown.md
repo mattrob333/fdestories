@@ -2,10 +2,10 @@
 id: "d-rac-pdf-normalization-and-multimodal-markdown"
 title: "D-RAC: PDF Normalization and Multimodal Markdown Conversion for Retrieval-Aware Chunking"
 author: "Uday Allu, Abhivanth Sivaprakash, Pratik Singh, Aman Manocha"
-organization: "Yellow.ai / arxiv.org"
+organization: "Yellow.ai"
 date: "2026-09-21"
 url: "https://arxiv.org/abs/2609.24220"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["unstructured-documents", "data-quality-silos", "latency-cost", "hallucination-reliability", "evaluation-measurement"]
 software_types: ["rag-enterprise-search", "llm-evaluation-harness"]
@@ -79,4 +79,4 @@ D-RAC normalizes DOCX, PPTX, XLSX, HTML, scans, and PDFs into rendered PDF pages
 
 ## Source
 
-[Uday Allu, Abhivanth Sivaprakash, Pratik Singh, Aman Manocha](https://arxiv.org/abs/2609.24220) · Yellow.ai / arxiv.org · 2026-09-21
+[Uday Allu, Abhivanth Sivaprakash, Pratik Singh, Aman Manocha](https://arxiv.org/abs/2609.24220) · Yellow.ai · 2026-09-21

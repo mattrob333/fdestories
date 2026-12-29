@@ -33,7 +33,7 @@ The paper documents seven silent retrieval failures in a self-hosted ingestion a
 - **Enrichment produced consecutive empty context generations recorded as complete.** — *Root cause:* Completion signal certified state without testing content.
 - **Near-duplicate title overlap caused wrong-document retrieval at rank one.** — *Root cause:* Corpus composition ambiguity was not detected by standard checks.
 
-## How to respond
+## How they fixed it
 
 - **Added a fit guard that evaluates each input against the model ceiling and counts hard truncations.** — Detection moved before embedding, where truncation could be measured deterministically.
 - **Added an endpoint contract test pinned in the migration runbook.** — Test checked prefix behavior that identical response schemas hid.

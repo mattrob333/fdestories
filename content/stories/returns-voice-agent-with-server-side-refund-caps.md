@@ -2,7 +2,7 @@
 id: "returns-voice-agent-with-server-side-refund-caps"
 title: "Returns Voice Agent With Server-Side Refund Caps"
 author: "Dean Grover"
-organization: "channel.tel"
+organization: "Channel"
 date: "2026-04-30"
 url: "https://www.channel.tel/blog/ecommerce-returns-refund-voice-agent"
 source_type: "engineering-blog"
@@ -82,4 +82,4 @@ A DTC apparel returns voice agent refunded $4,200 after a prompt injection. The 
 
 ## Source
 
-[Dean Grover](https://www.channel.tel/blog/ecommerce-returns-refund-voice-agent) · channel.tel · 2026-04-30
+[Dean Grover](https://www.channel.tel/blog/ecommerce-returns-refund-voice-agent) · Channel · 2026-04-30

@@ -5,7 +5,7 @@ author: "Dongxin Guo, Jikun Wu, Siu Ming Yiu"
 organization: "The University of Hong Kong / Stellaris AI Limited"
 date: "2026-04-26"
 url: "https://arxiv.org/abs/2604.23577"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise", "financial-services", "legal"]
 problem_types: ["latency-cost", "evaluation-measurement", "model-routing-cost"]
 software_types: ["model-routing"]

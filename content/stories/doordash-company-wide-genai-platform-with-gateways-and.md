@@ -33,7 +33,7 @@ DoorDash built an internal GenAI platform for thousands of employees. The platfo
 - **Vendor evaluation tools did not fit custom tracing and image annotation workflows.** — *Root cause:* Vendor assumptions differed from DoorDash workflows.
 - **Agent Gateway is stateless and long-running agent recovery is unresolved.** — *Root cause:* Session, history, and runtime management left to user teams.
 
-## How to respond
+## How they fixed it
 
 - **Built an API-first LLM Gateway with provider abstraction and fallbacks.** — Teams could switch providers and compare latency and cost. Trade-off: Routing algorithm and latency targets were not specified.
 - **Added workspaces to associate usage with teams and departments.** — Usage, model selection, consumption, and budgets became visible. Trade-off: Log retention, redaction, and access controls were not described.

@@ -35,7 +35,7 @@ The author shipped three LLM features: a code review assistant, natural language
 - **Customer-facing search p99 latency reached 14 seconds against a 2 second p95 requirement.** — *Root cause:* Fat-tail first-token latency and variable output token generation under real load.
 - **Code review assistant returned invalid JSON that failed parsing.** — *Root cause:* Model output included markdown fences, extra text, or missing braces despite JSON instructions.
 
-## How to respond
+## How they fixed it
 
 - **Added CostGuard with token counting via tiktoken, per-call and per-document limits, and cost estimation before calls.** — Prevents excess chunks and unbounded calls before API spend occurs. Trade-off: Adds pre-call counting and limit checks.
 - **Handled 429 by waiting for Retry-After, 400 context errors by reducing input, and 500/503 with exponential backoff.** — Matches retry behavior to the actual API failure mode. Trade-off: Requires error-type-specific handling instead of one retry decorator.

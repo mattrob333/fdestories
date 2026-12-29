@@ -2,7 +2,7 @@
 id: "letting-ai-debug-production-helpful-or-dangerous"
 title: "Letting AI Debug Production: Helpful or Dangerous?"
 author: "Mike Preston"
-organization: "mikepreston.org"
+organization: "Independent Engineering"
 date: "2026-06-26"
 url: "https://mikepreston.org/writing/letting-ai-debug-production"
 source_type: "engineering-blog"
@@ -80,4 +80,4 @@ An engineer used Claude Code to diagnose thousands of Python processes on a lapt
 
 ## Source
 
-[Mike Preston](https://mikepreston.org/writing/letting-ai-debug-production) · mikepreston.org · 2026-06-26
+[Mike Preston](https://mikepreston.org/writing/letting-ai-debug-production) · Independent Engineering · 2026-06-26

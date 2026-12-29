@@ -2,10 +2,10 @@
 id: "harness-optimizations-cut-production-coding-agent-session"
 title: "Harness optimizations cut production coding agent session cost by 51% on Opus"
 author: "Hakan Torun, Ali Yilmaz"
-organization: "arxiv.org"
+organization: "Independent Research"
 date: "2026-12-07"
 url: "https://arxiv.org/html/2612.11850"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "evaluation-measurement"]
 software_types: ["code-engineering-ai", "model-routing", "llm-caching"]
@@ -34,7 +34,7 @@ The team measured token cost inside puq code, a production terminal coding agent
 - **Each call's prompt grew by the previous call's output, thinking included.** — *Root cause:* Models are stateless, so each call resends the whole conversation.
 - **Single-turn gains did not transfer to multi-turn sessions.** — *Root cause:* Session cost depends on repeated cache reads and accumulated context, not one call.
 
-## How to respond
+## How they fixed it
 
 - **Applied fixed harness optimizations such as cache layout and digests of tool output.** — Optimizations cut twelve-turn session cost by 51% on Opus and 28% on Sonnet with same tests passing. Trade-off: Rules cost nothing but cannot read a request.
 - **Used a small decision model to choose tools, search results, effort, and model.** — Dropping effort from high to medium cut cost by 17-40%. Trade-off: Decision calls add cost, measured at under 0.1% of a session.
@@ -78,4 +78,4 @@ The team measured token cost inside puq code, a production terminal coding agent
 
 ## Source
 
-[Hakan Torun, Ali Yilmaz](https://arxiv.org/html/2612.11850) · arxiv.org · 2026-12-07
+[Hakan Torun, Ali Yilmaz](https://arxiv.org/html/2612.11850) · Independent Research · 2026-12-07

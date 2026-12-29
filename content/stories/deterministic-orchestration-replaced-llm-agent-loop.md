@@ -2,7 +2,7 @@
 id: "deterministic-orchestration-replaced-llm-agent-loop"
 title: "Deterministic Orchestration Replaced LLM Agent Loop for Invoice Extraction"
 author: "Tamiz Uddin"
-organization: "tamiz.pro"
+organization: "Independent Engineering"
 date: "2026-12-01"
 url: "https://tamiz.pro/insights/deterministic-orchestration-pattern-ai-workflow"
 source_type: "engineering-blog"
@@ -31,7 +31,7 @@ The team replaced a 12-step LLM-driven agent loop with a fixed pipeline for invo
 - **Error recovery required re-prompting the LLM.** — *Root cause:* Tool failures returned to the LLM for a new decision.
 - **Latency compounded across sequential LLM calls.** — *Root cause:* Each step added model inference latency.
 
-## How to respond
+## How they fixed it
 
 - **Hard-coded the pipeline sequence at compile time.** — Removed model decisions from control flow. Trade-off: Fails for open-ended tasks that need adaptive step discovery.
 - **Called the LLM exactly once per document for field extraction.** — Reduced calls from 6.8 to 1.0 and input from about 14,000 to 1,200 tokens. Trade-off: No iterative LLM correction after validation failure.
@@ -79,4 +79,4 @@ The team replaced a 12-step LLM-driven agent loop with a fixed pipeline for invo
 
 ## Source
 
-[Tamiz Uddin](https://tamiz.pro/insights/deterministic-orchestration-pattern-ai-workflow) · tamiz.pro · 2026-12-01
+[Tamiz Uddin](https://tamiz.pro/insights/deterministic-orchestration-pattern-ai-workflow) · Independent Engineering · 2026-12-01

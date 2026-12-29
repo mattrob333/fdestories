@@ -2,7 +2,7 @@
 id: "datadog-llm-system-reviews-every-pull-request"
 title: "Datadog LLM system reviews every pull request for malicious activity"
 author: "Callan Lamb, Christoph Hamsen, Julien Doutre, Jason Foral, Kassen Qian"
-organization: "datadoghq.com"
+organization: "Datadog"
 date: "2025-10-21"
 url: "https://www.datadoghq.com/blog/engineering/malicious-pull-requests/"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ Datadog built an LLM system to review every pull request in real time for malici
 - **No ready-made dataset of malicious PRs existed.** — *Root cause:* Unlike classic vulnerabilities, malicious PR examples were not collected in a benchmark.
 - **Model degradation occurred near context limits.** — *Root cause:* Large PRs exceeded effective context handling.
 
-## How to respond
+## How they fixed it
 
 - **Built a hand-labeled dataset of real exploits, simulated attacks, and benign PRs.** — The data grounded detection in actual attacker behavior. Trade-off: Required months of manual labeling and ongoing updates.
 - **Ran the tool in shadow mode for several months across internal and public repositories.** — Shadow mode provided realistic feedback before production rollout. Trade-off: Delayed enforcement while security teams triaged alerts.
@@ -80,4 +80,4 @@ Datadog built an LLM system to review every pull request in real time for malici
 
 ## Source
 
-[Callan Lamb, Christoph Hamsen, Julien Doutre, Jason Foral, Kassen Qian](https://www.datadoghq.com/blog/engineering/malicious-pull-requests/) · datadoghq.com · 2025-10-21
+[Callan Lamb, Christoph Hamsen, Julien Doutre, Jason Foral, Kassen Qian](https://www.datadoghq.com/blog/engineering/malicious-pull-requests/) · Datadog · 2025-10-21

@@ -2,7 +2,7 @@
 id: "ai-incident-response-playbook-diagnosing-llm-degradation"
 title: "AI Incident Response Playbook: Diagnosing LLM Degradation in Production"
 author: "Tian Pan"
-organization: "tianpan.co"
+organization: "Independent Engineering"
 date: "2026-04-19"
 url: "https://tianpan.co/blog/2026/04/19/ai-incident-response-playbook-llm-production"
 source_type: "playbook"
@@ -84,4 +84,4 @@ The playbook separates LLM degradation into retrieval, generation, routing, and 
 
 ## Source
 
-[Tian Pan](https://tianpan.co/blog/2026/04/19/ai-incident-response-playbook-llm-production) · tianpan.co · 2026-04-19
+[Tian Pan](https://tianpan.co/blog/2026/04/19/ai-incident-response-playbook-llm-production) · Independent Engineering · 2026-04-19

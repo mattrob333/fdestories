@@ -2,7 +2,7 @@
 id: "incident-commander-closed-loop-ai-sre-agent"
 title: "Incident Commander: Closed-Loop AI SRE Agent with LangGraph and Evidence Verification"
 author: "Pranav Gaikwad"
-organization: "dev.to"
+organization: "DEV Community"
 date: "2026-12-27"
 url: "https://dev.to/pranav_g/incident-commander-closed-loop-ai-sre-agent-with-langgraph-sentry-agent-tracing-neuro-symbolic-2l3n"
 source_type: "engineering-blog"
@@ -83,4 +83,4 @@ The author built an SRE agent that ingests Sentry webhooks through one LangGraph
 
 ## Source
 
-[Pranav Gaikwad](https://dev.to/pranav_g/incident-commander-closed-loop-ai-sre-agent-with-langgraph-sentry-agent-tracing-neuro-symbolic-2l3n) · dev.to · 2026-12-27
+[Pranav Gaikwad](https://dev.to/pranav_g/incident-commander-closed-loop-ai-sre-agent-with-langgraph-sentry-agent-tracing-neuro-symbolic-2l3n) · DEV Community · 2026-12-27

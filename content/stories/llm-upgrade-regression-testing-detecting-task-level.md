@@ -2,7 +2,7 @@
 id: "llm-upgrade-regression-testing-detecting-task-level"
 title: "LLM Upgrade Regression Testing: Detecting Task-Level Failures Behind Average Scores"
 author: "Masato Okuwaki"
-organization: "co-r-e.com"
+organization: "Independent Engineering"
 date: "unknown"
 url: "https://co-r-e.com/method/llm-migration-item-regressions"
 source_type: "engineering-blog"
@@ -83,4 +83,4 @@ The study tested three consecutive GPT versions on the same 900 benchmark items,
 
 ## Source
 
-[Masato Okuwaki](https://co-r-e.com/method/llm-migration-item-regressions) · co-r-e.com · unknown
+[Masato Okuwaki](https://co-r-e.com/method/llm-migration-item-regressions) · Independent Engineering · unknown

@@ -5,7 +5,7 @@ author: "Leila Tavakoli"
 organization: "Services Australia / University of Massachusetts Amherst"
 date: "unknown"
 url: "https://par.nsf.gov/servlets/purl/10679547"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "hallucination-reliability", "latency-cost"]
 software_types: ["llm-evaluation-harness"]
@@ -32,7 +32,7 @@ The study tested four LLMs on five fine-grained search clarification annotation 
 - **LLM predictions were inconsistent, poorly calibrated, and sensitive to prompt variations.** — *Root cause:* Model behaviour varied with prompt phrasing and settings.
 - **Human annotation was costly, slow, and difficult to scale.** — *Root cause:* Evaluation relied on large-scale human crowdworkers.
 
-## How to respond
+## How they fixed it
 
 - **Used confidence thresholds and inter-model disagreement to selectively route cases to human review.** — Human review focused only where model confidence or agreement was low. Trade-off: Retained some human effort for uncertain or disputed cases.
 - **Evaluated models under zero-shot and few-shot settings using the same detailed guidelines given to human annotators.** — Created a direct comparison against human annotation practice. Trade-off: Required guideline design and evaluation across multiple models.

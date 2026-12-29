@@ -36,7 +36,7 @@ Stripe shipped a threat modeling agent and a security routing agent. The threat 
 - **Deterministic and keyword matching failed for threat categories.** — *Root cause:* Agent identified correct risks but used different category labels across runs.
 - **Agent hallucinated encryption and rotation details on vague tickets.** — *Root cause:* Agent filled missing information instead of flagging gaps.
 
-## How to respond
+## How they fixed it
 
 - **Removed routing tools one by one and re-checked accuracy against a baseline question set.** — Two tools remained and runtime fell while accuracy held. Trade-off: Required repeated evaluation for each removal.
 - **Used sequential ordering for threat modeling instead of open-ended orchestration.** — Required specialists ran in a predictable order. Trade-off: Less flexible routing between specialists.

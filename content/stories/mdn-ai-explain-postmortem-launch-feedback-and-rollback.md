@@ -2,7 +2,7 @@
 id: "mdn-ai-explain-postmortem-launch-feedback-and-rollback"
 title: "MDN AI Explain postmortem: launch, feedback, and rollback"
 author: "The MDN Team"
-organization: "developer.mozilla.org"
+organization: "MDN"
 date: "2023-07-11"
 url: "https://developer.mozilla.org/en-US/blog/ai-explain-postmortem/"
 source_type: "postmortem"
@@ -30,7 +30,7 @@ MDN launched AI Explain and AI Help in 2023 to help readers understand code exam
 - **Automated testing was hard for non-deterministic LLM output.** — *Root cause:* No deterministic expected output for explanations.
 - **Feature launched to all users instead of logged-in users as originally intended.** — *Root cause:* Launch scope error, amplified by a GitHub issue over a long weekend.
 
-## How to respond
+## How they fixed it
 
 - **Disabled AI Explain on July 1, 2023 at 09:40 CEST after a GitHub issue opened June 30 at 22:00 CEST.** — Stopped exposure to inaccurate explanations while the team reviewed feedback. Trade-off: Removed the feature until reliability improved.
 - **Ran all 25,820 unique code examples against gpt-3.5-turbo-0301 and validated output against GPT-4.** — Provided automated screening before manual review of common and edge cases. Trade-off: Used another LLM as judge, which can miss errors.
@@ -72,4 +72,4 @@ MDN launched AI Explain and AI Help in 2023 to help readers understand code exam
 
 ## Source
 
-[The MDN Team](https://developer.mozilla.org/en-US/blog/ai-explain-postmortem/) · developer.mozilla.org · 2023-07-11
+[The MDN Team](https://developer.mozilla.org/en-US/blog/ai-explain-postmortem/) · MDN · 2023-07-11

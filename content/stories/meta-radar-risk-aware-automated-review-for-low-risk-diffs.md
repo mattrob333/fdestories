@@ -34,7 +34,7 @@ Meta deployed RADAR to auto-review and land low-risk diffs. RADAR uses eligibili
 - **Share of diffs receiving timely review declined.** — *Root cause:* Reviewer bandwidth did not scale with agentic AI-driven diff volume.
 - **Static checks could not judge semantic safety of changes.** — *Root cause:* Static checks use metadata, file paths, and thresholds only.
 
-## How to respond
+## How they fixed it
 
 - **Applied risk-stratified funnel before auto-landing.** — Higher-risk diffs still route to human review. Trade-off: Only diffs passing conservative gates qualify for automation.
 - **Required ACR confidence of at least 8 out of 10 and all changes in safe categories.** — Conservative acceptance limits unsafe auto-landing. Trade-off: Any detected risk signal disqualifies auto-acceptance.

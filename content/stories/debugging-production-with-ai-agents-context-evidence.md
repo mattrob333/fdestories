@@ -2,7 +2,7 @@
 id: "debugging-production-with-ai-agents-context-evidence"
 title: "Debugging Production With AI Agents: Context, Evidence, and Steering"
 author: "Arseniy Potapov"
-organization: "potapov.dev"
+organization: "Independent Engineering"
 date: "2026-11-09"
 url: "https://potapov.dev/blog/debugging-with-ai/"
 source_type: "engineering-blog"
@@ -86,4 +86,4 @@ The author hands production incidents to an AI agent with pointers to recent cha
 
 ## Source
 
-[Arseniy Potapov](https://potapov.dev/blog/debugging-with-ai/) · potapov.dev · 2026-11-09
+[Arseniy Potapov](https://potapov.dev/blog/debugging-with-ai/) · Independent Engineering · 2026-11-09

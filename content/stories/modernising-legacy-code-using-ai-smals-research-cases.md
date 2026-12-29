@@ -2,7 +2,7 @@
 id: "modernising-legacy-code-using-ai-smals-research-cases"
 title: "Modernising Legacy Code using AI: Smals Research Cases"
 author: "Koen Vanderkimpen"
-organization: "smalsresearch.be"
+organization: "Smals Research"
 date: "unknown"
 url: "https://www.smalsresearch.be/wp-content/uploads/2026/10/devoxx2026-legacy-and-AI-slides.pdf"
 source_type: "engineering-blog"
@@ -84,4 +84,4 @@ Smals Research tested AI on legacy migrations including COBOL, SAS, Word macros,
 
 ## Source
 
-[Koen Vanderkimpen](https://www.smalsresearch.be/wp-content/uploads/2026/10/devoxx2026-legacy-and-AI-slides.pdf) · smalsresearch.be · unknown
+[Koen Vanderkimpen](https://www.smalsresearch.be/wp-content/uploads/2026/10/devoxx2026-legacy-and-AI-slides.pdf) · Smals Research · unknown

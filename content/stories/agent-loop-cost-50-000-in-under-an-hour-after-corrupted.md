@@ -2,7 +2,7 @@
 id: "agent-loop-cost-50-000-in-under-an-hour-after-corrupted"
 title: "Agent loop cost $50,000 in under an hour after corrupted ledger value"
 author: "Sasha Sinkevich"
-organization: "ysecurity.io"
+organization: "YSecurity"
 date: "2026-09-20"
 url: "https://ysecurity.io/blog/too-fancy-agent-50000-an-hour/"
 source_type: "engineering-blog"
@@ -79,4 +79,4 @@ Mandiant reports a financial services agent entered a recursive reasoning loop a
 
 ## Source
 
-[Sasha Sinkevich](https://ysecurity.io/blog/too-fancy-agent-50000-an-hour/) · ysecurity.io · 2026-09-20
+[Sasha Sinkevich](https://ysecurity.io/blog/too-fancy-agent-50000-an-hour/) · YSecurity · 2026-09-20

@@ -35,7 +35,7 @@ Coinbase built CB-GPT as a unified, multi-cloud, multi-LLM interface for enterpr
 - **Providers oversubscribed due to GPU shortage and high demand.** — *Root cause:* Rationed quotas for tenants; larger use cases needed quota negotiation.
 - **Model latency varies from seconds to tens of seconds.** — *Root cause:* Larger models offer better capability but higher latency.
 
-## How to respond
+## How they fixed it
 
 - **Built multi-cloud, multi-LLM architecture across AWS Bedrock, GCP VertexAI, Azure GPT, and open-source LLMs.** — Use cases route to the appropriate destination without vendor lock-in. Trade-off: Higher integration and evaluation effort across providers.
 - **Integrated RAG anchored to Help Center articles used by human agents.** — Responses stay grounded in a shared source of truth. Trade-off: Requires reliable source integration and retrieval quality.

@@ -2,10 +2,10 @@
 id: "adr-agentic-detection-system-for-enterprise-mcp-agent"
 title: "ADR: Agentic Detection System for Enterprise MCP Agent Security at Uber"
 author: "Chenning Li, Pan Hu, Justin Xu, Baris Ozbas, Olivia Liu, Caroline Van, Manxue Li, Wei Zhou, Mohammad Alizadeh, Pengyu Zhang, KK Sriramadhesikan, Ming Zhang"
-organization: "arxiv.org"
+organization: "Uber"
 date: "2026-05-17"
 url: "https://arxiv.org/abs/2605.17380"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["prompt-injection-exfiltration", "agent-excessive-agency", "security-compliance-rbac", "latency-cost", "evaluation-measurement"]
 software_types: ["agent-security-guardrails", "llm-evaluation-harness"]
@@ -34,7 +34,7 @@ ADR secures AI agents that use the Model Context Protocol. The system collects a
 - **Static defenses constrained by pre-defined rules fail to generalize across diverse attack techniques.** — *Root cause:* Rule sets do not cover prompt injection, tool manipulation, and credential exfiltration variants.
 - **LLM-based inference is prohibitively expensive at scale.** — *Root cause:* Full LLM reasoning for every session does not scale for online detection.
 
-## How to respond
+## How they fixed it
 
 - **Built ADR Sensor for high-fidelity agentic telemetry.** — Sensor captures prompts, reasoning steps, and intent-to-execution chains that EDR misses.
 - **Built ADR Explorer for systematic pre-deployment red teaming and hard-example generation.** — Explorer creates hard examples before deployment to improve generalization.
@@ -80,4 +80,4 @@ ADR secures AI agents that use the Model Context Protocol. The system collects a
 
 ## Source
 
-[Chenning Li, Pan Hu, Justin Xu, Baris Ozbas, Olivia Liu, Caroline Van, Manxue Li, Wei Zhou, Mohammad Alizadeh, Pengyu Zhang, KK Sriramadhesikan, Ming Zhang](https://arxiv.org/abs/2605.17380) · arxiv.org · 2026-05-17
+[Chenning Li, Pan Hu, Justin Xu, Baris Ozbas, Olivia Liu, Caroline Van, Manxue Li, Wei Zhou, Mohammad Alizadeh, Pengyu Zhang, KK Sriramadhesikan, Ming Zhang](https://arxiv.org/abs/2605.17380) · Uber · 2026-05-17

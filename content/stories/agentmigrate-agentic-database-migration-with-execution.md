@@ -32,7 +32,7 @@ Rule-based transpilers compile DML well but fail on procedural database objects.
 - **LLM translation compiled but produced functionally incorrect results.** — *Root cause:* No execution-based check verified result equivalence.
 - **Complex objects of 500 to 1000 lines failed under all other automated approaches.** — *Root cause:* Collection type mapping, scoping, and INOUT parameter chains caused cascading failures.
 
-## How to respond
+## How they fixed it
 
 - **Used a three-level evaluation: L0 compilation, L1 executability, and L2 result equivalence.** — Execution grounding exposed errors that compilation missed. Trade-off: Requires source and target execution environments and test cases.
 - **Ran a three-phase workflow: baseline capture, conversion with iterative repair, and cross-database comparison.** — Diff against source baselines drove targeted fixes. Trade-off: Adds repair cycles for syntax, type, function, schema, and logic errors.

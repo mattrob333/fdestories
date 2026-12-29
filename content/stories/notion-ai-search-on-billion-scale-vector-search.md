@@ -2,7 +2,7 @@
 id: "notion-ai-search-on-billion-scale-vector-search"
 title: "Notion AI search on billion-scale vector search with turbopuffer"
 author: "Mickey Liu"
-organization: "turbopuffer.com"
+organization: "turbopuffer"
 date: "2025-05-29"
 url: "https://turbopuffer.com/blog/video-data-council-notion"
 source_type: "interview-podcast"
@@ -33,7 +33,7 @@ Notion built its own RAG system for Notion AI search. The system stores text emb
 - **Write-heavy embedding workload with low-latency query requirement** — *Root cause:* Users edit and modify pages frequently, generating multiple embeddings per page per month
 - **Vector storage cost at scale** — *Root cause:* Embeddings expand text storage substantially, for example 1 kilobyte of text can become about 25 kilobytes of vectors
 
-## How to respond
+## How they fixed it
 
 - **Use turbopuffer, a search engine built on top of object storage, for embeddings** — Designed for billion-object vector search on object storage
 - **Split ingestion into bulk ingestion for initial workspace snapshot and live ingestion for updates** — Separates initial load from continuous edits
@@ -72,4 +72,4 @@ Notion built its own RAG system for Notion AI search. The system stores text emb
 
 ## Source
 
-[Mickey Liu](https://turbopuffer.com/blog/video-data-council-notion) · turbopuffer.com · 2025-05-29
+[Mickey Liu](https://turbopuffer.com/blog/video-data-council-notion) · turbopuffer · 2025-05-29

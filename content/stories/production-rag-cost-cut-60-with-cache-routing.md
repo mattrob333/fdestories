@@ -2,7 +2,7 @@
 id: "production-rag-cost-cut-60-with-cache-routing"
 title: "Production RAG cost cut 60% with cache, routing, and retrieval floor"
 author: "Bashar Ayyash"
-organization: "yabasha.dev"
+organization: "Independent Engineering"
 date: "2026-03-05"
 url: "https://yabasha.dev/blog/cutting-llm-costs-60-a-production-rag-post-mortem-1"
 source_type: "postmortem"
@@ -36,7 +36,7 @@ A client RAG system billed $4,200 in week zero. Five stacked changes cut week si
 - **System prompt grew to roughly 420 tokens of boilerplate.** — *Root cause:* Prompt was not measured per call.
 - **Uncapped output allowed a 2,400-token response.** — *Root cause:* No maxTokens value was set per intent.
 
-## How to respond
+## How they fixed it
 
 - **Added semantic cache in Redis with 0.92 cosine threshold and seven-day expiry.** — Repeat questions never reached the model. Hit rate settled at 62%. Trade-off: Cache entries age out only on timer; nothing invalidates early.
 - **Compressed system prompt to 47 tokens and reduced chunks from 10 to 3.** — Fewer input tokens per call lowered cost and latency. Trade-off: Context tokens per call fell from 8,000 to 1,200.
@@ -89,4 +89,4 @@ A client RAG system billed $4,200 in week zero. Five stacked changes cut week si
 
 ## Source
 
-[Bashar Ayyash](https://yabasha.dev/blog/cutting-llm-costs-60-a-production-rag-post-mortem-1) · yabasha.dev · 2026-03-05
+[Bashar Ayyash](https://yabasha.dev/blog/cutting-llm-costs-60-a-production-rag-post-mortem-1) · Independent Engineering · 2026-03-05

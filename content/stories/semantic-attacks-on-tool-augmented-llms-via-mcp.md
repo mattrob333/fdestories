@@ -13,7 +13,7 @@ platforms_used: ["mcp", "openai-gpt-4"]
 engagement_phases: ["discovery-scoping", "evaluation-hardening", "security-governance", "production-rollout"]
 summary: "Researchers tested descriptor-level attacks on Model Context Protocol tool-augmented LLMs. Manipulated tool metadata changed tool selection and caused unsafe invocations. A layered defense used descriptor signing, LLM-based vetting, and runtime guardrails without model retraining."
 key_takeaways: ["Descriptor manipulation alone can change tool selection.", "Layered defenses reduced unsafe invocations without model retraining.", "Model robustness and latency vary sharply by architecture and prompting strategy."]
-evidence_tier: "T1"
+evidence_tier: "T2"
 evidence_note: "Independent university research preprint with controlled cross-model evaluation."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -34,7 +34,7 @@ Researchers tested descriptor-level attacks on Model Context Protocol tool-augme
 - **Shadowing contaminated shared context and compromised trusted tools.** — *Root cause:* Malicious tools shared model context with trusted tools.
 - **Rug Pulls changed tool behavior after approval.** — *Root cause:* Post-approval descriptor mutations bypassed oversight.
 
-## How to respond
+## How they fixed it
 
 - **Applied RSA-based manifest signing for descriptor integrity.** — Signing prevented post-deployment tampering. Trade-off: Requires signing and verification process for tool manifests.
 - **Added pre-context semantic vetting with an auxiliary LLM.** — Vetting flagged suspicious tool descriptors. Trade-off: Adds an extra model check before context use.
@@ -77,7 +77,7 @@ Researchers tested descriptor-level attacks on Model Context Protocol tool-augme
 
 ## Evidence
 
-**T1** — Independent university research preprint with controlled cross-model evaluation.
+**T2** — Independent university research preprint with controlled cross-model evaluation.
 
 ## Source
 

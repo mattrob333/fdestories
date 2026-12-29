@@ -2,7 +2,7 @@
 id: "ai-agents-break-human-identity-permission-action"
 title: "AI agents break human identity, permission, action, and receipt controls in SAP, Salesforce, and ServiceNow"
 author: "Vipin Jain"
-organization: "cio.com"
+organization: "CIO.com"
 date: "2026-09-25"
 url: "https://www.cio.com/article/4226839/why-cios-must-redesign-how-sap-salesforce-and-servicenow-grant-authority.html"
 source_type: "engineering-blog"
@@ -80,4 +80,4 @@ AI agents inherit permission models built for human users. The author reports ca
 
 ## Source
 
-[Vipin Jain](https://www.cio.com/article/4226839/why-cios-must-redesign-how-sap-salesforce-and-servicenow-grant-authority.html) · cio.com · 2026-09-25
+[Vipin Jain](https://www.cio.com/article/4226839/why-cios-must-redesign-how-sap-salesforce-and-servicenow-grant-authority.html) · CIO.com · 2026-09-25

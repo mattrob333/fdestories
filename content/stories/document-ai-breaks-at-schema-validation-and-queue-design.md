@@ -2,7 +2,7 @@
 id: "document-ai-breaks-at-schema-validation-and-queue-design"
 title: "Document AI breaks at schema validation and queue design, not OCR accuracy"
 author: "Naveen Karakavalasa"
-organization: "nkspace.dev"
+organization: "Independent Engineering"
 date: "2026-04-02"
 url: "https://www.nkspace.dev/learning-log/document-ai-in-production-part-2"
 source_type: "engineering-blog"
@@ -34,7 +34,7 @@ DocPipeline extracted fields correctly but returned inconsistent types and forma
 - **Required fields returned null and passed silently; tax_rate arrived as '18%', '0.18', or '18'.** — *Root cause:* No required-field presence check or normalization rules.
 - **One unreadable page caused the entire job to fail with no partial results, retry, or visibility.** — *Root cause:* Single pipeline treated a 15 to 30 step job as one operation.
 
-## How to respond
+## How they fixed it
 
 - **Added schema validation immediately after extraction with type coercion, required-field flagging, and confidence thresholds for human review.** — Defined what extracted successfully means in downstream-expected types and formats. Trade-off: Schema must be maintained per document type; a purchase order schema differs from a utility bill schema.
 - **Split pipeline into ocr_queue for stateless GPU OCR workers and ocr_results for extraction workers.** — Only the failed page retries; successful pages continue and failed pages keep full event history in dead-letter state. Trade-off: Two queues and workers to operate instead of one pipeline.
@@ -80,4 +80,4 @@ DocPipeline extracted fields correctly but returned inconsistent types and forma
 
 ## Source
 
-[Naveen Karakavalasa](https://www.nkspace.dev/learning-log/document-ai-in-production-part-2) · nkspace.dev · 2026-04-02
+[Naveen Karakavalasa](https://www.nkspace.dev/learning-log/document-ai-in-production-part-2) · Independent Engineering · 2026-04-02

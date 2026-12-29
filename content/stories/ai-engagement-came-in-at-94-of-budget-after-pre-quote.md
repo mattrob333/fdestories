@@ -2,7 +2,7 @@
 id: "ai-engagement-came-in-at-94-of-budget-after-pre-quote"
 title: "AI engagement came in at 94% of budget after pre-quote data audit"
 author: "kamilc86"
-organization: "reddit/r/consulting"
+organization: "r/consulting"
 date: "2026-05-15"
 url: "https://www.reddit.com/r/consulting/comments/1tdttfc/has_anyone_here_seen_an_ai_engagement_come_in/"
 source_type: "community-discussion"
@@ -31,7 +31,7 @@ One commenter reported a mid-market B2B SaaS AI engagement finished at 94% of bu
 - **Pipeline was batch, not streaming, while the desired build assumed near-realtime signals.** — *Root cause:* Retrofitting streaming was a hard dependency outside the original scope.
 - **Sales promised delivery that engineering could not deliver, and data prep costs were buried in assumptions.** — *Root cause:* Scoping occurred before data audit.
 
-## How to respond
+## How they fixed it
 
 - **Ran a two-week unpaid discovery data audit before quoting, inspecting warehouse schema and pipeline health.** — Audit killed the original scope and allowed rescope around achievable work. Trade-off: Unpaid discovery time before any contract.
 - **Tied deliverables to data states, not timelines, using three quality checks as a factual gate for deployment.** — Moved messy-data risk off the project timeline onto a factual gate. Trade-off: Client had to own infrastructure readiness.
@@ -75,4 +75,4 @@ One commenter reported a mid-market B2B SaaS AI engagement finished at 94% of bu
 
 ## Source
 
-[kamilc86](https://www.reddit.com/r/consulting/comments/1tdttfc/has_anyone_here_seen_an_ai_engagement_come_in/) · reddit/r/consulting · 2026-05-15
+[kamilc86](https://www.reddit.com/r/consulting/comments/1tdttfc/has_anyone_here_seen_an_ai_engagement_come_in/) · r/consulting · 2026-05-15

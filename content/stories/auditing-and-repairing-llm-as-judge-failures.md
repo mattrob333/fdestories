@@ -2,7 +2,7 @@
 id: "auditing-and-repairing-llm-as-judge-failures"
 title: "Auditing and Repairing LLM-as-Judge Failures in a Production Text-to-SQL Pipeline"
 author: "Haowei Liu, Hsin-Tai Wu, Yi Fang"
-organization: "arxiv.org"
+organization: "SynCA Research"
 date: "2026-09-09"
 url: "https://arxiv.org/html/2609.30290"
 source_type: "research-paper"
@@ -82,4 +82,4 @@ The SynCA pipeline used gpt-4o-mini as a final faithfulness judge. The judge agr
 
 ## Source
 
-[Haowei Liu, Hsin-Tai Wu, Yi Fang](https://arxiv.org/html/2609.30290) · arxiv.org · 2026-09-09
+[Haowei Liu, Hsin-Tai Wu, Yi Fang](https://arxiv.org/html/2609.30290) · SynCA Research · 2026-09-09

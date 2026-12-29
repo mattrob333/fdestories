@@ -2,7 +2,7 @@
 id: "microservice-architecture-for-ocr-and-llm-document"
 title: "Microservice Architecture for OCR and LLM Document Pipelines in Production"
 author: "Yao Fehlis"
-organization: "arxiv.org"
+organization: "Independent Research"
 date: "2026-05-12"
 url: "https://arxiv.org/html/2605.18818"
 source_type: "research-paper"
@@ -34,7 +34,7 @@ The paper describes three microservices for classification, OCR, and LLM field e
 - **System saturated at concurrency set by shared GPU-inference capacity.** — *Root cause:* Inference Service or downstream APIs saturated as worker concurrency increased.
 - **Documents arrived in heterogeneous formats and required normalization.** — *Root cause:* Inputs included multi-page TIFFs, scanned PDFs, and photographs.
 
-## How to respond
+## How they fixed it
 
 - **Separated GPU-bound inference from CPU-bound orchestration into distinct services.** — GPU capacity could be provisioned based on inference demand, not worker count. Trade-off: Requires independent scaling and API coordination between services.
 - **Used asynchronous processing and vertical concurrency within each worker pod.** — One task could progress while another waited on inference or I/O. Trade-off: Concurrency equals pods multiplied by tasks per pod.
@@ -77,4 +77,4 @@ The paper describes three microservices for classification, OCR, and LLM field e
 
 ## Source
 
-[Yao Fehlis](https://arxiv.org/html/2605.18818) · arxiv.org · 2026-05-12
+[Yao Fehlis](https://arxiv.org/html/2605.18818) · Independent Research · 2026-05-12

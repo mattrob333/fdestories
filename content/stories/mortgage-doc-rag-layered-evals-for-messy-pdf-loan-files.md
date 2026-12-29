@@ -2,7 +2,7 @@
 id: "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files"
 title: "Mortgage Doc RAG: Layered Evals for Messy PDF Loan Files"
 author: "tccao"
-organization: "github.com"
+organization: "Independent Engineering"
 date: "unknown"
 url: "https://github.com/tccao/mortgage-doc-rag"
 source_type: "engineering-blog"
@@ -35,7 +35,7 @@ The project builds a RAG pipeline for messy, multi-document mortgage loan files.
 - **Cross-encoder reranker demoted gold documents.** — *Root cause:* Reranking at equal depth lowered hit rate and MRR versus truncation.
 - **Answer pass rate fell when the reranker was disabled.** — *Root cause:* Author cites a depth confound and a generation token budget limit.
 
-## How to respond
+## How they fixed it
 
 - **Built four independent eval layers for OCR, classification, retrieval, and answers.** — The harness shows which pipeline stage broke when quality moved. Trade-off: Requires frozen ground truth and typed scoring for each layer.
 - **Added explicit distractor detection so answers parroting injected values fail.** — A fuzzy-similarity metric alone would have scored one injected answer as a near-pass. Trade-off: Requires labeled adversarial cases and sidecar page labels.
@@ -85,4 +85,4 @@ The project builds a RAG pipeline for messy, multi-document mortgage loan files.
 
 ## Source
 
-[tccao](https://github.com/tccao/mortgage-doc-rag) · github.com · unknown
+[tccao](https://github.com/tccao/mortgage-doc-rag) · Independent Engineering · unknown

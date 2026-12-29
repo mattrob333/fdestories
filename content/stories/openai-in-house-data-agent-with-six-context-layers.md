@@ -35,7 +35,7 @@ OpenAI built an internal data agent powered by GPT-5.2. It serves employees acro
 - **Overlapping tools confused the agent.** — *Root cause:* Redundant functionality that helps humans creates choice ambiguity for agents.
 - **Prescriptive prompting degraded results.** — *Root cause:* Analytical questions share a general shape but vary in details.
 
-## How to respond
+## How they fixed it
 
 - **Added Codex-enriched code analysis to derive table purpose, grain, primary keys, usage, and freshness.** — Code captures assumptions and business intent not visible in SQL or metadata.
 - **Built a self-learning memory system for corrections and non-obvious constraints.** — Memories retain filters and constraints that other context layers cannot infer.

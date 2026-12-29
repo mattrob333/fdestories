@@ -34,7 +34,7 @@ Banco Bradesco used AI agents with human review and governance for legacy modern
 - **High reverse-engineering effort and decision inconsistencies in a prior pilot.** — *Root cause:* Need for standardized architectural evidence across mainframe and cloud-native squads.
 - **AI output risk in critical contexts.** — *Root cause:* Semantic preservation, security, traceability, and artifact quality requirements.
 
-## How to respond
+## How they fixed it
 
 - **Prioritized AI for reverse engineering, dependency mapping, and technology modernization.** — Focus matched knowledge recovery and repetitive transformation work. Trade-off: AI was not treated as unrestricted automation.
 - **Combined AI agents with human review, technical validation, guardrails, and organizational governance.** — Preserved semantic and security controls for critical systems. Trade-off: Added review and approval overhead.

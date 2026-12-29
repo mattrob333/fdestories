@@ -2,7 +2,7 @@
 id: "human-review-queue-as-p0-production-system"
 title: "Human Review Queue as P0 Production System"
 author: "Tian Pan"
-organization: "tianpan.co"
+organization: "Independent Engineering"
 date: "2026-05-02"
 url: "https://tianpan.co/blog/2026/05/02/human-review-queue-is-your-p0-sla"
 source_type: "engineering-blog"
@@ -75,4 +75,4 @@ A human-in-the-loop queue added for safety grew from a dozen items a day to thou
 
 ## Source
 
-[Tian Pan](https://tianpan.co/blog/2026/05/02/human-review-queue-is-your-p0-sla) · tianpan.co · 2026-05-02
+[Tian Pan](https://tianpan.co/blog/2026/05/02/human-review-queue-is-your-p0-sla) · Independent Engineering · 2026-05-02

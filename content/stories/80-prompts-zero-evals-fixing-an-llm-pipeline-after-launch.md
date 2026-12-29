@@ -2,7 +2,7 @@
 id: "80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch"
 title: "80 prompts, zero evals: fixing an LLM pipeline after launch"
 author: "Enrico Teotti"
-organization: "teotti.com"
+organization: "Independent Engineering"
 date: "2026-03-25"
 url: "https://teotti.com/80-prompts-zero-evals-fixing-llm-pipeline-after-launch/"
 source_type: "engineering-blog"
@@ -37,7 +37,7 @@ A client shipped an 80-prompt LLM pipeline to extract data from commercial real 
 - **Confidence scores did not correlate with actual errors.** — *Root cause:* Human corrections occurred at similar rates for high and low confidence outputs.
 - **Human corrections were invisible and original AI values were lost.** — *Root cause:* Only updated_at differing from created_at indicated an override.
 
-## How to respond
+## How they fixed it
 
 - **Added dashboards segmented by contract type, deal type, and individual attribute using rolling rank-based batches.** — Made error concentration visible and smoothed batch-to-batch swings. Trade-off: Batch sizes tuned by document volume: 100 for commercial leases, 50 for vendor SLAs.
 - **Added audit trail for human corrections and annotated override reasons.** — Preserved original AI values and distinguished extraction errors from stale-source overrides.
@@ -90,4 +90,4 @@ A client shipped an 80-prompt LLM pipeline to extract data from commercial real 
 
 ## Source
 
-[Enrico Teotti](https://teotti.com/80-prompts-zero-evals-fixing-llm-pipeline-after-launch/) · teotti.com · 2026-03-25
+[Enrico Teotti](https://teotti.com/80-prompts-zero-evals-fixing-llm-pipeline-after-launch/) · Independent Engineering · 2026-03-25

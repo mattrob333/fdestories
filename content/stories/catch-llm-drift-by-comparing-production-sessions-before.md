@@ -2,7 +2,7 @@
 id: "catch-llm-drift-by-comparing-production-sessions-before"
 title: "Catch LLM drift by comparing production sessions before and after a model change"
 author: "Oodle Engineering"
-organization: "oodle.ai"
+organization: "Oodle"
 date: "2026-11-11"
 url: "https://www.oodle.ai/articles/llm-drift-after-model-change"
 source_type: "engineering-blog"
@@ -80,4 +80,4 @@ Static evals test only cases written before a model or prompt change. They can p
 
 ## Source
 
-[Oodle Engineering](https://www.oodle.ai/articles/llm-drift-after-model-change) · oodle.ai · 2026-11-11
+[Oodle Engineering](https://www.oodle.ai/articles/llm-drift-after-model-change) · Oodle · 2026-11-11

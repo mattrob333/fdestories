@@ -5,7 +5,7 @@ author: "Kuan-Hsin Lin"
 organization: "Minnesota Project"
 date: "2026-04-09"
 url: "https://doi.org/10.5281/zenodo.19476482"
-source_type: "engineering-blog"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["security-compliance-rbac", "prompt-injection-exfiltration", "agent-excessive-agency", "dependency-lock-in"]
 software_types: ["agentic-workflow", "agent-security-guardrails", "llm-evaluation-harness"]

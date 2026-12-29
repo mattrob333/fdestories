@@ -2,7 +2,7 @@
 id: "14-day-rescue-playbook-for-failing-enterprise-ai-pilots"
 title: "14-Day Rescue Playbook for Failing Enterprise AI Pilots"
 author: "Hassan Nazir"
-organization: "hassannazir.dev"
+organization: "Independent Engineering"
 date: "2026-09-02"
 url: "https://hassannazir.dev/blogs/the-fde-playbook-saving-failing-enterprise-ai-pilots"
 source_type: "playbook"
@@ -31,7 +31,7 @@ The author describes a 14-day rescue protocol for stalled enterprise AI pilots. 
 - **Compliance blocked rollout indefinitely.** — *Root cause:* Unconstrained LLM outputs lacked deterministic validation.
 - **Operators feared extra manual cleanup work.** — *Root cause:* The design aimed for full autonomy without fast human review.
 
-## How to respond
+## How they fixed it
 
 - **Ran 500 real historical transactions and sorted failures into ingestion, hallucination, and policy buckets.** — It exposed real failure modes instead of synthetic benchmark results. Trade-off: Requires access to real production data and ground truth.
 - **Added deterministic invariant gates before model output proceeded.** — Validation enforced limits such as payout amount and deductible rules. Trade-off: Failed outputs route to fallback or operator review.
@@ -81,4 +81,4 @@ The author describes a 14-day rescue protocol for stalled enterprise AI pilots. 
 
 ## Source
 
-[Hassan Nazir](https://hassannazir.dev/blogs/the-fde-playbook-saving-failing-enterprise-ai-pilots) · hassannazir.dev · 2026-09-02
+[Hassan Nazir](https://hassannazir.dev/blogs/the-fde-playbook-saving-failing-enterprise-ai-pilots) · Independent Engineering · 2026-09-02

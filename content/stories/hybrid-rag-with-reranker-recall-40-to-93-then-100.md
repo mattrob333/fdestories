@@ -2,7 +2,7 @@
 id: "hybrid-rag-with-reranker-recall-40-to-93-then-100"
 title: "Hybrid RAG with reranker: recall 40% to 93%, then 100% on harder set"
 author: "Joseph Stickel"
-organization: "mrjstickel.com"
+organization: "Independent Engineering"
 date: "unknown"
 url: "https://mrjstickel.com/projects/hybrid-rag"
 source_type: "engineering-blog"
@@ -36,7 +36,7 @@ The author built hybrid retrieval with vector search, full-corpus BM25, source c
 - **CPU reranking was far slower than initially claimed.** — *Root cause:* Measurement showed about 463ms per pair, not about 40ms.
 - **Remaining misses on the harder set came from ingestion.** — *Root cause:* Chunking and indexing failures, not ranking failures.
 
-## How to respond
+## How they fixed it
 
 - **Added a full-corpus BM25 leg and fused it 70% semantic / 30% lexical.** — Exact-identifier queries could find their own document. Trade-off: Requires a cached BM25 index over the whole corpus.
 - **Capped candidates at 3 chunks per source before reranking.** — Small fact documents reached the reranker. Trade-off: Limits representation from large sources.
@@ -90,4 +90,4 @@ The author built hybrid retrieval with vector search, full-corpus BM25, source c
 
 ## Source
 
-[Joseph Stickel](https://mrjstickel.com/projects/hybrid-rag) · mrjstickel.com · unknown
+[Joseph Stickel](https://mrjstickel.com/projects/hybrid-rag) · Independent Engineering · unknown

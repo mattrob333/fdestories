@@ -2,7 +2,7 @@
 id: "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77"
 title: "Small fine-tuned Qwen3-4B vs Claude Opus on Banking77 intent routing"
 author: "Vishal Jadhav"
-organization: "github.com"
+organization: "Independent Engineering"
 date: "unknown"
 url: "https://github.com/Vc555s/small-vs-frontier"
 source_type: "engineering-blog"
@@ -34,7 +34,7 @@ The author fine-tuned Qwen3-4B with LoRA on Banking77 intent data. With 9,993 la
 - **Claude Haiku 5.5 returned the wrong number of labels for batches of 25.** — *Root cause:* Batch format handling, not necessarily model capability.
 - **Full-data fine-tuned model always picked one of 77 intents.** — *Root cause:* It was not trained to reject out-of-scope messages.
 
-## How to respond
+## How they fixed it
 
 - **Used the same 500 test messages, fixed seed, and exact-match scoring for every system.** — It allowed paired statistical tests across systems. Trade-off: Claude was run only on 500 messages, not the full 3,076.
 - **Added 200 out-of-scope training examples for the router model.** — Out-of-scope recall reached 99.0%. Trade-off: Required separate training from the full-data closed-set model.
@@ -82,4 +82,4 @@ The author fine-tuned Qwen3-4B with LoRA on Banking77 intent data. With 9,993 la
 
 ## Source
 
-[Vishal Jadhav](https://github.com/Vc555s/small-vs-frontier) · github.com · unknown
+[Vishal Jadhav](https://github.com/Vc555s/small-vs-frontier) · Independent Engineering · unknown

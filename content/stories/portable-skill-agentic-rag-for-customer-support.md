@@ -2,10 +2,10 @@
 id: "portable-skill-agentic-rag-for-customer-support"
 title: "Portable Skill Agentic RAG for Customer Support Resolution Workflows"
 author: "Istok Bako, Bonan Min, Tiffany Shao, Claire Cheng, Yashar Mehdad"
-organization: "Airbnb, Inc."
+organization: "Airbnb"
 date: "2026-01-01"
 url: "https://arxiv.org/abs/2610.14428"
-source_type: "case-study"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["unstructured-documents", "latency-cost", "handoff-maintainability", "evaluation-measurement"]
 software_types: ["rag-enterprise-search", "customer-support-automation", "agentic-workflow"]
@@ -29,7 +29,7 @@ Airbnb built a portable skill for customer support guidance. The skill used a na
 - **Complex RAG stacks were expensive to build and maintain as policies and taxonomies drifted.** — *Root cause:* Task changes required changes to model artifacts or pipeline components.
 - **Skill latency was much higher than the deployed production assistant.** — *Root cause:* Agent ran multiple retrieval and drafting steps per case.
 
-## How to respond
+## How they fixed it
 
 - **Packaged the task as a portable skill with no model weights.** — Maintenance became editing text and corpus data instead of retraining models. Trade-off: Accepted slower per-case latency for simpler maintenance.
 - **Added a structured navigation layer over source documents and deterministic validation scripts.** — The agent could fetch source articles and extract verbatim evidence with validated steps. Trade-off: Required a mature, well-curated corpus.
@@ -72,4 +72,4 @@ Airbnb built a portable skill for customer support guidance. The skill used a na
 
 ## Source
 
-[Istok Bako, Bonan Min, Tiffany Shao, Claire Cheng, Yashar Mehdad](https://arxiv.org/abs/2610.14428) · Airbnb, Inc. · 2026-01-01
+[Istok Bako, Bonan Min, Tiffany Shao, Claire Cheng, Yashar Mehdad](https://arxiv.org/abs/2610.14428) · Airbnb · 2026-01-01

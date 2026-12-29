@@ -2,7 +2,7 @@
 id: "prompt-injection-leaked-customer-data-for-72-hours"
 title: "Prompt Injection Leaked Customer Data for 72 Hours via Support Agent"
 author: "Darshan Turakhia"
-organization: "darshanturakhia.com"
+organization: "Independent Engineering"
 date: "2026-03-27"
 url: "https://darshanturakhia.com/blog/prompt-injection-ai-agent-data-leak"
 source_type: "postmortem"
@@ -34,7 +34,7 @@ A GPT-4o support agent leaked other customers' data for 72 hours. An attacker in
 - **Attack ran 72 hours without detection.** — *Root cause:* No alert on output tokens 5x above baseline despite logs existing.
 - **IP rate limit did not stop attacker.** — *Root cause:* 60 req/min IP limiter was bypassed by patient attacker at 25 req/min.
 
-## How to respond
+## How they fixed it
 
 - **Enforced authorization in tool backend with signed JWT scoped to ticket submitter.** — Backend rejected mismatched requested_id before any data was read.
 - **Sanitized ticket content, stripped injection patterns, and capped input at 2000 characters.** — Reduced injected commands reaching the model.
@@ -82,4 +82,4 @@ A GPT-4o support agent leaked other customers' data for 72 hours. An attacker in
 
 ## Source
 
-[Darshan Turakhia](https://darshanturakhia.com/blog/prompt-injection-ai-agent-data-leak) · darshanturakhia.com · 2026-03-27
+[Darshan Turakhia](https://darshanturakhia.com/blog/prompt-injection-ai-agent-data-leak) · Independent Engineering · 2026-03-27

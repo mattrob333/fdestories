@@ -2,7 +2,7 @@
 id: "fine-tuned-modernbert-outperforms-claude-haiku-for-case"
 title: "Fine-Tuned ModernBERT Outperforms Claude Haiku for Case Study Classification"
 author: "Marwan Zaarab"
-organization: "zenml.io"
+organization: "ZenML"
 date: "2025-03-13"
 url: "https://www.zenml.io/blog/building-a-pipeline-for-automating-case-study-classification"
 source_type: "engineering-blog"
@@ -33,7 +33,7 @@ ZenML replaced manual review of LLM case studies with an automated classificatio
 - **Production case studies were hard to distinguish from research prototypes.** — *Root cause:* Articles varied in format and often mixed technical detail with experimentation.
 - **Prompt-based classification was inconsistent.** — *Root cause:* Large models relied on on-the-fly reasoning without task-specific training.
 
-## How to respond
+## How they fixed it
 
 - **Manually labeled 100 articles to define accept and reject criteria.** — Created a clear taxonomy based on implementation detail, operational metrics, iteration, and deployment evidence.
 - **Fine-tuned ModernBERT on 834 manually labeled articles plus 560 DeepSeek-classified examples.** — Task-specific optimization improved consistency, latency, and cost. Trade-off: Required labeled training data and task-specific tuning.
@@ -77,4 +77,4 @@ ZenML replaced manual review of LLM case studies with an automated classificatio
 
 ## Source
 
-[Marwan Zaarab](https://www.zenml.io/blog/building-a-pipeline-for-automating-case-study-classification) · zenml.io · 2025-03-13
+[Marwan Zaarab](https://www.zenml.io/blog/building-a-pipeline-for-automating-case-study-classification) · ZenML · 2025-03-13

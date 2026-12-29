@@ -5,7 +5,7 @@ author: "Mehul Pradhan"
 organization: "Proqube AI Technologies"
 date: "2026-12-02"
 url: "https://doi.org/10.5281/zenodo.24756060"
-source_type: "postmortem"
+source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "evaluation-measurement", "stakeholder-alignment", "scope-creep"]
 software_types: ["agentic-workflow"]

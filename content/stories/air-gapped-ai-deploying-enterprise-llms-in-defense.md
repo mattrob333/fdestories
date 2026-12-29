@@ -2,7 +2,7 @@
 id: "air-gapped-ai-deploying-enterprise-llms-in-defense"
 title: "Air-Gapped AI: Deploying Enterprise LLMs in Defense and Regulated Finance"
 author: "Boyu Wang"
-organization: "truefoundry.com"
+organization: "TrueFoundry"
 date: "2026-05-12"
 url: "https://www.truefoundry.com/blog/air-gapped-ai-deploying-enterprise-llms-in-highly-regulated-industries"
 source_type: "engineering-blog"
@@ -80,4 +80,4 @@ Air-gapped means no NAT, no external DNS, and no public CA chain. Every runtime 
 
 ## Source
 
-[Boyu Wang](https://www.truefoundry.com/blog/air-gapped-ai-deploying-enterprise-llms-in-highly-regulated-industries) · truefoundry.com · 2026-05-12
+[Boyu Wang](https://www.truefoundry.com/blog/air-gapped-ai-deploying-enterprise-llms-in-highly-regulated-industries) · TrueFoundry · 2026-05-12

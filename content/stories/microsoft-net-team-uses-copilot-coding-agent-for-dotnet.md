@@ -1,7 +1,7 @@
 ---
 id: "microsoft-net-team-uses-copilot-coding-agent-for-dotnet"
 title: "Microsoft .NET team uses Copilot coding agent for dotnet/runtime fixes"
-author: "LinkedIn X Bluesky WhatsApp Email"
+author: "Microsoft .NET Team"
 organization: "Microsoft"
 date: "2026-12-07"
 url: "https://case-studies.ai/case-studies/engineering-and-research/ER-125-coding-agent-dotnet-runtime-microsoft/"
@@ -35,7 +35,7 @@ Microsoft's .NET team assigned bounded dotnet/runtime issues to the GitHub Copil
 - **Review became the bottleneck.** — *Root cause:* Agent output volume exceeded reviewer capacity; two reviewers wrote 36% of human feedback.
 - **Agent made narrow changes and could encode bugs in tests.** — *Root cause:* Agent did the minimum asked and did not infer a broader goal.
 
-## How to respond
+## How they fixed it
 
 - **Opened the firewall to package feeds and wrote copilot-instructions.md with build commands.** — Success rate rose from 38.1% before setup changes to 69% after. Trade-off: Required setup changes before reliable builds.
 - **Built a benchmarking skill that calls EgorBot on dedicated hardware.** — Agent could analyze benchmark results without human benchmarking effort. Trade-off: Depends on an existing benchmark bot and hardware.
@@ -87,4 +87,4 @@ Microsoft's .NET team assigned bounded dotnet/runtime issues to the GitHub Copil
 
 ## Source
 
-[LinkedIn X Bluesky WhatsApp Email](https://case-studies.ai/case-studies/engineering-and-research/ER-125-coding-agent-dotnet-runtime-microsoft/) · Microsoft · 2026-12-07
+[Microsoft .NET Team](https://case-studies.ai/case-studies/engineering-and-research/ER-125-coding-agent-dotnet-runtime-microsoft/) · Microsoft · 2026-12-07

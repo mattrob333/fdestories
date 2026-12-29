@@ -2,7 +2,7 @@
 id: "rebuilding-langsmith-chat-into-a-persistent-agent"
 title: "Rebuilding LangSmith Chat into a persistent agent with Engine"
 author: "Vishnu Suresh, Tom Nguyen"
-organization: "langchain.com"
+organization: "LangChain"
 date: "2026-12-14"
 url: "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent"
 source_type: "engineering-blog"
@@ -34,7 +34,7 @@ LangChain unified LangSmith Chat with LangSmith Engine to create a persistent, g
 - **About 100 tool schemas added roughly 20k tokens to every model call.** — *Root cause:* All tool schemas were loaded into every model call.
 - **Worst agent bugs reported success and looked plausible in logs.** — *Root cause:* Failures were silent, such as search results swapped for a placeholder or a truncated tool call still running.
 
-## How to respond
+## How they fixed it
 
 - **Built a 61-task eval suite from real usage, with versioned LangSmith instances and Harbor sandboxes restored from pinned snapshots.** — A new score meant the agent changed, not the data, and changes shipped in under a month without negative user impact. Trade-off: Requires maintaining eval tasks and pinned backend snapshots.
 - **Used deferred tool loading via tool search on the LangSmith MCP Server.** — Only the tools the model searched for were sent, avoiding the full schema load. Trade-off: Model must search for tools before calling them.
@@ -80,4 +80,4 @@ LangChain unified LangSmith Chat with LangSmith Engine to create a persistent, g
 
 ## Source
 
-[Vishnu Suresh, Tom Nguyen](https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent) · langchain.com · 2026-12-14
+[Vishnu Suresh, Tom Nguyen](https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent) · LangChain · 2026-12-14

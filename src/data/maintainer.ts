@@ -7,7 +7,7 @@ export const SITE = {
   tier4: 'https://tier4intelligence.com',
   dutygraph: 'https://dutygraph.com',
   description:
-    'Accounts from forward-deployed engineers and the teams around them. Every story links to its source and shows how strong the evidence is. Free and open source.',
+    'Marketing snake oil and bullshit filtered out. Real enterprise AI deployment stories from forward-deployed engineers—source-linked and evidence-graded.',
 } as const;
 
 export type MaintainerGroup = 'ownership' | 'delivery';

@@ -1,4 +1,4 @@
-import { Check, ExternalLink, Link2, Search, X } from 'lucide-react';
+import { Check, ExternalLink, Link2, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { FdeJob, JobsFeed } from '../../lib/jobs';
 import { formatDate } from '../../lib/text';
@@ -62,6 +62,24 @@ function sourceBadge(job: FdeJob): string {
   return job.direct_ats ? `Direct · ${label}` : label;
 }
 
+function companyInitials(company: string): string {
+  const clean = company.replace(/^[^a-zA-Z0-9]+/, '').trim();
+  if (!clean) return '?';
+  const words = clean.split(/[\s\-_/]+/).filter(Boolean);
+  if (words.length >= 2) {
+    return (words[0]![0]! + words[1]![0]!).toUpperCase();
+  }
+  const letters = words[0]!.replace(/[^a-zA-Z0-9]/g, '');
+  return letters.slice(0, 2).toUpperCase() || '?';
+}
+
+function compactSalary(display: string): string {
+  return display
+    .replace(/\s+(?:a|per)\s+year\b/gi, '/yr')
+    .replace(/\s+(?:an|per)\s+hour\b/gi, '/hr')
+    .replace(/\s+(?:a|per)\s+month\b/gi, '/mo');
+}
+
 function daysAgo(isoDate: string): string {
   if (!isoDate) return '';
   const posted = new Date(`${isoDate}T00:00:00Z`).getTime();
@@ -85,6 +103,7 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
   const [sort, setSort] = useState<SortKey>('newest');
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [copied, setCopied] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   // Hydrate filters from URL once on client mount.
   useEffect(() => {
@@ -168,6 +187,11 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
   }, [feed.jobs, query, mode, country, days, payOnly, directOnly, sort]);
 
   const hasFilters = Boolean(query.trim() || mode || country || days !== 30 || payOnly || directOnly || sort !== 'newest');
+  const activeDropdownCount =
+    (mode && mode !== 'Remote' ? 1 : 0) +
+    (country ? 1 : 0) +
+    (days !== 30 ? 1 : 0) +
+    (sort !== 'newest' ? 1 : 0);
   const shown = filtered.slice(0, visible);
   const remaining = Math.max(0, filtered.length - shown.length);
 
@@ -202,7 +226,7 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
             className="input jobs-search-input"
             value={query}
             onChange={(e) => { setQuery(e.target.value); setVisible(PAGE_SIZE); }}
-            placeholder="Search company, role, location, or skill"
+            placeholder="Search company, role, or city"
             aria-label="Search FDE job postings"
           />
           {query && (
@@ -212,7 +236,47 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
           )}
         </div>
 
-        <div className="jobs-filter-row">
+        <div className="jobs-quick-bar">
+          <button
+            type="button"
+            className="jobs-pill"
+            aria-pressed={mode === 'Remote'}
+            onClick={() => { setMode((m) => (m === 'Remote' ? '' : 'Remote')); setVisible(PAGE_SIZE); }}
+          >
+            Remote
+          </button>
+          <button
+            type="button"
+            className="jobs-pill"
+            aria-pressed={payOnly}
+            onClick={() => { setPayOnly((v) => !v); setVisible(PAGE_SIZE); }}
+          >
+            Pay listed
+          </button>
+          <button
+            type="button"
+            className="jobs-pill"
+            aria-pressed={directOnly}
+            onClick={() => { setDirectOnly((v) => !v); setVisible(PAGE_SIZE); }}
+          >
+            Direct ATS
+          </button>
+          <button
+            type="button"
+            className="jobs-pill jobs-filters-toggle"
+            aria-expanded={filtersOpen}
+            aria-controls="jobs-filter-panel"
+            onClick={() => setFiltersOpen((v) => !v)}
+          >
+            <SlidersHorizontal aria-hidden="true" />
+            <span>Filters{activeDropdownCount > 0 ? ` (${activeDropdownCount})` : ''}</span>
+          </button>
+          {hasFilters && (
+            <button type="button" className="btn-text small jobs-reset-btn" onClick={resetAll}>Reset</button>
+          )}
+        </div>
+
+        <div id="jobs-filter-panel" className="jobs-filter-panel" data-open={filtersOpen ? 'true' : 'false'}>
           <select className="select" value={mode} onChange={(e) => { setMode(e.target.value); setVisible(PAGE_SIZE); }} aria-label="Work mode">
             <option value="">All work modes</option>
             <option value="Remote">Remote</option>
@@ -241,20 +305,6 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
             <option value="company">Company A–Z</option>
           </select>
         </div>
-
-        <div className="jobs-toggle-row">
-          <label className="jobs-check">
-            <input type="checkbox" className="check" checked={payOnly} onChange={(e) => { setPayOnly(e.target.checked); setVisible(PAGE_SIZE); }} />
-            <span>Pay listed</span>
-          </label>
-          <label className="jobs-check">
-            <input type="checkbox" className="check" checked={directOnly} onChange={(e) => { setDirectOnly(e.target.checked); setVisible(PAGE_SIZE); }} />
-            <span>Direct career page only</span>
-          </label>
-          {hasFilters && (
-            <button type="button" className="btn-text small" onClick={resetAll}>Reset filters</button>
-          )}
-        </div>
       </div>
 
       <div className="jobs-summary-bar">
@@ -282,51 +332,49 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
         <ul className="job-list">
           {shown.map((job) => (
             <li key={job.id} className="job-row">
-              <div className="job-row-main">
-                <div className="job-row-meta small muted">
-                  <span className="job-company">{job.company}</span>
-                  {job.location && <span className="sep">{job.location}</span>}
-                  {job.work_mode !== 'Unspecified' && (
-                    <span className="sep">
-                      <span className="tag job-mode-tag">
-                        {job.work_mode === 'Remote' && <span className="job-mode-dot" aria-hidden="true" />}
-                        {job.work_mode}
-                      </span>
-                    </span>
-                  )}
-                  <span className="sep">
-                    <span className="tag">{sourceBadge(job)}</span>
-                  </span>
-                </div>
+              <div className="job-row-top">
+                <span className="job-avatar" aria-hidden="true">{companyInitials(job.company)}</span>
+                <span className="job-company">{job.company}</span>
+                {job.posted_at && <span className="job-age small muted nums">{daysAgo(job.posted_at)}</span>}
+              </div>
 
+              <div className="job-row-body">
                 <h3 className="job-row-title">
                   <a href={job.apply_url} target="_blank" rel="noopener noreferrer">{job.title}</a>
                 </h3>
 
-                <div className="job-row-foot small muted">
-                  {job.salary_display && <span className="job-salary nums">{job.salary_display}</span>}
-                  {job.employment_type && job.employment_type !== 'Unspecified' && (
-                    <span className={job.salary_display ? 'sep' : ''}>{job.employment_type}</span>
-                  )}
-                  {job.posted_at && (
-                    <span className={job.salary_display || (job.employment_type && job.employment_type !== 'Unspecified') ? 'sep nums' : 'nums'}>
-                      {daysAgo(job.posted_at)}
-                    </span>
-                  )}
-                </div>
-
-                {job.skills.length > 0 && (
-                  <ul className="tag-list job-skills" aria-label="Skills">
-                    {job.skills.slice(0, 4).map((skill) => (
-                      <li key={skill} className="tag">{skill}</li>
-                    ))}
-                  </ul>
+                {(job.location || job.work_mode !== 'Unspecified' || job.salary_display || (job.employment_type && job.employment_type !== 'Unspecified')) && (
+                  <div className="job-meta-pills">
+                    {job.location && <span className="job-location small muted">{job.location}</span>}
+                    {job.work_mode !== 'Unspecified' && (
+                      <span className="tag job-mode-tag">
+                        {job.work_mode === 'Remote' && <span className="job-mode-dot" aria-hidden="true" />}
+                        {job.work_mode}
+                      </span>
+                    )}
+                    {job.salary_display && (
+                      <span className="job-pay-pill nums">{compactSalary(job.salary_display)}</span>
+                    )}
+                    {job.employment_type && job.employment_type !== 'Unspecified' && (
+                      <span className="small muted">{job.employment_type}</span>
+                    )}
+                  </div>
                 )}
               </div>
 
-              <div className="job-row-actions">
+              <div className="job-row-foot">
+                <div className="job-foot-tags">
+                  <span className={job.direct_ats ? 'tag job-source-direct' : 'tag job-source-tag'}>
+                    {job.direct_ats && <span className="job-mode-dot" aria-hidden="true" />}
+                    {sourceBadge(job)}
+                  </span>
+                  {job.skills.slice(0, 3).map((skill) => (
+                    <span key={skill} className="tag job-skill-tag">{skill}</span>
+                  ))}
+                </div>
+
                 <a
-                  className="btn btn-sm btn-solid"
+                  className="btn btn-sm job-apply-btn"
                   href={job.apply_url}
                   target="_blank"
                   rel="noopener noreferrer"

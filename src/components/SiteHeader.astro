@@ -1,6 +1,6 @@
 ---
-import { ChevronDown, ExternalLink, Menu, Search } from 'lucide-react';
-import { MAINTAINER_TOOLS, SITE } from '../data/maintainer';
+import { Menu, Search } from 'lucide-react';
+import { SITE } from '../data/maintainer';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props { current?: string }
@@ -12,6 +12,7 @@ const NAV = [
   { href: '/readiness', label: 'Readiness', key: 'readiness' },
   { href: '/training', label: 'Training', key: 'training' },
   { href: '/matrix', label: 'Matrix', key: 'matrix' },
+  { href: '/jobs', label: 'Jobs', key: 'jobs' },
   { href: '/ai', label: 'Use with AI', key: 'ai' },
   { href: '/about', label: 'About', key: 'about' },
 ];
@@ -23,29 +24,6 @@ const NAV = [
       {NAV.map((item) => (
         <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>
       ))}
-      <details class="nav-tools" data-menu>
-        <summary class="nav-tools-trigger">
-          <span>Tools</span>
-          <ChevronDown aria-hidden="true" className="nav-tools-chevron" />
-        </summary>
-        <div class="nav-tools-panel" role="region" aria-label="Tools by Tier 4 Intelligence">
-          <p class="nav-tools-eyebrow">Built by Tier 4 Intelligence</p>
-          <ul class="nav-tools-list">
-            {MAINTAINER_TOOLS.map((tool) => (
-              <li>
-                <a class="nav-tools-item" href={tool.href} target="_blank" rel="noopener">
-                  <span class="nav-tools-item-title">
-                    <span>{tool.name}</span>
-                    <ExternalLink aria-hidden="true" />
-                  </span>
-                  <span class="nav-tools-item-desc">{tool.description}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p class="nav-tools-foot">Commercial products by the maintainer. FDE Stories stays free and open source.</p>
-        </div>
-      </details>
     </nav>
     <div class="header-tools">
       <a class="icon-btn" href="/?focus=search#explorer" data-search-link aria-label="Search stories" aria-keyshortcuts="/">
@@ -64,15 +42,6 @@ const NAV = [
             <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>
           ))}
           <a href={SITE.repo}>GitHub</a>
-          <div class="nav-menu-section">
-            <p class="nav-tools-eyebrow">Tools · Tier 4</p>
-            {MAINTAINER_TOOLS.map((tool) => (
-              <a class="nav-menu-tool" href={tool.href} target="_blank" rel="noopener">
-                <span>{tool.name}</span>
-                <ExternalLink aria-hidden="true" />
-              </a>
-            ))}
-          </div>
         </nav>
       </details>
     </div>

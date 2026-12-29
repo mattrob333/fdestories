@@ -524,3 +524,7 @@ Open the Markdown links you need. Cite the original source_url and report the ev
 
 - [When a cached answer stops saving money](https://fdestories.com/stories/aws-llm-caching-cost-latency.md): AWS compares prompt reuse with caching whole answers. A similar question can require a different answer after a policy or account changes. (T4, horizontal-enterprise, model-routing-cost, latency-cost, security-compliance-rbac, llm-caching, rag-enterprise-search, aws-bedrock, amazon-opensearch-serverless, langchain, postgres, prototype-poc, production-rollout, evaluation-hardening, handoff-maintenance)
 - [RouteLLM tested which requests need a stronger model](https://fdestories.com/stories/lmsys-routellm-routing.md): LMSYS evaluated routers that choose between language models. Sending every request to the most expensive model leaves little room to control cost. (T1, horizontal-enterprise, model-routing-cost, latency-cost, evaluation-measurement, model-routing, llm-evaluation-harness, lmsys-routellm, openai-gpt-4, prototype-poc, evaluation-hardening, production-rollout)
+
+## Live FDE Jobs
+
+- [Open FDE job postings JSON](https://fdestories.com/api/jobs.json): 136 recent open Forward-Deployed Engineer roles with direct application links.

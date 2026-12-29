@@ -1,0 +1,73 @@
+---
+import { ArrowRight, FileJson } from 'lucide-react';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import CommunitySubscribe from '../components/CommunitySubscribe.astro';
+import JobsBoard from '../components/islands/JobsBoard';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getJobsFeed } from '../lib/jobs';
+import { breadcrumbJsonLd, collectionJsonLd } from '../lib/jsonld';
+
+const feed = getJobsFeed();
+const fallbackDate = feed.updated_at ? feed.updated_at.slice(0, 10) : 'today';
+const title = 'Forward-deployed engineer jobs';
+const description =
+  'Recent open Forward-Deployed Engineer roles pulled from employer career pages and job boards, with direct application links. Refreshed daily.';
+const jsonLd = [
+  collectionJsonLd({
+    name: title,
+    description,
+    path: '/jobs',
+    itemPaths: [],
+  }),
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'FDE Jobs', path: '/jobs' },
+  ]),
+];
+---
+<BaseLayout title={title} description={description} path="/jobs" jsonLd={jsonLd} current="jobs">
+  <div class="wrap page">
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'FDE Jobs' }]} />
+
+    <header class="jobs-header stack-16">
+      <p class="eyebrow eyebrow-accent">Live role feed · Refreshed daily</p>
+      <h1 class="h-page">{title}</h1>
+      <p class="lede muted measure">
+        Recent open FDE roles collected directly from employer career pages and job boards, with links straight to the application. Recruiting agencies are filtered out and closed ATS postings drop automatically.
+      </p>
+
+      <div class="jobs-pulse-row">
+        <p class="hero-pulse">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>
+            <b>Updated daily</b>
+            {' · '}Last sync <time datetime={feed.updated_at} data-relative-time>{fallbackDate}</time>
+            {' · '}<b>{feed.total_count.toLocaleString('en-US')}</b> open {feed.total_count === 1 ? 'role' : 'roles'}
+            {' · '}<b>{feed.company_count.toLocaleString('en-US')}</b> {feed.company_count === 1 ? 'company' : 'companies'}
+            {feed.remote_count > 0 && (
+              <Fragment>{' · '}<b>{feed.remote_count.toLocaleString('en-US')}</b> remote</Fragment>
+            )}
+            {feed.salary_count > 0 && (
+              <Fragment>{' · '}<b>{feed.salary_count.toLocaleString('en-US')}</b> with listed pay</Fragment>
+            )}
+          </span>
+        </p>
+      </div>
+
+      <div class="jobs-header-links small">
+        <a class="btn btn-sm" href="/api/jobs.json">
+          <FileJson aria-hidden="true" />JSON feed
+        </a>
+        <a class="btn-text jobs-prep-link" href="/training">
+          Preparing for interviews? Try 10 FDE failure drills <ArrowRight aria-hidden="true" />
+        </a>
+      </div>
+    </header>
+
+    <JobsBoard client:load feed={feed} />
+
+    <div style="margin-top: 56px">
+      <CommunitySubscribe context="jobs" heading="Get new postmortems & the FDE Field Kit" />
+    </div>
+  </div>
+</BaseLayout>

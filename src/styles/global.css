@@ -241,55 +241,6 @@
   }
   .dark .nav-menu-list { box-shadow: 0 12px 32px rgb(0 0 0 / 0.55); }
   .nav-menu-list a { min-height: 44px; }
-  .nav-tools { position: relative; }
-  .nav-tools-trigger {
-    display: inline-flex; align-items: center; gap: 4px;
-    min-height: 36px; padding: 6px 10px; border-radius: 6px;
-    font-weight: 550; color: var(--muted-foreground); white-space: nowrap;
-  }
-  .nav-tools-trigger:hover, .nav-tools[open] > .nav-tools-trigger {
-    background: var(--hover); color: var(--foreground);
-  }
-  .nav-tools-chevron { width: 14px; height: 14px; flex: none; transition: transform 150ms ease; }
-  .nav-tools[open] .nav-tools-chevron { transform: rotate(180deg); }
-  .nav-tools-panel {
-    position: absolute; right: 0; top: calc(100% + 8px); z-index: 50;
-    width: 340px; max-width: calc(100vw - 32px); padding: 10px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-    box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
-  }
-  .dark .nav-tools-panel { box-shadow: 0 12px 32px rgb(0 0 0 / 0.55); }
-  .nav-tools-eyebrow {
-    padding: 4px 10px 8px;
-    font-size: 0.7rem; font-weight: 650; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--muted-foreground);
-  }
-  .nav-tools-list { display: grid; gap: 2px; }
-  .nav-tools-item {
-    display: grid; gap: 2px; padding: 8px 10px; border-radius: 6px;
-  }
-  .nav-tools-item:hover, .nav-tools-item:focus-visible { background: var(--hover); }
-  .nav-tools-item-title {
-    display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 0.875rem; font-weight: 600; color: var(--foreground);
-  }
-  .nav-tools-item-title svg { width: 13px; height: 13px; color: var(--muted-foreground); flex: none; }
-  .nav-tools-item-desc {
-    font-size: 0.78125rem; line-height: 1.4; color: var(--muted-foreground);
-  }
-  .nav-tools-foot {
-    margin-top: 6px; padding: 8px 10px 4px;
-    border-top: 1px solid var(--border);
-    font-size: 0.75rem; line-height: 1.4; color: var(--muted-foreground);
-  }
-  .nav-menu-section {
-    margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--border);
-    display: flex; flex-direction: column;
-  }
-  .nav-menu-list a.nav-menu-tool {
-    justify-content: space-between; gap: 8px; font-size: 0.9rem;
-  }
-  .nav-menu-tool svg { width: 13px; height: 13px; color: var(--muted-foreground); flex: none; }
   .search-btn-label { display: none; }
   .gh-link { display: none; }
   @media (max-width: 1159px) { .site-header .kbd { display: none; } }
@@ -1491,6 +1442,95 @@
   @media (pointer: coarse) {
     .course-check-toggle { min-height: 44px; padding-inline: 12px; }
     .kit-details > summary { min-height: 44px; }
+  }
+
+  /* --- Jobs board (/jobs) --- */
+  .jobs-header { margin-top: 16px; margin-bottom: 28px; }
+  .jobs-pulse-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jobs-header-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .jobs-prep-link { display: inline-flex; align-items: center; gap: 6px; }
+  .jobs-prep-link svg { width: 14px; height: 14px; }
+
+  .jobs-board { display: grid; gap: 16px; }
+  .jobs-controls {
+    display: grid; gap: 12px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .jobs-search-wrap { position: relative; display: flex; align-items: center; }
+  .jobs-search-icon {
+    position: absolute; left: 12px; width: 16px; height: 16px;
+    color: var(--muted-foreground); pointer-events: none;
+  }
+  .jobs-search-input { width: 100%; padding-left: 38px; padding-right: 36px; }
+  .jobs-search-clear {
+    position: absolute; right: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 6px;
+    color: var(--muted-foreground);
+  }
+  .jobs-search-clear:hover { background: var(--hover); color: var(--foreground); }
+  .jobs-search-clear svg { width: 14px; height: 14px; }
+
+  .jobs-filter-row {
+    display: grid; gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .jobs-filter-row .select { width: 100%; min-width: 0; padding-right: 28px; }
+
+  .jobs-toggle-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+  }
+  .jobs-check {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.875rem; min-height: 32px; cursor: pointer;
+  }
+  .jobs-summary-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .jobs-copy-btn { display: inline-flex; align-items: center; gap: 6px; }
+  .jobs-copy-btn svg { width: 14px; height: 14px; }
+
+  .job-list { display: grid; }
+  .job-row {
+    display: flex; flex-direction: column; gap: 14px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .job-row-main { display: grid; gap: 6px; min-width: 0; }
+  .job-row-meta, .job-row-foot {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0;
+  }
+  .job-company { font-weight: 600; color: var(--foreground); }
+  .job-row-title {
+    font-size: 1.0625rem; font-weight: 600; line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .job-row-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .job-salary { font-weight: 600; color: var(--foreground); }
+  .job-mode-tag { display: inline-flex; align-items: center; gap: 6px; }
+  .job-mode-dot {
+    width: 6px; height: 6px; border-radius: 999px;
+    background: var(--studied); flex: none;
+  }
+  .job-skills { margin-top: 4px; }
+  .job-row-actions { flex: none; display: flex; align-items: center; }
+  .job-row-actions .btn svg { width: 14px; height: 14px; }
+  .jobs-empty { padding: 24px; }
+  .jobs-more { display: flex; justify-content: center; padding-top: 12px; }
+
+  @media (min-width: 720px) {
+    .job-row {
+      flex-direction: row; align-items: center; justify-content: space-between; gap: 24px;
+    }
+  }
+  @media (max-width: 719px) {
+    .jobs-controls { padding: 12px; }
+    .job-row-actions .btn { width: 100%; justify-content: center; min-height: 44px; }
   }
 
   .theme-toggle .when-dark { display: none; }

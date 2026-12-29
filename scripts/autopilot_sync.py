@@ -571,13 +571,40 @@ def sync(args, report):
         if significant:
             pending[STATS_FILE] = stats_json
             stats_updated = True
-    push = push and (bool(changes) or stats_updated)
+    jobs_paths = ["content/jobs.json", "public/api/jobs.json"]
+    jobs_originals = {ROOT / p: (ROOT / p).read_bytes() if (ROOT / p).exists() else None for p in jobs_paths}
+    jobs_changed = False
+    if not args.dry_run and not getattr(args, "skip_jobs", False) and (ROOT / "scripts/sync_fde_jobs.py").is_file():
+        treg_cfg = Path(os.environ.get("FDE_TREG_CONFIG", "").strip()) if os.environ.get("FDE_TREG_CONFIG", "").strip() else (Path.home() / ".treg" / "config.json")
+        if treg_cfg.is_file():
+            try:
+                j_out = run([sys.executable, "scripts/sync_fde_jobs.py", "--days", "30", "--limit", "80", "--max-age-hours", "24"], timeout=180)
+                j_res = json.loads(j_out.strip().splitlines()[-1]) if j_out.strip() else {}
+                report["jobs"] = j_res.get("status", "ok")
+                jobs_content = ROOT / "content/jobs.json"
+                if jobs_content.exists() and jobs_content.read_bytes() != jobs_originals[jobs_content]:
+                    jobs_changed = True
+                    for jp in jobs_paths:
+                        if (ROOT / jp).exists():
+                            pending[jp] = (ROOT / jp).read_text("utf-8")
+            except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as exc:
+                report["jobs"] = "unavailable: " + type(exc).__name__
+                for fpath, orig in jobs_originals.items():
+                    if orig is None:
+                        fpath.unlink(missing_ok=True)
+                    else:
+                        fpath.write_bytes(orig)
+        else:
+            report["jobs"] = "disabled"
+    else:
+        report["jobs"] = "skipped"
+    push = push and (bool(changes) or stats_updated or jobs_changed)
     originals = {}
     try:
         if not args.dry_run:
             for name in [*pending, *OUTPUTS]:
                 file = ROOT / name
-                originals[file] = file.read_bytes() if file.exists() else None
+                originals[file] = jobs_originals[file] if file in jobs_originals else (file.read_bytes() if file.exists() else None)
             for name, value in pending.items():
                 gate.write(ROOT / name, value)
         print(run([sys.executable, "scripts/validate_content.py", *(["--check"] if args.dry_run else [])]).strip())
@@ -593,13 +620,17 @@ def sync(args, report):
                 file.write_bytes(original)
         raise
     if push:
-        paths = [*pending, *OUTPUTS]
+        paths = list(dict.fromkeys([*pending, *OUTPUTS]))
         require(all((ROOT / name).read_text("utf-8") == value for name, value in pending.items()),
                 "content changed during build")
         git("add", "--", *paths)
         if git("diff", "--cached", "--name-only", "--", *pending):
-            msg = (f"chore(content): autopilot sync +{len(changes)} stories"
-                   if changes else "chore(stats): refresh pipeline screening counts")
+            if changes:
+                msg = f"chore(content): autopilot sync +{len(changes)} stories"
+            elif jobs_changed:
+                msg = "chore(jobs): refresh FDE job postings"
+            else:
+                msg = "chore(stats): refresh pipeline screening counts"
             git("commit", "--only", "-m", msg, "--", *paths)
             git("push", "origin", "main")
             report["pushed"] = True
@@ -607,7 +638,7 @@ def sync(args, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for flag in ("dry-run", "push", "skip-build", "skip-mac"):
+    for flag in ("dry-run", "push", "skip-build", "skip-mac", "skip-jobs"):
         parser.add_argument("--" + flag, action="store_true")
     parser.add_argument("--max-mac", type=int, default=15, help="Max new Mac stories per sync run (0 = unlimited)")
     args = parser.parse_args()

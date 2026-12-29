@@ -35,7 +35,7 @@ export const PROMPTS: Prompt[] = [
   },
   {
     id: 'P4',
-    tool: 'Windsurf',
+    tool: 'Claude Code',
     title: 'Find missing eval & rollout checks',
     goal: 'Filters the JSON index by your stack to highlight evaluation and production checks your project is missing.',
     placeholder: null,

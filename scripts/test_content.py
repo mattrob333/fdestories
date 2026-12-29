@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import autopilot_sync as sync
 import editorial_audit as audit
+import sync_fde_jobs as jobs_sync
 import validate_content as gate
 
 
@@ -312,6 +313,67 @@ class IntakeTests(unittest.TestCase):
         self.assertIn("POSSIBLE_DUPE", codes)
         self.assertIn("COMMENTARY", codes)
         self.assertIn("TAG_MISMATCH", codes)
+
+    def test_jobs_filters_dedupe_and_validation(self):
+        self.assertTrue(jobs_sync.is_fde_role("Forward Deployed Engineer"))
+        self.assertTrue(jobs_sync.is_fde_role("Senior Forward-Deployed AI Engineer"))
+        self.assertTrue(jobs_sync.is_fde_role("Staff FDE - Applied AI"))
+        self.assertFalse(jobs_sync.is_fde_role("Front Desk Associate (FDE)"))
+        self.assertFalse(jobs_sync.is_fde_role("Account Executive"))
+        self.assertFalse(jobs_sync.is_fde_role("Full Disk Encryption Engineer"))
+        self.assertTrue(jobs_sync.is_recruiter_noise("Fonzi AI", False))
+        self.assertTrue(jobs_sync.is_recruiter_noise("Acme", True))
+        self.assertFalse(jobs_sync.is_recruiter_noise("Databricks", False))
+        self.assertEqual(
+            jobs_sync.clean_apply_url("https://jobs.ashbyhq.com/acme/123?utm_source=x&gh_jid=99"),
+            "https://jobs.ashbyhq.com/acme/123?gh_jid=99",
+        )
+        r_li = jobs_sync.sanitize_job({
+            "title": "Forward Deployed Engineer",
+            "company": "Acme Corp",
+            "location": "New York, NY",
+            "country": "US",
+            "work_mode": "Remote",
+            "salary_display": "$180k–$240k",
+            "salary_min": 180000,
+            "salary_max": 240000,
+            "posted_at": "2026-12-28",
+            "ats": "linkedin",
+            "direct_ats": False,
+            "apply_url": "https://www.linkedin.com/jobs/view/forward-deployed-engineer-123456",
+            "skills": ["Python"],
+            "source": "crawl4ai-jobs",
+        })
+        r_ats = jobs_sync.sanitize_job({
+            "title": "Forward Deployed Engineer",
+            "company": "Acme Corp",
+            "location": "New York, NY",
+            "country": "US",
+            "work_mode": "Unspecified",
+            "posted_at": "2026-12-27",
+            "ats": "ashby",
+            "direct_ats": True,
+            "apply_url": "https://jobs.ashbyhq.com/acme/role-123",
+            "skills": ["Python", "TypeScript"],
+            "source": "treg-companies-jobs",
+        })
+        merged = jobs_sync.dedupe_jobs([r_li, r_ats])
+        self.assertEqual(len(merged), 1)
+        self.assertTrue(merged[0]["direct_ats"])
+        self.assertEqual(merged[0]["ats"], "ashby")
+        self.assertEqual(merged[0]["salary_display"], "$180k–$240k")
+        self.assertEqual(merged[0]["work_mode"], "Remote")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "content").mkdir()
+            feed = jobs_sync.build_feed(merged, 30, ["test"])
+            (root / "content/jobs.json").write_text(json.dumps(feed), "utf-8")
+            validated, _ = gate.validate_jobs(root)
+            self.assertEqual(validated["total_count"], 1)
+            feed["total_count"] = 2
+            (root / "content/jobs.json").write_text(json.dumps(feed), "utf-8")
+            with self.assertRaises(ValueError):
+                gate.validate_jobs(root)
 
 
 if __name__ == "__main__":

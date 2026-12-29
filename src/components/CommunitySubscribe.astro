@@ -4,7 +4,7 @@ import { SITE } from '../data/maintainer';
 
 interface Props {
   heading?: string;
-  context?: 'home' | 'templates' | 'readiness' | 'training' | 'matrix';
+  context?: 'home' | 'templates' | 'readiness' | 'training' | 'matrix' | 'jobs';
 }
 
 const {
@@ -20,6 +20,7 @@ const secondaryCta = {
   readiness: { href: '/training#drills', label: 'Try 10 failure drills' },
   training: { href: '/templates', label: 'Browse 10 templates' },
   matrix: { href: '/readiness', label: 'Score your pilot' },
+  jobs: { href: '/training#drills', label: 'Try 10 failure drills' },
 }[context];
 ---
 <section class="subscribe-panel" aria-labelledby={`sub-${context}`}>

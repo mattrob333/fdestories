@@ -66,6 +66,8 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
 {
   const required = [
     'api/index.json',
+    'api/jobs.json',
+    'jobs.html',
     'llms.txt',
     'llms-full.txt',
     'feed.xml',
@@ -89,6 +91,17 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
       if (diff.length) fail('2. api/index.json does not match content/stories. Run `python scripts/validate_content.py`.', diff);
     } catch {
       fail('2. dist/api/index.json is not valid JSON. Run `python scripts/validate_content.py`.');
+    }
+  }
+  if (!missing.includes('api/jobs.json') && existsSync(join(ROOT, 'content/jobs.json'))) {
+    try {
+      const distJobs = JSON.parse(read(join(DIST, 'api/jobs.json'))) as { total_count?: number; jobs?: unknown[] };
+      const srcJobs = JSON.parse(read(join(ROOT, 'content/jobs.json'))) as { total_count?: number; jobs?: unknown[] };
+      if (!Array.isArray(distJobs.jobs) || distJobs.total_count !== distJobs.jobs.length || distJobs.total_count !== srcJobs.total_count) {
+        fail('2. dist/api/jobs.json does not match content/jobs.json. Run `python scripts/validate_content.py`.');
+      }
+    } catch {
+      fail('2. dist/api/jobs.json is not valid JSON.');
     }
   }
 }

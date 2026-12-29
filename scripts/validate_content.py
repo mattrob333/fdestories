@@ -436,8 +436,50 @@ def exports(docs, taxonomy, site, templates=None):
             pass
     data["generated_at"] = timestamp
     encoded = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
-    return {"content/index.json": encoded, "public/api/index.json": encoded,
-            "public/llms.txt": "\n".join(brief), "public/llms-full.txt": "\n".join(full)}
+    return {
+        "content/index.json": encoded,
+        "public/api/index.json": encoded,
+        "public/llms.txt": "\n".join(brief),
+        "public/llms-full.txt": "\n".join(full),
+    }
+
+
+def validate_jobs(root=ROOT):
+    path = root / "content/jobs.json"
+    if not path.exists():
+        return None
+    require(not path.is_symlink(), "refusing symlink jobs.json")
+    raw = path.read_text("utf-8")
+    data = json.loads(raw)
+    require(isinstance(data, dict), "jobs.json must be an object")
+    for key in ("updated_at", "window_days", "total_count", "jobs"):
+        require(key in data, f"jobs.json missing {key}")
+    jobs = data["jobs"]
+    require(isinstance(jobs, list), "jobs.json jobs must be a list")
+    require(data["total_count"] == len(jobs), "jobs.json total_count mismatch")
+    seen_ids = set()
+    seen_urls = set()
+    for job in jobs:
+        require(isinstance(job, dict), "job entry must be an object")
+        for fld in ("id", "title", "company", "apply_url"):
+            val = job.get(fld)
+            require(isinstance(val, str) and val.strip(), f"job missing {fld}")
+        apply_url = job["apply_url"]
+        require(apply_url.startswith("https://"), "job apply_url must be https://")
+        cu = canonical(apply_url)
+        require(job["id"] not in seen_ids, f"duplicate job id {job['id']}")
+        require(cu not in seen_urls, f"duplicate job url {apply_url}")
+        seen_ids.add(job["id"])
+        seen_urls.add(cu)
+        for fld in ("title", "company", "company_domain", "location", "salary_display", "sector", "ats", "source"):
+            val = job.get(fld)
+            if val:
+                require(isinstance(val, str), f"job {fld} must be string")
+                clean(val)
+        for skill in job.get("skills") or []:
+            require(isinstance(skill, str), "job skill must be string")
+            clean(skill)
+    return data, raw
 
 
 def write(path, content):
@@ -464,15 +506,28 @@ def main():
         require(not (urlsplit(site).query or urlsplit(site).fragment), "invalid site URL")
         docs, taxonomy, routes = load(ROOT, site)
         templates = load_templates(ROOT, routes, site)
+        jobs_info = validate_jobs(ROOT)
         short = [p for p, (_, b) in docs.items() if p.startswith("/stories/") and len(b.split()) < 150]
         if short:
             print(f"Warning: {len(short)} stories below 150 words: " + ", ".join(p.split("/")[-1] for p in short),
                   file=sys.stderr)
-        for name, content in exports(docs, taxonomy, site, templates).items():
+        generated = exports(docs, taxonomy, site, templates)
+        if jobs_info is not None:
+            jobs_data, jobs_raw = jobs_info
+            generated["public/api/jobs.json"] = jobs_raw
+            if jobs_data["jobs"]:
+                jobs_line = (
+                    f"\n## Live FDE Jobs\n\n"
+                    f"- [Open FDE job postings JSON]({site}/api/jobs.json): "
+                    f"{len(jobs_data['jobs'])} recent open Forward-Deployed Engineer roles with direct application links.\n"
+                )
+                generated["public/llms.txt"] = generated["public/llms.txt"].rstrip() + "\n" + jobs_line
+        for name, content in generated.items():
             if not args.check:
                 write(ROOT / name, content)
+        jobs_msg = f", {len(jobs_info[0]['jobs'])} jobs" if jobs_info is not None else ""
         print(", ".join(f"{sum(p.startswith('/'+k+'/') for p in docs)} {k}" for k in KINDS)
-              + f", {len(templates)} templates | 0 errors | 0 taxonomy violations")
+              + f", {len(templates)} templates{jobs_msg} | 0 errors | 0 taxonomy violations")
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print(f"Validation failed: {exc}", file=sys.stderr)
         return 1

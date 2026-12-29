@@ -127,6 +127,7 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
   };
 
   const matchCount = stories.length > 0 ? result.totalLibraryMatches : (patternCounts[pattern] ?? 0);
+  const bandClass = result.score >= 80 ? 'is-good' : result.score >= 50 ? 'is-warn' : 'is-risk';
 
   return (
     <div className="readiness-grid">
@@ -199,7 +200,7 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
       </div>
 
       <aside className="readiness-score-wrap" aria-live="polite">
-        <div className="readiness-score-card stack-16">
+        <div className={`readiness-score-card stack-16 ${bandClass}`}>
           <div className="readiness-score-head">
             <div>
               <p className="small muted">Readiness score</p>
@@ -211,11 +212,11 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
           </div>
 
           <div className="readiness-meter" aria-hidden="true">
-            <span className="readiness-meter-fill" style={{ width: `${result.score}%` }} />
+            <span className={`readiness-meter-fill ${bandClass}`} style={{ width: `${result.score}%` }} />
           </div>
 
           <div className="stack-8">
-            <p className="h3">{result.band}</p>
+            <p className={`h3 readiness-band ${bandClass}`}>{result.band}</p>
             <p className="small muted">{result.bandHint}</p>
           </div>
 

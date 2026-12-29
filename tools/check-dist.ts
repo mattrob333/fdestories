@@ -156,7 +156,7 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
 
   const allowed = new Set([
     'ffffff', 'fafafa', 'e5e5e5', '737373', '525252', '0a0a0a', '171717', '262626', 'a3a3a3',
-    '15803d', 'b45309', '22c55e', 'f59e0b', '000000',
+    '15803d', 'b45309', '22c55e', 'f59e0b', 'b91c1c', 'ef4444', '000000',
   ]);
   const normalize = (hex: string) => {
     let h = hex.toLowerCase();

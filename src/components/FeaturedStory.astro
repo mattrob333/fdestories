@@ -7,9 +7,9 @@ interface Props { story: Story }
 const { story } = Astro.props;
 ---
 <article class="featured stack-12" aria-labelledby="featured-title">
-  <p class="small muted">Featured story</p>
+  <p class="eyebrow eyebrow-accent">Featured case</p>
   <h2 id="featured-title" class="featured-title"><a href={story.href}>{story.data.title}</a></h2>
   <p class="muted">{story.data.summary}</p>
   <p class="muted">{story.data.organization}<span class="sep"><TierBadge tier={story.tier} /></span></p>
-  <p><a class="btn btn-sm" href={story.href}>Read the story<ArrowRight aria-hidden="true" /></a></p>
+  <p><a class="btn btn-solid btn-sm" href={story.href}>Read the story<ArrowRight aria-hidden="true" /></a></p>
 </article>

@@ -25,7 +25,8 @@ export const remarkSiteLinks = () => (tree) => {
     if (n.type === 'link') {
       n.url = n.url
         .replace(/^(?:\.\.?\/)*\/?(?:entries|stories)\/([^/#?]+?)(?:\.md)?(#.*)?$/, '/stories/$1$2')
-        .replace(/^(?:\.\.?\/)*\/?playbooks\/([^/#?]+?)(?:\.md)?(#.*)?$/, '/playbooks/$1$2');
+        .replace(/^(?:\.\.?\/)*\/?playbooks\/([^/#?]+?)(?:\.md)?(#.*)?$/, '/playbooks/$1$2')
+        .replace(/^(?:\.\.?\/)*\/?templates\/([^/#?]+?)(?:\.md)?(#.*)?$/, '/templates/$1$2');
       if (!/^(https?:\/\/|\/|#)/.test(n.url)) n.url = '#';
     }
     n.children?.forEach(walk);

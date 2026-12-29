@@ -1,0 +1,143 @@
+---
+import Breadcrumb from '../components/Breadcrumb.astro';
+import CommunitySubscribe from '../components/CommunitySubscribe.astro';
+import FailureDrills from '../components/islands/FailureDrills';
+import { COURSE_MODULES } from '../data/course';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+
+const title = 'FDE training: failure drills & 7-day crash course';
+const description =
+  'Ten interactive "Spot the Production Failure" drills built from real enterprise AI postmortems, plus a free 7-day crash course mapping every top pain point to a template.';
+const jsonLd = breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Training', path: '/training' },
+]);
+---
+<BaseLayout title={title} description={description} path="/training" jsonLd={jsonLd} current="training">
+  <div class="wrap page">
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'Training' }]} />
+
+    <header class="measure stack-16" style="margin-top: 16px">
+      <h1 class="h-page">Practice the failures before they hit your client</h1>
+      <p class="lede muted">
+        Ten 60-second multiple-choice drills built from real war stories, followed by a free 7-day crash course covering the exact bottlenecks that break enterprise AI deployments.
+      </p>
+      <p class="hero-stat">
+        <b>10</b> real failure drills · <b>7</b> daily modules · <b>100%</b> free &amp; ungated
+      </p>
+      <div class="template-hero-actions">
+        <a class="btn btn-solid" href="#drills">Start 10 failure drills</a>
+        <a class="btn" href="#course">Read 7-day crash course</a>
+      </div>
+    </header>
+
+    <section id="drills" class="training-section" aria-labelledby="drills-title">
+      <div class="measure stack-8" style="margin-bottom: 20px">
+        <h2 id="drills-title" class="h2">Spot the production failure (10 drills)</h2>
+        <p class="muted">Pick the root cause or fix for each real scenario. Progress saves locally in your browser.</p>
+      </div>
+      <FailureDrills client:load />
+    </section>
+
+    <section id="course" class="training-section" aria-labelledby="course-title">
+      <div class="measure stack-8" style="margin-bottom: 24px">
+        <h2 id="course-title" class="h2">7-day enterprise AI FDE crash course</h2>
+        <p class="muted">
+          Built directly from the highest-frequency failure clusters across all 311 stories. Check off each day as you finish its 15-minute field exercise.
+        </p>
+      </div>
+
+      <p class="small muted course-progress-text" data-course-progress>0 / 7 modules completed</p>
+
+      <ol class="course-list">
+        {COURSE_MODULES.map((mod) => (
+          <li class="course-day" data-course-day={mod.slug}>
+            <div class="course-day-head">
+              <div>
+                <p class="small muted nums">Day {mod.day} · {mod.painStat}</p>
+                <h3 class="h3" style="margin-top: 4px">{mod.title}</h3>
+              </div>
+              <label class="course-check-toggle small">
+                <input type="checkbox" class="check" data-course-check={mod.slug} />
+                <span>Done</span>
+              </label>
+            </div>
+            <p class="muted">{mod.summary}</p>
+            <ul class="course-bullets">
+              {mod.principles.map((p) => <li>{p}</li>)}
+            </ul>
+            <div class="course-exercise small">
+              <span class="strong">15-min exercise:</span> {mod.exercise}
+            </div>
+            <div class="course-meta-grid">
+              <div>
+                <p class="rail-title" style="margin-bottom: 6px">Required reading</p>
+                <ul class="stack-8">
+                  {mod.stories.map((s) => (
+                    <li class="small">
+                      <a class="link" href={`/stories/${s.id}`}>{s.title}</a>
+                      <span class="muted"> ({s.tier})</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p class="rail-title" style="margin-bottom: 6px">Use these today</p>
+                <ul class="stack-8">
+                  <li class="small"><a class="link" href={`/templates/${mod.templateSlug}`}>Template: {mod.templateTitle}</a></li>
+                  <li class="small"><a class="link" href={`/playbooks/${mod.playbookSlug}`}>Playbook: {mod.playbookTitle}</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <div style="margin-top: 48px">
+      <CommunitySubscribe context="training" />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const KEY = 'fde:course:v1';
+  const checks = [...document.querySelectorAll<HTMLInputElement>('[data-course-check]')];
+  const progress = document.querySelector<HTMLElement>('[data-course-progress]');
+
+  const read = (): Set<string> => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+      return new Set(Array.isArray(raw) ? raw.filter((x) => typeof x === 'string') : []);
+    } catch {
+      return new Set();
+    }
+  };
+  const write = (done: Set<string>) => {
+    try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch { /* ignore */ }
+  };
+
+  const done = read();
+  const paint = () => {
+    let count = 0;
+    for (const cb of checks) {
+      const slug = cb.dataset.courseCheck ?? '';
+      const active = done.has(slug);
+      cb.checked = active;
+      if (active) count += 1;
+      cb.closest('[data-course-day]')?.classList.toggle('is-done', active);
+    }
+    if (progress) progress.textContent = `${count} / ${checks.length} modules completed`;
+  };
+  paint();
+  for (const cb of checks) {
+    cb.addEventListener('change', () => {
+      const slug = cb.dataset.courseCheck ?? '';
+      if (cb.checked) done.add(slug);
+      else done.delete(slug);
+      write(done);
+      paint();
+    });
+  }
+</script>

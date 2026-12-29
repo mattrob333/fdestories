@@ -35,4 +35,23 @@ const playbooks = defineCollection({
   }).passthrough(),
 });
 
-export const collections = { stories, playbooks };
+const templates = defineCollection({
+  loader: glob({ pattern: '*.md', base: './content/templates', generateId: stem }),
+  schema: z.object({
+    id: z.string(),
+    title: z.string(),
+    phase: z.enum(['pre-build', 'legal-governance', 'build-safety', 'rollout-handoff']),
+    phase_label: z.string(),
+    order: z.coerce.number().int().min(1),
+    audience: z.string(),
+    when_to_use: z.string(),
+    summary: z.string(),
+    prevents: z.string(),
+    legal_notice: z.boolean().default(false),
+    ai_prompt: z.string(),
+    download_extras: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    date: isoDate.optional(),
+  }),
+});
+
+export const collections = { stories, playbooks, templates };

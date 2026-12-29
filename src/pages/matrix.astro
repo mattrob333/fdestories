@@ -1,5 +1,6 @@
 ---
 import Breadcrumb from '../components/Breadcrumb.astro';
+import CommunitySubscribe from '../components/CommunitySubscribe.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { breadcrumbJsonLd, collectionJsonLd } from '../lib/jsonld';
 import { getStories, type Story } from '../lib/stories';
@@ -302,5 +303,9 @@ const cards = [
         </article>
       ))}
     </section>
+
+    <div style="margin-top: 48px">
+      <CommunitySubscribe context="matrix" />
+    </div>
   </div>
 </BaseLayout>

@@ -23,6 +23,7 @@ const blocks = jsonLd == null ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 <meta name="description" content={desc} />
 <link rel="canonical" href={canonical} />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="alternate" type="application/rss+xml" title={SITE.name} href={`${SITE.url}/feed.xml`} />
 {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:type" content={type} />

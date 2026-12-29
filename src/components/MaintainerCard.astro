@@ -3,7 +3,7 @@ import { MAINTAINER_COPY, maintainerLink, type MaintainerGroup } from '../data/m
 
 interface Props {
   group: MaintainerGroup;
-  campaign: 'story_card' | 'playbook_card';
+  campaign: 'story_card' | 'playbook_card' | 'template_card';
   /** Story ID or playbook slug, sent as utm_content. */
   content: string;
 }

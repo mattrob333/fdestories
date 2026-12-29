@@ -1,6 +1,6 @@
 # FDE Stories
 
-> 311 stories and 5 playbooks for forward-deployed engineers working on enterprise AI.
+> 311 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
 
 ## How to use this
 
@@ -10,6 +10,12 @@ Open the Markdown links you need. Cite the original source_url and report the ev
 
 - [Full Markdown](https://fdestories.com/llms-full.txt)
 - [JSON index](https://fdestories.com/api/index.json)
+- [Field templates & starter kits](https://fdestories.com/templates)
+- [Complete Field Kit Markdown](https://fdestories.com/kits/fde-field-kit.md)
+- [30-Case Golden Eval CSV](https://fdestories.com/kits/golden-eval-starter.csv)
+- [Pilot Pre-Mortem Scorer](https://fdestories.com/readiness)
+- [Failure Drills & 7-Day Field Course](https://fdestories.com/training)
+- [RSS feed](https://fdestories.com/feed.xml)
 - [Guide for assistants](https://fdestories.com/ai)
 
 ## Playbooks
@@ -22,6 +28,19 @@ Open the Markdown links you need. Cite the original source_url and report the ev
 
 ## Stories
 
+
+## Templates
+
+- [1-Page Pilot Charter & Decision Brief](https://fdestories.com/templates/pilot-charter-and-decision-brief.md): Locks one operator decision, the current baseline, explicit out-of-scope boundaries, and numeric Go/No-Go/Kill criteria on a single page.
+- [FDE Engagement RACI Matrix (Who Owns What)](https://fdestories.com/templates/fde-engagement-raci-matrix.md): Assigns single-point accountability across client and delivery roles for access, SME grading, data hygiene, security, rollout, and Day-2 ownership.
+- [Day-1 Access, Environment & Data Request Checklist](https://fdestories.com/templates/day-1-access-and-data-checklist.md): A ready-to-file ticket pack for credentials, redacted cases, source ACL maps, document versioning, and hidden spreadsheet workflows.
+- [No-Go / Not Ready for AI Qualification Memo](https://fdestories.com/templates/no-go-qualification-memo.md): A constructive 1-page memo for telling a client not to build an LLM yet—grounded in case-replay evidence, a concrete prerequisite fix, and re-entry criteria.
+- [Pilot SOW & Engagement Terms Checklist (Legal Companion)](https://fdestories.com/templates/pilot-sow-legal-companion-checklist.md): A plain-English clause checklist covering Background vs. Foreground IP, zero-retention data terms, AI output liability, timeline tolling, and pilot-to-production path.
+- [1-Page AI Security, Data Flow & Subprocessor Brief](https://fdestories.com/templates/ai-security-data-flow-brief.md): Answers the exact questions CISOs ask before clearing a pilot: VPC boundaries, subprocessors, ZDR status, ACL-inside-retrieval, and prompt-injection defenses.
+- [Autonomy Ladder & Human-in-the-Loop Sign-Off Sheet](https://fdestories.com/templates/autonomy-ladder-hitl-signoff.md): Defines the 4-stage rollout ladder (Read-Only, Shadow, Human-Approved Drafts, Bounded Action), per-tool blast-radius caps, and kill-switch authority.
+- [30-Case Golden Eval & Pre-Ship Guardrail Kit](https://fdestories.com/templates/golden-eval-and-guardrail-kit.md): A structured starter kit covering the 6 mandatory failure buckets (30 downloadable CSV/JSON cases), judge-calibration rules, and a 10-point agent guardrail checklist.
+- [Production Readiness & Shadow-to-Live Checklist](https://fdestories.com/templates/production-readiness-checklist.md): Verifies end-to-end user-perceived latency, cost-per-case budgets, degradation fallbacks, duplicate-retry safety, and shadow-mode exception rates.
+- [FDE Handoff Runbook & Day-2 Ownership Packet](https://fdestories.com/templates/fde-handoff-runbook-packet.md): Transfers real operational ownership with a named roster, CI prompt/model release procedure, drift alerts, a customer-led recovery drill, and 30/60/90-day reviews.
 
 ### data-quality-silos
 

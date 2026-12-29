@@ -72,6 +72,20 @@ export const PROMPTS: Prompt[] = [
       '5. Write a concise 1-page FDE Scoping Debrief with: (a) confirmed facts vs. unconfirmed assumptions, (b) closest real war stories and proven fixes with original source links and T1–T2 vs. T3–T4 evidence labels, (c) hidden traps for their specific stack that the client has not mentioned yet, (d) top 5 diagnostic questions for Call #2 including qualify-out checks where plain code or data hygiene should come first, and (e) a concrete Week-1 read-only or shadow-mode pilot pitch with likely sponsor objections.',
     ].join('\n'),
   },
+  {
+    id: 'P8',
+    tool: 'Claude / ChatGPT + Templates',
+    title: 'Draft a Pilot Charter & RACI from call notes',
+    goal: 'Fills in the FDE Stories Pilot Charter and RACI templates using your scoping transcript or notes, flagging every missing owner or unverified baseline.',
+    placeholder: null,
+    wide: true,
+    text: [
+      '1. Fetch https://fdestories.com/templates/pilot-charter-and-decision-brief.md and https://fdestories.com/templates/fde-engagement-raci-matrix.md.',
+      '2. Using the scoping call transcript or notes I paste below, fill out both templates completely. Preserve every table and sign-off line.',
+      '3. Use ONLY facts explicitly confirmed in the notes. Mark any missing baseline metric, unnamed owner, unconfirmed SME hours, or missing Go/Kill threshold as [Verify on Call #2].',
+      '4. End with a short "Top 3 Gaps Before Day 1" list noting the highest-risk missing items to resolve before writing any code.',
+    ].join('\n'),
+  },
 ];
 
 export const AI_FILES = [

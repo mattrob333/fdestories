@@ -1,11 +1,13 @@
 ---
-import { readdirSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { Download } from 'lucide-react';
 import { PROMPTS } from '../data/prompts';
 import { SITE } from '../data/maintainer';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getPlaybooks } from '../lib/playbooks';
 import { getStories } from '../lib/stories';
+import { getTemplates } from '../lib/templates';
 
 const root = process.cwd();
 const size = (path: string) => {
@@ -27,13 +29,15 @@ const tokens = (bytes: number) => {
 const about = (bytes: number, each = false) =>
   bytes > 0 ? `about ${tokens(bytes).toLocaleString('en-US')} tokens${each ? ' each' : ''}` : 'size not measured';
 
-const [stories, playbooks] = await Promise.all([getStories(), getPlaybooks()]);
+const [stories, playbooks, templates] = await Promise.all([getStories(), getPlaybooks(), getTemplates()]);
 const example = stories[0];
+const claudeSkillText = readFileSync(join(root, 'public/kits/fde-stories-claude-skill.md'), 'utf8');
+const cursorRulesText = readFileSync(join(root, 'public/kits/fde-stories.cursorrules'), 'utf8');
 const resources = [
   {
     url: '/llms.txt', href: '/llms.txt',
-    holds: 'Every story and playbook as one line: title, summary, tier, tags, and a Markdown link.',
-    best: 'A first read. The tool picks stories, then opens only those.',
+    holds: 'Every story, playbook, and template as one line: title, summary, tier, tags, and a Markdown link.',
+    best: 'A first read. The tool picks items, then opens only those.',
     bytes: size('public/llms.txt'), each: false,
   },
   {
@@ -44,7 +48,7 @@ const resources = [
   },
   {
     url: '/api/index.json', href: '/api/index.json',
-    holds: 'Structured metadata for every story and playbook, with tag counts and tag-to-ID lookups.',
+    holds: 'Structured metadata for every story, playbook, and template, with tag counts and lookups.',
     best: 'Code and agents that filter by tag before fetching text.',
     bytes: size('public/api/index.json'), each: false,
   },
@@ -60,10 +64,34 @@ const resources = [
     best: 'Step-by-step guidance on one kind of work.',
     bytes: average('content/playbooks'), each: true,
   },
+  {
+    url: '/templates/<slug>.md', href: templates[0]?.mdHref,
+    holds: 'One fillable engagement template with inline war-story citations.',
+    best: 'Drafting a Pilot Charter, RACI, InfoSec brief, or Handoff Runbook.',
+    bytes: average('content/templates'), each: true,
+  },
+  {
+    url: '/kits/fde-field-kit.md', href: '/kits/fde-field-kit.md',
+    holds: 'All 10 FDE field templates combined into one Markdown bundle.',
+    best: 'Giving a team or AI assistant the entire engagement kit in one fetch.',
+    bytes: size('public/kits/golden-eval-starter.json') + 26000, each: false,
+  },
+  {
+    url: '/kits/golden-eval-starter.csv', href: '/kits/golden-eval-starter.csv',
+    holds: '30 starter evaluation cases across 6 failure trap buckets.',
+    best: 'Bootstrapping a golden eval set in spreadsheets or CI.',
+    bytes: size('public/kits/golden-eval-starter.csv'), each: false,
+  },
+  {
+    url: '/feed.xml', href: '/feed.xml',
+    holds: 'RSS 2.0 feed of the 50 newest stories.',
+    best: 'RSS readers, Slack/Teams alerts, or automated monitoring.',
+    bytes: 0, each: false,
+  },
 ];
 const mcpConfig = `{ "mcpServers": { "fetch": { "command": "uvx", "args": ["mcp-server-fetch"] } } }`;
 const description =
-  'Give Claude, ChatGPT, Cursor, or any agent the FDE Stories library as Markdown or JSON. Which file to use, seven prompts to copy, and rules for citing.';
+  'Give Claude, ChatGPT, Cursor, or any agent the FDE Stories library as Markdown or JSON. Which file to use, eight prompts to copy, drop-in CLAUDE.md and .cursorrules kits, and rules for citing.';
 ---
 <BaseLayout title="Point your AI tool at FDE Stories" description={description} path="/ai" current="ai">
   <div class="wrap page">
@@ -148,6 +176,45 @@ const description =
           })}
         </div>
         <script>import '../scripts/prompt-builder';</script>
+      </section>
+
+      <section id="kits" aria-labelledby="kits-title">
+        <h2 id="kits-title">Drop-in coding-agent kits (<span class="mono">CLAUDE.md</span> &amp; <span class="mono">.cursorrules</span>)</h2>
+        <p>Drop these directly into your repository so Claude Code, Cursor, or Windsurf checks RAG permissions, stale policies, tool-return guards, and spend caps against real FDE Stories postmortems automatically.</p>
+        <div class="stack-16">
+          <div class="panel stack-12">
+            <div class="ai-prompt-head">
+              <div>
+                <h3 class="h3">Claude Code Skill / <span class="mono">CLAUDE.md</span></h3>
+                <p class="small muted">Includes Pre-Mortem, Repo Failure Audit, and Scoping Call Debrief + Pilot Charter workflows.</p>
+              </div>
+              <div class="template-row-actions">
+                <button type="button" class="btn btn-sm btn-solid" data-copy={claudeSkillText}><span data-copy-label>Copy</span></button>
+                <a class="btn btn-sm" href="/kits/fde-stories-claude-skill.md" download="CLAUDE.md"><Download aria-hidden="true" />Download</a>
+              </div>
+            </div>
+            <details class="kit-details">
+              <summary class="btn-text small">Preview file contents</summary>
+              <pre class="code-block kit-preview" tabindex="0"><code>{claudeSkillText}</code></pre>
+            </details>
+          </div>
+          <div class="panel stack-12">
+            <div class="ai-prompt-head">
+              <div>
+                <h3 class="h3">Cursor &amp; Windsurf <span class="mono">.cursorrules</span></h3>
+                <p class="small muted">Eight non-negotiable engineering guardrails grounded in FDE Stories evidence.</p>
+              </div>
+              <div class="template-row-actions">
+                <button type="button" class="btn btn-sm btn-solid" data-copy={cursorRulesText}><span data-copy-label>Copy</span></button>
+                <a class="btn btn-sm" href="/kits/fde-stories.cursorrules" download=".cursorrules"><Download aria-hidden="true" />Download</a>
+              </div>
+            </div>
+            <details class="kit-details">
+              <summary class="btn-text small">Preview file contents</summary>
+              <pre class="code-block kit-preview" tabindex="0"><code>{cursorRulesText}</code></pre>
+            </details>
+          </div>
+        </div>
       </section>
 
       <section id="mcp" aria-labelledby="mcp-title">

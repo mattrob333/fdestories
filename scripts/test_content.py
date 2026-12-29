@@ -86,6 +86,18 @@ class EditorialTests(unittest.TestCase):
         self.assertIn("stories omitted", full)
         self.assertIn("/stories/example-501)", full)
 
+    def test_templates_export_and_links(self):
+        templates = gate.load_templates(gate.ROOT, self.routes, "https://example.org")
+        self.assertEqual(len(templates), 10)
+        outputs = gate.exports(self.docs, self.tax, "https://example.org", templates)
+        data = json.loads(outputs["content/index.json"])
+        self.assertEqual(data["counts"]["templates"], 10)
+        self.assertEqual(data["total_templates"], 10)
+        ids = {s["id"] for s in data["stories"]}
+        for row in data["templates"]:
+            self.assertTrue(set(row["cited_story_ids"]) <= ids)
+            self.assertEqual(outputs["public/llms.txt"].count(row["markdown_url"] + ")"), 1)
+
 
 def sample():
     return dict(url="https://x.com/Example/status/12345678", author_handle="@Example",

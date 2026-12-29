@@ -1,6 +1,7 @@
 import { SITE } from '../data/maintainer';
 import type { Playbook } from './playbooks';
 import type { Story } from './stories';
+import type { Template } from './templates';
 import { storyTags } from './tags';
 import { cut, isFullDate } from './text';
 
@@ -86,6 +87,20 @@ export function playbookJsonLd(playbook: Playbook, description: string) {
     headline: cut(playbook.title, 110),
     description,
     mainEntityOfPage: { '@type': 'WebPage', '@id': abs(playbook.href) },
+    image: OG_IMAGE,
+    license: CONTENT_LICENSE,
+    author: publisher(),
+    publisher: publisher(),
+  };
+}
+
+export function templateJsonLd(template: Template, description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: cut(template.title, 110),
+    description,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': abs(template.href) },
     image: OG_IMAGE,
     license: CONTENT_LICENSE,
     author: publisher(),

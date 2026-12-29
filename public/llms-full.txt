@@ -1,6 +1,6 @@
 # FDE Stories
 
-> 311 stories and 5 playbooks for forward-deployed engineers working on enterprise AI.
+> 311 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
 
 ## How to use this
 
@@ -10,6 +10,12 @@ Open the Markdown links you need. Cite the original source_url and report the ev
 
 - [Full Markdown](https://fdestories.com/llms-full.txt)
 - [JSON index](https://fdestories.com/api/index.json)
+- [Field templates & starter kits](https://fdestories.com/templates)
+- [Complete Field Kit Markdown](https://fdestories.com/kits/fde-field-kit.md)
+- [30-Case Golden Eval CSV](https://fdestories.com/kits/golden-eval-starter.csv)
+- [Pilot Pre-Mortem Scorer](https://fdestories.com/readiness)
+- [Failure Drills & 7-Day Field Course](https://fdestories.com/training)
+- [RSS feed](https://fdestories.com/feed.xml)
 - [Guide for assistants](https://fdestories.com/ai)
 
 ## Playbooks

@@ -16431,10 +16431,251 @@
       ]
     }
   ],
+  "templates": [
+    {
+      "id": "pilot-charter-and-decision-brief",
+      "slug": "pilot-charter-and-decision-brief",
+      "title": "1-Page Pilot Charter & Decision Brief",
+      "phase": "pre-build",
+      "phase_label": "Phase 1 · Scope & ownership",
+      "order": 1,
+      "audience": "Executive sponsor, ops lead, FDE",
+      "when_to_use": "Before writing the first line of code",
+      "summary": "Locks one operator decision, the current baseline, explicit out-of-scope boundaries, and numeric Go/No-Go/Kill criteria on a single page.",
+      "prevents": "Scope drift, ambiguous '40% automation' disputes, and pilots with no rollout decision date.",
+      "legal_notice": false,
+      "path": "/templates/pilot-charter-and-decision-brief",
+      "html_url": "https://fdestories.com/templates/pilot-charter-and-decision-brief",
+      "site_url": "https://fdestories.com/templates/pilot-charter-and-decision-brief",
+      "markdown_url": "https://fdestories.com/templates/pilot-charter-and-decision-brief.md",
+      "cited_story_ids": [
+        "abhinav-bhatia-fde-discovery",
+        "precision-federal-scoping-pilot",
+        "distyl-learning-where-to-begin",
+        "beckers-health-ai-didnt-scale",
+        "klarna-ai-humans-return"
+      ]
+    },
+    {
+      "id": "fde-engagement-raci-matrix",
+      "slug": "fde-engagement-raci-matrix",
+      "title": "FDE Engagement RACI Matrix (Who Owns What)",
+      "phase": "pre-build",
+      "phase_label": "Phase 1 · Scope & ownership",
+      "order": 2,
+      "audience": "Sponsor, ops SME, IT, security, FDE",
+      "when_to_use": "At kickoff, before Day 1 sprint planning",
+      "summary": "Assigns single-point accountability across client and delivery roles for access, SME grading, data hygiene, security, rollout, and Day-2 ownership.",
+      "prevents": "Stalled access tickets, ungraded evals, surprise production outages, and orphaned prototypes after handoff.",
+      "legal_notice": false,
+      "path": "/templates/fde-engagement-raci-matrix",
+      "html_url": "https://fdestories.com/templates/fde-engagement-raci-matrix",
+      "site_url": "https://fdestories.com/templates/fde-engagement-raci-matrix",
+      "markdown_url": "https://fdestories.com/templates/fde-engagement-raci-matrix.md",
+      "cited_story_ids": [
+        "palantir-bootcamps-qualifying-out",
+        "atlassian-ai-prototype-to-production",
+        "distyl-feedback-loop-eval-infrastructure",
+        "x-colintjarvis-2113264496512762130"
+      ]
+    },
+    {
+      "id": "day-1-access-and-data-checklist",
+      "slug": "day-1-access-and-data-checklist",
+      "title": "Day-1 Access, Environment & Data Request Checklist",
+      "phase": "pre-build",
+      "phase_label": "Phase 1 · Scope & ownership",
+      "order": 3,
+      "audience": "Client IT, data engineering, security, FDE",
+      "when_to_use": "Send 5–10 business days before kickoff",
+      "summary": "A ready-to-file ticket pack for credentials, redacted cases, source ACL maps, document versioning, and hidden spreadsheet workflows.",
+      "prevents": "Burning the first three weeks waiting on VPN, SSO, read-only accounts, or sanitized test data.",
+      "legal_notice": false,
+      "path": "/templates/day-1-access-and-data-checklist",
+      "html_url": "https://fdestories.com/templates/day-1-access-and-data-checklist",
+      "site_url": "https://fdestories.com/templates/day-1-access-and-data-checklist",
+      "markdown_url": "https://fdestories.com/templates/day-1-access-and-data-checklist.md",
+      "cited_story_ids": [
+        "x-ando_w-2075048886972907736",
+        "x-accidentalai-2130287027786834208",
+        "x-deviantecho-2122730626461958265",
+        "x-eugenalpeza-2104936003282546913"
+      ]
+    },
+    {
+      "id": "no-go-qualification-memo",
+      "slug": "no-go-qualification-memo",
+      "title": "No-Go / Not Ready for AI Qualification Memo",
+      "phase": "pre-build",
+      "phase_label": "Phase 1 · Scope & ownership",
+      "order": 4,
+      "audience": "Executive sponsor, product lead, FDE",
+      "when_to_use": "When discovery shows plain code or data work should come first",
+      "summary": "A constructive 1-page memo for telling a client not to build an LLM yet—grounded in case-replay evidence, a concrete prerequisite fix, and re-entry criteria.",
+      "prevents": "Wasting months on an AI pilot doomed by broken master data, deterministic rules, or missing ownership.",
+      "legal_notice": false,
+      "path": "/templates/no-go-qualification-memo",
+      "html_url": "https://fdestories.com/templates/no-go-qualification-memo",
+      "site_url": "https://fdestories.com/templates/no-go-qualification-memo",
+      "markdown_url": "https://fdestories.com/templates/no-go-qualification-memo.md",
+      "cited_story_ids": [
+        "palantir-bootcamps-qualifying-out",
+        "palantir-alums-lessons-ssaraf",
+        "mit-nanda-95-percent-pilots-fail",
+        "e2open-demand-sensing-fva"
+      ]
+    },
+    {
+      "id": "pilot-sow-legal-companion-checklist",
+      "slug": "pilot-sow-legal-companion-checklist",
+      "title": "Pilot SOW & Engagement Terms Checklist (Legal Companion)",
+      "phase": "legal-governance",
+      "phase_label": "Phase 2 · Legal & security",
+      "order": 5,
+      "audience": "Legal counsel, procurement, sponsor, FDE",
+      "when_to_use": "Before drafting or signing a pilot SOW or MSA",
+      "summary": "A plain-English clause checklist covering Background vs. Foreground IP, zero-retention data terms, AI output liability, timeline tolling, and pilot-to-production path.",
+      "prevents": "IP disputes over prompts and evals, Air Canada-style liability surprises, and fixed-fee clocks burned by client IT delays.",
+      "legal_notice": true,
+      "path": "/templates/pilot-sow-legal-companion-checklist",
+      "html_url": "https://fdestories.com/templates/pilot-sow-legal-companion-checklist",
+      "site_url": "https://fdestories.com/templates/pilot-sow-legal-companion-checklist",
+      "markdown_url": "https://fdestories.com/templates/pilot-sow-legal-companion-checklist.md",
+      "cited_story_ids": [
+        "arstechnica-air-canada-chatbot-liability",
+        "palantir-fde-culture-barry",
+        "abhinav-bhatia-fde-discovery",
+        "beckers-health-ai-didnt-scale"
+      ]
+    },
+    {
+      "id": "ai-security-data-flow-brief",
+      "slug": "ai-security-data-flow-brief",
+      "title": "1-Page AI Security, Data Flow & Subprocessor Brief",
+      "phase": "legal-governance",
+      "phase_label": "Phase 2 · Legal & security",
+      "order": 6,
+      "audience": "CISO, InfoSec reviewer, platform lead, FDE",
+      "when_to_use": "Submit alongside Day-1 access tickets for InfoSec fast-track",
+      "summary": "Answers the exact questions CISOs ask before clearing a pilot: VPC boundaries, subprocessors, ZDR status, ACL-inside-retrieval, and prompt-injection defenses.",
+      "prevents": "Four-week security review stalls, retrieve-then-filter permission leaks, and indirect prompt injection exfiltrating CRM records.",
+      "legal_notice": true,
+      "path": "/templates/ai-security-data-flow-brief",
+      "html_url": "https://fdestories.com/templates/ai-security-data-flow-brief",
+      "site_url": "https://fdestories.com/templates/ai-security-data-flow-brief",
+      "markdown_url": "https://fdestories.com/templates/ai-security-data-flow-brief.md",
+      "cited_story_ids": [
+        "x-ando_w-2075048886972907736",
+        "x-ando_w-2075468963098546520",
+        "glean-enterprise-ai-assistant-lessons",
+        "noma-forcedleak-agentforce-prompt-injection",
+        "x-pangmadee-2079740046169841799"
+      ]
+    },
+    {
+      "id": "autonomy-ladder-hitl-signoff",
+      "slug": "autonomy-ladder-hitl-signoff",
+      "title": "Autonomy Ladder & Human-in-the-Loop Sign-Off Sheet",
+      "phase": "build-safety",
+      "phase_label": "Phase 3 · Evals & safety",
+      "order": 7,
+      "audience": "Sponsor, ops lead, security, FDE",
+      "when_to_use": "Before connecting any write-capable tool or customer-facing output",
+      "summary": "Defines the 4-stage rollout ladder (Read-Only, Shadow, Human-Approved Drafts, Bounded Action), per-tool blast-radius caps, and kill-switch authority.",
+      "prevents": "Catastrophic database deletions, false action confirmations, and unapproved promises sent directly to customers.",
+      "legal_notice": true,
+      "path": "/templates/autonomy-ladder-hitl-signoff",
+      "html_url": "https://fdestories.com/templates/autonomy-ladder-hitl-signoff",
+      "site_url": "https://fdestories.com/templates/autonomy-ladder-hitl-signoff",
+      "markdown_url": "https://fdestories.com/templates/autonomy-ladder-hitl-signoff.md",
+      "cited_story_ids": [
+        "splunk-soc-delegate-guide-bound",
+        "fortune-replit-database-deletion",
+        "zenity-pocketos-agent-database-deletion",
+        "x-rarestomaa-2125129659926855695",
+        "x-_lumenio-2121187952705593780"
+      ]
+    },
+    {
+      "id": "golden-eval-and-guardrail-kit",
+      "slug": "golden-eval-and-guardrail-kit",
+      "title": "30-Case Golden Eval & Pre-Ship Guardrail Kit",
+      "phase": "build-safety",
+      "phase_label": "Phase 3 · Evals & safety",
+      "order": 8,
+      "audience": "FDE, AI engineer, QA, ops SME",
+      "when_to_use": "Within the first 48 hours of building—before prompt tuning",
+      "summary": "A structured starter kit covering the 6 mandatory failure buckets (30 downloadable CSV/JSON cases), judge-calibration rules, and a 10-point agent guardrail checklist.",
+      "prevents": "Toy-data false confidence, silent regressions, uncalibrated LLM-as-judge drift, and runaway $700+ spend days.",
+      "legal_notice": false,
+      "path": "/templates/golden-eval-and-guardrail-kit",
+      "html_url": "https://fdestories.com/templates/golden-eval-and-guardrail-kit",
+      "site_url": "https://fdestories.com/templates/golden-eval-and-guardrail-kit",
+      "markdown_url": "https://fdestories.com/templates/golden-eval-and-guardrail-kit.md",
+      "cited_story_ids": [
+        "x-bytemenderai-2125973328511086939",
+        "braintrust-five-lessons-evals",
+        "x-booksandbotsai-2109816158727619040",
+        "distyl-no-one-hands-right-answer",
+        "fiddler-llm-as-judge-production",
+        "x-danshapiro-2130325035122618787",
+        "routing-and-guardrails-after-a-705-day-of-llm-spend"
+      ]
+    },
+    {
+      "id": "production-readiness-checklist",
+      "slug": "production-readiness-checklist",
+      "title": "Production Readiness & Shadow-to-Live Checklist",
+      "phase": "rollout-handoff",
+      "phase_label": "Phase 4 · Rollout & handoff",
+      "order": 9,
+      "audience": "Platform lead, SRE, ops lead, FDE",
+      "when_to_use": "48–72 hours before enabling real users",
+      "summary": "Verifies end-to-end user-perceived latency, cost-per-case budgets, degradation fallbacks, duplicate-retry safety, and shadow-mode exception rates.",
+      "prevents": "Misleading latency dashboards, surprise inference bills, cascading outages, and low touchless-processing rates.",
+      "legal_notice": false,
+      "path": "/templates/production-readiness-checklist",
+      "html_url": "https://fdestories.com/templates/production-readiness-checklist",
+      "site_url": "https://fdestories.com/templates/production-readiness-checklist",
+      "markdown_url": "https://fdestories.com/templates/production-readiness-checklist.md",
+      "cited_story_ids": [
+        "asurion-dynamics-ap-copilot-studio",
+        "datadog-bits-ai-eval-platform",
+        "x-moeidsaleem-2124865561406427476",
+        "lmsys-routellm-routing",
+        "routing-and-guardrails-after-a-705-day-of-llm-spend"
+      ]
+    },
+    {
+      "id": "fde-handoff-runbook-packet",
+      "slug": "fde-handoff-runbook-packet",
+      "title": "FDE Handoff Runbook & Day-2 Ownership Packet",
+      "phase": "rollout-handoff",
+      "phase_label": "Phase 4 · Rollout & handoff",
+      "order": 10,
+      "audience": "Internal system owner, on-call eng, ops SME, FDE",
+      "when_to_use": "Begin filling in Week 2; complete before FDE rolls off",
+      "summary": "Transfers real operational ownership with a named roster, CI prompt/model release procedure, drift alerts, a customer-led recovery drill, and 30/60/90-day reviews.",
+      "prevents": "Silent accuracy rot after model updates, orphaned tribal knowledge, and dependence on external FDEs for basic fixes.",
+      "legal_notice": false,
+      "path": "/templates/fde-handoff-runbook-packet",
+      "html_url": "https://fdestories.com/templates/fde-handoff-runbook-packet",
+      "site_url": "https://fdestories.com/templates/fde-handoff-runbook-packet",
+      "markdown_url": "https://fdestories.com/templates/fde-handoff-runbook-packet.md",
+      "cited_story_ids": [
+        "x-colintjarvis-2098453659478581300",
+        "x-colintjarvis-2113264496512762130",
+        "epic-sepsis-model-falls-validation",
+        "x-eugeneyan-1964103249230774682",
+        "x-booksandbotsai-2109816158727619040"
+      ]
+    }
+  ],
   "site": "https://fdestories.com",
   "counts": {
     "stories": 311,
     "playbooks": 5,
+    "templates": 10,
     "platforms": 154,
     "industries": 13
   },
@@ -16445,6 +16686,7 @@
   },
   "total_stories": 311,
   "total_playbooks": 5,
+  "total_templates": 10,
   "by_tag": {
     "industries": {
       "horizontal-enterprise": [
@@ -22217,5 +22459,5 @@
       "T1": 7
     }
   },
-  "generated_at": "2026-12-29T03:18:11+00:00"
+  "generated_at": "2026-12-29T04:01:18+00:00"
 }

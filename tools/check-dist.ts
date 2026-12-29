@@ -41,6 +41,7 @@ if (!existsSync(DIST)) {
 
 const storyIds = stems('content/stories');
 const playbookSlugs = stems('content/playbooks');
+const templateSlugs = stems('content/templates');
 const distFiles = walk(DIST);
 const distSet = new Set(distFiles);
 const htmlFiles = distFiles.filter((f) => f.endsWith('.html'));
@@ -48,23 +49,34 @@ const html = new Map(htmlFiles.map((f) => [f, read(f)]));
 const vercelRaw = read(join(ROOT, 'vercel.json'));
 const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
 
-// 1. Every story and playbook has an HTML page and a Markdown file.
+// 1. Every story, playbook, and template has an HTML page and a Markdown file.
 {
   const missing: string[] = [];
-  for (const [base, ids] of [['stories', storyIds], ['playbooks', playbookSlugs]] as const) {
+  for (const [base, ids] of [['stories', storyIds], ['playbooks', playbookSlugs], ['templates', templateSlugs]] as const) {
     for (const id of ids) {
       for (const ext of ['.html', '.md']) {
         if (!distSet.has(join(DIST, base, id + ext))) missing.push(`dist/${base}/${id}${ext}`);
       }
     }
   }
-  if (missing.length) fail('1. Missing story or playbook output:', missing);
+  if (missing.length) fail('1. Missing story, playbook, or template output:', missing);
 }
 
 // 2. Generated files exist, and the API lists exactly the stories in content/.
 {
-  const missing = ['api/index.json', 'llms.txt', 'llms-full.txt'].filter((f) => !distSet.has(join(DIST, f)));
-  if (missing.length) fail('2. Missing generated files. Run `python scripts/validate_content.py`.', missing.map((f) => `dist/${f}`));
+  const required = [
+    'api/index.json',
+    'llms.txt',
+    'llms-full.txt',
+    'feed.xml',
+    'kits/fde-field-kit.md',
+    'kits/golden-eval-starter.csv',
+    'kits/golden-eval-starter.json',
+    'kits/fde-stories-claude-skill.md',
+    'kits/fde-stories.cursorrules',
+  ];
+  const missing = required.filter((f) => !distSet.has(join(DIST, f)));
+  if (missing.length) fail('2. Missing generated or starter kit files.', missing.map((f) => `dist/${f}`));
   if (!missing.includes('api/index.json')) {
     try {
       const api = JSON.parse(read(join(DIST, 'api/index.json'))) as { stories?: { id: string }[] };
@@ -231,5 +243,6 @@ if (failures.length) {
 const hubs = htmlFiles.filter((f) => /[\\/](software|problems|industries)[\\/]/.test(f)).length;
 console.log(
   `check-dist: all 8 checks passed (${htmlFiles.length} HTML pages: ${storyIds.length} stories, ` +
-    `${playbookSlugs.length} playbooks, ${hubs} hubs; ${storyIds.length + playbookSlugs.length} Markdown files).`,
+    `${playbookSlugs.length} playbooks, ${templateSlugs.length} templates, ${hubs} hubs; ` +
+    `${storyIds.length + playbookSlugs.length + templateSlugs.length} Markdown files).`,
 );

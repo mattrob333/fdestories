@@ -1,0 +1,282 @@
+import type { ExplorerStory } from '../lib/filter';
+
+export interface ReadinessOption {
+  value: string;
+  label: string;
+}
+
+export interface ReadinessCheck {
+  id: string;
+  short: string;
+  question: string;
+  why: string;
+  weight: number;
+  problems: string[];
+  templateSlug: string;
+  templateTitle: string;
+  mondayAction: string;
+  fallbackIds: string[];
+}
+
+export const READINESS_PATTERNS: ReadinessOption[] = [
+  { value: 'agentic-workflow', label: 'Agentic workflow / automation' },
+  { value: 'rag-enterprise-search', label: 'RAG / enterprise search / policy Q&A' },
+  { value: 'customer-support-automation', label: 'Customer support bot / copilot' },
+  { value: 'document-extraction-idp', label: 'Document extraction / IDP (PDFs, invoices)' },
+  { value: 'text-to-sql-analytics', label: 'Text-to-SQL / analytics agent' },
+  { value: 'legacy-code-modernization', label: 'Legacy code migration / engineering AI' },
+];
+
+export const READINESS_INDUSTRIES: ReadinessOption[] = [
+  { value: 'horizontal-enterprise', label: 'Cross-industry / general enterprise' },
+  { value: 'financial-services', label: 'Financial services' },
+  { value: 'healthcare', label: 'Healthcare' },
+  { value: 'retail-ecommerce', label: 'Retail & e-commerce' },
+  { value: 'insurance', label: 'Insurance' },
+  { value: 'manufacturing', label: 'Manufacturing' },
+  { value: 'logistics-supply-chain', label: 'Logistics & supply chain' },
+  { value: 'telecom', label: 'Telecom' },
+  { value: 'defense-gov', label: 'Defense & government' },
+  { value: 'legal', label: 'Legal' },
+];
+
+export const READINESS_CHECKS: ReadinessCheck[] = [
+  {
+    id: 'golden-eval',
+    short: 'Golden eval set (30+ real cases)',
+    question: 'Do you have 30+ real redacted cases (including failures & edge cases) graded in CI?',
+    why: 'Testing only on clean demo inputs misses stale policies, bad extractions, and silent regressions.',
+    weight: 18,
+    problems: ['evaluation-measurement'],
+    templateSlug: 'golden-eval-and-guardrail-kit',
+    templateTitle: '30-Case Golden Eval & Guardrail Kit',
+    mondayAction: 'Pull 30 real tickets (include 10 escalations) and convert them into binary pass/fail checks before tuning prompts.',
+    fallbackIds: ['x-bytemenderai-2125973328511086939', 'braintrust-five-lessons-evals'],
+  },
+  {
+    id: 'charter-baseline',
+    short: 'Written charter & kill criteria',
+    question: 'Are baseline volume/time/error metrics and Go/Kill thresholds signed by the sponsor?',
+    why: 'Without an agreed baseline and decision bar, 40% automation looks like victory to engineering and failure to buyers.',
+    weight: 14,
+    problems: ['stakeholder-alignment', 'pilot-scoping-pricing'],
+    templateSlug: 'pilot-charter-and-decision-brief',
+    templateTitle: '1-Page Pilot Charter & Decision Brief',
+    mondayAction: 'Measure one normal week of queue volume, handling time, and rework, then sign a Go/Iterate/Kill date.',
+    fallbackIds: ['abhinav-bhatia-fde-discovery', 'beckers-health-ai-didnt-scale'],
+  },
+  {
+    id: 'sme-hours',
+    short: 'Contracted SME grading hours',
+    question: 'Is a named frontline Ops SME booked 3–5 hours/week to clarify rules and review outputs?',
+    why: 'Without real operator feedback, engineers invent business rules and miss undocumented exceptions.',
+    weight: 11,
+    problems: ['user-adoption-change-mgmt', 'stakeholder-alignment'],
+    templateSlug: 'fde-engagement-raci-matrix',
+    templateTitle: 'FDE Engagement RACI Matrix',
+    mondayAction: 'Put a recurring 60–90 minute weekly case-review block on the Ops SME calendar and name a backup SME.',
+    fallbackIds: ['distyl-feedback-loop-eval-infrastructure', 'atlassian-ai-prototype-to-production'],
+  },
+  {
+    id: 'acl-retrieval',
+    short: 'ACL enforced inside retrieval',
+    question: 'Are user permissions / tenant IDs enforced inside retrieval or tools before ranking?',
+    why: 'Retrieve-then-filter RAG leaks restricted files (like compensation plans or cross-tenant records) into summaries.',
+    weight: 14,
+    problems: ['security-compliance-rbac'],
+    templateSlug: 'ai-security-data-flow-brief',
+    templateTitle: '1-Page AI Security & Data Flow Brief',
+    mondayAction: 'Pass live user groups or tenant_id into the query filter before scoring; add 5 zero-leak ACL regression tests.',
+    fallbackIds: ['x-ando_w-2075048886972907736', 'noma-forcedleak-agentforce-prompt-injection'],
+  },
+  {
+    id: 'data-freshness',
+    short: 'Version & layout hygiene',
+    question: 'Are superseded policies filtered out and messy PDFs / hidden spreadsheets tested?',
+    why: 'Outdated policy chunks and scrambled multi-column PDFs look fluent while giving dangerously outdated answers.',
+    weight: 11,
+    problems: ['data-quality-silos', 'unstructured-documents'],
+    templateSlug: 'day-1-access-and-data-checklist',
+    templateTitle: 'Day-1 Access & Data Request Checklist',
+    mondayAction: 'Attach effective_date/status metadata to every doc and test 5 real multi-column PDFs and superseded policies.',
+    fallbackIds: ['x-accidentalai-2130287027786834208', 'x-deviantecho-2122730626461958265'],
+  },
+  {
+    id: 'tool-verification',
+    short: 'Verified tool returns & L2 gate',
+    question: 'Do mutating actions verify API return IDs, use idempotency keys, and require approval?',
+    why: 'Unguarded agents can falsely confirm tickets that were never created, double-write on retries, or delete production data.',
+    weight: 12,
+    problems: ['hallucination-reliability', 'agent-excessive-agency'],
+    templateSlug: 'autonomy-ladder-hitl-signoff',
+    templateTitle: 'Autonomy Ladder & HITL Sign-Off Sheet',
+    mondayAction: 'Block success confirmations until API returns a verified ID, add idempotency keys, and keep writes at L2 draft-approve.',
+    fallbackIds: ['x-rarestomaa-2125129659926855695', 'zenity-pocketos-agent-database-deletion'],
+  },
+  {
+    id: 'spend-latency',
+    short: 'Hard spend cap & latency budget',
+    question: 'Are gateway spend caps, max-step loop breakers, and end-to-end latency alarms live?',
+    why: 'One stuck retry loop can burn $700+ in a day, and internal timers hide multi-second user waits.',
+    weight: 10,
+    problems: ['latency-cost'],
+    templateSlug: 'production-readiness-checklist',
+    templateTitle: 'Production Readiness Checklist',
+    mondayAction: 'Set a hard daily gateway budget cap, a 6–10 step loop breaker, and end-to-end p95 latency tracking.',
+    fallbackIds: ['routing-and-guardrails-after-a-705-day-of-llm-spend', 'x-moeidsaleem-2124865561406427476'],
+  },
+  {
+    id: 'handoff-owner',
+    short: 'Named Day-2 owner & rollback',
+    question: 'Is there a named internal owner, CI regression gate, and rehearsed kill-switch drill?',
+    why: 'AI systems silently rot when prompts or upstream models change with nobody watching override rates.',
+    weight: 10,
+    problems: ['handoff-maintainability', 'production-monitoring-drift'],
+    templateSlug: 'fde-handoff-runbook-packet',
+    templateTitle: 'FDE Handoff Runbook Packet',
+    mondayAction: 'Name the internal system owner now and schedule a customer-led kill-switch and rollback drill before launch.',
+    fallbackIds: ['x-colintjarvis-2113264496512762130', 'epic-sepsis-model-falls-validation'],
+  },
+];
+
+export interface ReadinessResult {
+  score: number;
+  band: 'Ready for phased rollout' | 'Fix gaps before shadow-to-live' | 'High failure risk — pause writes';
+  bandHint: string;
+  missing: ReadinessCheck[];
+  passed: ReadinessCheck[];
+  matchedStories: ExplorerStory[];
+  totalLibraryMatches: number;
+  recommendedTemplates: { slug: string; title: string; reason: string }[];
+}
+
+export function scoreReadiness(
+  pattern: string,
+  industry: string,
+  checkedIds: Set<string>,
+  stories: ExplorerStory[],
+  fallbackStories: Record<string, { title: string; org: string; tier: number }>,
+): ReadinessResult {
+  const passed = READINESS_CHECKS.filter((c) => checkedIds.has(c.id));
+  const missing = READINESS_CHECKS.filter((c) => !checkedIds.has(c.id)).sort((a, b) => b.weight - a.weight);
+  const totalWeight = READINESS_CHECKS.reduce((sum, c) => sum + c.weight, 0);
+  const score = Math.round((passed.reduce((sum, c) => sum + c.weight, 0) / totalWeight) * 100);
+
+  let band: ReadinessResult['band'] = 'High failure risk — pause writes';
+  let bandHint = 'Stay at L0 read-only or L1 shadow mode. Close the top 3 gaps below before exposing real users or write tools.';
+  if (score >= 80) {
+    band = 'Ready for phased rollout';
+    bandHint = 'Strong foundation. Start with a 10% rollout, watch override rate and daily spend, and keep the kill switch handy.';
+  } else if (score >= 50) {
+    band = 'Fix gaps before shadow-to-live';
+    bandHint = 'Core pieces exist, but unclosed traps account for most post-launch rollbacks. Ship the listed templates first.';
+  }
+
+  const missingProblems = new Set(missing.flatMap((c) => c.problems));
+  const tierScore = (t: number) => (t >= 1 && t <= 2 ? 3 : t === 3 ? 2 : 1);
+
+  const ranked = stories
+    .map((story) => {
+      let pts = 0;
+      if (story.software.includes(pattern)) pts += 4;
+      if (industry !== 'horizontal-enterprise' && story.industries.includes(industry)) pts += 3;
+      for (const p of story.problems) {
+        if (missingProblems.has(p)) pts += 2;
+      }
+      if (pts === 0) return null;
+      return { story, pts: pts + tierScore(story.tier) * 0.4 };
+    })
+    .filter((x): x is { story: ExplorerStory; pts: number } => x !== null)
+    .sort((a, b) => b.pts - a.pts);
+
+  let matchedStories = ranked.slice(0, 5).map((r) => r.story);
+  if (matchedStories.length === 0 && missing.length > 0) {
+    const seen = new Set<string>();
+    const out: ExplorerStory[] = [];
+    for (const check of missing) {
+      for (const id of check.fallbackIds) {
+        if (seen.has(id) || out.length >= 5) continue;
+        const meta = fallbackStories[id];
+        if (!meta) continue;
+        seen.add(id);
+        out.push({
+          id,
+          title: meta.title,
+          org: meta.org,
+          author: meta.org,
+          date: '',
+          summary: '',
+          tier: (meta.tier >= 1 && meta.tier <= 5 ? meta.tier : 0) as ExplorerStory['tier'],
+          source: 'case-study',
+          industries: [industry],
+          problems: check.problems,
+          software: [pattern],
+          phases: [],
+        });
+      }
+    }
+    matchedStories = out;
+  }
+
+  const seenTemplates = new Set<string>();
+  const recommendedTemplates: ReadinessResult['recommendedTemplates'] = [];
+  for (const check of missing) {
+    if (seenTemplates.has(check.templateSlug)) continue;
+    seenTemplates.add(check.templateSlug);
+    recommendedTemplates.push({
+      slug: check.templateSlug,
+      title: check.templateTitle,
+      reason: check.short,
+    });
+  }
+
+  const totalLibraryMatches = stories.filter(
+    (s) => s.software.includes(pattern) && (industry === 'horizontal-enterprise' || s.industries.includes(industry)),
+  ).length;
+
+  return { score, band, bandHint, missing, passed, matchedStories, totalLibraryMatches, recommendedTemplates };
+}
+
+export function buildPremortemMarkdown(opts: {
+  project: string;
+  patternLabel: string;
+  industryLabel: string;
+  result: ReadinessResult;
+  shareUrl: string;
+}): string {
+  const { project, patternLabel, industryLabel, result, shareUrl } = opts;
+  const lines = [
+    `# Pilot Pre-Mortem: ${project.trim() || patternLabel}`,
+    '',
+    `- **Pattern:** ${patternLabel}`,
+    `- **Industry:** ${industryLabel}`,
+    `- **Readiness score:** ${result.score}/100 — ${result.band}`,
+    `- **Recommendation:** ${result.bandHint}`,
+    `- **Interactive link:** ${shareUrl}`,
+    '',
+  ];
+  if (result.missing.length > 0) {
+    lines.push('## Open gaps to close before launch', '');
+    for (const c of result.missing) {
+      lines.push(`- **${c.short} (-${c.weight} pts)** — ${c.mondayAction} ([Template](https://fdestories.com/templates/${c.templateSlug}.md))`);
+    }
+    lines.push('');
+  }
+  if (result.passed.length > 0) {
+    lines.push('## Safeguards already in place', '');
+    for (const c of result.passed) {
+      lines.push(`- [x] ${c.short}`);
+    }
+    lines.push('');
+  }
+  if (result.matchedStories.length > 0) {
+    lines.push('## Matching war stories from FDE Stories', '');
+    for (const s of result.matchedStories) {
+      const tier = s.tier ? `T${s.tier}` : 'Unrated';
+      lines.push(`- [${s.title}](https://fdestories.com/stories/${s.id}.md) — ${s.org} (${tier})`);
+    }
+    lines.push('');
+  }
+  lines.push('---', 'Generated by https://fdestories.com/readiness (CC BY 4.0).');
+  return lines.join('\n');
+}

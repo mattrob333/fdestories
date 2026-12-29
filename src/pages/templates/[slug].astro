@@ -1,0 +1,132 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { ArrowLeft, ArrowRight, Download, FileText } from 'lucide-react';
+import AiPanel from '../../components/AiPanel.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CitedStories from '../../components/CitedStories.astro';
+import MaintainerCard from '../../components/MaintainerCard.astro';
+import Toc from '../../components/Toc.astro';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { templateJsonLd, breadcrumbJsonLd } from '../../lib/jsonld';
+import { getTemplates, type Template } from '../../lib/templates';
+import { cut, plural } from '../../lib/text';
+
+export async function getStaticPaths() {
+  const templates = await getTemplates();
+  return templates.map((template, idx) => ({
+    params: { slug: template.slug },
+    props: {
+      template,
+      prev: templates[idx - 1] ?? null,
+      next: templates[idx + 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  template: Template;
+  prev: Template | null;
+  next: Template | null;
+}
+
+const { template, prev, next } = Astro.props;
+const rendered = template.entry.rendered;
+if (!rendered) throw new Error(`Template ${template.slug} has no rendered body.`);
+const headings = ((rendered.metadata?.headings ?? []) as MarkdownHeading[])
+  .filter((h) => h.depth === 2 || h.depth === 3);
+const hasToc = headings.length >= 2;
+const description = cut(template.summary, 155);
+const jsonLd = [
+  templateJsonLd(template, description),
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Templates', path: '/templates' },
+    { name: template.title, path: template.href },
+  ]),
+];
+---
+<ArticleLayout
+  title={template.title}
+  description={template.summary}
+  path={template.href}
+  markdownHref={template.mdHref}
+  jsonLd={jsonLd}
+  current="templates"
+  hasToc={hasToc}
+>
+  {hasToc && <Toc slot="toc" headings={headings} variant="column" collapse />}
+
+  <header class="stack-16">
+    <Breadcrumb items={[{ name: 'Templates', href: '/templates' }, { name: template.title }]} />
+    <p class="small muted">{template.phaseLabel} · Template #{String(template.order).padStart(2, '0')}</p>
+    <h1 class="h-page">{template.title}</h1>
+    <p class="byline nums">
+      {template.audience}
+      <span class="sep">{template.whenToUse}</span>
+      <span class="sep">{template.minutes} min read</span>
+      {template.cited.length > 0 && <span class="sep">{plural(template.cited.length, 'story', 'stories')} cited</span>}
+    </p>
+    {template.summary && <p class="lede">{template.summary}</p>}
+    <div class="template-hero-actions">
+      <button type="button" class="btn btn-solid" data-copy-url={template.mdHref}>
+        <span data-copy-label>Copy as Markdown</span>
+      </button>
+      <a class="btn" href={template.mdHref} download={`${template.slug}.md`}>
+        <Download aria-hidden="true" />Download .md
+      </a>
+      <button type="button" class="btn" data-copy={template.aiPrompt}>
+        <span data-copy-label>Copy &ldquo;Fill with AI&rdquo; prompt</span>
+      </button>
+      {template.downloadExtras.map((extra) => (
+        <a class="btn" href={extra.href} download>
+          <FileText aria-hidden="true" />{extra.label}
+        </a>
+      ))}
+    </div>
+    {template.legalNotice && (
+      <aside class="legal-notice" role="note">
+        <strong>Operational starter template — not legal advice.</strong> Have qualified legal and security counsel review before signing or relying on clauses.
+      </aside>
+    )}
+  </header>
+
+  {hasToc && <Toc headings={headings} variant="inline" />}
+
+  <div class="prose" style="margin-top: 32px" set:html={rendered.html} />
+
+  <nav class="template-pager" aria-label="Adjacent templates">
+    {prev ? (
+      <a class="btn" href={prev.href}>
+        <ArrowLeft aria-hidden="true" />
+        <span>#{String(prev.order).padStart(2, '0')} {prev.title}</span>
+      </a>
+    ) : <span />}
+    {next && (
+      <a class="btn" href={next.href}>
+        <span>#{String(next.order).padStart(2, '0')} {next.title}</span>
+        <ArrowRight aria-hidden="true" />
+      </a>
+    )}
+  </nav>
+
+  <MaintainerCard
+    group={template.phase === 'pre-build' || template.phase === 'rollout-handoff' ? 'ownership' : 'delivery'}
+    campaign="template_card"
+    content={template.slug}
+  />
+
+  <Fragment slot="rail">
+    <AiPanel mdHref={template.mdHref} path={template.href} />
+    <section class="rail-panel" aria-labelledby="fill-ai-title">
+      <h2 id="fill-ai-title" class="rail-title">Fill with AI</h2>
+      <p class="small muted" style="margin-top: 8px">Paste your scoping transcript or notes below this prompt in Claude or ChatGPT.</p>
+      <p class="ai-prompt-text mono" style="margin-top: 10px">{template.aiPrompt}</p>
+      <div style="margin-top: 10px">
+        <button type="button" class="btn btn-sm btn-block" data-copy={template.aiPrompt}>
+          <span data-copy-label>Copy prompt</span>
+        </button>
+      </div>
+    </section>
+    <CitedStories stories={template.cited} />
+  </Fragment>
+</ArticleLayout>

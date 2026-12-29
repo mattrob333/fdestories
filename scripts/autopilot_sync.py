@@ -22,6 +22,7 @@ MAC = os.environ.get("FDE_MAC_HOST", "").strip()
 REMOTE = os.environ.get("FDE_MAC_DIR", "").strip()
 MAC_KEY = os.environ.get("FDE_MAC_KEY", "").strip()
 OUTPUTS = ["content/index.json", "public/api/index.json", "public/llms.txt", "public/llms-full.txt"]
+STATS_FILE = "content/pipeline_stats.json"
 LIMIT = 100_000
 STALE_LOCK_SECONDS = 7200
 
@@ -80,6 +81,15 @@ def read(p):
 manifest = root/'structured_stories.jsonl'
 status = root/'status.json'
 meta = json.loads(read(status)) if status.is_file() else {}
+if meta:
+    print(json.dumps({
+        '__stats__': {
+            'processed': int(meta.get('processed', 0) or 0),
+            'total_candidates': int(meta.get('total_candidates', 0) or 0),
+            'rejected': int(meta.get('rejected', 0) or 0),
+            'last_updated': str(meta.get('last_updated', '') or ''),
+        }
+    }))
 rows = {}
 if manifest.is_file():
     for line in read(manifest).splitlines():
@@ -118,7 +128,7 @@ for folder, pattern in [('entries','dist-*.md'), ('base_entries','x-*.md')]:
 """
 
 
-def mac():
+def mac(stats_out=None):
     require(bool(MAC and REMOTE and MAC_KEY), "Mac sync environment variables are not set")
     encoded = base64.b64encode(REMOTE_READER.encode()).decode()
     cmd = f"""cd {REMOTE} && python3 -c "import base64;exec(base64.b64decode('{encoded}'))" """
@@ -126,7 +136,47 @@ def mac():
     output = run(["ssh", "-n", "-i", str(key), "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
                   "-o", "ConnectTimeout=8", "-o", "StrictHostKeyChecking=yes", MAC, cmd], timeout=90)
     for line in output.splitlines():
-        yield json.loads(line)
+        obj = json.loads(line)
+        if isinstance(obj, dict) and "__stats__" in obj:
+            if isinstance(stats_out, dict) and isinstance(obj["__stats__"], dict):
+                stats_out.update(obj["__stats__"])
+            continue
+        yield obj
+
+
+def next_pipeline_stats(root, mac_stats, had_changes):
+    path = root / STATS_FILE
+    old = {}
+    if path.is_file():
+        try:
+            loaded = json.loads(path.read_text("utf-8"))
+            if isinstance(loaded, dict):
+                old = loaded
+        except (OSError, ValueError):
+            old = {}
+    old_screened = int(old.get("sources_screened", 0) or 0)
+    old_total = int(old.get("sources_total_batch", 0) or 0)
+    old_queue = int(old.get("sources_in_queue", 0) or 0)
+    old_rejected = int(old.get("sources_rejected", 0) or 0)
+    new_screened, new_total, new_queue, new_rejected = old_screened, old_total, old_queue, old_rejected
+    if isinstance(mac_stats, dict) and int(mac_stats.get("processed", 0) or 0) > 0:
+        new_screened = int(mac_stats.get("processed", 0) or 0)
+        new_total = int(mac_stats.get("total_candidates", 0) or 0)
+        new_queue = max(0, new_total - new_screened)
+        new_rejected = int(mac_stats.get("rejected", 0) or 0)
+    payload = {
+        "sources_screened": new_screened,
+        "sources_total_batch": new_total,
+        "sources_in_queue": new_queue,
+        "sources_rejected": new_rejected,
+        "last_synced_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+    }
+    significant = (
+        bool(had_changes)
+        or abs(new_screened - old_screened) >= 250
+        or (old_queue > 0 and new_queue == 0)
+    )
+    return json.dumps(payload, indent=2) + "\n", significant
 
 
 def prose(value, maximum=850):
@@ -493,22 +543,36 @@ def sync(args, report):
             report["pushed"] = True
     docs, tax, routes = gate.load()
     changes = {}
+    mac_stats = {}
     for source, fetch in (("github", github), ("mac", mac)):
         if source == "mac" and (args.skip_mac or not (MAC and REMOTE and MAC_KEY)):
             report[source] = "disabled"
             continue
         try:
             cap = args.max_mac if source == "mac" else 0
-            collect(source, fetch(), docs, tax, routes, changes, report, args.dry_run, max_new=cap)
+            if source == "mac":
+                try:
+                    items = fetch(mac_stats)
+                except TypeError:
+                    items = fetch()
+            else:
+                items = fetch()
+            collect(source, items, docs, tax, routes, changes, report, args.dry_run, max_new=cap)
             report[source] = "ok"
         except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as exc:
             report[source] = "unavailable: " + type(exc).__name__
             if source == "github":
                 raise RuntimeError("GitHub intake unavailable") from exc
     report["changes"] = len(changes)
-    push = push and bool(changes)
-    originals = {}
     pending = {f"content{path}.md": value for path, value in changes.items()}
+    stats_updated = False
+    if (ROOT / "content").is_dir():
+        stats_json, significant = next_pipeline_stats(ROOT, mac_stats, bool(changes))
+        if significant:
+            pending[STATS_FILE] = stats_json
+            stats_updated = True
+    push = push and (bool(changes) or stats_updated)
+    originals = {}
     try:
         if not args.dry_run:
             for name in [*pending, *OUTPUTS]:
@@ -534,7 +598,9 @@ def sync(args, report):
                 "content changed during build")
         git("add", "--", *paths)
         if git("diff", "--cached", "--name-only", "--", *pending):
-            git("commit", "--only", "-m", f"chore(content): autopilot sync +{len(changes)} stories", "--", *paths)
+            msg = (f"chore(content): autopilot sync +{len(changes)} stories"
+                   if changes else "chore(stats): refresh pipeline screening counts")
+            git("commit", "--only", "-m", msg, "--", *paths)
             git("push", "origin", "main")
             report["pushed"] = True
 

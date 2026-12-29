@@ -2,7 +2,11 @@
 import { SITE } from '../data/maintainer';
 import { TIERS, UNRATED } from '../data/tiers';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPipelineStats } from '../lib/pipeline-stats';
+import { getStories } from '../lib/stories';
 
+const stories = await getStories();
+const pipeline = getPipelineStats(stories.length);
 const tiers = [...Object.values(TIERS), UNRATED];
 const description =
   'How FDE Stories is made, what the evidence tiers mean, how the content is licensed, how to ask for a correction, and who maintains it.';
@@ -27,9 +31,40 @@ const description =
 
       <section id="how-stories-are-made" aria-labelledby="made-title">
         <h2 id="made-title">How stories are made</h2>
-        <p>
-          Software, including AI models, helps to find, summarize, and tag public sources. Automated checks run before a story is published. They confirm, for example, that each story has a source link and uses tags from the shared taxonomy.
+        <div class="matrix-kpis" style="margin-block: 16px 8px" aria-label="Live screening ledger">
+          <div class="matrix-kpi">
+            <span class="matrix-kpi-label">Sources screened</span>
+            <span class="matrix-kpi-value">{pipeline.screened.toLocaleString('en-US')}</span>
+            <span class="matrix-kpi-note">Public accounts reviewed</span>
+          </div>
+          <div class="matrix-kpi">
+            <span class="matrix-kpi-label">Filtered out as noise</span>
+            <span class="matrix-kpi-value">{pipeline.filteredOut.toLocaleString('en-US')}</span>
+            <span class="matrix-kpi-note">{pipeline.rejectPct}% rejected</span>
+          </div>
+          <div class="matrix-kpi">
+            <span class="matrix-kpi-label">Verified &amp; published</span>
+            <span class="matrix-kpi-value">{pipeline.published.toLocaleString('en-US')}</span>
+            <span class="matrix-kpi-note">Live on fdestories.com</span>
+          </div>
+          <div class="matrix-kpi">
+            <span class="matrix-kpi-label">Currently in queue</span>
+            <span class="matrix-kpi-value">{pipeline.inQueue > 0 ? pipeline.inQueue.toLocaleString('en-US') : 'Continuous'}</span>
+            <span class="matrix-kpi-note">{pipeline.inQueue > 0 ? 'Pending screening' : 'Scanning new posts daily'}</span>
+          </div>
+        </div>
+        <p class="small muted">
+          Last automated sync: <time datetime={pipeline.lastSyncedAt} data-relative-time>{pipeline.fallbackDate}</time> (runs every 6 hours).
         </p>
+        <p>
+          Software, including AI models, helps to find, summarize, and tag public sources. Automated checks run before a story is published:
+        </p>
+        <ul>
+          <li><strong>4-point completeness check:</strong> real system context, a concrete problem, an implemented fix or response, and a measured outcome.</li>
+          <li><strong>Noise rejection:</strong> hard vetoes against vendor marketing pitches, generic tutorials, opinions without deployments, and synthetic or composite stories.</li>
+          <li><strong>Independent critic review:</strong> every candidate from the automated harvester must pass a second model review before it can enter the site.</li>
+          <li><strong>Automated build gates:</strong> schema, HTTPS source-link, taxonomy, and near-duplicate checks run on every sync; if any check fails, the last good version stays live.</li>
+        </ul>
         <p>
           Summaries can contain errors. A summary is a pointer to the source, not a replacement for it, so check the original before you rely on a detail or a number.
         </p>

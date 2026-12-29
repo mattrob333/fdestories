@@ -10,6 +10,7 @@ import { AI_FILES, PROMPTS } from '../data/prompts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { websiteJsonLd } from '../lib/jsonld';
 import { getPlaybooks } from '../lib/playbooks';
+import { getPipelineStats } from '../lib/pipeline-stats';
 import { getStories, toExplorerStory } from '../lib/stories';
 import { getTagIndex, toOption } from '../lib/tags';
 import { getTemplates } from '../lib/templates';
@@ -18,6 +19,7 @@ import { EXPLORER_PARAMS } from '../lib/url-state';
 const [stories, playbooks, templates, index] = await Promise.all([
   getStories(), getPlaybooks(), getTemplates(), getTagIndex(),
 ]);
+const pipeline = getPipelineStats(stories.length);
 const byId = new Map(stories.map((s) => [s.id, s]));
 // Stories arrive in evidence order, so the fallback is the strongest-tier newest story.
 const featured = FEATURED.map((id) => byId.get(id)).find(Boolean) ?? stories[0];
@@ -60,6 +62,19 @@ const pendingScript = `(function(){try{var p=new URLSearchParams(location.search
             <Fragment>{i > 0 && ' · '}<b>{n.toLocaleString('en-US')}</b> {word}</Fragment>
           ))}
         </p>
+        <a class="hero-pulse" href="/about#how-stories-are-made">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>
+            <b>Updated continuously</b>
+            {' · '}Last sync <time datetime={pipeline.lastSyncedAt} data-relative-time>{pipeline.fallbackDate}</time>
+            {pipeline.screened > pipeline.published && (
+              <Fragment>{' · '}<b>{pipeline.screened.toLocaleString('en-US')}</b> sources screened{' · '}<b>{pipeline.rejectPct}%</b> filtered out</Fragment>
+            )}
+            {pipeline.inQueue > 0 && (
+              <Fragment>{' · '}<b>{pipeline.inQueue.toLocaleString('en-US')}</b> in queue</Fragment>
+            )}
+          </span>
+        </a>
       </div>
       {featured && <FeaturedStory story={featured} />}
     </section>

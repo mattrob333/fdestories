@@ -267,6 +267,30 @@ class IntakeTests(unittest.TestCase):
                 sync.sync(args, self.report)
             self.assertFalse(list(self.out.rglob("*.md")))
 
+    def test_pipeline_stats_helper(self):
+        # Missing file tolerated cleanly
+        text, sig = sync.next_pipeline_stats(self.out, {}, False)
+        self.assertFalse(sig)
+        self.assertEqual(json.loads(text)["sources_screened"], 0)
+        (self.out / "content").mkdir(exist_ok=True)
+        (self.out / sync.STATS_FILE).write_text(
+            json.dumps({"sources_screened": 1000, "sources_total_batch": 2000, "sources_in_queue": 1000, "sources_rejected": 800}),
+            "utf-8",
+        )
+        # Small delta with no story changes does not trigger commit churn
+        _, sig_small = sync.next_pipeline_stats(self.out, {"processed": 1010, "total_candidates": 2000, "rejected": 810}, False)
+        self.assertFalse(sig_small)
+        # >=250 delta triggers refresh and computes queue
+        text_big, sig_big = sync.next_pipeline_stats(self.out, {"processed": 1300, "total_candidates": 2000, "rejected": 1050}, False)
+        self.assertTrue(sig_big)
+        parsed = json.loads(text_big)
+        self.assertEqual(parsed["sources_in_queue"], 700)
+        self.assertEqual(parsed["sources_rejected"], 1050)
+        # Finishing queue (1000 -> 0) triggers refresh
+        text_done, sig_done = sync.next_pipeline_stats(self.out, {"processed": 2000, "total_candidates": 2000, "rejected": 1600}, False)
+        self.assertTrue(sig_done)
+        self.assertEqual(json.loads(text_done)["sources_in_queue"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

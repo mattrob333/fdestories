@@ -278,6 +278,34 @@
   .hero { padding-block: 48px 40px; display: grid; gap: 32px; }
   .hero-stat { color: var(--muted-foreground); font-size: 1rem; }
   .hero-stat b { color: var(--foreground); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .hero-pulse {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-pulse:hover, .hero-pulse:focus-visible {
+    background: var(--hover);
+    border-color: var(--control);
+    color: var(--foreground);
+  }
+  .hero-pulse b { color: var(--foreground); font-weight: 600; }
+  .pulse-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--studied);
+  }
   .featured { border-top: 1px solid var(--border); padding-top: 20px; }
   .featured-title { font-size: 1.5rem; line-height: 1.25; font-weight: 650; text-wrap: balance; }
   .featured-title a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }

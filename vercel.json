@@ -10,7 +10,8 @@
     { "source": "/stories", "destination": "/#explorer", "permanent": false },
     { "source": "/software", "destination": "/#browse-software", "permanent": false },
     { "source": "/problems", "destination": "/#browse-problems", "permanent": false },
-    { "source": "/industries", "destination": "/#browse-industries", "permanent": false }
+    { "source": "/industries", "destination": "/#browse-industries", "permanent": false },
+    { "source": "/graph", "destination": "/matrix", "permanent": false }
   ],
   "headers": [
     {

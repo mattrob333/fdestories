@@ -335,7 +335,6 @@ def exports(docs, taxonomy, site, templates=None):
              f"- [30-Case Golden Eval CSV]({site}/kits/golden-eval-starter.csv)",
              f"- [Pilot Pre-Mortem Scorer]({site}/readiness)",
              f"- [Failure Drills & 7-Day Field Course]({site}/training)",
-             f"- [Failure & Solution Graph Explorer]({site}/graph)",
              f"- [Causal Graph JSON API]({site}/api/graph.json)",
              f"- [RSS feed]({site}/feed.xml)",
              f"- [Guide for assistants]({site}/ai)", ""]

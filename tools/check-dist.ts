@@ -68,7 +68,6 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
     'api/index.json',
     'api/graph.json',
     'api/jobs.json',
-    'graph.html',
     'jobs.html',
     'llms.txt',
     'llms-full.txt',

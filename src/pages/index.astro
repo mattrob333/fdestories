@@ -8,6 +8,8 @@ import { FEATURED } from '../data/featured';
 import { SITE } from '../data/maintainer';
 import { AI_FILES, PROMPTS } from '../data/prompts';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildFeaturedPool, pickDailyFeatured, toFeaturedPoolItem } from '../lib/featured';
+import { getStoryGraph } from '../lib/graph';
 import { websiteJsonLd } from '../lib/jsonld';
 import { getPlaybooks } from '../lib/playbooks';
 import { getPipelineStats } from '../lib/pipeline-stats';
@@ -21,8 +23,9 @@ const [stories, playbooks, templates, index] = await Promise.all([
 ]);
 const pipeline = getPipelineStats(stories.length);
 const byId = new Map(stories.map((s) => [s.id, s]));
-// Stories arrive in evidence order, so the fallback is the strongest-tier newest story.
-const featured = FEATURED.map((id) => byId.get(id)).find(Boolean) ?? stories[0];
+const featuredPool = buildFeaturedPool(stories, 60, (id) => getStoryGraph(id) !== null);
+const featured = pickDailyFeatured(featuredPool) ?? FEATURED.map((id) => byId.get(id)).find(Boolean) ?? stories[0];
+const featuredPoolItems = featuredPool.map(toFeaturedPoolItem);
 
 const stats = [
   [stories.length, stories.length === 1 ? 'story' : 'stories'],
@@ -77,7 +80,7 @@ const pendingScript = `(function(){try{var p=new URLSearchParams(location.search
           </span>
         </a>
       </div>
-      {featured && <FeaturedStory story={featured} />}
+      {featured && <FeaturedStory story={featured} pool={featuredPoolItems} />}
     </section>
 
     <section aria-labelledby="ai-bar-title">

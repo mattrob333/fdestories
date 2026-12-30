@@ -1,15 +1,56 @@
 ---
 import { ArrowRight } from 'lucide-react';
+import type { FeaturedPoolItem } from '../lib/featured';
 import type { Story } from '../lib/stories';
 import TierBadge from './TierBadge';
 
-interface Props { story: Story }
-const { story } = Astro.props;
+interface Props {
+  story: Story;
+  pool?: FeaturedPoolItem[];
+}
+const { story, pool } = Astro.props;
+const poolJson = pool && pool.length > 1 ? JSON.stringify(pool).replace(/</g, '\\u003c') : '';
 ---
-<article class="featured stack-12" aria-labelledby="featured-title">
+<article class="featured stack-12" aria-labelledby="featured-title" data-featured-card data-featured-id={story.id}>
   <p class="eyebrow eyebrow-accent">Featured case</p>
-  <h2 id="featured-title" class="featured-title"><a href={story.href}>{story.data.title}</a></h2>
-  <p class="muted">{story.data.summary}</p>
-  <p class="muted">{story.data.organization}<span class="sep"><TierBadge tier={story.tier} /></span></p>
-  <p><a class="btn btn-solid btn-sm" href={story.href}>Read the story<ArrowRight aria-hidden="true" /></a></p>
+  <h2 id="featured-title" class="featured-title"><a href={story.href} data-featured-title-link>{story.data.title}</a></h2>
+  <p class="muted" data-featured-summary>{story.data.summary}</p>
+  <p class="muted"><span data-featured-org>{story.data.organization}</span><span class="sep"><TierBadge tier={story.tier} /></span></p>
+  <p><a class="btn btn-solid btn-sm" href={story.href} data-featured-cta>Read the story<ArrowRight aria-hidden="true" /></a></p>
 </article>
+{poolJson && (
+  <>
+    <script type="application/json" id="featured-pool" set:html={poolJson} />
+    <script is:inline>
+      (function () {
+        try {
+          var card = document.querySelector('[data-featured-card]');
+          var el = document.getElementById('featured-pool');
+          if (!card || !el || !el.textContent) return;
+          var pool = JSON.parse(el.textContent);
+          if (!Array.isArray(pool) || pool.length === 0) return;
+          var day = Math.floor(Date.now() / 86400000);
+          var pick = pool[((day % pool.length) + pool.length) % pool.length];
+          if (!pick || pick.id === card.getAttribute('data-featured-id')) return;
+          card.setAttribute('data-featured-id', pick.id);
+          var titleLink = card.querySelector('[data-featured-title-link]');
+          if (titleLink) {
+            titleLink.setAttribute('href', pick.href);
+            titleLink.textContent = pick.title;
+          }
+          var summary = card.querySelector('[data-featured-summary]');
+          if (summary) summary.textContent = pick.summary;
+          var org = card.querySelector('[data-featured-org]');
+          if (org) org.textContent = pick.org;
+          var tier = card.querySelector('.tier');
+          if (tier) {
+            tier.className = 'tier ' + pick.tierTone;
+            tier.textContent = pick.tierText;
+          }
+          var cta = card.querySelector('[data-featured-cta]');
+          if (cta) cta.setAttribute('href', pick.href);
+        } catch (e) {}
+      })();
+    </script>
+  </>
+)}

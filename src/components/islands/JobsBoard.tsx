@@ -1,6 +1,7 @@
 import { Check, ExternalLink, Link2, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Fragment, useEffect, useMemo, useState, type FormEvent } from 'react';
 import type { FdeJob, JobsFeed } from '../../lib/jobs';
+import { trackEvent } from '../../lib/analytics';
 import { formatDate } from '../../lib/text';
 
 export interface JobsBoardProps {
@@ -246,6 +247,7 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
       }
       setAlertStatus('done');
       setAlertEmail('');
+      trackEvent('email_signup', { offer: 'job-alerts', context: 'jobs-inline' });
       setAlertMessage(data?.message || 'Alert active! Check your inbox for confirmation.');
     } catch {
       setAlertStatus('error');
@@ -388,7 +390,14 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
 
                 <div className="job-row-body">
                   <h3 className="job-row-title">
-                    <a href={job.apply_url} target="_blank" rel="noopener noreferrer">{job.title}</a>
+                    <a
+                      href={job.apply_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent('job_apply_click', { company: job.company.slice(0, 60), direct_ats: job.direct_ats })}
+                    >
+                      {job.title}
+                    </a>
                   </h3>
 
                   {(job.location || job.work_mode !== 'Unspecified' || job.salary_display || (job.employment_type && job.employment_type !== 'Unspecified')) && (
@@ -427,6 +436,7 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Apply for ${job.title} at ${job.company}`}
+                    onClick={() => trackEvent('job_apply_click', { company: job.company.slice(0, 60), direct_ats: job.direct_ats })}
                   >
                     Apply <ExternalLink aria-hidden="true" />
                   </a>

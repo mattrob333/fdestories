@@ -1,3 +1,5 @@
+import { trackEvent } from '../lib/analytics';
+
 for (const form of document.querySelectorAll<HTMLFormElement>('[data-subscribe-form]')) {
   const endpoint = form.dataset.endpoint;
   if (!endpoint) continue;
@@ -48,6 +50,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-subscribe-f
         return;
       }
       form.reset();
+      trackEvent('email_signup', { offer, context: form.dataset.context ?? 'site' });
       if (status) {
         status.hidden = false;
         status.textContent = json?.message || 'Sent! Check your inbox for the FDE Starter Kit.';

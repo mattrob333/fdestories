@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import type { ExplorerData, ExplorerStory } from '../../lib/filter';
+import { trackEvent } from '../../lib/analytics';
 import { PASTE_EXAMPLES, parsePastedContext } from '../../lib/paste-matcher';
 
 export default function RiskBriefBox() {
@@ -64,6 +65,7 @@ export default function RiskBriefBox() {
       }
       setStatus('done');
       setUnlocked(true);
+      trackEvent('email_signup', { offer: 'risk-brief', context: 'matrix' });
       setMessage(data?.message || 'Brief sent! Check your inbox—and your full matched list is unlocked below.');
     } catch {
       setStatus('error');

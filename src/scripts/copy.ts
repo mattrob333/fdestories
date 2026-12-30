@@ -1,5 +1,6 @@
 // <button data-copy="text"> copies a literal.
 // <button data-copy-url="/stories/x.md"> copies a fetched file.
+import { trackEvent } from '../lib/analytics';
 
 let live: HTMLElement | null = null;
 function announce(message: string) {
@@ -22,6 +23,9 @@ function succeed(btn: HTMLElement) {
   const original = btn.dataset.copyOriginal ?? (btn.dataset.copyOriginal = label.textContent ?? 'Copy');
   label.textContent = 'Copied';
   announce('Copied');
+  trackEvent('copy_action', {
+    kind: btn.dataset.copyUrl ? 'file' : btn.dataset.copyHref !== undefined ? 'link' : 'text',
+  });
   window.clearTimeout(timers.get(btn));
   timers.set(btn, window.setTimeout(() => { label.textContent = original; }, 2000));
 }

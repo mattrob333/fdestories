@@ -7,6 +7,7 @@ import {
   scoreReadiness,
 } from '../../data/readiness';
 import type { ExplorerData, ExplorerStory } from '../../lib/filter';
+import { trackEvent } from '../../lib/analytics';
 import { PASTE_EXAMPLES, parsePastedContext } from '../../lib/paste-matcher';
 
 interface Props {
@@ -239,6 +240,7 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
       }
       setGateStatus('done');
       setReportUnlocked(true);
+      trackEvent('email_signup', { offer: 'premortem-report', context: 'readiness', score: result.score });
       setGateMessage(data?.message || 'Sent! Check your inbox—and your full Markdown report is unlocked below.');
     } catch {
       setGateStatus('error');

@@ -3,7 +3,7 @@
   "ontology_version": "1.0",
   "site_url": "https://fdestories.com",
   "counts": {
-    "stories_total": 423,
+    "stories_total": 442,
     "stories_extracted": 353,
     "stories_skipped": 48,
     "independent_deployments": 347,
@@ -48114,5 +48114,5 @@
       "extraction_confidence": 0.86
     }
   ],
-  "generated_at": "2026-12-30T13:36:26+00:00"
+  "generated_at": "2026-12-30T18:26:15+00:00"
 }

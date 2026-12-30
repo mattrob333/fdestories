@@ -1,0 +1,43 @@
+{
+  "story_id": "hyperplane-five-failed-rag-pocs-langchain-custom",
+  "deployment_cluster": "enterprise-rag-poc-to-production",
+  "workflow": "Build RAG systems over client sources such as Drive, Outlook, PDFs and wikis, and take them from PoC to production",
+  "failure_mode": "RAG attempts failed on dependency breakage, sensitive data in responses, broken ingestion and chunking, hallucinated document references, latency and an overbuilt architecture that was hard to debug.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Hidden PDF metadata broke chunking; Outlook attachments arrived in unpredictable formats; wiki structure was inconsistent."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "The LLM cited nonexistent documents; no check of references against the index is described."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "LangChain updates repeatedly broke vector database and LLM integrations. These were framework dependencies, not legacy systems."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Partial match: advises a clear, well-defined business problem. No baseline, decision owner or kill bar is mentioned."
+    }
+  ],
+  "eval_tests": [
+    "Every document cited in an answer must exist in the index; fail on any nonexistent reference.",
+    "Load test with concurrent users: check latency, and confirm seeded private data never appears in any generated response.",
+    "Ingest PDFs with hidden metadata, varied Outlook attachments and messy wikis; inspect resulting chunks."
+  ],
+  "constraints": [
+    "PoC must validate business value without production-level complexity",
+    "Sensitive user data raised compliance concerns",
+    "Business priorities shifted during the build"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.75
+}

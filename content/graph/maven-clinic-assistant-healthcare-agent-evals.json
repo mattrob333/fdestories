@@ -1,0 +1,53 @@
+{
+  "story_id": "maven-clinic-assistant-healthcare-agent-evals",
+  "deployment_cluster": "healthcare-member-assistant",
+  "workflow": "Help healthcare members find providers, manage appointments, navigate the platform and get basic health information",
+  "failure_mode": "The agent claimed it was 'made by Google', and early chats exposed weaknesses in LLM judges. Wrong benefits answers and self-harm language were treated as high-consequence risks.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Early production chats exposed weaknesses in the judges; the specific weaknesses are not described."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "The source calls the 'made by Google' reply a model-provider slip turned into a string check; only the ontology ID mapping is inferred."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Production failure traces become regression cases, with consequence-based release bars. CI integration is not stated."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Human labels calibrate LLM judges used for clinical accuracy and other qualitative behavior."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Self-harm language is routed directly to human support."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "A lead agent routes to four specialists that divide 15 to 20 tools. No distillation is reported."
+    }
+  ],
+  "eval_tests": [
+    "Verify tool calls in code over repeated runs, and string-check that no response claims the assistant was made by Google.",
+    "Compare LLM judge verdicts on clinical accuracy with human labels.",
+    "Self-harm language routes directly to human support; benefits questions get no agent-generated answer while that capability is withheld."
+  ],
+  "constraints": [
+    "Healthcare setting: women's and family health members",
+    "Benefits answers could influence tens of thousands of dollars",
+    "Each capability needs its own evidence and release bar"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

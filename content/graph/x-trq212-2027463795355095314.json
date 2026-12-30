@@ -1,0 +1,41 @@
+{
+  "story_id": "x-trq212-2027463795355095314",
+  "deployment_cluster": "x-trq212-2027463795355095314",
+  "workflow": "Retrieving repository context for a coding agent across environments",
+  "failure_mode": "Precomputed RAG indexes broke across environments, static doc dumps caused context rot, and rigid tool reminders constrained stronger models.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Precomputed RAG vector indexes proved brittle and invalid when deployment environments changed."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Stuffing product documentation into the system prompt caused context rot that degraded useful context."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Using a complex precomputed RAG pipeline and hardcoded todo reminders constrained agent search instead of simple direct grep."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Replaced the brittle precomputed RAG vector database with a direct grep search tool, progressive disclosure, and a smaller tool set."
+    }
+  ],
+  "eval_tests": [
+    "Verify agent codebase retrieval using grep succeeds across target deployment environments without precomputed vector indexes.",
+    "Check whether prompt scaffolding and todo reminders improve or degrade stronger model task completion."
+  ],
+  "constraints": [
+    "Load documentation via progressive disclosure on demand rather than dumping full docs into the system prompt.",
+    "Re-evaluate and prune model-specific scaffolding and extra tools when upgrading to stronger models."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

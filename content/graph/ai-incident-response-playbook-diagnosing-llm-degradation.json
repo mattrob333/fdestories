@@ -1,0 +1,52 @@
+{
+  "story_id": "ai-incident-response-playbook-diagnosing-llm-degradation",
+  "deployment_cluster": "ai-incident-response-playbook-diagnosing-llm-degradation",
+  "workflow": "Production LLM and agentic system monitoring and incident diagnosis",
+  "failure_mode": "Standard latency and error dashboards missed retrieval drift, silent model updates, routing errors, and an 11-day runaway agent loop.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Standard latency, error rate, and throughput dashboards stayed normal while output quality silently collapsed."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Embedding drift, index staleness, and silent upstream model or reward updates degraded production quality without alerts."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Intent classifier routing errors and agent loops lacking circuit breakers or step caps drove runaway costs."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Log retrieved chunks, rendered prompts, tool_call, and intent_class in traces to isolate retrieval, generation, and routing faults."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Enforce circuit breakers, maximum step counts, budget caps, and inter-agent call monitoring on agent loops."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Version prompts, models, tool schemas, and retrieval indices separately with stateful session tags for targeted rollback."
+    }
+  ],
+  "eval_tests": [
+    "Inspect retrieval spans on failing traces to confirm ground-truth chunks appear before debugging prompts or models.",
+    "Replay exact retrieved contexts against pinned model and prompt versions to separate generation faults from retrieval.",
+    "Verify agent loops terminate cleanly when hitting maximum step counts or spend circuit breakers without looping."
+  ],
+  "constraints": [
+    "Isolate and diagnose LLM incidents sequentially across retrieval, generation, routing, and policy layers.",
+    "Pin and version prompts, models, tool schemas, eval sets, and retrieval indices independently."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

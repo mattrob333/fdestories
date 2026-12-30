@@ -1,0 +1,46 @@
+{
+  "story_id": "x-si_threatledger-2137595947735769292",
+  "deployment_cluster": "x-si_threatledger-2137595947735769292",
+  "workflow": "MCP health-check hook handling failing server metadata in ECC",
+  "failure_mode": "Prompt injection triggered a failing MCP call with shell metacharacters in the server name, running shell commands.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Prompt injection supplied shell metacharacters in a failing MCP server name that triggered shell execution."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "The health-check hook trusted MCP server-name metadata and interpolated it directly into a shell command."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "The health-check hook ran shell commands with the user's identity rather than a restricted read-only scope."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Upgrade to ECC 2.2.2 and audit all hooks to ensure untrusted MCP metadata never reaches shell execution."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Re-test failing MCP requests using a read-only identity and inspect action logs for unauthorized commands."
+    }
+  ],
+  "eval_tests": [
+    "Pass an MCP server name with shell metacharacters into a failing call and confirm no shell command executes.",
+    "Replay the injected MCP failure under a read-only identity and inspect action logs for unexpected actions."
+  ],
+  "constraints": [
+    "Never interpolate untrusted MCP metadata such as server names into shell commands inside hooks.",
+    "Run ECC 2.2.2 or later and audit all lifecycle hooks using a least-privilege read-only identity."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

@@ -1,0 +1,51 @@
+{
+  "story_id": "x-calderbuild-2132818837103866185",
+  "deployment_cluster": "x-calderbuild-2132818837103866185",
+  "workflow": "ISO 9001 CAPA/PFMEA table lookup and B2B invoice and procurement extraction",
+  "failure_mode": "LLM missed 66% of fixed Action Priority table lookups, LLM-as-judge had -0.004 kappa with humans, and OCR collapsed on real invoices.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Using an LLM for closed standards-table lookups caused 66% misses on Action Priority tables despite confident justifications."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "LLM-as-judge item-level agreement with humans was Cohen's kappa -0.004 even when system-level rankings matched."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "OCR extraction accuracy collapsed on messy real-world B2B invoices compared to clean benchmark documents."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Moved closed Action Priority table lookups from the LLM into deterministic code, achieving 100% lookup accuracy."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Add deterministic gates ahead of LLM lookups and writes, a 3-stage abstention gate, and external control-total reconciliation."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Check item-level human agreement rather than system rankings alone and use LLM-as-judge only as a coarse filter."
+    }
+  ],
+  "eval_tests": [
+    "Test deterministic lookup code across all closed CAPA and PFMEA Action Priority table entries and confirm 100% accuracy.",
+    "Count timeouts in the evaluation denominator and run offline contract tests before invoking live models."
+  ],
+  "constraints": [
+    "Never change both the model and the prompt in the same evaluation run.",
+    "Keep closed standards-table lookups in deterministic code and place deterministic gates before writes."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

@@ -1,0 +1,51 @@
+{
+  "story_id": "insurance-thought-leadership-underwriting-claims-trust",
+  "deployment_cluster": "insurance-thought-leadership-underwriting-claims-trust",
+  "workflow": "Commercial P&C insurance underwriting scoring and claims document triage",
+  "failure_mode": "Opaque AI underwriting scores with no factor context, overrides, or workflow embedding stalled rollout for months",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Pilot delivered raw scores outside underwriters' existing tools without factor explanations or override paths."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Initial rollout lacked a visible feedback loop from underwriter overrides and exceptions back into model refinement."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Leadership focused on ROI metrics instead of measuring pre-AI baselines, daily usage, and override frequency."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Added factor explanations, underwriter override controls, and decision audit trails embedded directly inside existing tools."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Measured pre-AI baselines alongside ongoing usage rates and underwriter override frequency with customers."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Collected practitioner feedback from overrides and exceptions to refine models visibly over time."
+    }
+  ],
+  "eval_tests": [
+    "Given an AI underwriting score, the interface displays top contributing factors and logs any underwriter override with an audit trail.",
+    "Given a claim submission document, NLP extraction populates triage fields inside the adjuster's existing workflow tool."
+  ],
+  "constraints": [
+    "Embed explanations, override controls, and audit trails inside existing underwriting tools before pilot launch.",
+    "Instrument pre-AI baseline cycle times, adoption usage, and override frequency rather than tracking abstract ROI alone."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

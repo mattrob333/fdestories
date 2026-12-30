@@ -1,0 +1,36 @@
+{
+  "story_id": "x-signalfrontiera-2136235668347171038",
+  "deployment_cluster": "x-signalfrontiera-2136235668347171038",
+  "workflow": "RAG retrieval triage and answer-groundedness evaluation",
+  "failure_mode": "Keyword-based triage missed the semantic query 'ceiling is wet', and answer-only evals hid the retrieval failure.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Answer-only evals did not verify retrieval separately and missed semantic misses like 'ceiling is wet'."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Evaluating only final answer quality masked upstream keyword retrieval failures."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Split evals into retrieval correctness and answer groundedness, running 13 fixed regression cases before every change."
+    }
+  ],
+  "eval_tests": [
+    "Test semantic queries like 'ceiling is wet' at the retrieval step alone to verify the right document is returned.",
+    "Verify generated answers stay grounded inside retrieved documents across all 13 fixed cases before any change."
+  ],
+  "constraints": [
+    "Evaluate retrieval document correctness and answer groundedness separately rather than via answer-only checks.",
+    "Run the 13-case fixed regression suite before shipping any retrieval or prompt change."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

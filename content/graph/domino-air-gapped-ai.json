@@ -1,0 +1,41 @@
+{
+  "story_id": "domino-air-gapped-ai",
+  "deployment_cluster": "domino-air-gapped-ai",
+  "workflow": "Air-gapped and isolated AI model deployment and artifact ingress pipeline",
+  "failure_mode": "AI deployments stall on pull-based registry, package, and certificate calls or silently breach boundaries via residual outbound phone-home calls.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Cloud-assumed stacks relied on live external registries, package indexes, model hubs, and certificate checks that fail without egress."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Teams underestimated runtime outbound dependencies and defaulted to full air-gapping without per-workload isolation classification."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Inventory and redirect every runtime egress and certificate check, then test the environment with all external outbound traffic denied."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Classify isolation posture per workload and stage versioned images, packages, weights, and drivers in internal mirrors with provenance."
+    }
+  ],
+  "eval_tests": [
+    "Verify full stack installation and model inference succeed inside a network sandbox with all external egress blocked.",
+    "Confirm runtime network monitoring detects zero residual outbound calls including certificate revocation and telemetry checks."
+  ],
+  "constraints": [
+    "Reserve full air-gapped architecture for workloads legally requiring zero egress; use isolated VPCs for residency needs.",
+    "Redirect all container registries, package indexes, model weights, and certificate checks to pre-staged internal mirrors."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

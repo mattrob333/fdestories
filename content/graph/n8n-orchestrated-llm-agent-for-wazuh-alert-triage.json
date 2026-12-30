@@ -1,0 +1,41 @@
+{
+  "story_id": "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
+  "deployment_cluster": "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
+  "workflow": "n8n-orchestrated local LLM agent triaging Wazuh SIEM alerts with VirusTotal and AbuseIPDB",
+  "failure_mode": "False-positive triage precision lagged at 72.02%, 4 of 125 genuine alerts were missed, and enrichment failed without external indicators.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Reputation enrichment via VirusTotal and AbuseIPDB failed at the boundary for SIEM events lacking externally resolvable indicators."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Local LLM triage reached 96.80% recall but lagged at 72.02% precision and missed 4 of 125 genuine alerts without external indicator context."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Evaluated the n8n agent on 296 analyst-labeled Wazuh alerts from a 7,377-alert baseline, measuring 96.80% recall and 72.02% precision."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Keep analyst review in the loop for false-positive determinations and alerts lacking externally resolvable indicators."
+    }
+  ],
+  "eval_tests": [
+    "Replay agent on analyst-labeled Wazuh alerts and measure recall on genuine threats alongside false-positive precision.",
+    "Alerts lacking external IPs, hashes, or domains bypass reputation lookup cleanly without stalling the n8n workflow."
+  ],
+  "constraints": [
+    "Keep human analyst review on false-positive dispositions due to lagging precision.",
+    "Do not rely solely on VirusTotal or AbuseIPDB enrichment for internal alerts without external indicators."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.88
+}

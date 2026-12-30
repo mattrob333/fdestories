@@ -1,0 +1,48 @@
+{
+  "story_id": "aig-underwriter-assistance",
+  "deployment_cluster": "aig-underwriter-assistance",
+  "workflow": "Excess and surplus insurance submission ingestion, triage, and underwriting review",
+  "failure_mode": "High-volume unstructured insurance submissions bog down underwriters in manual ingestion, while multi-agent handoffs risk handing off noise without a shared ontology.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "inferred",
+      "note": "Hundreds of thousands of unstructured E&S submission files required heavy manual ingestion before underwriters could judge risk."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Specialized underwriting agents risk handing off noisy or inconsistent outputs without a shared ontology of processes and data."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Expanded Palantir Foundry ontology mapping underwriting processes, workflows, and data relationships to anchor specialized agents."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Proved AIG Assist in one segment, Lexington middle-market property, before expanding to multi-agent orchestration."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Underwriters retain decision authority with real-time monitoring of each agent's activity and ability to intervene."
+    }
+  ],
+  "eval_tests": [
+    "Verify extracted submission fields trace back to original source documents and highlight uncertain fields for reviewer check.",
+    "Confirm specialized ingestion, guideline, and pricing agents share consistent ontology entity IDs across handoffs.",
+    "Check that real-time operator dashboards expose per-agent activity and allow immediate human override before binding."
+  ],
+  "constraints": [
+    "Separate document ingestion and triage from final underwriting binding decisions, which remain human-owned.",
+    "Define shared underwriting ontology entities and workflows before scaling multi-agent orchestration.",
+    "Validate quote volume and time-to-quote metrics in one pilot segment before portfolio-wide rollout."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.78
+}

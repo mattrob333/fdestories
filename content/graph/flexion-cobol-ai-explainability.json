@@ -1,0 +1,51 @@
+{
+  "story_id": "flexion-cobol-ai-explainability",
+  "deployment_cluster": "flexion-cobol-ai-explainability",
+  "workflow": "Legacy federal healthcare COBOL and JCL claims rule explanation before modernization",
+  "failure_mode": "Retiring COBOL maintainers left payment rules undocumented, while prompt-only LLM explanations were inconsistent and risked omitting rules.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Decades of federal healthcare payment rules lived only in millions of lines of COBOL/JCL with retiring maintainers and unverified intent."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Prompt-only LLM approaches produced inconsistent explanations across models and risked missing embedded rules required by rewrites."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Free-form explanations lacked structural constraints until a defined JSON schema was introduced."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Enforced a defined JSON schema constraining explanations to program behavior, data reads/updates, outputs, and component dependencies."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Scored ten candidate models objectively using a Python/ROUGE pipeline against a Hugging Face COBOL dataset, selecting Wizard Coder."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "suggested",
+      "note": "Build a client-specific dataset and have COBOL maintainers and policy stakeholders verify triggering inputs against original programs."
+    }
+  ],
+  "eval_tests": [
+    "Validate every LLM COBOL explanation conforms to the JSON schema covering behavior, data updates, outputs, and dependencies.",
+    "Confirm COBOL maintainer and policy stakeholder review verifies no payment or eligibility rule is omitted prior to translation."
+  ],
+  "constraints": [
+    "Keep COBOL modernization PoCs isolated outside production systems and prove explainability before automated translation.",
+    "Constrain all COBOL explanation outputs to a validated JSON schema rather than free-form prompts."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.91
+}

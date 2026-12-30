@@ -1,0 +1,53 @@
+{
+  "story_id": "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
+  "deployment_cluster": "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
+  "workflow": "Enterprise AI pilot processing legacy ERP and PostgreSQL transactions against business rules",
+  "failure_mode": "Stalled enterprise AI pilots failed on corrupt legacy tables, violated unspoken business policies, lacked deterministic checks, and triggered compliance blocks and operator resistance.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Legacy ERP and PostgreSQL tables contained null byte corruptions and mixed date encodings absent from clean staging JSON."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Unspoken business policies such as payout limits and deductible rules were never encoded in the pipeline."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Unconstrained LLM outputs bypassed deterministic invariant validation, causing compliance to block rollout."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added deterministic invariant gates enforcing payout and deductible rules before any model output could proceed."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Built an operator review UI pre-filling compliant fields and highlighting ambiguities, cutting review from 18 to 1.8 minutes."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Ran 48-hour shadow validation across 10,000 live operations before stepping canary traffic from 20 to 50 to 100 percent."
+    }
+  ],
+  "eval_tests": [
+    "Run held-out historical ERP transactions with null bytes and mixed date encodings and verify clean parsing without crashes.",
+    "Submit model outputs violating payout or deductible invariants and confirm deterministic gates block delivery and route to review.",
+    "Compare 48-hour shadow-mode outputs against human operator decisions and verify canary telemetry before each traffic increase."
+  ],
+  "constraints": [
+    "Test real historical production transactions instead of trusting clean staging JSON or synthetic benchmarks.",
+    "Enforce mandatory business invariants in deterministic code outside the model before execution.",
+    "Route ambiguous cases to a fast human review UI and validate 48-hour shadow parity before canary expansion."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

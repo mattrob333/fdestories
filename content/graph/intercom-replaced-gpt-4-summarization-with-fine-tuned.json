@@ -1,0 +1,52 @@
+{
+  "story_id": "intercom-replaced-gpt-4-summarization-with-fine-tuned",
+  "deployment_cluster": "intercom-fin",
+  "workflow": "Pre-retrieval query summarization and RAG re-ranking for Fin",
+  "failure_mode": "High-volume GPT query summarization cost $250K per month while early models hallucinated and public benchmarks failed to predict quality.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Routing a high-volume pre-retrieval query summarization task to GPT APIs drove $250K in monthly spend."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Early GPT models hallucinated and followed instructions poorly on constrained RAG responses."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Public benchmark contamination and over-optimization meant benchmark leaders did not guarantee production quality."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Fine-tuned Qwen 14B for query canonicalization and built a custom ModernBERT re-ranker that outperformed Cohere."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Routed prompts to the smallest, cheapest, lowest-latency model meeting quality needs, saving nearly all $250K monthly GPT spend."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Playbook recommends validating benchmark-leading open models on local production-like eval sets before deployment."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate candidate open-weight models on held-out local production queries before replacing frontier models.",
+    "Verify fine-tuned Qwen 14B matches frontier query canonicalization quality while cutting inference cost.",
+    "Measure hard and soft customer resolution rates via production A/B tests on retrieval and re-ranking changes."
+  ],
+  "constraints": [
+    "Route narrow high-volume tasks to the smallest, cheapest model that passes local quality evals.",
+    "Avoid per-customer prompt branching to prevent maintenance technical debt."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

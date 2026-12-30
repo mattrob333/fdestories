@@ -1,0 +1,5 @@
+{
+  "story_id": "generative-search-and-recommendation-at-shopify-with-sid",
+  "skip": true,
+  "reason": "Research paper introducing SID-LLM for unified search and recommendation; describes ML architecture and training rather than an AI failure, defect, or risk playbook."
+}

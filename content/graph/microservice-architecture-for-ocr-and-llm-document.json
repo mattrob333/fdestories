@@ -1,0 +1,47 @@
+{
+  "story_id": "microservice-architecture-for-ocr-and-llm-document",
+  "deployment_cluster": "microservice-architecture-for-ocr-and-llm-document",
+  "workflow": "Multi-stage OCR and LLM document classification and field extraction",
+  "failure_mode": "OCR dominated pipeline latency instead of LLM parsing, and scaling worker pods saturated shared GPU inference capacity across heterogeneous document formats.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Teams assumed LLM parsing and worker count governed throughput until batch profiling showed OCR latency and shared GPU capacity caused saturation."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Heterogeneous document inputs including multi-page TIFFs, scanned PDFs, and photographs required normalization before OCR and extraction."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Separated GPU-bound inference from CPU-bound orchestration across microservices using message queues, object storage, and async per-pod concurrency."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Decomposed the pipeline into classification, OCR, text stitching, and LLM extraction services with hybrid classification routing."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Profile batches across OCR, inference, and orchestration stages to locate latency bottlenecks and GPU saturation limits before scaling workers."
+    }
+  ],
+  "eval_tests": [
+    "Run batch profiling across OCR and LLM stages to identify the true latency bottleneck before scaling worker pod counts.",
+    "Load-test shared GPU inference endpoints under target pod concurrency to verify throughput without saturation.",
+    "Test normalization and hybrid classification routing across multi-page TIFFs, scanned PDFs, and photographs."
+  ],
+  "constraints": [
+    "Decouple GPU-bound OCR and model inference behind REST APIs from CPU-bound orchestration workers.",
+    "Size worker concurrency against shared GPU capacity rather than scaling pod counts blindly."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

@@ -1,0 +1,46 @@
+{
+  "story_id": "x-aiwithyogi-2122404839359426610",
+  "deployment_cluster": "x-aiwithyogi-2122404839359426610",
+  "workflow": "Automated first response and lead diagnosis for lab-instrument support tickets",
+  "failure_mode": "High-confidence automated lead diagnoses were accurate only 74% of the time while fast response and coverage metrics masked errors.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Tracking 96.2% response coverage and an 8-minute response time masked that high-confidence diagnoses were wrong 26% of the time."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "The agent produced wrong lead diagnoses on 26% of 154 engineer-checked tickets despite assigning high confidence."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Track diagnostic correctness separately from response speed and coverage, and log the actual ticket fix."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "suggested",
+      "note": "Have engineers review diagnostic errors by equipment or issue type on a recurring basis."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Require a human reviewer to grade held-out examples before trusting automated accuracy or confidence scores."
+    }
+  ],
+  "eval_tests": [
+    "Have engineers grade a held-out ticket sample by equipment type and report diagnostic accuracy separately from response speed.",
+    "Compare high-confidence automated diagnoses against recorded actual fixes to detect overconfident misdiagnoses."
+  ],
+  "constraints": [
+    "Report diagnostic correctness separately from automated response coverage and first-response latency.",
+    "Record the actual verified fix on resolved tickets and segment error rates by equipment and issue type."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

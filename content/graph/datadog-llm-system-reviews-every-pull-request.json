@@ -1,0 +1,52 @@
+{
+  "story_id": "datadog-llm-system-reviews-every-pull-request",
+  "deployment_cluster": "datadog-llm-system-reviews-every-pull-request",
+  "workflow": "Real-time LLM security review of GitHub pull requests for malicious intent",
+  "failure_mode": "Static analysis missed intent-based malicious PRs while large diffs degraded LLM detection near context limits and lacked a labeled benchmark.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "No ready-made dataset of malicious pull requests existed to benchmark intent-based detection before deployment."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Large pull requests pushed the LLM near context limits, degrading detection accuracy."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Attackers disguised malicious code in encoded payloads, dependency updates, and workflow changes to bypass static checks."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Curated a hand-labeled dataset of real exploits, simulated attacks, and benign PRs, updated monthly with new variants and false positives."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Ran the PR reviewer in shadow mode for several months across internal and public repos before enforcing alerts."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Switched evaluation to balanced accuracy so rare malicious PR detection was not masked by the majority benign class."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate balanced accuracy rather than raw accuracy on held-out real exploits, simulated attacks, and benign PRs.",
+    "Test detection recall on large pull requests approaching context limits alongside encoded payload and dependency obfuscations.",
+    "Add newly discovered attack variants and triaged false positives to the held-out regression suite monthly."
+  ],
+  "constraints": [
+    "Run new PR security models in shadow mode with alert triage before enabling blocking enforcement.",
+    "Track balanced accuracy and false-positive tolerance across nearly 10,000 weekly pull requests."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.91
+}

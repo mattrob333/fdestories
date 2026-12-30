@@ -1,0 +1,53 @@
+{
+  "story_id": "rebuilding-langsmith-chat-into-a-persistent-agent",
+  "deployment_cluster": "rebuilding-langsmith-chat-into-a-persistent-agent",
+  "workflow": "Persistent LangSmith assistant scanning traces, running analysis, and calling product tools",
+  "failure_mode": "Silent bugs reported plausible success while prompt changes caused regressions and loading 100 tool schemas added 20k tokens per call.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "The team lacked a versioned eval suite to catch subtle regressions before production when prompts or runtime changed."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Loading about 100 tool schemas into every model call added roughly 20k tokens of overhead per turn."
+    },
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "Worst bugs reported success and looked plausible in logs while swapping search results for placeholders or truncating calls."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built a 61-task eval suite from real usage and failures, running changes on versioned instances and pinned Harbor snapshots."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Replaced eager loading of 100 tool schemas with deferred tool loading via tool search on the LangSmith MCP Server."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Ran Managed Agents in per-conversation sandboxes with no credentials, limited network access, and requester-bound jobs."
+    }
+  ],
+  "eval_tests": [
+    "Grade both final outcomes and tool trajectories against pinned snapshots so describing an action cannot pass.",
+    "Verify each eval check distinguishes a genuine success from a plausible wrong or placeholder-filled answer.",
+    "Confirm scheduled jobs and sandboxes run with requester permissions and zero embedded credentials."
+  ],
+  "constraints": [
+    "Use deferred tool search instead of injecting all tool schemas into every model call.",
+    "Run evals against versioned backend instances restored from pinned snapshots.",
+    "Bind sandboxed code execution and scheduled jobs to the requesting user's permissions with restricted network egress."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

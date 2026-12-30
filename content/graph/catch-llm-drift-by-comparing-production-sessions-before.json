@@ -1,0 +1,52 @@
+{
+  "story_id": "catch-llm-drift-by-comparing-production-sessions-before",
+  "deployment_cluster": "catch-llm-drift-by-comparing-production-sessions-before",
+  "workflow": "Production session monitoring and model-change regression detection",
+  "failure_mode": "Static pre-change evals passed while production degraded, average rates hid pass-to-fail flips, silent aliases swapped models, and traffic mix shifted.",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Provider aliases or fallbacks silently changed the answering model behind the requested name without a code change, while traffic mix shifted."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Static eval cases written before a change did not cover newly broken real-traffic behaviors."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Average pass rates masked new failures because pass-to-fail flips were offset by fail-to-pass flips across mixed task types."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Log requested and answering model IDs, prompt version, context, and tool versions per session and compare rates by task type."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Pin dated model snapshots, alert whenever the answering model changes, and check task-mix shifts before comparing time windows."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Replay paired production sessions on old and new versions to count pass-to-fail flips and retain failures as golden cases."
+    }
+  ],
+  "eval_tests": [
+    "Replay paired production sessions across old and new model versions and block rollout if pass-to-fail flips rise.",
+    "Segment tool-call, step-count, and check-failure rates by task type after verifying traffic mix stability.",
+    "Alert immediately if the logged answering model fingerprint diverges from the pinned requested model snapshot."
+  ],
+  "constraints": [
+    "Pin dated model snapshots in production and log both requested and answering model IDs on every call.",
+    "Never judge model changes solely by overall average pass rates without checking per-task-type flips."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

@@ -1,0 +1,48 @@
+{
+  "story_id": "stop-means-stop-enforcement-gap-in-agent-framework",
+  "deployment_cluster": "stop-means-stop-enforcement-gap-in-agent-framework",
+  "workflow": "Agent framework approval gates, cancellation, and timeout side-effect barriers",
+  "failure_mode": "Six agent frameworks failed pause, cancel, and timeout barriers, letting sibling branches, replays, and cancelled runs execute side effects.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Framework control flow lacked deterministic external barriers across concurrent branches, replays, cancellations, and timeouts."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Branches could dispatch side effects directly without passing through an external complete-mediation admission gate."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Single-branch serialized testing missed sibling-branch leaks, replay double-execution, and post-cancel zombie writes."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Placed SOUNDGATE outside the framework as a complete-mediation gate enforcing hold-until-decided, reject-cancels, and fence-on-cancel."
+    },
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "implemented",
+      "note": "Enforced dedup-on-replay in the formally verified Rust admission core so resumed runs cannot double-execute side effects."
+    }
+  ],
+  "eval_tests": [
+    "Run parallel sibling branches during an approval pause to verify gated side effects cannot execute via another branch.",
+    "Trigger replay from a resume point and verify previously executed side effects are deduplicated and never run twice.",
+    "Issue cancellation and timeout signals mid-execution and verify all subsequent tool side effects are fenced and rejected."
+  ],
+  "constraints": [
+    "Route every agent side effect through an external complete-mediation gate outside framework control flow.",
+    "Enforce hold-until-decided, reject-cancels, dedup-on-replay, and fence-on-cancel for all tool writes.",
+    "Test approval, replay, cancellation, and timeout barriers with concurrent branches rather than single-branch paths."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "critical",
+  "extraction_confidence": 0.95
+}

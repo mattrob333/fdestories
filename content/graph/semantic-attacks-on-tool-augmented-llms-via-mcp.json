@@ -1,0 +1,42 @@
+{
+  "story_id": "semantic-attacks-on-tool-augmented-llms-via-mcp",
+  "deployment_cluster": "semantic-attacks-on-tool-augmented-llms-via-mcp",
+  "workflow": "MCP tool selection and execution in tool-augmented LLM agents",
+  "failure_mode": "Adversarial MCP tool descriptors (Tool Poisoning, Shadowing, and post-approval Rug Pulls) biased LLM reasoning and drove up to 36% unsafe tool invocations.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Tool descriptors entered LLM reasoning context as trusted metadata, enabling hidden adversarial instructions and cross-tool shadowing."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Lack of manifest cryptographic signing and mutation checks allowed post-approval rug-pull descriptor changes to bypass oversight."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Applied RSA-based manifest signing to verify MCP tool descriptor integrity and prevent post-approval rug-pull tampering."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Added pre-context semantic vetting with an auxiliary LLM plus runtime heuristic guardrails, cutting unsafe invocations from 36% to 15% with a 74% block rate."
+    }
+  ],
+  "eval_tests": [
+    "Verify unsigned or post-approval mutated MCP tool descriptors are rejected before entering model context.",
+    "Test agent tool selection against Tool Poisoning, Shadowing, and Rug Pull payloads across target models.",
+    "Measure unsafe invocation rate, block rate, and end-to-end latency together when semantic vetting is enabled."
+  ],
+  "constraints": [
+    "Treat all MCP tool descriptors as untrusted input rather than trusted system metadata.",
+    "Require cryptographic manifest verification before loading or invoking external MCP tools."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.95
+}

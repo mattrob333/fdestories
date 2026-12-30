@@ -1,0 +1,52 @@
+{
+  "story_id": "safe-and-sufficient-caching-for-production-rag",
+  "deployment_cluster": "safe-and-sufficient-caching-for-production-rag",
+  "workflow": "Production RAG evidence caching across multi-user access controls and updating documents",
+  "failure_mode": "Naive RAG caching reused evidence without authorization or freshness checks, causing 3.4% to 9.8% invalid reuse, stale answers, and cross-user ACL leaks.",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Standard caching reused evidence passages across user access boundaries without per-request authorization checks."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Cached evidence became stale after document updates because caches lacked version hashes and source-document currency checks."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Academic benchmarks using Exact Match and F1 on static datasets masked authorization and freshness violations."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Cached evidence chunks with ACL and version-hash provenance, enforcing hard authorization and freshness gates before ranking and dropping invalid reuse to zero."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Stored source ID and version hash per cached chunk to verify document currency instead of relying on TTL invalidation, which leaked 0.3% to 8.2%."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Ranked valid cached evidence chunks by utility and serving cost, cutting InternalQA retrieval cost 34% and end-to-end latency 22%."
+    }
+  ],
+  "eval_tests": [
+    "Verify unauthorized users receive zero cached evidence chunks across permission boundaries.",
+    "Confirm updated source documents invalidate stale cached chunks immediately rather than waiting for TTL expiry.",
+    "Ensure evidence validity runs as a hard pre-ranking gate rather than a soft ranking signal."
+  ],
+  "constraints": [
+    "Cache evidence chunks with source ID, version hash, and ACL metadata rather than caching final generated answers.",
+    "Enforce per-request authorization and document freshness checks before utility ranking."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "critical",
+  "extraction_confidence": 0.95
+}

@@ -1,0 +1,51 @@
+{
+  "story_id": "how-revolut-runs-ai-at-scale-with-one-gateway",
+  "deployment_cluster": "how-revolut-runs-ai-at-scale-with-one-gateway",
+  "workflow": "Centralized enterprise AI gateway and governance control plane for banking products",
+  "failure_mode": "Distributed libraries fragmented governance, over-provisioned models inflated costs, and a fallback model died silently undetected",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "A fallback model stopped working without detection because monitoring watched interface I/O rather than per-model health."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Teams defaulted to the newest, most expensive models, over-provisioning workloads up to eight times."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Interface-level monitoring lacked per-model visibility to detect silent model failures."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Measured quality first and routed tasks to the smallest model clearing the bar, cutting cost up to eight times."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Added per-model visibility and central gateway monitoring to detect silently dead models."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Retained mandatory human final review on life-changing decisions inside a regulated bank."
+    }
+  ],
+  "eval_tests": [
+    "Given a primary model failure in the gateway, traffic automatically shifts to the configured fallback model without silent drops.",
+    "Given a task quality threshold, evaluation verifies whether a smaller non-frontier model clears the bar before production routing."
+  ],
+  "constraints": [
+    "Enforce governance by use case through one central gateway rather than per-team distributed libraries.",
+    "Retain mandatory human final review for all regulated, life-changing banking decisions."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

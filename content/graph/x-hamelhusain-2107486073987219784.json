@@ -1,0 +1,41 @@
+{
+  "story_id": "x-hamelhusain-2107486073987219784",
+  "deployment_cluster": "x-hamelhusain-2107486073987219784",
+  "workflow": "LLM and RAG answer correctness evaluation",
+  "failure_mode": "ROUGE and BERTScore text-similarity metrics scored high while LLM answers failed the actual application task",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Wording-overlap metrics such as ROUGE and BERTScore measured surface similarity rather than application-specific task correctness."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Evaluation lacked task-specific binary failure checks covering the application's actual correctness requirements."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Define application-specific failure modes and test answers directly against those failure criteria rather than similarity scores."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Reserve similarity metrics for retrieval or output diversity checks while auditing correctness against task requirements."
+    }
+  ],
+  "eval_tests": [
+    "Verify evaluation catches an answer with high ROUGE or BERTScore overlap that still violates a core application requirement",
+    "Check each model output against a checklist of enumerated application-specific failure modes"
+  ],
+  "constraints": [
+    "Do not use ROUGE or BERTScore text similarity as proof of end-task answer correctness",
+    "Restrict text-similarity metrics to retrieval relevance and output diversity checks"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

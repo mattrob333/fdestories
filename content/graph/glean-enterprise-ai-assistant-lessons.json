@@ -1,0 +1,53 @@
+{
+  "story_id": "glean-enterprise-ai-assistant-lessons",
+  "deployment_cluster": "glean-enterprise-ai-assistant-lessons",
+  "workflow": "Permission-aware enterprise search and AI assistant across multi-app knowledge sources",
+  "failure_mode": "Fine-tuning on enterprise data caused hallucinations and stale ACLs, while federated or vector-only search missed answers and risked leaks",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Source warns permissions change continuously and access revocation must block restricted snippets, citations, and answers."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Source states fine-tuning breaks hourly data freshness and vector search can surface outdated specs over current ones."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Source notes federated per-app search APIs suffer from per-app nuances, rate limits, and underinvested ranking."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Centralized index stores access rules with documents and enforces user permissions at query time before LLM context assembly."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Maintains a continually updated cross-app index and knowledge graph with freshness and linkage edges instead of memorizing weights."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Combines hybrid lexical and neural retrieval, multi-signal reranking, LLM query planning, and per-customer tuned encoders."
+    }
+  ],
+  "eval_tests": [
+    "Revoke a user group membership and confirm a previously successful search returns zero restricted snippets or citations",
+    "Verify newly updated design docs outrank older PRs and messages with matching keywords",
+    "Confirm LLM answers include clickable source citations that exist and are readable by the querying user"
+  ],
+  "constraints": [
+    "Do not fine-tune foundation models to memorize proprietary enterprise facts or permissions",
+    "Enforce document access rules and revocations inside the search index at query time before LLM generation",
+    "Pair lexical keyword matching with neural reranking and freshness signals rather than relying on vector search alone"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

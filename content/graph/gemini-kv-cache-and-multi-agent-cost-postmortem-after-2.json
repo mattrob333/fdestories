@@ -1,0 +1,53 @@
+{
+  "story_id": "gemini-kv-cache-and-multi-agent-cost-postmortem-after-2",
+  "deployment_cluster": "gemini-kv-cache-and-multi-agent-cost-postmortem-after-2",
+  "workflow": "Multi-agent planning and coding orchestration across Gemini and Codex workers",
+  "failure_mode": "Offloading execution to parallel workers doubled daily Gemini spend because uncached long threads, 30-minute KV cache expirations, and 2,573 automatic wake-ups multiplied input tokens.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Automatic wake-ups from sub-task reports (2,573 from 369 messages), parallel worker cold starts, and threads over 200K tokens multiplied cost."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Team assumed per-token model tier and thinking tokens drove spend instead of tracking input context size, cache misses, and wake-up sources."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Team adopted multi-worker Orchestrator mode without running controlled same-prompt cost and test comparisons against a single worker."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Ran controlled single-worker spec-handoff reruns with zero planner wake-ups, cutting cost from $2.14 to $1.03 and runtime from 20.4 to 14.1 minutes."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Instrument local call logs to track input context size, KV cache hit rate, and automatic wake-up counts before changing model tiers."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Benchmark orchestration changes by rerunning the exact same prompt and repository commit while verifying test coverage."
+    }
+  ],
+  "eval_tests": [
+    "Run a controlled same-prompt, same-commit comparison of single-worker spec handoff versus multi-worker orchestration on cost and tests.",
+    "Count system wake-ups triggered per user message and fail if planner wake-ups repeat after sub-task handoff.",
+    "Measure KV cache hit rate across threads and verify tasks finish within the 30-minute warm-cache window."
+  ],
+  "constraints": [
+    "Default small and medium coding tasks to a single worker with a written spec and zero planner wake-ups.",
+    "Scope worker sessions to 10 to 25 minutes and hold global rule edits while large threads hold warm KV caches.",
+    "Measure input context, cache misses, and wake-up counts before switching to cheaper per-token models."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

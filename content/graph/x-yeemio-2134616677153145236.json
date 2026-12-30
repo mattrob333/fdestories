@@ -1,0 +1,51 @@
+{
+  "story_id": "x-yeemio-2134616677153145236",
+  "deployment_cluster": "x-yeemio-2134616677153145236",
+  "workflow": "Multi-agent software engineering pipeline with role handoffs and AI code review",
+  "failure_mode": "Free-form prose handoffs and rubber-stamping AI reviewers drove 46.3% rework and 28.9% post-review test failures, while role reloads added 385K fixed tokens per task.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "AI reviewers rubber-stamped broken diffs, leaving 28.9% of tasks failing tests after AI sign-off."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Multi-role context reloads imposed a 58K-token setup tax per role and 385K fixed tokens per task, spiking cost from $0.08 to $1.54 on cache misses."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Free-form prose handoffs forced downstream agents to guess missing details without schema validation or real test gating."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Require strict schema handoff files and validate every handoff against real deterministic tests."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Include an open-questions field in handoff schemas that halts execution for human clarification."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Enforce a hard 3-retry cap in host code and keep small fixes in a single warm agent session to avoid role reload token taxes."
+    }
+  ],
+  "eval_tests": [
+    "Run real deterministic unit and integration tests on every AI-reviewed diff rather than accepting LLM review sign-off alone.",
+    "Measure rework rate and per-task token setup overhead across warm-cache and cache-miss runs."
+  ],
+  "constraints": [
+    "Enforce strict schema handoffs with an open-questions field that pauses for human input.",
+    "Cap multi-agent retries at 3 in host code and route small fixes to a single warm session."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

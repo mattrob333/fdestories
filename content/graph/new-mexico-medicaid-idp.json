@@ -1,0 +1,48 @@
+{
+  "story_id": "new-mexico-medicaid-idp",
+  "deployment_cluster": "new-mexico-medicaid-idp",
+  "workflow": "Paper Medicaid claims intake, OCR extraction, and business-rule routing",
+  "failure_mode": "Unstructured paper Medicaid forms with over 100 form-specific business rules caused 30-plus-day backlogs and left 33 to 40 percent of claims needing human review.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Paper CMS-1500, UB-04, and dental scans varied in formatting and attachments, requiring OCR confidence scoring and LLM form interpretation."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Each federal form type carried over 100 complex business rules and field placement conventions that previously required manual claims expertise."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Used Amazon Textract for per-field OCR confidence and Amazon Bedrock to classify forms, attachments, and formatting idiosyncrasies."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Applied an 85 percent confidence gate routing low-confidence claims to staff for field confirmation and correction before submission."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Checked form-specific business rules deterministically and automatically triggered return-to-provider notices when data was missing."
+    }
+  ],
+  "eval_tests": [
+    "Verify claims scoring below 85 percent confidence route to the human review queue instead of direct submission.",
+    "Verify claims missing required form-specific fields trigger deterministic return-to-provider notices before JSON packaging.",
+    "Audit a held-out sample of auto-accepted claims scoring at least 85 percent against original scanned paper forms."
+  ],
+  "constraints": [
+    "Route any claim with field confidence under 85 percent to human correction before automated claims-system entry.",
+    "Validate all extracted claims against deterministic form-specific business rules prior to downstream submission.",
+    "Track automation rate over time and audit accepted outputs against original scanned forms."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.86
+}

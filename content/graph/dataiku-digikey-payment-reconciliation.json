@@ -1,0 +1,52 @@
+{
+  "story_id": "dataiku-digikey-payment-reconciliation",
+  "deployment_cluster": "dataiku-digikey-payment-reconciliation",
+  "workflow": "Automated bank-note interpretation and invoice matching for accounts receivable",
+  "failure_mode": "Cryptic multi-format bank notes stalled reconciliation while zero-tolerance audit rules made unverified auto-posting too risky for ambiguous payments.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Payments arrived across multiple banks, currencies, languages, and file formats with cryptic bank notes blocking automated matching."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Zero-tolerance accounting and audit rules meant extracted fields required cross-checking against internal invoice data before posting."
+    },
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "inferred",
+      "note": "Without business leadership ownership and workflow integration, AI initiatives risked stalling in a pilot graveyard without ROI."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Auto-applied clear matches (62%) while routing 11% to accounts and 19% for human verification with extracted context attached."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Cross-checked LLM-extracted bank note details against internal accounting records to verify invoice and account matches before posting."
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "implemented",
+      "note": "Embedded cross-functional strike teams with accounting leadership ownership to move from pilot to production on a shared platform."
+    }
+  ],
+  "eval_tests": [
+    "Cross-check every extracted payment reference against internal invoice and account records before auto-posting.",
+    "Verify ambiguous or low-confidence bank notes route to human reviewers with extracted context attached.",
+    "Track assisted extraction rate separately from unreviewed auto-approval and manual verification rates."
+  ],
+  "constraints": [
+    "Only auto-apply cash when extracted bank note fields deterministically match internal invoice and account records.",
+    "Do not report combined assistance rate as full automation; publish auto-apply, routed, and verification splits separately."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.86
+}

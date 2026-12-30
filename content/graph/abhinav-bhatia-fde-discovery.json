@@ -1,0 +1,53 @@
+{
+  "story_id": "abhinav-bhatia-fde-discovery",
+  "deployment_cluster": "abhinav-bhatia-fde-discovery",
+  "workflow": "Enterprise AI discovery, scoping, and pre-build feasibility gating",
+  "failure_mode": "Teams start building from tool-shaped executive asks without a pre-build baseline, data-owner access checks, agreed metric definitions, or a named handover owner.",
+  "root_causes": [
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "reported",
+      "note": "Projects launch on solution-shaped asks without a pre-build baseline, sponsor sign-off, or named post-handover owner."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Teams rely on sponsor asks instead of sitting with frontline users to observe actual decisions and workflows."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Teams ask models to handle rule-based decisions such as permissions, approvals, and calculations that belong in code."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Require a signed one-page engagement brief locking the pre-build baseline, decision date, named handover owner, and out-of-scope lines before coding."
+    },
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "suggested",
+      "note": "Replay the last real case directly with operators and inspect twenty real data rows to verify workflows before building."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Keep rule-based permissions, approvals, and calculations in deterministic code and launch without ML when simple code suffices."
+    }
+  ],
+  "eval_tests": [
+    "Verify sponsor has signed the one-page brief with baseline metrics, review date, and exclusions before coding.",
+    "Verify twenty real data rows and one agreed definition exist for every required metric before build kickoff.",
+    "Confirm named data owners, security approvers, and a post-handover owner are assigned in week one."
+  ],
+  "constraints": [
+    "Do not start coding before measuring the pre-AI baseline and getting sponsor signature on scope.",
+    "Keep rule-based decisions including permissions, approvals, and calculations in deterministic code.",
+    "Include all five stakeholder groups including data owners and security in week-one discovery."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

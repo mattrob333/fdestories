@@ -1,0 +1,53 @@
+{
+  "story_id": "netflix-pensive-ai-adds-bounded-llm-extraction",
+  "deployment_cluster": "netflix-pensive-ai-adds-bounded-llm-extraction",
+  "workflow": "Failure diagnosis and error span extraction for data and ML job logs",
+  "failure_mode": "Deterministic log rules missed half of job failures, while verbatim LLM error transcription was slow, costly, and incompatible with legacy single-string clients.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Source states direct LLM transcription of long error logs was slow and expensive because output token generation is slower than input reading."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Asking the LLM to reproduce full stack traces token-by-token performed text copying better handled by deterministic line-number slicing."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "inferred",
+      "note": "Over three months, roughly half of seven million job failures fell into unknown buckets as new failure shapes bypassed static manual rules."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Returned only start and end line integers from the LLM, shared cache, and excluded timed-out per-log calls under a shared Maestro deadline."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Kept deterministic Pensive rules for known patterns and separated fast always-on extraction from deeper on-demand debugging."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Shipped the new per-source error list model beside the legacy flattened string with UI fallback for gradual rollout."
+    }
+  ],
+  "eval_tests": [
+    "Verify bounded extraction returns only start and end line integers and deterministic code reconstructs exact log spans.",
+    "Test long multi-source logs against the Maestro caller deadline and verify slow per-log calls are excluded on timeout.",
+    "Verify Data Portal renders the new AI error list when available and falls back to the legacy string without errors."
+  ],
+  "constraints": [
+    "Return only start and end line numbers from the LLM and reconstruct error text deterministically from stored logs.",
+    "Keep deterministic rules for known failure shapes and isolate on-demand deep debugging from always-on extraction.",
+    "Preserve legacy flattened error output with UI fallback and gate releases on inclusion, precision, noise, and latency."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

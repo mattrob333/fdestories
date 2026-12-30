@@ -1,0 +1,36 @@
+{
+  "story_id": "x-shantinaimilti-2125466285756792860",
+  "deployment_cluster": "x-shantinaimilti-2125466285756792860",
+  "workflow": "Nested secured EDIT and VIEW permission checks in RAG similarity search",
+  "failure_mode": "An inner secured VIEW call's finally block cleared a shared thread-local flag, breaking the outer EDIT call's state.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "No regression test covered nested secured EDIT and VIEW calls sharing the thread-local permission-skip flag."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Saved the prior flag value before setting it and restored the saved value in finally so each level undid only its own change."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Add a regression test and inline comment naming the nesting bug to prevent reverting to a fixed false reset."
+    }
+  ],
+  "eval_tests": [
+    "Execute a secured EDIT call that triggers a nested secured VIEW search and verify the flag restores cleanly.",
+    "Confirm outer permission execution state remains intact after the inner call's finally block completes."
+  ],
+  "constraints": [
+    "Save and restore prior thread-local security flag values in finally blocks instead of hardcoding false.",
+    "Cover nested secured RAG calls with regression tests and comments documenting the nesting invariant."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

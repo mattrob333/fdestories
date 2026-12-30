@@ -1,0 +1,42 @@
+{
+  "story_id": "langchain-open-deep-research-context-engineering-at-scale",
+  "deployment_cluster": "langchain-open-deep-research-context-engineering-at-scale",
+  "workflow": "Long-horizon deep research agent making dozens to hundreds of tool calls",
+  "failure_mode": "Naive tool-result accumulation hit 500K tokens and $1-2 per run while rigid workflows blocked better models and context errors poisoned reasoning.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Keeping every tool output in message history across hundreds of calls caused explosive growth to 500K tokens and $1-2 per run."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Hallucinations or failed paths left in context poisoned later reasoning, while aggressive pruning risked irreversible data loss."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Used multi-agent context isolation, tool-boundary summarization, and external offloading with recoverable raw-content storage."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Playbook recommends tracking token growth across tool calls rather than initial prompt size alone."
+    }
+  ],
+  "eval_tests": [
+    "Track total token consumption and cost across multi-step tool-call trajectories rather than initial prompt length alone.",
+    "Verify offloaded raw tool outputs remain recoverable after boundary summarization without re-running external calls.",
+    "Re-test rigid workflow decompositions against newer models to confirm hand-coded steps do not degrade tool-calling quality."
+  ],
+  "constraints": [
+    "Never accumulate raw outputs from every tool call directly in the main agent message history.",
+    "Preserve recoverable raw tool results outside context when summarizing or pruning."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

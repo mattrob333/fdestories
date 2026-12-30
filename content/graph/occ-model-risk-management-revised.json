@@ -1,0 +1,53 @@
+{
+  "story_id": "occ-model-risk-management-revised",
+  "deployment_cluster": "occ-model-risk-management-revised",
+  "workflow": "Bank model risk management, independent validation, and vendor model governance",
+  "failure_mode": "Uniform validation expectations ignored model materiality, left third-party vendor models under-validated, and lacked explicit coverage for GenAI and agentic systems.",
+  "root_causes": [
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "Source notes governance gaps around vendor model ownership, version pinning, and ongoing monitoring between one-time pre-production checks."
+    },
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "inferred",
+      "note": "Prior uniform 2011 expectations failed to tier governance and validation rigor by each model's materiality, risk profile, and decision exposure."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "inferred",
+      "note": "Treating vendor model swaps as silent updates rather than re-validation events risks unmonitored shifts in outcomes."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Tailor MRM development, validation depth, and governance policies to each model's materiality tier, purpose, complexity, and clear ownership roles."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Require independent validation of conceptual soundness and outcomes—including third-party vendor products—rather than outsourcing validation."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Maintain continuous outcomes analysis and version-pin models so any vendor model swap triggers formal re-validation."
+    }
+  ],
+  "eval_tests": [
+    "Verify every deployed internal and vendor model has a documented materiality tier, named owner, and independent validation pack.",
+    "Simulate a vendor model version change and verify governance controls block silent rollout until re-validation completes.",
+    "Audit ongoing monitoring records to confirm outcomes analysis runs on schedule between formal validations."
+  ],
+  "constraints": [
+    "Do not outsource model validation to third-party vendors; maintain an internal validation pack and clear governance roles.",
+    "Version-pin all production models and treat every vendor model swap as a formal validation event.",
+    "Do not claim SR 11-7 compliance for GenAI or agentic systems since OCC 2026-13 explicitly excludes them from scope."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.89
+}

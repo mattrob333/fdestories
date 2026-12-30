@@ -1,0 +1,53 @@
+{
+  "story_id": "uber-querygpt-multi-agent-text-to-sql-system",
+  "deployment_cluster": "uber-querygpt",
+  "workflow": "Enterprise warehouse text-to-SQL analytics across hundreds of thousands of tables",
+  "failure_mode": "Monolithic RAG text-to-SQL degraded as schemas grew, exceeded token limits on 200-plus-column tables, and hallucinated non-existent tables and columns.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Monolithic RAG lost accuracy as tables scaled and exceeded model token limits when sending unpruned 200-plus-column schemas."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Domain ambiguity across hundreds of thousands of tables led open-ended generation to reference non-existent tables and columns."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Evaluating only end-to-end SQL accuracy hid component failures across intent, table selection, and column pruning."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Split monolithic RAG into four narrow agents for intent classification, table selection, column pruning, and SQL generation."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Organized SQL samples and table schemas into curated business-domain workspaces to narrow retrieval and improve relevance."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Added a dedicated Column Prune Agent before final SQL generation to strip irrelevant columns, reducing token counts and cost."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate intent classification, table selection overlap, column pruning, and SQL execution accuracy independently.",
+    "Verify Column Prune Agent drops irrelevant columns on 200-plus-column tables while keeping all columns needed by the query.",
+    "Confirm generated SQL references only verified tables and columns present in the selected business-domain workspace."
+  ],
+  "constraints": [
+    "Curate tables and SQL samples into separate business-domain workspaces rather than universal schema search.",
+    "Prune irrelevant columns before final SQL generation instead of stuffing full table schemas into context.",
+    "Allow users to inspect and override selected tables before generating and executing SQL."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

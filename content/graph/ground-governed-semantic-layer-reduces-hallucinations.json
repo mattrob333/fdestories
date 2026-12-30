@@ -1,0 +1,53 @@
+{
+  "story_id": "ground-governed-semantic-layer-reduces-hallucinations",
+  "deployment_cluster": "ground-governed-semantic-layer-reduces-hallucinations",
+  "workflow": "Enterprise text-to-SQL query generation over governed data warehouses",
+  "failure_mode": "Ungoverned and semantic-only text-to-SQL systems violated row-level security, leaked tenant data, and hallucinated joins or filters",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Schema or semantic definitions alone did not enforce access policy, causing row-level security violations and cross-tenant leaks."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Systems relied on model judgment for safety-critical filters and lacked pre-execution checks on schema, join, grain, and cost."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Ungoverned text-to-SQL lacked approved metric, dimension, and grain bindings, leading to hallucinations across six categories."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Binds user intent to governed metrics, dimensions, join paths, and grain constraints via semantic retrieval."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Validates generated SQL against schema, metric, join, grain, filter, security, and cost rules before execution."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Enforces row-level security rules deterministically in the semantic validator, achieving zero RLS violations across tested models."
+    }
+  ],
+  "eval_tests": [
+    "Submit cross-tenant queries and verify pre-execution SQL validation blocks row-level security violations",
+    "Verify unanswerable or undefined-metric requests trigger abstention rather than fabricated SQL",
+    "Evaluate SQL outputs for schema, join, grain, and filter hallucinations separately from execution accuracy"
+  ],
+  "constraints": [
+    "Never rely on model judgment or semantic definitions alone to enforce row-level security",
+    "Validate every generated SQL query for schema, join, grain, filter, security, and cost before execution",
+    "Budget for validation retry overhead in latency and token cost targets"
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.95
+}

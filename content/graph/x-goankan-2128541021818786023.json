@@ -1,0 +1,36 @@
+{
+  "story_id": "x-goankan-2128541021818786023",
+  "deployment_cluster": "x-goankan-2128541021818786023",
+  "workflow": "Automated audit verification of model answers against scraped website text",
+  "failure_mode": "LLM-as-a-judge verification was slow, expensive, and hallucinated fake quotes when checking model answers against scraped website text.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "The team reported the LLM judge was slow, expensive, and hallucinated fake quotes not present in the scraped website text."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Using a generative LLM judge for quote and fact matching introduced hallucination, latency, and cost where NLP similarity sufficed."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Replaced the LLM judge with a spaCy subject-verb-object extraction pipeline and SentenceTransformers cosine similarity fact comparison."
+    }
+  ],
+  "eval_tests": [
+    "Verify every matched audit quote or fact maps directly to sentences in the scraped website source text.",
+    "Compare latency, cost, and fake-quote rate of the SVO extraction pipeline against the prior LLM judge on held-out pairs."
+  ],
+  "constraints": [
+    "Do not rely on a generative LLM judge to quote source text without deterministic checks.",
+    "Use structured fact extraction and embedding similarity instead of LLM judges for source-match audits."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

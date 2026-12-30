@@ -1,0 +1,52 @@
+{
+  "story_id": "snowflake-cortex-analyst",
+  "deployment_cluster": "snowflake-cortex-analyst",
+  "workflow": "Natural-language text-to-SQL analytics assistant over enterprise Snowflake warehouses",
+  "failure_mode": "Text-to-SQL LLMs hallucinated nonexistent entities, guessed on ambiguous questions, mismatched value literals, and misinterpreted duplicate metric definitions on raw ETL schemas.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Raw ETL schemas lacked business metric definitions, synonyms, and canonical sales filters, leaving multiple conflicting interpretations."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "LLMs struggled with complex physical schemas, invented nonexistent functions or entities, and failed on literal mismatches like USA versus United States of America."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Single-shot SQL generation lacked upfront ambiguity rejection and compiler-based syntactic and semantic validation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Built a semantic model with metric definitions, synonyms, literal mappings, simplified logical schemas, and human-verified reference SQL queries."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added upfront question classification to reject ambiguous queries and a SQL compiler error-correction loop catching invented entities and syntax errors."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Maintained an internal BI-style benchmark suite from day one to gate accuracy against real-world business questions."
+    }
+  ],
+  "eval_tests": [
+    "Verify ambiguous business questions without a defined ranking metric are rejected with answerable alternatives instead of guessed SQL.",
+    "Ask differently worded questions for the same metric and verify generated SQL compiles and returns identical totals.",
+    "Test value-literal queries like USA against stored warehouse values and confirm compiler checks catch invented functions."
+  ],
+  "constraints": [
+    "Reject ambiguous or non-SQL-answerable user questions rather than returning plausible guesses.",
+    "Expose only curated logical schemas, canonical metric definitions, and verified reference queries to SQL generators."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

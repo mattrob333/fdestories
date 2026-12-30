@@ -1,0 +1,53 @@
+{
+  "story_id": "openai-fde-what-fde-means",
+  "deployment_cluster": "openai-fde-what-fde-means",
+  "workflow": "Enterprise field deployments for semiconductor verification, telecom voice, and tax AI",
+  "failure_mode": "Models passing generic benchmarks scored around 60 percent on production voice evals, while FDEs lacked domain ground truth and built brittle custom integrations that could not generalize.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Source notes generic benchmark capability did not transfer to real-world constraints, and early engagements lacked domain ground-truth evals."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Source states telecom voice scored around 60 percent on key production evals because function calling and instruction following hit model limits."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "reported",
+      "note": "Newly onboarded FDEs lacked semiconductor domain knowledge to judge whether generated verification outputs were actually useful."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "FDEs embedded with semiconductor verification engineers and tax accountants to build domain evals and iterate over six weeks of practitioner review."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Defined customer-specific production evals and tested successive Research model snapshots against them, raising telecom voice scores from 60 to over 90 percent."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Consolidated custom harnesses onto Codex common primitives, plugins, skills, and MCP connectors, removing roughly 90 percent of custom code."
+    }
+  ],
+  "eval_tests": [
+    "Run domain-engineer-authored production evals on chip diagnosis and verify successive model snapshots meet target pass criteria.",
+    "Test telecom voice function calling and instruction following against real constraints rather than generic benchmarks.",
+    "Verify extending a packaged skill to a second team requires only new connectors and domain evals without rebuilding custom code."
+  ],
+  "constraints": [
+    "Co-author evaluation cases with domain practitioners before declaring a deployment production-ready.",
+    "Treat custom integration harnesses as temporary scaffolding and migrate to shared primitives and MCP connectors.",
+    "Test each new model snapshot against customer-defined production evals when model capability is the blocker."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.89
+}

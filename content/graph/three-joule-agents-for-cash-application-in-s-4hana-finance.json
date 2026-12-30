@@ -1,0 +1,53 @@
+{
+  "story_id": "three-joule-agents-for-cash-application-in-s-4hana-finance",
+  "deployment_cluster": "three-joule-agents-for-cash-application-in-s-4hana-finance",
+  "workflow": "SAP S/4HANA Finance accounts receivable cash application and reconciliation",
+  "failure_mode": "Agents drifted to different customer identities across steps, misrouted unrelated queries to payment skills, and risked claiming posting success before S/4HANA confirmed.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Each agent re-derived customer identity from prompts and drifted to different customers on free-form remittances lacking customer numbers."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Vague skill descriptions lacking inputs, outputs, and trigger conditions caused Joule to invoke payment context lookup on unrelated queries."
+    },
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "inferred",
+      "note": "Firing an API call without waiting for S/4HANA confirmation risked reporting posting success before backend completion."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "implemented",
+      "note": "Reported posting success only after S/4HANA returned backend confirmation and carried confirmed customer, payment, and document IDs in session context."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Split cash application into three AR-stage agents, pairing a capable general model for remittance parsing with a smaller faster model for routing and summaries."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Rewrote skill descriptions with explicit inputs, outputs, and trigger conditions so payment lookup stopped firing on reconciliation queries."
+    }
+  ],
+  "eval_tests": [
+    "Verify reconciliation queries never trigger the Get Payment Context skill when inputs do not match explicit trigger rules.",
+    "Confirm customer, payment, and posting document IDs remain identical across all three agent handoffs in a session.",
+    "Test that posting stays unconfirmed in user output unless S/4HANA returns an explicit backend success response."
+  ],
+  "constraints": [
+    "Persist human-confirmed customer, payment, and posting document IDs in session context instead of re-inferring them.",
+    "Never report cash application or posting success until S/4HANA returns verified backend confirmation.",
+    "End reconciliation with an SAP-traceable verdict and route final clearing decisions to human finance operators."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

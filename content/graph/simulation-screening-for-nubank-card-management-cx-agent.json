@@ -1,0 +1,41 @@
+{
+  "story_id": "simulation-screening-for-nubank-card-management-cx-agent",
+  "deployment_cluster": "simulation-screening-for-nubank-card-management-cx-agent",
+  "workflow": "Nubank Card Delivery and Card Management multi-step customer support chat agents",
+  "failure_mode": "Hand-authored manual tests missed multi-step tool states and edge cases while live A/B experiments exposed banking customers to unscreened agent failures.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Manual end-to-end tests offered limited coverage of real customer intents, policies, and tool states before live A/B testing."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Complex regulated card workflows require coordinated intent detection, policy adherence, and multi-step ReAct tool execution."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Screened over 16,000 simulated conversations against a mock tool layer and synthetic personas in Snowglobe before promoting candidates to live A/B tests."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Validated simulated version-level binary evaluator scores for correlation against production scores across four deployed versions before trusting screening."
+    }
+  ],
+  "eval_tests": [
+    "Run multi-step synthetic persona conversations against a mock tool boundary to verify policy and tool compliance pre-rollout.",
+    "Validate that simulated binary evaluator scores correlate with production outcomes across deployed agent versions."
+  ],
+  "constraints": [
+    "Do not promote unscreened agent revisions directly to live customer A/B tests.",
+    "Verify simulator fidelity against production metrics before relying on synthetic screening."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

@@ -1,0 +1,42 @@
+{
+  "story_id": "meta-radar-risk-aware-automated-review-for-low-risk-diffs",
+  "deployment_cluster": "meta-radar-risk-aware-automated-review-for-low-risk-diffs",
+  "workflow": "Automated risk-stratified code review and landing for Phabricator diffs",
+  "failure_mode": "AI-assisted coding drove diff volume beyond human reviewer capacity while static checks alone could not verify semantic safety before landing changes.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Static heuristics rely only on metadata and file paths and cannot verify semantic safety before auto-landing high-volume AI-assisted diffs."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Applied a risk-stratified funnel where higher-risk diffs or any detected risk signal disqualify auto-landing and route to human review."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Required eligibility gates, static heuristics, safe-category rules, ACR confidence of at least 8 of 10, and deterministic validation before landing."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Tracked revert rate (one-third of baseline) and production incident rate (one-fiftieth of baseline) alongside configurable Diff Risk Score thresholds."
+    }
+  ],
+  "eval_tests": [
+    "Verify diffs with any detected risk signal or ACR confidence under 8 of 10 are disqualified from auto-landing and routed to humans.",
+    "Confirm static heuristics, Diff Risk Score, LLM code review, and deterministic validation all pass before auto-landing.",
+    "Track revert rate and production incident rate whenever Diff Risk Score thresholds are relaxed."
+  ],
+  "constraints": [
+    "Never auto-land a diff when any risk signal is detected or changes fall outside approved safe categories.",
+    "Do not relax Diff Risk Score thresholds without measuring downstream revert and production incident rates."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

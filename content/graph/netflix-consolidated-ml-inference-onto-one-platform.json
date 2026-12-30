@@ -1,0 +1,48 @@
+{
+  "story_id": "netflix-consolidated-ml-inference-onto-one-platform",
+  "deployment_cluster": "netflix-consolidated-ml-inference-onto-one-platform",
+  "workflow": "Enterprise ML model inference platform and request routing",
+  "failure_mode": "Bespoke inference services, hot-path routing, and shared CPU clusters caused thread exhaustion, domain-wide blast radius, and multi-day model changes.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Source states routing and request handling shared the hot path, so a five-second wait on one node exhausted Switchboard gRPC executor threads."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "Bespoke services and unisolated shared clusters lacked self-serve provisioning, per-model isolation, and unified workflow-artifact rollback."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Moved routing metadata out of the request path via Lightbulb and used Envoy proxies in domain services to route straight to clusters."
+    },
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Added a self-serve control plane with per-model isolation levels on shared CPU and GPU clusters so one bad model cannot hit a domain."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Published workflow and inference artifacts under one model ID, canaried on shadow traffic, and rolled back workflow and artifacts together."
+    }
+  ],
+  "eval_tests": [
+    "Inject a five-second stall on one serving node and verify Lightbulb and Envoy routing does not exhaust executor threads.",
+    "Trigger a failure in one isolated model tier and verify co-located models in the same domain continue serving normally.",
+    "Canary a coupled workflow and model version on shadow traffic and verify atomic rollback reverts both artifacts together."
+  ],
+  "constraints": [
+    "Keep routing metadata lookup outside the hot request path so domain services route directly to serving clusters.",
+    "Enforce per-model isolation levels on shared CPU and GPU clusters to contain single-model failures.",
+    "Version workflow code and model artifacts under one ID and validate interface contracts at publish time."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.88
+}

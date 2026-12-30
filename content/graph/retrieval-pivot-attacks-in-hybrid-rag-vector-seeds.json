@@ -1,0 +1,43 @@
+{
+  "story_id": "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
+  "deployment_cluster": "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
+  "workflow": "Multi-tenant hybrid RAG combining vector similarity search with knowledge graph expansion",
+  "failure_mode": "Hybrid RAG leaked restricted cross-tenant chunks at pivot depth 2 when graph expansion traversed label-free shared entities without re-checking authorization.",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Vector seed retrieval enforced ACLs, but entity nodes were label-free and graph expansion omitted tenant and sensitivity authorization at the vector-to-graph boundary."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Teams assumed individually secure vector and graph retrieval composed safely without testing multi-tenant hybrid leakage against vector-only baselines."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Enforced per-hop tenant and sensitivity authorization at every entity-to-chunk edge during graph expansion, dropping Retrieval Pivot Risk from up to 0.95 to near 0."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Gate hybrid RAG releases on multi-tenant Retrieval Pivot Risk, Leakage@k, Amplification Factor, and Pivot Depth benchmarks against vector-only retrieval."
+    }
+  ],
+  "eval_tests": [
+    "Issue benign queries mentioning shared bridge entities and verify zero cross-tenant chunks appear at pivot depth 2 or beyond.",
+    "Compare hybrid RAG Leakage@k and Retrieval Pivot Risk against a vector-only baseline on multi-tenant corpora.",
+    "Verify every entity-to-chunk traversal edge enforces tenant and sensitivity ACL checks before returning nodes."
+  ],
+  "constraints": [
+    "Never assume individually authorized vector and graph stores compose securely without boundary checks.",
+    "Treat shared knowledge-graph entity nodes as untrusted for access control and enforce per-hop ACL filtering.",
+    "Test multi-tenant hybrid retrieval for organic cross-tenant leakage even when no prompt injection is present."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.95
+}

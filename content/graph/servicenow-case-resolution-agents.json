@@ -1,0 +1,52 @@
+{
+  "story_id": "servicenow-case-resolution-agents",
+  "deployment_cluster": "servicenow-case-resolution-agents",
+  "workflow": "ServiceNow ITSM ticket categorization, research, remediation, and human escalation",
+  "failure_mode": "Self-judging agents defended wrong autonomous answers, unbounded research loops burned tokens endlessly, and implicit context was lost across agent handoffs.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "A single agent performing research, critique, and action defended its own wrong answers without self-doubt."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Missing loop gates and terminal conditions caused the agent to keep researching endlessly in pursuit of certainty."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Early versions lacked structured JSON handoffs and numeric multi-dimension confidence gates before autonomous remediation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Separated orchestrator, explore, critique, domain specialist, and remediation agents so no generator critiques its own solution."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Designed explicit terminal conditions and capped research loops at three iterations, routing likely-human tickets early."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Enforced explicit JSON handoff schemas and a double gate requiring autonomous mode plus four passing confidence dimensions before remediation."
+    }
+  ],
+  "eval_tests": [
+    "Verify research loops terminate cleanly at three iterations and escalate when certainty gates are unmet.",
+    "Confirm remediation executes only when autonomous mode is active and all four confidence dimensions pass.",
+    "Check that structured JSON handoffs preserve all research findings and citations when escalating to humans."
+  ],
+  "constraints": [
+    "Never allow the same agent that generated a resolution to critique or approve it for execution.",
+    "Require explicit JSON handoffs between agents and cap research iterations with defined terminal states."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

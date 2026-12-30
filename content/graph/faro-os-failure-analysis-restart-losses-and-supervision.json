@@ -1,0 +1,52 @@
+{
+  "story_id": "faro-os-failure-analysis-restart-losses-and-supervision",
+  "deployment_cluster": "faro-os-failure-analysis-restart-losses-and-supervision",
+  "workflow": "Multi-step browser-based business task execution via autonomous agents",
+  "failure_mode": "151 agent runs failed on server restarts with missing world-facing tools and an oversight UI blind to run death and tool gaps.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Status field recorded only termination via server restart rather than root causes, with no total task denominator tracked."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "Server restarts dropped active runs without resilient job dispatch or surfaced run-death telemetry to operators."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "World-facing tool settings (search, shell, dispatch) were missing in production without a pre-release QA suite verifying them."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Record failure causes separately from run status, track total task denominators, and surface run death and tool errors in the UI."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Execute the drafted 28-test QA suite and verify each remediation phase with PASS, FAIL, or PARTIAL evidence before release."
+    },
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "suggested",
+      "note": "Provision job dispatch and restart recovery so server restarts do not lose in-flight multi-step agent runs."
+    }
+  ],
+  "eval_tests": [
+    "Verify search, shell, image generation, and job dispatch tools are provisioned and working rather than build-phase or simulated.",
+    "Confirm the oversight UI displays run death and tool unavailability errors to the waiting operator in real time.",
+    "Assert task logs record failure root cause separately from run status alongside total executed task denominators."
+  ],
+  "constraints": [
+    "Never simulate unprovisioned tools; mark tools active only after passing configuration and integration checks.",
+    "Verify each remediation phase with recorded PASS, FAIL, or PARTIAL evidence before starting the next phase."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

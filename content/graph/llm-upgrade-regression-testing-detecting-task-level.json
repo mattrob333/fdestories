@@ -1,0 +1,42 @@
+{
+  "story_id": "llm-upgrade-regression-testing-detecting-task-level",
+  "deployment_cluster": "llm-upgrade-regression-testing-detecting-task-level",
+  "workflow": "LLM version upgrade and migration regression testing",
+  "failure_mode": "Aggregate benchmark scores and single-draw runs hid item-level regressions across GPT upgrades, while surface format tolerance distorted instruction-following deltas.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Aggregate scores masked item-level regressions, single draws blurred noise with shifts, and loose verifiers shifted scores via formatting."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Teams relied on vendor aggregate benchmarks rather than frozen item-level regression suites calibrated to production parsers."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Freeze a workload set, run 50 repeats per item, gate on item-level regression lists with FDR control and at least 20 point shifts."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Score evaluation outputs with the exact production parser and format tolerance, and calibrate gates with a 1,000-shuffle permutation null."
+    }
+  ],
+  "eval_tests": [
+    "Run repeated trials per frozen benchmark item and check item-level pass rates instead of aggregate mean scores.",
+    "Verify evaluation scoring uses the exact production parser and format tolerance without loosening strict format checks.",
+    "Run a label-shuffling permutation null check to confirm the regression gate does not flag noise as reliable change."
+  ],
+  "constraints": [
+    "Do not approve a model upgrade solely from aggregate vendor benchmark deltas.",
+    "Require statistical significance plus an operationally relevant pass-rate delta before passing or flagging items."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

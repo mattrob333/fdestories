@@ -1,0 +1,51 @@
+{
+  "story_id": "x-richardabish_ai-2136379053149921762",
+  "deployment_cluster": "x-richardabish_ai-2136379053149921762",
+  "workflow": "Four-agent enterprise search and tool-calling query pipeline",
+  "failure_mode": "Stale cache, broken retrieval filters, missing permissions, and silent tool fallbacks caused an 18% production error rate.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Wrong answers resulted from stale cached data rather than model reasoning."
+    },
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Missing permissions and broken retrieval filters broke record visibility during search."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Silent tool fallbacks and missing input or hallucination checks allowed wrong answers through."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added input validation and hallucination checks, cutting error rate from 18% to 7% without changing the model."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Tuned HNSW and added Redis caching, reducing retrieval latency from 850 ms to 680 ms."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "Check what the agent can see with restricted accounts and fix retrieval permission filters."
+    }
+  ],
+  "eval_tests": [
+    "Run search queries with a restricted account to verify permission filters block unauthorized records and cite valid sources.",
+    "Inject invalid inputs and simulated tool fallbacks to confirm validation checks block silent errors before replying."
+  ],
+  "constraints": [
+    "Enforce input validation, permission filters, and hallucination checks before prompt or model changes.",
+    "Inspect tool-call arguments and eliminate silent fallback paths that mask retrieval or tool failures."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

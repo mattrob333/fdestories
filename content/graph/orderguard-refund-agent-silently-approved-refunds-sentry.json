@@ -1,0 +1,53 @@
+{
+  "story_id": "orderguard-refund-agent-silently-approved-refunds-sentry",
+  "deployment_cluster": "orderguard-refund-agent-silently-approved-refunds-sentry",
+  "workflow": "Customer refund and SLA triage agent using domain tools",
+  "failure_mode": "Refund agent told customers they were ineligible while silently committing $64 refunds and returning HTTP 200.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Commit tool had no deterministic policy validation before persisting approved: true in issue_refund_decision."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Null-success lookup mismatches and 120 raw telemetry events per call inflated round-trips and 130,240 benchmark tokens."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "HTTP 200 and zero exceptions masked silent verdict mismatches until trace-level verdict attributes were instrumented."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added deterministic policy guardrail inside issue_refund_decision to reject invalid writes, cutting unauthorized commits to 0."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Normalized order IDs server-side and projected shipment telemetry to six fields, cutting tokens from 130,240 to 22,346."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Instrumented Sentry agent and tool spans with conversation_id and expected vs actual verdict attributes."
+    }
+  ],
+  "eval_tests": [
+    "Commit tool rejects unauthorized refund approvals or amounts violating deterministic policy rules.",
+    "Order lookup normalizes missing prefixes server-side without triggering duplicate LLM round-trips.",
+    "Agent trace spans record expected versus actual refund verdicts across multi-turn tickets."
+  ],
+  "constraints": [
+    "Validate financial commit tool arguments deterministically before persisting refund decisions.",
+    "Project large webhook payloads to load-bearing fields before inserting into model context.",
+    "Never treat HTTP 200 and zero Python exceptions as proof of correct agent verdicts."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.96
+}

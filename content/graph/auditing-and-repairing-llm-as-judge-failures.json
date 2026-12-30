@@ -1,0 +1,52 @@
+{
+  "story_id": "auditing-and-repairing-llm-as-judge-failures",
+  "deployment_cluster": "auditing-and-repairing-llm-as-judge-failures",
+  "workflow": "Production Text-to-SQL pipeline gated by an automated LLM-as-a-judge faithfulness verifier",
+  "failure_mode": "Production gpt-4o-mini faithfulness judge showed near-zero agreement (kappa 0.04) on hard cases, over-flagging 77.1% of human-faithful SQL via result-row Grade-Hallucination.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Weak judge (gpt-4o-mini) suffered Grade-Hallucination on result-row previews (kappa 0.04) and poisoned mixed ensembles."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Small judge model lacked calibration capacity on hard SQL faithfulness cases, which prompt tuning could not resolve."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Judge was deployed without prior disagreement-enriched human gold benchmarking to catch hard-case failure."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Audited judge agreement against human gold on both uniform-random and disagreement-enriched sets to isolate Grade-Hallucination."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Replaced gpt-4o-mini with self-hosted Qwen3.6-27B for routine traffic, raising human-gold agreement from kappa 0.04 to 0.72 at about 1/300 Opus cost."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Used three strong decorrelated judges with unanimity routing (kappa 0.79 at 89.7% auto-coverage), routing remaining cases for escalation."
+    }
+  ],
+  "eval_tests": [
+    "Measure LLM judge agreement against blind human gold labels on both uniform-random and disagreement-enriched SQL sets.",
+    "Track both over-flagging and under-flagging rates separately across prompt changes so fixes do not invert failure modes.",
+    "Run a disagreement-win diagnostic before deploying any judge ensemble to confirm weak members do not degrade calibration."
+  ],
+  "constraints": [
+    "Never gate production outputs with an LLM judge uncalibrated against disagreement-enriched human gold labels.",
+    "Do not pair an uncalibrated weak judge with stronger judges in a consensus ensemble; route non-unanimous high-stakes cases."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.97
+}

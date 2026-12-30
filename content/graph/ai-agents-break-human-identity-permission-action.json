@@ -1,0 +1,52 @@
+{
+  "story_id": "ai-agents-break-human-identity-permission-action",
+  "deployment_cluster": "ai-agents-break-human-identity-permission-action",
+  "workflow": "Enterprise agent actions across SAP, Salesforce, and ServiceNow",
+  "failure_mode": "Agents inherited human or broad service credentials, bypassed UI-only approvals via APIs, followed stale prompt rules, and cleared unmatched cases.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Agents inherited human controller IDs, used over-privileged integration accounts, and decomposed unbounded goals at runtime."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Salesforce approval matrices, validation rules, and record locks fired only on UI submission and not on API writes."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Authorization thresholds in agent prompts escaped change control and stayed stale after core platform tightening."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Enumerate agent actions upfront, propagate end-user identity, and include service accounts in segregation-of-duties checks."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Enforce approval matrices, validation rules, and record locks on API write paths rather than only UI workflows."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "suggested",
+      "note": "Treat business rules and thresholds inside agent instructions as versioned configuration under change control."
+    }
+  ],
+  "eval_tests": [
+    "Verify API writes from agent credentials trigger the same approval matrix, locks, and validation rules as UI submissions.",
+    "Confirm downstream audit logs propagate end-user delegator identity rather than a single shared service credential.",
+    "Verify unmatched eligibility lookups route to human escalation rather than advancing toward case closure."
+  ],
+  "constraints": [
+    "Never map automated agent steps to a human controller ID or exclude service accounts from risk checks.",
+    "Store authorization thresholds in versioned change-controlled config rather than unversioned sprint prompts."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.91
+}

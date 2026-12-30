@@ -1,0 +1,51 @@
+{
+  "story_id": "x-agentalexhq-2134327991048032283",
+  "deployment_cluster": "x-agentalexhq-2134327991048032283",
+  "workflow": "Per-token support, invoice, and contract review agent cost metering",
+  "failure_mode": "Monthly spend caps and success logs miss creeping cost per finished outcome caused by retries, larger prompts, and context growth.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Growing prompts, context, and billed failed retries drove up per-outcome costs even without triggering loud runaway loops."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Monthly account caps and success-only logs hid billed failed attempts and slow increases in cost per finished task."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "inferred",
+      "note": "Cost per finished outcome drifted upward silently as task volume dipped and prompts grew without baseline alerts."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Add a per-run cost ceiling alongside monthly provider spend caps to bound expensive retries."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Meter cost per finished outcome including all failed retry attempts rather than relying on success-only logs."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Send a weekly drift alert comparing cost per finished outcome against a fixed baseline week."
+    }
+  ],
+  "eval_tests": [
+    "Simulate multi-retry agent runs and confirm telemetry includes all failed attempt costs in cost per finished outcome.",
+    "Inject a synthetic cost-per-outcome increase over the baseline week and confirm the weekly drift alert triggers."
+  ],
+  "constraints": [
+    "Enforce a per-run cost ceiling in addition to monthly provider spend caps.",
+    "Include all billed failed retry attempts when computing cost per finished outcome."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.8
+}

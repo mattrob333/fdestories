@@ -1,0 +1,53 @@
+{
+  "story_id": "production-llm-engineering-cost-retry-latency-and-output",
+  "deployment_cluster": "production-llm-engineering-cost-retry-latency-and-output",
+  "workflow": "Code review assistant, natural language search, and legal document summarization",
+  "failure_mode": "Staging-tested LLM features suffered a $34,000 summarization cost spike, retry storms on 429 and 400 errors, 14s search p99 latency, and invalid JSON outputs.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Malformed PDFs generated excess chunks and per-chunk retries ran without token counting, budget caps, or spend alerting."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Naive retry logic ignored Retry-After headers on 429s and retried identical oversized payloads that always failed with HTTP 400."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Code review assistant emitted invalid JSON with markdown fences and missing braces without schema validation before parsing."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Added CostGuard with tiktoken token counting, per-call and per-document limits, pre-call cost estimates, streaming, and semantic-hash caching."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Enforced multi-attempt JSON extraction with Pydantic schema validation and structured output mode for simple schemas before downstream use."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Replaced naive retries with error-specific deterministic handlers: wait for Retry-After on 429, shrink input on 400, and backoff on 500 or 503."
+    }
+  ],
+  "eval_tests": [
+    "Feed a malformed PDF producing high chunk counts and verify CostGuard blocks execution above the per-document limit.",
+    "Simulate HTTP 429 with Retry-After and HTTP 400 context-length errors to verify distinct wait and input-reduction paths.",
+    "Pass LLM output wrapped in markdown fences or missing braces and confirm Pydantic validation catches and retries it."
+  ],
+  "constraints": [
+    "Count tokens with tiktoken and enforce per-call and per-document cost caps before issuing LLM calls.",
+    "Never retry HTTP 400 context-length errors with the identical oversized payload.",
+    "Enforce hard HTTP timeouts with fallback behavior and stream user-facing responses."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

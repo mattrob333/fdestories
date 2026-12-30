@@ -1,0 +1,53 @@
+{
+  "story_id": "latent-space-vinoo-fde-nouns-verbs",
+  "deployment_cluster": "latent-space-vinoo-fde-nouns-verbs",
+  "workflow": "Forward-deployed enterprise data and AI workflow scoping and integration",
+  "failure_mode": "Secondhand discovery and mismatched team semantics caused an epoch-timestamp OOM crash and unmaintained field hacks.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Phoenix store was designed from relayed use cases; the Parquet blocker was only found by watching the operator eyeball CSVs."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Sales, ops, finance, and engineering used incompatible terms like customer, client, and org_id, and desks defined trade differently."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "Nobody owned the gap between design and daily reality, leaving field hack vinoo.groovy running unproductively for years."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "Observing the operator pull CSVs revealed the real constraint, and a Parquet viewer cut pipeline execution from about 17 hours to 2."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Built a lightweight Parquet viewer in one night instead of debating data quality, speeding up approval in two days."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "suggested",
+      "note": "Playbook recommends documenting per-team nouns and verbs as product specs and enforcing provenance trails for every number."
+    }
+  ],
+  "eval_tests": [
+    "Replay production inputs with blank timestamps and verify epoch fallback does not generate unbounded retention buckets.",
+    "Walk one real transaction across sales, ops, and finance teams to verify entity and state definitions align before coding.",
+    "Verify every output number in correctness-sensitive workflows carries a traceable provenance link to its source."
+  ],
+  "constraints": [
+    "Observe actual operator work directly rather than scoping solely from relayed requirements.",
+    "Treat cross-team noun and verb definition mismatches as core product specifications.",
+    "Generalize field shortcuts into the platform or explicitly throw them away once finished."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

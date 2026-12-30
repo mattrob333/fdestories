@@ -1,0 +1,42 @@
+{
+  "story_id": "case-aware-llm-as-a-judge-evaluation-for-enterprise-multi",
+  "deployment_cluster": "case-aware-llm-as-a-judge-evaluation-for-enterprise-multi",
+  "workflow": "Multi-turn technical support and IT operations RAG evaluation at Dell Technologies",
+  "failure_mode": "Generic single-turn RAG metrics gave inflated scores and missed case misidentification, workflow misalignment, and corrupted error codes or versions.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Generic faithfulness and relevance metrics ignored multi-turn case history, failed to weight operational severity, and caused score inflation."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Aggregate RAG scores conflated retrieval accuracy, grounding, and workflow order, masking partial resolutions and exact identifier errors."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Built a case-aware LLM-as-a-Judge across eight separated metrics with severity-aware scoring conditioned on multi-turn case metadata."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Enforce deterministic prompting and strict JSON judge outputs for auditable batch evaluation, regression testing, and production monitoring."
+    }
+  ],
+  "eval_tests": [
+    "Verify judge evaluations condition on full multi-turn case history, metadata, and retrieved evidence rather than single turns.",
+    "Check that error codes, software versions, and structured identifiers in RAG replies match retrieved sources exactly.",
+    "Validate judge responses parse against strict JSON schemas with severity-weighted penalties for workflow violations."
+  ],
+  "constraints": [
+    "Do not rely solely on single-turn faithfulness and relevance metrics to evaluate multi-turn support RAG.",
+    "Enforce deterministic prompting and strict JSON schema outputs on automated judges used in regression pipelines."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

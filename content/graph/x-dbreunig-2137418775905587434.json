@@ -1,0 +1,35 @@
+{
+  "story_id": "x-dbreunig-2137418775905587434",
+  "deployment_cluster": "x-dbreunig-2137418775905587434",
+  "workflow": "Long-running DSPy agentic workflow using DeepSeek-4.1-Flash",
+  "failure_mode": "DeepSeek-4.1-Flash hit structured-output formatting errors on longer RLM runs when forced into a generic output format instead of its native DSML markup.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Long RLM runs triggered structured-output formatting failures when forcing a generic format onto a model trained on DSML markup."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Built a custom DSPy adapter speaking DeepSeek's native DSML markup, dropping long-run formatting errors to zero per the author."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Replay failed long-run cases and confirm previously passing cases still succeed after adapter changes."
+    }
+  ],
+  "eval_tests": [
+    "Replay failed long-run RLM cases and verify the DSML adapter parses outputs without formatting errors.",
+    "Confirm previously successful cases continue to pass after switching to the native DSML adapter."
+  ],
+  "constraints": [
+    "Use a native DSML markup adapter instead of forcing generic output formats on DeepSeek long runs."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

@@ -1,0 +1,47 @@
+{
+  "story_id": "airbnb-made-llm-evaluation-deterministic-and-fast-enough",
+  "deployment_cluster": "airbnb-made-llm-evaluation-deterministic-and-fast-enough",
+  "workflow": "Production LLM evaluation, regression testing, and micro-adapter bug fixing",
+  "failure_mode": "Uncached LLM judges and references caused noisy eval scores, component tests missed seam bugs, and full retraining delayed fixes for weeks.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Nondeterministic LLM judges and uncached regenerated references injected noise that masked real model changes."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Component-level evaluations omitted full-path end-to-end runs, letting seam bugs like truncation and language errors escape."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Cached references and judge scores with full config keys for determinism, and gated updates on human review of uncertain outputs."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Executed representative end-to-end inputs across the combined production path to catch seam bugs and tail-latency spikes before launch."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Shipped scoped LoRA micro adapters under rank 50 on a shared adapter, cutting fix turnaround from weeks to same-day on one GPU."
+    }
+  ],
+  "eval_tests": [
+    "Verify identical inputs and judge configs hit cache and produce deterministic scores across repeated evaluation runs.",
+    "Run traffic-weighted and tail-over-represented inputs end to end to catch language detection, truncation, and cache-warmth bugs.",
+    "Gate each micro adapter on expert-reviewed regression checks and human review of high-uncertainty outputs before canary."
+  ],
+  "constraints": [
+    "Include full model, prompt, reference, and judge configuration keys in evaluation caches to avoid stale hits.",
+    "Enforce lifecycle rules when stacking LoRA micro adapters so patches do not silently interfere or drift."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.95
+}

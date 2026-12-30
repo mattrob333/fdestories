@@ -1,0 +1,52 @@
+{
+  "story_id": "cohere-fdes-capability-not-dependency",
+  "deployment_cluster": "cohere-fdes-capability-not-dependency",
+  "workflow": "Enterprise AI delivery, tool integration, and Day-2 operational handoff",
+  "failure_mode": "Vendor-led delivery left customers unable to operate or verify systems independently, while a calendar briefing agent failed from missing tools and tool-call context limits.",
+  "root_causes": [
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "Critical system knowledge stayed with vendor FDEs, leaving internal teams unable to diagnose, modify, or verify changes."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "A customer calendar briefing agent repeatedly failed because its instructions referenced nonexistent tools."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Underlying tool calls on the briefing agent could not handle the required calendar and Slack context volume."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "In the briefing-report case, the FDE rebuilt the agent and updated its Slack and tool integrations for larger contexts."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Co-build with customer engineers from architecture onward, train internal champions, and pair on releases and rollbacks."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Leave the customer a core verification test suite to validate behavior across model, integration, and config changes."
+    }
+  ],
+  "eval_tests": [
+    "Verify every tool name referenced in agent instructions exists and resolves in the customer runtime.",
+    "Verify calendar briefing tool calls succeed on representative high-volume Slack and calendar contexts.",
+    "Verify customer engineers can execute a full verification suite and rollback independently without vendor help."
+  ],
+  "constraints": [
+    "Co-build architecture, integrations, and tests with internal engineers instead of end-of-project handoffs.",
+    "Deliver a reusable core test suite before FDE offboarding so internal teams can verify model updates."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

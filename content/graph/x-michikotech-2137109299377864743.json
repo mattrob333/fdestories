@@ -1,0 +1,36 @@
+{
+  "story_id": "x-michikotech-2137109299377864743",
+  "deployment_cluster": "x-michikotech-2137109299377864743",
+  "workflow": "AP invoice and bank statement extraction for ERP reconciliation",
+  "failure_mode": "A single LLM extracted both bank exports and vendor invoices, causing identical errors on both sides to tie out cleanly.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Tie-outs compared two values produced by the same extraction path without independent control totals."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Extraction model misread fields such as FX rates or service periods identically across both documents."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Validate each batch before ERP posting against untouched control totals like bank closing balance or AP sum."
+    }
+  ],
+  "eval_tests": [
+    "Inject an identical FX rate error on both documents and verify the independent control total catches it.",
+    "Verify every batch matches the untouched bank closing balance and AP subledger sum before posting."
+  ],
+  "constraints": [
+    "Tie every batch to independent control totals untouched by the LLM before ERP posting.",
+    "Never treat a self-consistent tie-out between two LLM-extracted sides as proof of accuracy."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

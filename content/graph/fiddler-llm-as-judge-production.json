@@ -1,0 +1,53 @@
+{
+  "story_id": "fiddler-llm-as-judge-production",
+  "deployment_cluster": "fiddler-llm-as-judge-production",
+  "workflow": "Production LLM-as-a-judge evaluation, pairwise scoring, and trace monitoring",
+  "failure_mode": "LLM judges showed position, verbosity, and self-preference biases, lost 26.74 GSM8K points under JSON key order, and inflated eval spend.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Judges exhibited position bias (65.0% GPT-4 consistency), verbosity padding sensitivity (91.3% on GPT-3.5/Claude-v1), and tie inflation."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Sending full context, rubrics, and swapped pairwise calls to frontier judges per trace drove high latency and eval bills above app spend."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "JSON schemas placing the answer key before reasoning stripped chain-of-thought and dropped GPT-3.5 GSM8K accuracy from 75.99 to 49.25."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Calibrate judges on roughly 100 human-labeled examples per mode split tune/test, swap pairwise orders, and avoid self-judging."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Use deterministic code checks first for tool validity, schemas, JSON structure, and DB state before calling an LLM judge."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Route 100% traffic for narrow criteria to small in-environment evaluators and sample frontier judges asynchronously."
+    }
+  ],
+  "eval_tests": [
+    "Run pairwise judge comparisons in both orderings and record any order-swap reversal as a tie routed to review.",
+    "Verify structured judge outputs emit reasoning fields before the verdict key so chain-of-thought is preserved.",
+    "Measure Cohen's kappa against a held-out human-labeled split whenever the judge model, prompt, or feature changes."
+  ],
+  "constraints": [
+    "Never use the generating or candidate model as the judge in model-selection evaluations.",
+    "Keep external frontier LLM judges asynchronous and sampled off the live response path.",
+    "Enforce one criterion per rubric with binary pass/fail scoring and an explicit Unknown option."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

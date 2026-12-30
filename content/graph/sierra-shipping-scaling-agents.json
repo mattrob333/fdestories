@@ -1,0 +1,52 @@
+{
+  "story_id": "sierra-shipping-scaling-agents",
+  "deployment_cluster": "sierra-shipping-scaling-agents",
+  "workflow": "Enterprise customer support agents executing multi-step returns, upgrades, and device setups",
+  "failure_mode": "Unconstrained agent creativity on consequential business actions and unmapped post-launch edge-case requests risked policy errors when only simple Q&A or policy docs existed.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Letting creative agents process orders or plan upgrades without strict deterministic safeguards violates business logic."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Policy documents alone left gaps when unexpected customer routes or cross-team CX, IT, and operations exceptions occurred."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Novel post-launch customer requests continuously emerge at scale and require ongoing CX review to ground agent behavior."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "Ran 90-minute cross-team journey workshops aligning CX and IT and authored journey specs with exception policies before coding."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Enforced deterministic safeguards around consequential actions like order processing and plan upgrades while preserving conversational flexibility elsewhere."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Ran weekly CX and engineering review loops inspecting transcripts in Experience Manager and turning identified mistakes into regression tests."
+    }
+  ],
+  "eval_tests": [
+    "Replay multi-step return journeys with missing receipts and loyalty exceptions to verify policy-behind-policy rules hold.",
+    "Verify order processing and plan upgrade tool calls enforce deterministic business logic regardless of conversational phrasing.",
+    "Confirm each production mistake identified in transcript review is converted into a repeatable regression test."
+  ],
+  "constraints": [
+    "Require deterministic business-rule safeguards on consequential mutations like orders and plan upgrades.",
+    "Document journey specs and exception policies with CX and IT before writing agent instructions."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

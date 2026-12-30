@@ -1,0 +1,52 @@
+{
+  "story_id": "salesforce-agentforce-500k-lessons",
+  "deployment_cluster": "salesforce-agentforce-500k-lessons",
+  "workflow": "Customer support automation and human engineer escalation on help.salesforce.com",
+  "failure_mode": "Fragmented help content caused hallucinations and deflections, uncoached prompts gave off-brand replies, and forcing renewal chats through AI damaged trust.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Fragmented, non-unified help content across systems caused the agent to hallucinate or deflect."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Without explicit topic boundaries and deterministic routing rules, the agent answered arbitrary off-topic questions and retained renewal requests."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Treating handoff rate reduction as a goal rather than matching conversation types like renewals to human suitability risked user trust."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Ingested nearly 740,000 current help-portal items into a unified Data Cloud One knowledge foundation before scaling agent rollout."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Preserved a purposeful 4% handoff to live engineers via renewal routing rules, full history transfer, and ongoing handoff analysis to refine skills."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Configured Agent Builder coaching prompts and topic boundaries so the agent stayed in scope and avoided arbitrary off-brand commentary."
+    }
+  ],
+  "eval_tests": [
+    "Verify renewal and other human-suited inquiries route directly to live engineers with full conversation history attached.",
+    "Confirm the agent refuses or redirects off-topic requests outside defined company support boundaries.",
+    "Check that escalated customers do not have to repeat their original request after human handoff."
+  ],
+  "constraints": [
+    "Build a unified, current knowledge base before scaling customer-facing agent rollout.",
+    "Optimize handoff appropriateness and resolution quality rather than minimizing total handoff rate."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.88
+}

@@ -1,0 +1,47 @@
+{
+  "story_id": "ip-preserving-enterprise-system-modernization-via-llm",
+  "deployment_cluster": "ip-preserving-enterprise-system-modernization-via-llm",
+  "workflow": "Legacy port terminal system modernization via spec extraction and codegen",
+  "failure_mode": "Cloud LLMs risked proprietary IP exposure while local models failed structured JSON output and extraction quality varied unpredictably.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Two of seven local models failed to emit parseable JSON, and 70B DeepSeek-R1 scored 0.20 on extraction quality."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Validation tested synthetic data and generatability rather than an automated equivalence suite against live legacy behavior."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Enforced a strict trust boundary: local LLMs extracted specs on-premises so proprietary code never reached cloud models."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Used two-pass extraction into structural, behavioral, process, and presentation views across 48 bounded contexts before cloud codegen."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Generated 5,451 behavioral tests from specifications before target implementation to serve as a formal contract across both stacks."
+    }
+  ],
+  "eval_tests": [
+    "Verify local extraction models emit valid, parseable JSON matching the four-view specification schema on every bounded context.",
+    "Confirm zero proprietary legacy source code or tariff logic leaves the on-premises boundary to external cloud LLM APIs.",
+    "Run all specification-generated behavioral tests against each generated target stack and verify full test execution."
+  ],
+  "constraints": [
+    "Never send proprietary legacy source code outside the on-premises boundary to cloud LLM services.",
+    "Do not treat runnable generated stacks as proof of behavioral equivalence with the legacy system."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

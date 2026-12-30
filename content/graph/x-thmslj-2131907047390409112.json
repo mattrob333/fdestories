@@ -1,0 +1,51 @@
+{
+  "story_id": "x-thmslj-2131907047390409112",
+  "deployment_cluster": "x-thmslj-2131907047390409112",
+  "workflow": "Agent write operations against ERP, ticketing, and contract systems",
+  "failure_mode": "Allowing agents to write to systems of record without dedicated identity, deterministic validation, idempotency, or audit trails creates SOX and duplicate-write risks.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Agents wrote to ERP and contract systems without their own ERP or IdP identity or row-level scoping."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Writes relied on model-generated calculations and lacked unit-tested code, schema checks, closed-period checks, and idempotency."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "Writes lacked human accountability, audit replay, rollback, and a read-only kill switch."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Give each agent its own ERP and IdP account with row-level security and closed-period enforcement."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Move calculations into unit-tested code, schema-check every write, and enforce idempotency keys before execution."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Assign human write accountability, owned exception queues, audit replay, rollback, and a read-only kill switch."
+    }
+  ],
+  "eval_tests": [
+    "Run dry-run and shadow mode against live volume and verify agent write outputs match human decisions.",
+    "Verify schema validation rejects malformed writes and routes failures to an owned exception queue without auto-retry."
+  ],
+  "constraints": [
+    "Bind each agent to its own ERP and IdP identity and enforce dollar, volume, and closed-period limits in code.",
+    "Keep financial and business calculations in unit-tested code rather than model outputs."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

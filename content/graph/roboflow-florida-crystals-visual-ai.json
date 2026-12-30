@@ -1,0 +1,53 @@
+{
+  "story_id": "roboflow-florida-crystals-visual-ai",
+  "deployment_cluster": "roboflow-florida-crystals-visual-ai",
+  "workflow": "Manufacturing visual quality inspection with computer vision and lab verification",
+  "failure_mode": "Visual AI predictions disagreed with lab measurements because inconsistent inspector labels, missing SME loops, and static models hurt trust.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Borderline inspector judgments varied across people and shifts, so models trained without a written defect standard learned confusion."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "reported",
+      "note": "Product SMEs did not build the model, and static tools lacked day-one operator flagging to catch line-level oversights."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Visual predictions could look convincing while disagreeing with trusted physical lab measurements when not baselined by shift."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Validated visual AI classifications against trusted laboratory measurements across operating conditions before trusting predictions."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "suggested",
+      "note": "Agree on a written defect standard with example photos before training and keep SMEs and operators in a flag-and-retrain loop."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Treat visual AI as an evolving tool with one-step operator flagging and repeat validation after camera or lighting changes."
+    }
+  ],
+  "eval_tests": [
+    "Compare visual AI predictions against trusted lab measurements across shifts, operator cohorts, and operating conditions.",
+    "Audit training image labels for inter-inspector agreement against a written defect standard with example photos.",
+    "Re-run lab validation after any camera, lens, or lighting change on the production line."
+  ],
+  "constraints": [
+    "Establish a written defect standard with accept and reject photos before collecting labels or training models.",
+    "Give line operators a one-step way to flag misclassifications for retraining from day one.",
+    "Provide role-appropriate outputs spanning paper-style reports and technical views across stakeholders."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

@@ -1,0 +1,47 @@
+{
+  "story_id": "cascaded-generative-merchandising-for-instacart",
+  "deployment_cluster": "cascaded-generative-merchandising-for-instacart",
+  "workflow": "Dynamic storefront theme and keyword generation for Instacart merchandising",
+  "failure_mode": "Large closed-weight LLMs exceeded production latency and cost limits, while generated storefront themes risked incoherent or unvetted outputs.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Serving large closed-weight LLMs directly for live storefront generation was too slow and expensive for production serving."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Dynamically generated placement themes and keywords required automated evaluation and quality filtering before serving to shoppers."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Independent placement rankers lacked page-level cohesion and needed anchoring to product retrieval and traditional ranking."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Decomposed storefront planning into themes and keywords and distilled a teacher into a student model, lifting cart adds 2.7 percent."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Applied constrained keyword generation plus automated evaluation and quality filtering before product retrieval."
+    }
+  ],
+  "eval_tests": [
+    "Run student-model ablations against the closed-weight teacher model on theme cohesion and keyword quality before deployment.",
+    "Verify generated storefront keywords pass policy and business constraint checks prior to product retrieval.",
+    "Measure end-to-end storefront serving latency and cost under production traffic load."
+  ],
+  "constraints": [
+    "Distill large teacher models into latency-compliant student models and verify quality via ablations before production serving.",
+    "Filter all dynamically generated themes and keywords through automated quality and policy checks before ranking."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

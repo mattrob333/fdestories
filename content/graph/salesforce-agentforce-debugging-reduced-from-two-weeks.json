@@ -1,0 +1,52 @@
+{
+  "story_id": "salesforce-agentforce-debugging-reduced-from-two-weeks",
+  "deployment_cluster": "salesforce-agentforce-debugging-reduced-from-two-weeks",
+  "workflow": "Production RAG observability, document chunking, and index debugging for Agentforce",
+  "failure_mode": "Output-only logs hid retrieved chunks, staging lacked production embeddings, nested tables garbled context, and chunking fixes took at least two weeks across multiple repos.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Logs recorded only final outputs and hid retrieved chunks, embeddings, and execution paths needed for debugging."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Chunking errors on nested tables altered document meaning and produced garbled context for the LLM."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Staging environments lacked production data, embeddings, and tenant configurations needed to reproduce production retrieval failures."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Unified Data 360 and Agentforce signals via Einstein Notebooking so engineers inspect exact retrieved chunks, embeddings, and traces, cutting debug time from two weeks to one day."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Enforced tenant-scoped access, IAM, mutual TLS, and audit controls on production debugging notebooks to protect tenant isolation."
+    },
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Added an inner-loop notebook workflow with LlamaParse to re-parse nested tables, regenerate embeddings, and test queries before deployment."
+    }
+  ],
+  "eval_tests": [
+    "Verify debugging traces expose retrieved chunks, embeddings, and tenant configs alongside final model outputs.",
+    "Confirm nested table re-parsing preserves row and column structure in retrieved LLM context.",
+    "Verify production debugging notebooks enforce tenant-scoped IAM isolation and log audit trails for every query."
+  ],
+  "constraints": [
+    "Capture retrieved chunks and embeddings in observability traces rather than logging only final outputs.",
+    "Require tenant-scoped IAM, mutual TLS, and sandbox-first write-back for any production index debugging."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

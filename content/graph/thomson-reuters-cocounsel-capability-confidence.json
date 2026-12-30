@@ -1,0 +1,53 @@
+{
+  "story_id": "thomson-reuters-cocounsel-capability-confidence",
+  "deployment_cluster": "thomson-reuters-cocounsel-capability-confidence",
+  "workflow": "Legal research, document review, and multi-step legal workflow assistance",
+  "failure_mode": "Fluent legal AI answers risked hallucinating unsupported citations, relying on non-authoritative generic web sources, and forcing attorneys to stitch siloed skills.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Outputs grounded in generic web content could not meet legal standards of primary authority and currency."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Context limits and hallucination risk threatened fluent answers relying on passages that fail to support legal conclusions."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Non-linear legal work collided with discrete siloed skills that forced attorneys to stitch steps together manually."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Grounded outputs in current Westlaw primary law and Practical Law expert guidance with visible citations throughout workflows."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Embedded engineers with legal backgrounds alongside Westlaw and Practical Law attorney editors to pressure-test every skill."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Ran thousands of internal pre-launch Trust Team tests across over 30,000 legal questions and nearly 4,000 tuning hours against attorney answers."
+    }
+  ],
+  "eval_tests": [
+    "Verify every legal citation links to an authoritative Westlaw or Practical Law passage supporting the specific proposition.",
+    "Grade skill outputs against gold-standard attorney answers across non-linear multi-step legal research workflows.",
+    "Test high-error-cost tasks like timeline creation, policy comparison, and contract extraction for unsupported claims."
+  ],
+  "constraints": [
+    "Ground legal answers in current primary law and curated guidance rather than generic web search.",
+    "Display verifiable source passages alongside every legal conclusion so attorneys can inspect authority directly.",
+    "Embed practicing domain attorneys in build and evaluation cycles before scaling skills to end-to-end workflows."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.88
+}

@@ -1,0 +1,53 @@
+{
+  "story_id": "monday-com-sidekick-rebuilding-a-general-agent",
+  "deployment_cluster": "monday-com-sidekick-rebuilding-a-general-agent",
+  "workflow": "monday.com Sidekick enterprise general-purpose AI assistant executing multi-step tool workflows",
+  "failure_mode": "Expanding a single flat agent toolset degraded tool selection, bloated context with schemas, and spiked latency and cost.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Supplying many overlapping tool schemas on every turn consumed context needed for user requests and degraded tool selection."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "One flat reasoning loop explored unnecessary tools and repeated calls without structure, increasing latency and token cost."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Flat general-purpose tool access lacked upfront permission-aware context filtering and bounded subagent tool scoping."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Rebuilt Sidekick with an orchestration agent delegating narrow tasks to specialized subagents with bounded toolsets."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Implemented 3-tier tool classification and tiled tool discovery so the agent explicitly activates tools before loading full schemas."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Added isolated sandboxes for multi-step file and code execution so intermediate errors stay out of the main model context."
+    }
+  ],
+  "eval_tests": [
+    "Agent selects the correct tool across overlapping tool families without loading full schemas for unused tools.",
+    "Permission-aware retrieval excludes unauthorized workspace records before any context reaches subagent prompts.",
+    "Multi-step artifact workflows execute inside an isolated sandbox and recover from file errors without context bloat."
+  ],
+  "constraints": [
+    "Resolve user permissions and relevant context before exposing data to any agent.",
+    "Keep subagent toolsets narrow and require explicit activation to unlock full schemas.",
+    "Route multi-step code or file generation to isolated sandboxes instead of raw tool loops."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

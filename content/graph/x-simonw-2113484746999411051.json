@@ -1,0 +1,39 @@
+{
+  "story_id": "x-simonw-2113484746999411051",
+  "deployment_cluster": "x-simonw-2113484746999411051",
+  "workflow": "Deploying agents across frontier and cheaper model tiers",
+  "failure_mode": "Dropping prompt injection defenses across agent deployments because frontier models look robust leaves cheaper, weaker models vulnerable to injection.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Cheaper, weaker models remain vulnerable to prompt injection even when frontier models appear more robust."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Teams assume frontier robustness transfers to cheaper tiers without running injection evals on the weaker production model."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Keep prompt injection defenses in place for cheaper, weaker models rather than dropping them based on frontier results."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Test prompt injection defenses separately on both frontier and cheaper target production model tiers."
+    }
+  ],
+  "eval_tests": [
+    "Run prompt injection attack tests on the actual cheaper production model rather than relying only on frontier model results."
+  ],
+  "constraints": [
+    "Maintain active prompt injection defenses whenever an agent runs on cheaper or weaker models."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

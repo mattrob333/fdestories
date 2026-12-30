@@ -1,0 +1,53 @@
+{
+  "story_id": "x-mardehaym-2137098911944970468",
+  "deployment_cluster": "x-mardehaym-2137098911944970468",
+  "workflow": "Month-end financial close and multi-entity ERP reconciliation",
+  "failure_mode": "An autonomous close agent with ERP write access misclassified a multi-entity accrual, forcing reversals across four units.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Autonomous close tool held ERP API credentials with direct write access to post entries."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Outdated and superseded contract terms were not controlled, causing reconciliation breaks."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Uncontrolled messy unstructured ERP exports contributed to reconciliation breaks."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Restrict the LLM to strict JSON parsing while unit-tested Python or SQL handles math, rounding, and tie-outs."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Block direct GL posting, stage journal drafts with citations, and require controller approval over materiality."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Use canonical staging schemas with daily drift checks and run shadow mode across three to four full closes."
+    }
+  ],
+  "eval_tests": [
+    "Run JSON extraction and deterministic tie-outs on messy historical reconciliations to verify accuracy.",
+    "Run shadow mode across three to four full closes before enabling live workflow execution.",
+    "Verify variances over materiality route to controller approval instead of direct GL posting."
+  ],
+  "constraints": [
+    "Block direct GL posting; stage journal drafts with source citations and immutable run IDs.",
+    "Restrict the LLM to strict JSON parsing and run all math, rounding, and tie-outs in code.",
+    "Maintain effective-dated contract tables and run daily schema-drift checks on ERP exports."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.91
+}

@@ -1,0 +1,47 @@
+{
+  "story_id": "better-tools-made-copilot-code-review-worse-until",
+  "deployment_cluster": "better-tools-made-copilot-code-review-worse-until",
+  "workflow": "Automated pull request code review using shared Copilot CLI tools",
+  "failure_mode": "Migrating to shared CLI tools caused broad browsing, bloated context, and search loops, raising review cost and lowering useful comments.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Failed grep searches triggered wider exploration loops where the agent guessed neighboring paths and read large code ranges, raising cost."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Broad tool outputs bloated the context window and carried forward into later reasoning, reducing review focus and useful comments."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Shared CLI instructions did not match the pull-request reviewer workflow, causing broad browsing instead of diff-anchored checks."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Benchmarked the review agent before and after tool migration while inspecting full tool traces rather than relying on final scores alone."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Anchored instructions to the diff with targeted questions and one-step failed-search recovery, cutting average review cost by about 20 percent."
+    }
+  ],
+  "eval_tests": [
+    "Benchmark the code review agent before and after shared tool changes on review cost and useful comment rate.",
+    "Inspect tool traces on benchmark runs to verify the agent narrows from the diff before reading broad file ranges.",
+    "Verify failed grep searches trigger a single corrected search or glob rather than repeated path-guessing loops."
+  ],
+  "constraints": [
+    "Anchor code review instructions to the pull request diff and require targeted questions before reading file ranges.",
+    "Test shared tool instructions separately for each product workflow before rollout."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

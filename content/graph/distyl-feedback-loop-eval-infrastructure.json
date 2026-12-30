@@ -1,0 +1,51 @@
+{
+  "story_id": "distyl-feedback-loop-eval-infrastructure",
+  "deployment_cluster": "distyl-feedback-loop-eval-infrastructure",
+  "workflow": "Prior-authorization automation and production evaluation feedback loop",
+  "failure_mode": "Missing EMR context on fax-only packets looked like AI recall failure while 60% of traffic was unsegmented and small samples had 13% error margins.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "AI auto-approval metrics were compared against human approvers who saw extra EMR context missing from fax-only inputs, masking evidence asymmetry."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Segmentation rules covered only 40% of traffic, sliced shallow attributes, and used 30-case samples with plus-or-minus 13% confidence margins."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "inferred",
+      "note": "Fax-only packets had poor scan quality, handwriting, or only a cover sheet without clinical evidence needed for authorization."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Segmented production traffic with deterministic rules plus LLM classifiers for fuzzy traits and checked eval vs production segment distributions."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Routed unsupported fax-only packets lacking required clinical evidence separately rather than letting them fail auto-approval."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Computed per-segment error margins, widened sparse segments toward 150 cases, and sampled production cases until reviews stopped finding surprises."
+    }
+  ],
+  "eval_tests": [
+    "Verify AI and human-baseline decisions in the eval set have access to identical clinical evidence before scoring recall.",
+    "Audit segmentation coverage across production traffic and check per-segment sample counts meet target margin-of-error bounds."
+  ],
+  "constraints": [
+    "Route inputs outside the supported evidence boundary separately instead of scoring them as model failures.",
+    "Compare eval-set segment proportions against live production traffic distributions regularly."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.91
+}

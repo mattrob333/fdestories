@@ -1,0 +1,47 @@
+{
+  "story_id": "ai-cobol-to-java-migration-failed-on-hidden-copybook",
+  "deployment_cluster": "ai-cobol-to-java-migration-failed-on-hidden-copybook",
+  "workflow": "COBOL to Java legacy banking migration",
+  "failure_mode": "Compiled Java from AI translation corrupted a test database on wire transfer after missing a packed-decimal REDEFINES clause in a hidden COPYBOOK.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Naive 500-token splitting and vector similarity missed cross-module logical dependencies and active-vs-dead code structure."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Shared COBOL COPYBOOK definitions and REDEFINES packed-decimal semantics lived outside the translated file."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Standard unit tests passed despite semantic mismatch because tests were not derived from COBOL execution traces."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Parsed code with Tree-sitter ASTs into a dependency knowledge graph mapping CALLS, UPDATES_TABLE, and COPYBOOK links."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Verify translations in a compile-fix loop against unit tests derived from original COBOL execution traces."
+    }
+  ],
+  "eval_tests": [
+    "Verify dependency retrieval resolves transitive COPYBOOK definitions and REDEFINES clauses before Java generation.",
+    "Run unit tests derived from original COBOL execution traces to confirm identical numeric and database outputs.",
+    "Check reachability analysis excludes dead code and retired routines from migration output."
+  ],
+  "constraints": [
+    "Parse legacy code into structural ASTs and dependency graphs rather than fixed-size text chunks.",
+    "Require behavioral equivalence tests from original execution traces before accepting compiled translations."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

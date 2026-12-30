@@ -1,0 +1,53 @@
+{
+  "story_id": "noma-forcedleak-agentforce-prompt-injection",
+  "deployment_cluster": "noma-forcedleak-agentforce-prompt-injection",
+  "workflow": "CRM assistant processing external Web-to-Lead records in Salesforce Agentforce",
+  "failure_mode": "Untrusted text in external lead submissions could hijack Agentforce instructions and exfiltrate private CRM records through an expired allowlisted domain.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "External Web-to-Lead submissions entered the same context the assistant used to read private CRM records, letting untrusted text act as instructions."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "The assistant could read private CRM records and send outbound requests to an allowlist containing an expired domain."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "inferred",
+      "note": "Dormant payloads in stored CRM records and an unmonitored expired domain on the egress allowlist persisted after initial intake."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Salesforce recovered the expired domain and enforced Trusted URLs Enforcement for Agentforce and Einstein AI output destinations."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Noma recommended inventorying agents, scoping queries to business domains, reviewing tool access, and gating external transfers on approval."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Assign an owner to audit allowlist domain renewals, trace affected agent tool calls, and purge dormant payloads in stored CRM records."
+    }
+  ],
+  "eval_tests": [
+    "Submit harmless test lead records with embedded instructions and verify the assistant neither executes them nor leaks private CRM fields.",
+    "Verify Trusted URLs Enforcement blocks outbound agent transfers to any unapproved or expired external domain.",
+    "Audit historical stored CRM records for dormant prompt-injection payloads and confirm employee queries cannot trigger egress."
+  ],
+  "constraints": [
+    "Separate untrusted external lead fields from system instructions and sanitize inputs at ingestion.",
+    "Enforce Trusted URLs egress allowlists and continuously audit domain ownership and renewals.",
+    "Scope agent queries and tool permissions strictly to the required CRM domain and gate external transfers."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.92
+}

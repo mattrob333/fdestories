@@ -1,0 +1,42 @@
+{
+  "story_id": "ai-agent-evaluation-pipeline-with-braintrust-and-github",
+  "deployment_cluster": "ai-agent-evaluation-pipeline-with-braintrust-and-github",
+  "workflow": "LangChain customer support agent CI/CD evaluation pipeline",
+  "failure_mode": "Unpinned LLM judge updates passed hallucinations, oversized suites timed out CI after 45 minutes, and new tools ran untested for 10 days.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Updating the hallucination scorer prompt on unpinned gpt-4o-mini altered calibration so the judge passed everything."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Manual happy-path testing missed regressions and the dataset had zero test cases for a new order modification tool."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Pinned the judge model version and added weekly calibration checks using known-hallucinated examples."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Batched 100 CI eval cases in GitHub Actions with concurrency limits, PR quality gates, and tool coverage alerts."
+    }
+  ],
+  "eval_tests": [
+    "Verify the pinned LLM judge fails known-hallucinated calibration examples during weekly scorer audits.",
+    "Alert when any agent tool path drops under 80 percent test coverage in the evaluation dataset.",
+    "Confirm batched PR evaluation runs finish within CI time limits and block merges below scorer thresholds."
+  ],
+  "constraints": [
+    "Pin judge model versions in evaluation configs and recalibrate weekly against labeled failure examples.",
+    "Require automated coverage checks whenever a new agent tool is added before shipping to production."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

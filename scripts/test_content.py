@@ -375,6 +375,62 @@ class IntakeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gate.validate_jobs(root)
 
+    def test_graph_validation_and_determinism(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "content/graph").mkdir(parents=True)
+            (root / "content/graph_ontology.json").write_text(
+                (gate.ROOT / "content/graph_ontology.json").read_text("utf-8"), "utf-8")
+            (root / "content/removed_ids.json").write_text("[]", "utf-8")
+            story_ids = [p.split("/")[-1] for p in self.docs if p.startswith("/stories/")]
+            sid, sid2 = story_ids[0], story_ids[1]
+            sample_graph = {
+                "story_id": sid,
+                "deployment_cluster": sid,
+                "workflow": "Support triage",
+                "failure_mode": "Unverified response",
+                "root_causes": [{"id": "missing-offline-evals", "provenance": "reported", "note": "No golden set."}],
+                "solution_patterns": [{"id": "golden-eval-ci-gate", "fix_status": "implemented", "note": "Added CI evals."}],
+                "eval_tests": ["Block regression when fixture fails."],
+                "constraints": ["Human sign-off for refunds."],
+                "earliest_detection_phase": "evaluation-hardening",
+                "severity": "high",
+                "extraction_confidence": 0.88,
+            }
+            (root / "content/graph" / f"{sid}.json").write_text(json.dumps(sample_graph), "utf-8")
+            (root / "content/graph" / f"{sid2}.json").write_text(
+                json.dumps({"story_id": sid2, "skip": True, "reason": "Role profile without an AI failure incident."}),
+                "utf-8",
+            )
+            g1 = gate.load_graph(root, self.docs, self.tax, "https://example.org")
+            self.assertEqual(g1["counts"]["stories_extracted"], 1)
+            self.assertEqual(g1["counts"]["stories_skipped"], 1)
+            self.assertEqual(g1["skipped_stories"][0]["id"], sid2)
+            (root / "public/api").mkdir(parents=True)
+            (root / "public/api/graph.json").write_text(json.dumps(g1, ensure_ascii=False, indent=2) + "\n", "utf-8")
+            g2 = gate.load_graph(root, self.docs, self.tax, "https://example.org")
+            self.assertEqual(g1["generated_at"], g2["generated_at"])
+
+            # Empty skip reason must fail
+            (root / "content/graph" / f"{sid2}.json").write_text(
+                json.dumps({"story_id": sid2, "skip": True, "reason": "   "}), "utf-8"
+            )
+            with self.assertRaises(ValueError):
+                gate.load_graph(root, self.docs, self.tax, "https://example.org")
+            (root / "content/graph" / f"{sid2}.json").unlink()
+
+            # Invalid canonical ID must fail
+            bad = {**sample_graph, "root_causes": [{"id": "bogus-cause", "provenance": "reported", "note": "x"}]}
+            (root / "content/graph" / f"{sid}.json").write_text(json.dumps(bad), "utf-8")
+            with self.assertRaises(ValueError):
+                gate.load_graph(root, self.docs, self.tax, "https://example.org")
+
+            # Machine path must fail
+            bad_path = {**sample_graph, "workflow": "C:/Users/secret/path"}
+            (root / "content/graph" / f"{sid}.json").write_text(json.dumps(bad_path), "utf-8")
+            with self.assertRaises(ValueError):
+                gate.load_graph(root, self.docs, self.tax, "https://example.org")
+
 
 if __name__ == "__main__":
     unittest.main()

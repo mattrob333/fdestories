@@ -1,0 +1,48 @@
+{
+  "story_id": "cavanagh-construction-uses-palantir-foundry",
+  "deployment_cluster": "cavanagh-construction-uses-palantir-foundry",
+  "workflow": "Daily construction field operations and back-office ERP data consolidation",
+  "failure_mode": "Unconnected vendor systems and an ill-suited back-office ERP blocked daily field workflows and threatened frontline worker adoption.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Fifteen to twenty standalone operational software systems failed to share data, adding complexity instead of integration."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Field operations staff were forced to work inside an ERP designed for back-office functions rather than actual field workflows."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "Ran an on-site boot camp with Palantir Foundry ontology to map workflows and build tools around how field staff actually work."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Used Palantir Foundry ontology to stitch data across disconnected operational systems into a unified data layer."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Removed the ERP from daily field operations piece by piece and fed operational tool data back into the ERP without AI models."
+    }
+  ],
+  "eval_tests": [
+    "Verify operational tool outputs synchronize cleanly into the back-office ERP without requiring field staff to open the ERP.",
+    "Confirm unified entity records in the ontology reconcile across the consolidated operational source systems.",
+    "Track active daily logins by field construction workers and drivers before expanding workflow scope."
+  ],
+  "constraints": [
+    "Design operational interfaces around frontline field tasks rather than forcing operators into back-office ERP screens.",
+    "Retain the ERP for back-office processing while decoupling it incrementally from daily field workflows.",
+    "Avoid adding another standalone vendor tool without consolidating underlying operational data."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

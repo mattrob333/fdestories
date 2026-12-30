@@ -1,0 +1,52 @@
+{
+  "story_id": "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
+  "deployment_cluster": "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
+  "workflow": "Automated AI pull-request code review and CLI fix integration across repositories",
+  "failure_mode": "Copilot hit its review quota mid-sprint after leaving 1,309 of 3,193 PRs unreviewed, while bulk thread-closing dropped unread Codex findings and vague prompts yielded zero fixes.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Upgraded Copilot review quota ran out in under a day, halting merges under strict review rules."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Review coverage was never audited across the 34 repos, leaving 1,309 of 3,193 PRs merged without review."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "A script bulk-closed review threads by status rather than explicit IDs, closing three unread Codex findings."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Installed the Codex GitHub connector with automatic reviews disabled so reviews run only on explicit @codex mentions."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Used codex cloud CLI diff and apply commands locally and enforced closing threads only by answered thread IDs."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Enumerated each review finding individually before re-prompting Codex, resolving all three findings across nine files."
+    }
+  ],
+  "eval_tests": [
+    "Verify repository merge checks audit review coverage on the exact latest commit before merging.",
+    "Verify thread-closing automation rejects bulk state sweeps and requires explicit answered thread IDs.",
+    "Verify CLI-applied agent patches run and pass local test checks before pushing to the branch."
+  ],
+  "constraints": [
+    "Never bulk-close PR review threads by state without matching each explicitly answered thread ID.",
+    "Enumerate individual review findings by name when re-prompting a coding agent to apply fixes."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

@@ -1,0 +1,52 @@
+{
+  "story_id": "aws-cobol-modernization-learnings",
+  "deployment_cluster": "aws-cobol-modernization-learnings",
+  "workflow": "Mainframe COBOL reverse engineering, specification extraction, and portfolio modernization",
+  "failure_mode": "Feeding isolated COBOL programs to LLMs omits cross-program JCL/copybook dependencies and invisible compiler rounding rules, causing material financial errors.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Feeding isolated tens-of-thousands-line programs without resolved copybooks, subroutines, and JCL caused plausible but incomplete output."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Compiler/runtime semantics like rounding, memory layout, and middleware behavior are invisible in raw COBOL source."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Teams relied on LLMs for raw codebase discovery and dependency tracing instead of deterministic static analysis."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "AWS Transform builds a deterministic dependency graph aligned with compiler semantics to extract bounded units before AI runs."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Validates every AI-generated business specification against deterministic extracted evidence and traces lines back to source COBOL."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Plan on-prem test data capture in week one and execute both legacy and modernized versions on identical boundary cases."
+    }
+  ],
+  "eval_tests": [
+    "Run legacy COBOL and converted code on identical boundary inputs and verify financial rounding matches exact compiler semantics.",
+    "Verify every generated business specification line maps traceably back to original COBOL source, copybooks, and JCL.",
+    "Confirm on-prem test datasets and dependency graphs are complete before starting application code conversion."
+  ],
+  "constraints": [
+    "Never feed raw single COBOL programs to an LLM before deterministic extraction of copybooks, subroutines, and JCL.",
+    "Resolve compiler and runtime rounding/memory semantics before code generation and plan test-data capture in week one."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

@@ -1,0 +1,53 @@
+{
+  "story_id": "fin-ai-code-review-agent-approves-over-78-of-prs",
+  "deployment_cluster": "fin-ai-code-review-agent-approves-over-78-of-prs",
+  "workflow": "Automated AI code review and pull request approval in core repositories",
+  "failure_mode": "Correctness passes anchored on initial bugs, a model downgrade raised noise 26%, and unrealistic findings clogged PR review.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Logical correctness stopped after 1-2 glaring bugs, and some agent findings described unrealistic issues unlikely to occur."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Downgrading from GPT-5.5 to GPT-5.4 kept detection rates steady while increasing review noise by 26%."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Precision degradations required backtesting against curated historical PR ground truth before deployment."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Required every review step to pass and enforced a lines-of-code cap with deterministic GitHub artifact generation for approval."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Separated checks across intent, alignment, safety, and correctness, running up to three fresh passes with prior findings on first review."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Backtested model and skill updates on historical PRs with curated ground truth and an LLM judge to catch precision drops."
+    }
+  ],
+  "eval_tests": [
+    "Backtest model and skill changes on curated historical PRs to verify precision does not drop before rollout.",
+    "Verify logical correctness runs up to three fresh passes with prior findings so early bugs do not mask remaining defects.",
+    "Confirm auto-approval is blocked when any review step fails, LoC limit is exceeded, or critical paths are edited."
+  ],
+  "constraints": [
+    "Restrict code review agents to read-only tools with zero network access and deterministic GitHub artifact generation.",
+    "Block auto-approval on PRs exceeding the LoC limit or touching critical file paths regardless of agent confidence.",
+    "Never reuse one model's false-positive dataset to evaluate or judge a different model."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

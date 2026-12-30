@@ -1,0 +1,46 @@
+{
+  "story_id": "x-ig_mohan_k-2133522430576701891",
+  "deployment_cluster": "x-ig_mohan_k-2133522430576701891",
+  "workflow": "Bilingual Telugu and English voice phone agent turn-taking",
+  "failure_mode": "Fast LLMs repeated answered questions on vague or code-mixed calls while smarter LLMs and endpointing pushed turn latency to 1.7-2.0s",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Fast LLMs failed instruction adherence on vague or code-mixed Telugu/English replies, repeating answered questions and re-listing slots."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Routing turns to smarter models stopped repetition but drove LLM time-to-first-token to 830ms-2.0s alongside ~820ms endpointing delays."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Tested a Talker-Reasoner split with a 3-line FACTS/DO_NOT_REPEAT/NEXT_MOVE belief state, fixing repetition while latency trade-off remained open."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Tuned VAD min_silence (0.55s to 0.30s), LiveKit endpoint_delay (800ms to 350ms), and Soniox endpoint latency, saving about 450ms per turn."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Replay failed code-mixed call cases while verifying previously passing cases still work."
+    }
+  ],
+  "eval_tests": [
+    "Replay vague and code-mixed Telugu/English call turns and verify the agent does not repeat answered questions",
+    "Measure end-to-end turn latency across EOU, LLM TTFT, and TTS alongside regression checks on previously passing calls"
+  ],
+  "constraints": [
+    "Maintain an explicit FACTS and DO_NOT_REPEAT belief state across turns to prevent re-asking answered slots",
+    "Verify latency budgets on endpointing and dual-LLM calls before enabling synchronous reasoning in live voice turns"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

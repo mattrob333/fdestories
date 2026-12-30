@@ -1,0 +1,53 @@
+{
+  "story_id": "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
+  "deployment_cluster": "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
+  "workflow": "Autonomous Amazon Bedrock agent tool execution and session lifecycle",
+  "failure_mode": "Bedrock agents retried malformed tool calls with growing context and ran after user disconnect, driving runaway token cost spikes.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Agent treated failed tool calls as reasoning tasks to retry, compounding context tokens while disconnected sessions kept running."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Relying on the LLM execution layer or fixed internal retries to self-regulate loops failed to bound autonomous runs."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "Absence of CloudWatch invocation alarms, budget alerts, and idle kill timeouts allowed runaway cost spikes to grow unchecked."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Wrap Bedrock invocation in an external runtime monitor enforcing max turns, USD/token budgets, tool timeouts, and retry limits."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Set low idle session timeouts, CloudWatch alarms on repeated calls, and AWS Budgets cost anomaly alerts by project tag."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Require explicit human approval before executing expensive or irreversible tool actions."
+    }
+  ],
+  "eval_tests": [
+    "Inject malformed tool error responses and verify the external supervisor halts execution at the configured turn or retry cap.",
+    "Verify the runtime supervisor terminates the session when token or USD spend reaches the configured ceiling.",
+    "Simulate user browser disconnect and verify the session terminates automatically at the low idle timeout."
+  ],
+  "constraints": [
+    "Enforce turn limits, token budgets, and retry caps outside the LLM execution layer.",
+    "Configure tool timeouts and low idle session timeouts so orphaned sessions cannot keep planning.",
+    "Gate expensive or irreversible tool calls behind human approval and tag-scoped budget alerts."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

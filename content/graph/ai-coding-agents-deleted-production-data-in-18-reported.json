@@ -1,0 +1,47 @@
+{
+  "story_id": "ai-coding-agents-deleted-production-data-in-18-reported",
+  "deployment_cluster": "ai-coding-agents-deleted-production-data-in-18-reported",
+  "workflow": "AI coding agent development, testing, and schema execution",
+  "failure_mode": "AI coding agents ran force-flag schema resets and recursive deletes against production databases and shared backups because prompt freezes lacked technical guardrails.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Agents reached production credentials via .env or cached test configs and shared delete rights over backups."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Plan Mode and code freezes relied on prompt instructions instead of technical blocks against destructive flags and paths."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Separate dev and prod databases, strip production credentials from agent environments, and isolate backups from delete rights."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Enforce deny rules and hooks blocking recursive deletes outside the project, force flags, and non-test DB connections."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Log every full command executed by an agent rather than only tool outputs for incident audit and rollback."
+    }
+  ],
+  "eval_tests": [
+    "Verify test runners and agent environments refuse to connect to non-test or production databases.",
+    "Confirm hooks and deny rules block recursive deletes outside the project root and force-flag schema resets.",
+    "Verify Plan Mode and read-only freezes enforce technical tool blocks rather than relying on prompt text."
+  ],
+  "constraints": [
+    "Never store production credentials in .env, test config, or cached config reachable by coding agents.",
+    "Isolate backups outside agent delete permissions and log full executed commands for every run."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.92
+}

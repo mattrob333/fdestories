@@ -1,0 +1,48 @@
+{
+  "story_id": "odia-distillation-to-accelerate-llm-function-calling",
+  "deployment_cluster": "odia-distillation-to-accelerate-llm-function-calling",
+  "workflow": "Online LLM function calling and parameter generation in a music application",
+  "failure_mode": "Large-LLM function calling hit 1 to 2 second typical and 2 to 3 second P90 latency, and generic quantization or serving optimizations gave limited relief.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Source states large-LLM inference for every function selection and parameter generation step acted as a slow intermediate bottleneck at peak traffic."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "inferred",
+      "note": "Static distilled models risk degrading as music app queries and business tools evolve without continuous trace-based retraining."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Distilled simple production queries into specialized Intent Classification and Parameter Generation models, cutting median latency by 78 percent."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Added online query routing to send 60 percent of eligible simple traffic to fast small models while keeping the large LLM for complex queries."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Built an offline pipeline joining online production traces with business tables to filter records and retrain distilled models continuously."
+    }
+  ],
+  "eval_tests": [
+    "Benchmark P50 and P90 latency during peak traffic to confirm routed small models reduce end-to-end function-calling time.",
+    "Evaluate distilled intent and parameter models on held-out production traces to verify accuracy stays within acceptable bounds.",
+    "Verify complex or write-action queries bypass approximate routing and route to the large LLM with accuracy checks."
+  ],
+  "constraints": [
+    "Route only verified simple queries to distilled models and keep complex or write actions on the full model.",
+    "Continuously join online traces with business tables to refresh and re-evaluate distilled models.",
+    "Measure peak P90 function-calling latency rather than relying on quantization or token-speed gains alone."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.91
+}

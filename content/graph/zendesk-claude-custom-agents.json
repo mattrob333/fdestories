@@ -1,0 +1,51 @@
+{
+  "story_id": "zendesk-claude-custom-agents",
+  "deployment_cluster": "zendesk-claude-custom-agents",
+  "workflow": "Customer-authored support automation agents running on Zendesk",
+  "failure_mode": "Evaluating models by token price alone hid multi-turn planning cost overhead, while external hosting and chat-only logs created subprocessor and trust blockers.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Selecting models by price per token ignored planning turn counts, retries, and incomplete runs, hiding actual cost per completed task."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Competitor models took four or five planning turns for tasks Sonnet handled in one shot, inflating total task execution cost."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Evaluating models without realistic customer-shaped agent benchmarks and PDF tasks risked picking models that perform poorly in production."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built a 15-metric evaluation suite on customer-shaped agents, including PDF reading and steps-to-decision, re-run on every model release."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Measured cost per completed task including retries and gave customers tool-call logs, simulated conversations, and A/B testing."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Routed simple tasks to a single call and harder tasks to a plan-then-act path to control turn counts and task cost."
+    }
+  ],
+  "eval_tests": [
+    "Benchmark each model release on 15 customer-shaped agent metrics including PDF handling, turn count, and cost per task.",
+    "Verify customer-authored agents can only invoke actions permitted in their explicit allowlist during simulated runs."
+  ],
+  "constraints": [
+    "Price and select models by total cost per completed task including retries rather than raw token price.",
+    "Serve model inference inside the existing governed cloud estate and expose tool-call logs and action allowlists."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

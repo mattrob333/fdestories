@@ -1,0 +1,41 @@
+{
+  "story_id": "x-hamelhusain-2107848442177364155",
+  "deployment_cluster": "x-hamelhusain-2107848442177364155",
+  "workflow": "Automated LLM evaluation and trace quality scoring",
+  "failure_mode": "Generic off-the-shelf helpfulness and faithfulness eval metrics produced false confidence while hiding real product failures",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Generic ready-to-use helpfulness and faithfulness scores did not match the product's specific failure modes and created false confidence."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Teams skipped error analysis on real traces and did not validate automated evaluators against human judgment."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Conduct error analysis on real traces, build custom binary failure-mode evaluators, and validate them against human judgment."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Use generic scores only to sample traces for inspection while gating on custom binary failure-mode evaluators."
+    }
+  ],
+  "eval_tests": [
+    "Verify custom binary evaluators agree with blind human judgments on a held-out sample of real failure traces",
+    "Confirm that product-specific failure traces flagged by human error analysis fail the custom binary evaluator"
+  ],
+  "constraints": [
+    "Validate every custom binary evaluator against human judgment before trusting its pass or fail signal",
+    "Use generic helpfulness or faithfulness metrics only for trace sampling, never as release proof"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

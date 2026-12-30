@@ -1,0 +1,53 @@
+{
+  "story_id": "doordash-ask-doordash-ai-shopping-assistant-architecture",
+  "deployment_cluster": "doordash-ask-doordash-ai-shopping-assistant-architecture",
+  "workflow": "Conversational restaurant discovery, grocery cart building, and checkout assistance",
+  "failure_mode": "Stateful agent quality was hard to verify, raw user data lacked task-specific memory ranking, and LLM calls for deterministic actions added latency and reliability risk.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Complex multi-turn interactions across orchestration, guardrails, and domain agents made quality hard to verify without runtime simulation."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Embedding deterministic business actions in prompts forced unnecessary model invocations, creating latency and reliability risk."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Raw access to user history failed to surface task-relevant preferences at the right moment without ranked memory retrieval."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built an automated evaluation framework using simulated users and recorded tool fixtures running over 2,000 daily checks across layers."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Used deterministic actions for versioned artifacts without model calls and exposed business functions via a shared MCP layer."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Separated orchestration from domain agents and added ranked vector retrieval across long-term, session, and agentic memory."
+    }
+  ],
+  "eval_tests": [
+    "Run simulated multi-turn user trajectories against recorded MCP tool fixtures to verify orchestration, guardrails, and domain agents.",
+    "Assert deterministic actions for versioned artifacts execute without invoking an LLM call.",
+    "Verify memory retrieval ranks task-relevant long-term and session preferences ahead of unrelated user history."
+  ],
+  "constraints": [
+    "Do not embed business logic in prompts; expose catalog, cart, and checkout tools through a shared MCP layer.",
+    "Execute deterministic versioned-artifact operations in code without invoking the language model.",
+    "Require explicit user confirmation workflows before finalizing generated carts or recommendations."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.88
+}

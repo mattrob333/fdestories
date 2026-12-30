@@ -1,0 +1,36 @@
+{
+  "story_id": "distyl-learning-where-to-begin",
+  "deployment_cluster": "distyl-learning-where-to-begin",
+  "workflow": "Clinical case evaluation and decision support from multi-year patient records",
+  "failure_mode": "Broad AI summaries arrive disconnected from the clinician decision moment and lack a traceable path back when outputs diverge from judgment.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Design must anchor on the clinician decision moment and divergence path rather than broad summaries or isolated technical briefs."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Clinical, operational, and technical knowledge sat in separate teams without structured synthesis into engineering design."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "Anchored demo design on the clinician decision point, mapping clinical and operational expertise and surfacing record evidence on divergence."
+    }
+  ],
+  "eval_tests": [
+    "Verify system surfaces underlying patient record citations alongside any output that differs from initial clinical judgment.",
+    "Confirm first customer demo walks through a divergence case so clinicians verify evidence traceability before happy-path views."
+  ],
+  "constraints": [
+    "System outputs must link directly to supporting patient record evidence at the point of clinical decision.",
+    "Design scope must map clinical, operational, and technical expert inputs before UI or model implementation."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.78
+}

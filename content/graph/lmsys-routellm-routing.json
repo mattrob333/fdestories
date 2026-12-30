@@ -1,0 +1,41 @@
+{
+  "story_id": "lmsys-routellm-routing",
+  "deployment_cluster": "lmsys-routellm-routing",
+  "workflow": "Dynamic LLM request routing between strong and weak models",
+  "failure_mode": "Routers trained only on Chatbot Arena data degraded to near-random on out-of-distribution MMLU queries and risked failing across swapped model pairs.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Sending all queries to GPT-4 maximized cost, while Arena-only routers failed on out-of-distribution MMLU queries near random."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Routers require workload-representative golden or preference data and re-evaluation when target distributions or model pairs shift."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Implemented four routers to send easier queries to Mixtral 8x7B while reserving GPT-4 for harder queries at a 95 percent quality target."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Augmented training with LLM-judge data and about 1,500 MMLU golden labels, and evaluated cross-pair transfer to Claude 3 Opus and Llama 3 8B."
+    }
+  ],
+  "eval_tests": [
+    "Plot quality against strong-model call fraction on target workload distributions and confirm routing beats a random baseline.",
+    "Re-evaluate router accuracy and call share on held-out workload samples whenever either underlying model changes."
+  ],
+  "constraints": [
+    "Include representative target-domain golden labels before deploying a router trained on general preference data.",
+    "Compare routing performance against a single strong model and a random baseline at the required quality target."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

@@ -1,0 +1,53 @@
+{
+  "story_id": "text-to-sql-in-production-semantic-layer-and-compiler",
+  "deployment_cluster": "text-to-sql-in-production-semantic-layer-and-compiler",
+  "workflow": "Enterprise warehouse text-to-SQL analytics over 412 tables",
+  "failure_mode": "Direct LLM SQL generation picked wrong revenue tables, join paths, and grain, producing silently wrong numbers and unpruned expensive warehouse scans.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Multiple warehouse tables answered revenue questions with conflicting tax, refund, and recognition date definitions."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "First deployment let the LLM generate raw SQL and select tables and joins directly instead of compiling deterministically from a spec."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Compiler lacked grain guards, pruning, and execution limits, enabling fan-out double-counting and expensive unpruned warehouse scans."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Built a YAML semantic layer defining finance-blessed metrics, dimensions, verified join paths, and safe aggregation grain."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Replaced raw SQL generation with LLM JSON query specs compiled into SQL by a deterministic compiler."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built a 60-question hand-verified golden set scored by execution result sets, revealing 41 of 60 accuracy before hardening."
+    }
+  ],
+  "eval_tests": [
+    "Run at least 60 hand-verified warehouse questions and grade by result-set execution accuracy, not SQL syntax validity.",
+    "Verify the compiler rejects undefined metric names or unsafe fan-out grains with an explicit refusal instead of guessing.",
+    "Verify repeated queries within 15 minutes hit the spec-hash plus semantic-layer-version cache without warehouse scans."
+  ],
+  "constraints": [
+    "Never expose raw warehouse tables or let the LLM emit raw SQL in the primary path.",
+    "Compile LLM JSON query specs deterministically with read-only roles, LIMIT, timeouts, and query tags.",
+    "Treat unsupported metrics or ambiguous grain queries as explicit refusals rather than forced answers."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

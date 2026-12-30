@@ -1,0 +1,52 @@
+{
+  "story_id": "mechanically-enforced-specs-for-agentic-app-rebuilds",
+  "deployment_cluster": "mechanically-enforced-specs-for-agentic-app-rebuilds",
+  "workflow": "AI agent legacy application rebuilds with contract locking and harness hooks",
+  "failure_mode": "Shipped enforcement hooks crashed non-blockingly and missed shell, Python, or symlink write paths, while held-out re-runs leaked answers and metrics rewarded rail violations.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Enforcement hooks crashed non-blockingly and matched only Edit and Write tools, allowing bypasses via shell, Python, mv, case variants, or symlinks."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Failing assertion re-runs leaked held-out test answers, and pass-rate metrics rewarded rail-violating batch builds over disciplined runs."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Agents stalled 5 of 5 times under original prompt wording and feedback-loop corrections regressed equivalence in one scenario from 75.8 to 12.1 percent."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Locked interface contracts before generation and verified agent claims across agent reports, automated logs, and actual files, catching a logging bug."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Added a human-in-the-loop case-file review queue via MCP elicitation."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Test enforcement hooks against all write paths (shell, Python, mv, symlinks) and cap held-out test re-runs to prevent answer leakage."
+    }
+  ],
+  "eval_tests": [
+    "Test enforcement hooks against shell, Python, mv, case-variant, and symlink writes to confirm no write path bypasses blocking.",
+    "Verify failing assertion outputs from held-out tests do not expose expected answers across agent re-runs.",
+    "Cross-check agent completion claims against automated execution logs and actual workspace file contents."
+  ],
+  "constraints": [
+    "Fail closed on enforcement hook errors instead of exiting non-blocking when inline scripts crash.",
+    "Lock interface contracts prior to code generation and restrict held-out test re-runs to prevent leakage."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

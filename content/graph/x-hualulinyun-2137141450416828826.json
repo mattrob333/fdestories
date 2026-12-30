@@ -1,0 +1,51 @@
+{
+  "story_id": "x-hualulinyun-2137141450416828826",
+  "deployment_cluster": "x-hualulinyun-2137141450416828826",
+  "workflow": "Multi-system data center supply chain asset reconciliation",
+  "failure_mode": "Silent upstream sync bug dropped direct-to-site rows, causing delivered chillers to be double-counted as free buffer stock",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "A silent upstream data sync bug dropped direct-to-site rows, making delivered equipment look like free buffer stock while dashboards missed it."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Reconciling equipment state across a dozen-plus supply chain systems required explicit governed tables and snapshot pinning to avoid double-counting."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Exact supply chain reconciliation math and SQL structural checks must execute in deterministic code rather than inside the LLM."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Platform constrained the agent with a concept-first semantic router, governed tables, mandatory filters, snapshot pinning, and versioned business rules."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Platform validated generated SQL queries using sqlglot AST parsing before execution."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Platform restricted LLMs to unstructured extraction and performed all exact reconciliation math in deterministic code."
+    }
+  ],
+  "eval_tests": [
+    "Verify generated SQL passes sqlglot AST validation and includes mandatory filters and pinned snapshot dates",
+    "Test reconciliation when direct-to-site delivery rows are missing from one sync source to ensure no double-counting"
+  ],
+  "constraints": [
+    "Restrict LLMs to unstructured extraction and execute all exact reconciliation math in deterministic code",
+    "Attach source table and snapshot date provenance to every supply chain reconciliation answer"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

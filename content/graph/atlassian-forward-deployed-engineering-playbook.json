@@ -1,0 +1,52 @@
+{
+  "story_id": "atlassian-forward-deployed-engineering-playbook",
+  "deployment_cluster": "atlassian-forward-deployed-engineering-playbook",
+  "workflow": "Enterprise AI agent deployment, ITSM ticket triage, and cross-system access governance",
+  "failure_mode": "Technically successful AI pilots stalled when permissions and audit controls were bolted on late, while ungrounded off-the-shelf assistants misrouted service tickets.",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Pilots deferred data-access, permission, and audit controls until post-build, risking cross-system exposure and stalling rollout."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Generic assistants lacked organizational and service-desk context from JSM and Teamwork Graph, causing ticket misrouting."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Agents lacked scoped Read/Draft/Act progression and step-level action approval boundaries before production."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Grounded ticket triage agents in Jira Service Management and Teamwork Graph context, replacing the prior ungrounded assistant."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "Validate user permissions at every retrieval and connector step so agents cannot access or infer restricted records."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Progress agents from Read-only search to human-approved Drafts before enabling bounded Act automation."
+    }
+  ],
+  "eval_tests": [
+    "Verify connected-system queries enforce the invoking user's permissions and never leak restricted records across tools.",
+    "Test service ticket triage routing accuracy with JSM and Teamwork Graph grounding versus ungrounded baseline.",
+    "Confirm mutating actions remain blocked in Read and Draft phases until explicit human approval is recorded."
+  ],
+  "constraints": [
+    "Do not deploy enterprise agents without step-level permission validation, audit logging, and action approval gates.",
+    "Progress automation strictly through Read, human-approved Draft, and bounded Act stages."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

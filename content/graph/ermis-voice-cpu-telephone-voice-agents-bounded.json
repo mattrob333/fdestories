@@ -1,0 +1,52 @@
+{
+  "story_id": "ermis-voice-cpu-telephone-voice-agents-bounded",
+  "deployment_cluster": "ermis-voice-cpu-telephone-voice-agents-bounded",
+  "workflow": "CPU-based telephone voice agents handling 8 kHz telephony calls",
+  "failure_mode": "Degraded 8 kHz telephony audio and speed-tuned turn detection cut 45.0% of caller mid-turn pauses prematurely and drove audio failures to 13% versus 2% text oracle.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Untuned 16 kHz speech recognition on degraded 8 kHz mu-law telephony audio drove task failures from 2% text oracle to 13%."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Optimizing raw acoustic latency traded off turn-boundary control, cutting 45.0% of human mid-turn pauses prematurely."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Simulated-call evaluations tied across profiles and hid premature turn-closure regressions exposed only by human speech."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Built a three-layer local-first hierarchy resolving 99.3% of turns on CPU and cutting LLM calls from 58% to 0.7% without hurting task success."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Evaluated with paired text oracles and human-recorded pause samples to isolate audio errors and expose simulated-call blind spots."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Replaced the fastest-deciding profile with a balanced turn-boundary default, cutting premature pause closures from 45.0% to 17.8%."
+    }
+  ],
+  "eval_tests": [
+    "Pair degraded 8 kHz mu-law audio test calls with a text oracle to separate ASR errors from reasoning failures.",
+    "Measure premature turn-closure rates on human recordings containing natural mid-turn pauses.",
+    "Load-test p95 turn latency at target concurrent call counts on production CPU hardware."
+  ],
+  "constraints": [
+    "Do not use an untuned 16 kHz speech recognizer on 8 kHz mu-law telephony streams.",
+    "Do not tune end-of-turn thresholds solely on simulated calls or raw acoustic latency."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

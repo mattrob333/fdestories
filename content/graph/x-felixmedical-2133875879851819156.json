@@ -1,0 +1,46 @@
+{
+  "story_id": "x-felixmedical-2133875879851819156",
+  "deployment_cluster": "x-felixmedical-2133875879851819156",
+  "workflow": "Medical device complaint file QA review and reportability assessment",
+  "failure_mode": "Tidy AI summaries made incomplete medical device complaint files appear ready to close, hiding missing fields, signatures, or dates and risking improper reportability calls.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Plausible summaries masked missing required fields, attachments, signatures, investigation steps, and misaligned dates."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Allowing generative AI to summarize closure readiness or decide regulatory reportability oversteps deterministic field checks and qualified human authority."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Restricted AI to generating a discrepancy table against the controlled procedure while a qualified person investigates, decides reportability, and signs closure."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Locked the controlled procedure and full complaint record, prohibiting AI rewrites or recommendations."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Replay failed complaint cases and verify previously successful cases still produce accurate discrepancy tables."
+    }
+  ],
+  "eval_tests": [
+    "Replay complaint records with missing fields, attachments, or dates and verify every gap appears in the discrepancy table.",
+    "Confirm discrepancy-table outputs contain no record rewrites or reportability decisions and preserve prior passing cases."
+  ],
+  "constraints": [
+    "Lock the current controlled procedure and full complaint record with linked CAPA/nonconformance before AI comparison.",
+    "Limit AI output to a discrepancy table; require a qualified person to decide reportability and sign closure."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "critical",
+  "extraction_confidence": 0.85
+}

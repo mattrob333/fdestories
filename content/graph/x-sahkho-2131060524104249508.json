@@ -1,0 +1,31 @@
+{
+  "story_id": "x-sahkho-2131060524104249508",
+  "deployment_cluster": "x-sahkho-2131060524104249508",
+  "workflow": "LLM-as-judge ticket evaluation and rubric calibration",
+  "failure_mode": "Uncalibrated LLM judges were trusted without ground-truth comparison against human ticket labels.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Judges were used without comparing outputs against hand-labeled human ground truth."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Hand-labeled tickets as ground truth, reviewed every disagreement, revised the rubric, and validated on 20 to 50 unseen tickets."
+    }
+  ],
+  "eval_tests": [
+    "Check LLM judge agreement on a held-out set of 20 to 50 unseen human-labeled tickets before experimenting.",
+    "Verify rubric revisions resolve prior judge-human disagreements without regressing aligned ticket labels."
+  ],
+  "constraints": [
+    "Calibrate LLM judges against hand-labeled ground truth and review all disagreements before use.",
+    "Hold out 20 to 50 unseen labeled tickets solely for validating the judge before experimenting."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.95
+}

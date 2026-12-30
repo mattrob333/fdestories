@@ -1,0 +1,52 @@
+{
+  "story_id": "asurion-dynamics-ap-copilot-studio",
+  "deployment_cluster": "asurion-dynamics-ap-copilot-studio",
+  "workflow": "Accounts-payable invoice capture, PO/SKU matching, and Dynamics 365 posting",
+  "failure_mode": "Touchless AP invoice processing collapsed below 20% because 90% of direct PO invoices and over 75% of indirect invoices had mapping or header exceptions requiring manual rework.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Vendor item numbers and PO strings lacked deterministic vendor-context mapping to internal SKUs and Dynamics PO formats."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Automation targeted around 80% touchless rates without accounting for the 90% direct-PO and over-75% indirect exception rates."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Capture tool and Dynamics 365 Finance lacked automated exception resolution, forcing analysts to repeat line-item fixes."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Embedded a Copilot Studio derivation agent in Power Automate to normalize vendor SKUs and PO numbers against matching POs before posting."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Use read-only access where possible and restrict initial automation to deterministic PO/SKU derivation before finance agents."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Require human review gates for upcoming journal-entry, reconciliation, and cash-application agents."
+    }
+  ],
+  "eval_tests": [
+    "Verify same external OEM item number maps to distinct internal SKUs depending on vendor context and target PO.",
+    "Test PO number normalization strips vendor-appended suffixes so corrected invoices re-enter Dynamics 365 without manual rework.",
+    "Measure touchless posting rate per vendor and invoice class without manual edits between capture and finance posting."
+  ],
+  "constraints": [
+    "Restrict initial invoice derivation agent to deterministic PO and SKU normalization rules with defined instructions.",
+    "Require read-only permissions where possible and human review gates before expanding to journal entries or cash application."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

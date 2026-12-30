@@ -1,0 +1,53 @@
+{
+  "story_id": "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
+  "deployment_cluster": "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
+  "workflow": "COBOL mainframe analysis and migration to Java with functional parity validation",
+  "failure_mode": "Vector search missed code dependencies while long contexts reduced accuracy, causing translated Java code to miss batch contracts and introduce a one-cent rounding mismatch.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Longer context windows degraded translation accuracy, and similarity search missed precision, account update, and batch contracts."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Compiled Java output lacked side-by-side fixture parity checks, allowing a one-cent rounding divergence from COBOL to pass."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "Legacy COBOL copybooks, batch job contracts, and decimal truncation semantics were not captured by isolated code snippets."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Built a Neo4j code graph linking programs, jobs, copybooks, and data contracts to supply task-specific context packets."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Ran side-by-side COBOL and Java parity harness with versioned fixtures and controlled clock requiring zero output differences."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Used deterministic BigDecimal RoundingMode.DOWN in Java to match COBOL truncation and reproduce $16.66 exactly."
+    }
+  ],
+  "eval_tests": [
+    "Run legacy COBOL and migrated Java against identical versioned fixtures and clock, requiring zero diff in state, output, and errors.",
+    "Include decimal rounding edge cases like $16.66 in parity fixtures to verify BigDecimal matches COBOL truncation.",
+    "Verify graph refresh runs on every code merge so agent context packets include all dependent batch jobs and copybooks."
+  ],
+  "constraints": [
+    "Require zero behavioral differences across stored state, transaction outputs, and error paths against versioned COBOL fixtures.",
+    "Deliver task-specific dependency packets from the code graph rather than expanding raw context windows.",
+    "Refresh the code dependency graph on every merge before generating or validating translations."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

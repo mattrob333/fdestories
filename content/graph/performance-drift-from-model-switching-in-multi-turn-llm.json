@@ -1,0 +1,46 @@
+{
+  "story_id": "performance-drift-from-model-switching-in-multi-turn-llm",
+  "deployment_cluster": "performance-drift-from-model-switching-in-multi-turn-llm",
+  "workflow": "Multi-turn LLM routing and mid-conversation model switching",
+  "failure_mode": "Switching models mid-conversation caused directional multi-turn drift of -8 to +13 percentage points missed by single-model evals.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Single-model benchmarks do not test continuation from a dialogue prefix authored by another model."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Suffix models showed systematic susceptibility to foreign dialogue prefixes, shifting Multi-IF by -8 to +13 points and CoQA F1 by +/-4."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "inferred",
+      "note": "Mid-interaction model routing introduces directional quality drift unpredicted by single-model scores."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Advises testing ordered prefix-to-suffix model pairs against no-switch baselines with paired bootstrap intervals."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Advises monitoring prefix influence and suffix susceptibility metrics to flag risky production handoffs."
+    }
+  ],
+  "eval_tests": [
+    "Ordered prefix-to-suffix model pairs are benchmarked against no-switch baselines using paired episode bootstrap intervals.",
+    "Multi-turn instruction-following and QA evals test continuation from foreign dialogue prefixes, not self-history alone."
+  ],
+  "constraints": [
+    "Do not assume stronger single-model benchmark scores guarantee safe mid-conversation handoff performance.",
+    "Test each directional model pair separately because prefix-to-suffix drift is asymmetric."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.94
+}

@@ -1,0 +1,53 @@
+{
+  "story_id": "rl-fine-tuning-gemma-4-for-bigquery-conversational",
+  "deployment_cluster": "rl-fine-tuning-gemma-4-for-bigquery-conversational",
+  "workflow": "Multi-turn BigQuery conversational text-to-SQL agent tuned with reinforcement learning",
+  "failure_mode": "Verbose thinking tokens inflated multi-turn latency, naive length penalties degraded SQL accuracy, and synchronous RL loops left TPUs idle during SQL waits.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Verbose thinking chains before every tool call and wasted non-tool turns drove high multi-turn latency and token overhead."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Naive length penalties in RL rewards caused the model to trade SQL execution correctness for shorter responses."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Decode-bound benchmark latency omits variable live BigQuery wait times, and synchronous loops idle TPUs during SQL execution."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Fine-tuned Gemma 4 31B with LoRA adapters and two-pool GRPO rewards, cutting thinking tokens by 44.4% and wasted turns by 75.4%."
+    },
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Disaggregated GKE JobSets into async rollout workers, trainer, and CPU orchestrator so TPUs stay busy during SQL execution."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Measure production wall-clock latency including live BigQuery execution times rather than decode-bound benchmark timings alone."
+    }
+  ],
+  "eval_tests": [
+    "Verify every correct SQL rollout scores above every partial or fast wrong rollout in reward calculations.",
+    "Evaluate exact SQL execution accuracy and single-SQL solve rate on held-out BIRD-dev tasks after adapter updates.",
+    "Measure end-to-end multi-turn wall-clock latency with live BigQuery tool execution under matched hardware concurrency."
+  ],
+  "constraints": [
+    "Keep correct-rollout reward pool scores strictly above partial-rollout scores to prevent fast wrong answers.",
+    "Decouple SQL tool execution onto asynchronous host workers so accelerator rollouts do not stall during queries.",
+    "Verify SQL agent efficiency gains using end-to-end execution accuracy rather than token length alone."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

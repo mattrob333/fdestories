@@ -1,0 +1,53 @@
+{
+  "story_id": "agent-in-the-loop-data-flywheel-for-llm-customer-support",
+  "deployment_cluster": "agent-in-the-loop-data-flywheel-for-llm-customer-support",
+  "workflow": "Live customer support RAG retrieval, ranking, and response generation",
+  "failure_mode": "Static training data and detached offline batch annotations caused customer support models to miss policy changes, preference drift, and knowledge gaps over multi-month cycles.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Fixed knowledge cut-offs and static training data failed to reflect changing products, policies, and missing knowledge articles."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "reported",
+      "note": "Detached offline batch annotation left support agents out of the live feedback loop for preferences and missing knowledge."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "inferred",
+      "note": "Customer preferences and support policies drifted over time while offline update cycles took months."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Embedded a four-step live annotation workflow where support agents rated preference pairs, adoption, knowledge relevance, and missing knowledge."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Filtered live agent annotations through an LLM virtual judge calibrated with sampled human verification before retraining."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "suggested",
+      "note": "Prioritize immediate annotation of missing knowledge during live chats while deferring preference and relevance tags when SLAs require."
+    }
+  ],
+  "eval_tests": [
+    "Verify LLM virtual-judge annotation filters maintain strong correlation against sampled human audits.",
+    "Track retrieval recall, precision, generation helpfulness, and agent adoption across continuous retraining cycles.",
+    "Verify missing-knowledge flags from live chats surface gaps into the knowledge base update queue."
+  ],
+  "constraints": [
+    "Do not rely solely on offline batch annotations when support policies and customer preferences change.",
+    "Feed live agent feedback into retrieval and ranking models, not only generation prompts.",
+    "Verify live agent annotations with virtual-judge filtering plus sampled human checks before training."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

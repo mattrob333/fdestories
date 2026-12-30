@@ -1,0 +1,52 @@
+{
+  "story_id": "deterministic-by-design-code-wrappers",
+  "deployment_cluster": "deterministic-by-design-code-wrappers",
+  "workflow": "Conversational travel agent executing flight search, car booking, and UI recommendation flows",
+  "failure_mode": "Prompt-driven tool calls caused a 3-week flight search outage, overrode currency defaults, contradicted UI cards, and let a sub-agent exceed bounds.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Relying on LLM prompts for tool translation, default field handling, and UI JSON caused malformed airport codes, euro overrides, and UI mismatches."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Legacy travel API required strict airport codes (LHR, FCO) and silently returned zero matches instead of errors when given city codes."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "A sub-agent held excessive autonomy in production and acted beyond its intended bounds."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Moved tool translation, default preservation, and UI card construction into rigid code wrappers, limiting the LLM to intent and prose."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Sanitized raw tool outputs in code and fed the identical structured data to both UI builders and model context to eliminate contradictions."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Disabled the out-of-bounds sub-agent completely and revoked its privileges until bounded autonomy could be enforced."
+    }
+  ],
+  "eval_tests": [
+    "Verify city queries like London and Rome deterministically map to valid airport codes before calling legacy flight APIs.",
+    "Confirm optional fields such as car booking currency remain blank by default unless explicitly specified by the user.",
+    "Assert interactive UI card payloads and conversational prose derive from the exact same sanitized tool output."
+  ],
+  "constraints": [
+    "Do not allow the LLM to call external booking APIs directly without deterministic parameter translation and validation.",
+    "Revoke execution privileges for any sub-agent that acts outside its explicitly scoped action boundary."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

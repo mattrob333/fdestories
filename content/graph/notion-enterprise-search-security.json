@@ -1,0 +1,53 @@
+{
+  "story_id": "notion-enterprise-search-security",
+  "deployment_cluster": "notion-enterprise-search-security",
+  "workflow": "Permission-aware enterprise AI search across connected workplace systems",
+  "failure_mode": "Detached or stale index ACLs and broad embeddings expose restricted documents inside the LLM context window even when post-generation redaction is attempted.",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Source states unauthorized documents entering the prompt or reliance on post-generation redaction alone leaks restricted information."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Cached permissions without refresh, ignored ACL updates, and delayed deletion propagation cause index permissions to drift from source systems."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Misconfigured SaaS, excessive permissions, and broad search indexes let a single natural-language query surface sensitive data across systems."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "Playbook recommends query-time object-level ACL enforcement before documents enter the model context window, with fail-secure sync defaults."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Filter AI outputs against effective permissions and sensitivity labels in addition to pre-generation context filtering, plus prompt-injection testing."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "suggested",
+      "note": "Sync source ACLs in near real time and propagate deletions across search indexes, caches, replicas, and backups with audit trails."
+    }
+  ],
+  "eval_tests": [
+    "Revoke user access or offboard an account in a source system and verify restricted passages never enter the retrieved LLM context.",
+    "Simulate a permission-sync failure and verify the search index fails closed rather than returning unverified documents.",
+    "Delete a sensitive source record and verify erasure propagates across indexes, caches, replicas, and backups."
+  ],
+  "constraints": [
+    "Enforce source ACLs at query time before documents enter the model context window rather than redacting after generation.",
+    "Fail closed during permission-sync outages and propagate deletions across indexes, caches, replicas, and backups.",
+    "Log all search queries, access denials, and AI responses to immutable storage for IAM and SIEM auditing."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.92
+}

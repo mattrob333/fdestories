@@ -1,0 +1,53 @@
+{
+  "story_id": "microsoft-net-team-uses-copilot-coding-agent-for-dotnet",
+  "deployment_cluster": "microsoft-net-team-uses-copilot-coding-agent-for-dotnet",
+  "workflow": "GitHub Copilot coding agent fixing bounded dotnet/runtime issues via sandboxed PRs",
+  "failure_mode": "Agent produced uncompilable code, narrow fixes, or buggy tests, and PR volume overwhelmed maintainer review capacity.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Sandbox blocked NuGet feeds and lacked build instructions, preventing compiles, and performance PRs lacked empirical EgorBot benchmarks."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Agent did the minimum asked without inferring broader architectural goals and could encode bugs into self-written tests."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Workflow did not account for maintainer review bottlenecks; high PR volume left two reviewers writing 36% of human feedback."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Opened firewall to package feeds, added build commands in copilot-instructions.md, and removed mandatory start builds; success rose from 38.1% to 69%."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Built an EgorBot benchmarking skill on dedicated hardware and kept standard CI checks and tests on every pull request."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Added Copilot Code Review and an on-demand review skill while keeping mandatory human maintainer review and approval for every merge."
+    }
+  ],
+  "eval_tests": [
+    "Sandbox restores NuGet dependencies and executes repo build commands from copilot-instructions.md without error.",
+    "Performance PRs run the EgorBot benchmark skill and attach empirical results before maintainer review.",
+    "Agent-written tests fail against known buggy implementations instead of encoding buggy behavior as expected."
+  ],
+  "constraints": [
+    "Assign only bounded, well-scoped issues triggered explicitly by a maintainer.",
+    "Require human maintainer review and full CI pass before merging any agent PR.",
+    "Require empirical benchmark evidence via EgorBot before merging performance PRs."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

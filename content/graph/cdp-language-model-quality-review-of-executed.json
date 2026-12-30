@@ -1,0 +1,52 @@
+{
+  "story_id": "cdp-language-model-quality-review-of-executed",
+  "deployment_cluster": "cdp-language-model-quality-review-of-executed",
+  "workflow": "Pharmaceutical executed batch record quality review against master batch records",
+  "failure_mode": "Long scanned handwritten batch records risked hallucination, arithmetic errors, silently skipped pages, and unauthorized edits to GMP source files.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Long scanned, handwritten, multi-language records with corrections and charts degraded model accuracy and risked unsupported findings."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Granting an AI model write access to the validated ECM system of record would violate GMP source integrity and human approval rules."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Split-document processing of scanned pages, printouts, and handwritten corrections risked hiding unevaluated pages while looking complete."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Isolated Claude behind an orchestration app on read-only working copies with zero write path to the validated ECM system of record."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Delivered findings strictly as advisory comments beside source files, keeping final actionability and batch disposition with human reviewers."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Processed full records in consecutive page batches with explicit notices for any unevaluated pages, finding all 11 human issues plus 7 more."
+    }
+  ],
+  "eval_tests": [
+    "Verify the orchestration boundary blocks all write API calls from the AI model to the validated ECM system of record.",
+    "Confirm every page in a batch record is accounted for or explicitly flagged as unevaluated in the output.",
+    "Audit CDP advisory comments against source pages to verify zero citations of absent content."
+  ],
+  "constraints": [
+    "Never grant language models write permissions to validated GMP systems of record.",
+    "Require human final approval on all advisory comments before pharmaceutical batch disposition."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

@@ -1,0 +1,46 @@
+{
+  "story_id": "verimig-verification-gated-llm-translation-from-sybase",
+  "deployment_cluster": "verimig-verification-gated-llm-translation-from-sybase",
+  "workflow": "Legacy Sybase ASE Transact-SQL to SQL Server stored procedure translation",
+  "failure_mode": "Plain-prompt LLM SQL translations compiled and passed lint yet silently changed execution behavior and failed held-out procedures.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Smaller local models showed a generalization gap on held-out procedures and missed silent dialect traps in NULLs, outer joins, and GROUP BY."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Relying on compilation and lint alone missed 40.2 percent of translations that silently altered runtime behavior without differential execution checks."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "Lack of a live Sybase ASE server prevented direct ground-truth execution, forcing reliance on documented semantics and reviewed references."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added four verification gates including hidden differential execution and unambiguous per-row hash reconciliation to catch silent SQL faults."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Evaluated translations on 46 development and 6 held-out procedures while hiding reference outcomes from the repair loop to prevent leakage."
+    }
+  ],
+  "eval_tests": [
+    "Run translated procedures through differential execution and per-row hash reconciliation against reviewed references on held-out cases.",
+    "Verify the repair loop receives only deployment and lint feedback so reference execution outcomes never leak into repair."
+  ],
+  "constraints": [
+    "Never treat SQL compilation and lint success alone as proof of behavioral equivalence.",
+    "Exclude differential execution and data reconciliation results from the automated repair loop."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

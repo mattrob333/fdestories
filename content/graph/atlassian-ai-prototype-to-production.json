@@ -1,0 +1,52 @@
+{
+  "story_id": "atlassian-ai-prototype-to-production",
+  "deployment_cluster": "atlassian-ai-prototype-to-production",
+  "workflow": "Multi-agent AI software engineering from weekend prototype to enterprise production",
+  "failure_mode": "AI coding agents generated code faster than engineers could understand the domain, baking in mock DB schemas, cyclic dependencies, and self-defeating E2E test edits.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Prototype baked in mock database schemas and shortcuts that failed on contact with the real database and auth model."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "E2E tests were rewritten inside every agent PR, removing an independent regression baseline for reviewers."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Team skipped up-front domain modeling and edge-case enumeration, causing architectural drift and late product defects."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "Switched to human-first domain grooming and interactive planning with PRD/codebase access to enumerate edge cases before any agent coded."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Scoped work to one small two-week feature and enforced one work item per PR with a PR-review buddy to keep reviewer mental maps intact."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Captured meeting and thread decisions via note-taker and chat agents into a queryable memory store plus repeatable workspace skills."
+    }
+  ],
+  "eval_tests": [
+    "Verify real database schemas and auth permissions against locked E2E tests before merging agent-generated code.",
+    "Confirm agent PRs do not rewrite locked E2E acceptance assertions alongside feature implementation changes.",
+    "Verify each ticket includes enumerated edge cases and architecture constraints before agent code execution begins."
+  ],
+  "constraints": [
+    "Never allow AI agents to run code-generation loops before humans groom the domain spec and edge cases.",
+    "Keep PRs scoped to one work item and prohibit simultaneous unreviewed edits to locked E2E test assertions."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

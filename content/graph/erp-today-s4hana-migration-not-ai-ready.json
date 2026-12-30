@@ -1,0 +1,51 @@
+{
+  "story_id": "erp-today-s4hana-migration-not-ai-ready",
+  "deployment_cluster": "erp-today-s4hana-migration-not-ai-ready",
+  "workflow": "Embedding AI agents into SAP S/4HANA enterprise workflows after ERP migration",
+  "failure_mode": "Post-migration S/4HANA environments inherit conflicting cross-system business definitions and leave critical history in retired systems, blocking embedded AI.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Core terms like customer, margin, and available inventory carry conflicting meanings across ERP, CRM, warehouse, and reporting systems."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Clean-core S/4HANA keeps ERP lean, leaving critical historical context stranded across retired SAP systems, non-SAP apps, and local reports."
+    },
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "inferred",
+      "note": "Teams treat ERP migration as AI readiness and bolt on AI later without funding a governed data layer or measurable pilots."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "suggested",
+      "note": "Build a governed AI-ready data and semantic layer alongside S/4HANA so shared entity definitions and cross-system context travel with data."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "Model and enforce cross-system permissions within the governed data layer before connecting embedded AI agents."
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Staff and fund the AI data foundation separately from migration and transition via well-defined pilots with measurable outcomes."
+    }
+  ],
+  "eval_tests": [
+    "Reconcile key metrics like customer, margin, and available inventory across S/4HANA, CRM, and legacy reports.",
+    "Verify historical records outside clean core are archived, accessible, and reconciled against retired systems."
+  ],
+  "constraints": [
+    "Do not connect AI agents to S/4HANA until cross-system business semantics and permissions are governed.",
+    "Separate the ERP clean-core migration milestone from the governed AI data-foundation milestone."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

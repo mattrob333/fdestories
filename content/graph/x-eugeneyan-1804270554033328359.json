@@ -1,0 +1,36 @@
+{
+  "story_id": "x-eugeneyan-1804270554033328359",
+  "deployment_cluster": "x-eugeneyan-1804270554033328359",
+  "workflow": "Enterprise RAG document retrieval pipeline",
+  "failure_mode": "Embeddings-only RAG retrieval missed most relevant documents until lexical search was added, which surfaced 80 percent of relevant docs.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Team adopted embedding-only retrieval without benchmarking against a lexical keyword baseline on a representative retrieval dataset."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Paired lexical keyword search with embedding retrieval in hybrid search, after which 80 percent of relevant documents came from lexical search."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Run lexical keyword search as a baseline and compare relevant-document coverage against embeddings on a curated query set."
+    }
+  ],
+  "eval_tests": [
+    "Measure relevant-document recall for lexical-only, embedding-only, and hybrid retrieval on the same query set.",
+    "Verify hybrid retrieval surfaces keyword-dependent documents missed by dense embeddings alone."
+  ],
+  "constraints": [
+    "Benchmark lexical search as a baseline before committing to dense embedding retrieval.",
+    "Combine lexical and embedding retrieval in hybrid search when exact terms matter."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

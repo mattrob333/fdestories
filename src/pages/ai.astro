@@ -54,6 +54,12 @@ const resources = [
     bytes: size('public/api/index.json'), each: false,
   },
   {
+    url: '/api/graph.json', href: '/api/graph.json',
+    holds: 'Typed causal graph linking stories, independent deployments, root causes, solution patterns, eval tests, and provenance.',
+    best: 'Agents querying cross-industry failure mechanisms, proven mitigations, or generating starter eval tests.',
+    bytes: size('public/api/graph.json'), each: false,
+  },
+  {
     url: '/api/jobs.json', href: '/api/jobs.json',
     holds: 'Recent open Forward-Deployed Engineer job postings with direct application URLs, work mode, location, and listed pay.',
     best: 'Agents monitoring FDE hiring or matching candidates to live roles.',

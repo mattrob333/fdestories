@@ -1,0 +1,41 @@
+{
+  "story_id": "x-ando_w-2075468963098546520",
+  "deployment_cluster": "x-ando_w-2075468963098546520",
+  "workflow": "Enterprise single-turn and agentic RAG query routing and tool retrieval",
+  "failure_mode": "Teams overuse costly unbounded agentic RAG for simple lookups or drop permission JOINs when wrapping retrieval as an agent tool.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Routing simple fact lookups to agentic RAG and running loops without step or token limits adds latency, cost, and unpredictability."
+    },
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "inferred",
+      "note": "Wrapping retrieval as an agent tool without preserving permission JOINs exposes restricted records to unauthorized users."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Route simple lookups to single-turn RAG, reserve agentic RAG for composite tasks, and enforce max-step and token caps."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "Enforce permission JOIN filters inside the retrieval tool query and key any query cache by user_id."
+    }
+  ],
+  "eval_tests": [
+    "Run queries for users lacking document permissions and confirm the retrieval tool excludes restricted records before caching.",
+    "Run simple lookup and composite queries and confirm agentic loops stop within configured max-step and token caps."
+  ],
+  "constraints": [
+    "Keep permission JOIN filters inside every retrieval tool and key query caches by user_id.",
+    "Enforce max-step and token budgets on agentic loops and route simple fact lookups to single-turn RAG."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "critical",
+  "extraction_confidence": 0.85
+}

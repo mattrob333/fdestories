@@ -1,0 +1,52 @@
+{
+  "story_id": "google-luxia-agro-import-automation",
+  "deployment_cluster": "google-luxia-agro-import-automation",
+  "workflow": "Automated agricultural import document extraction, PO cross-checking, and carrier ETA tracking",
+  "failure_mode": "Informal email workflows and faded stamps or handwritten container IDs on bills of lading broke template OCR and mid-route PO tracking",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Source reports container IDs sit inside bills of lading as faded stamps, handwritten notes, or low-res scans that break template OCR."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Orders arrived via phone messages and documents lived in scattered email threads with no system of record, breaking on mid-route changes."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Customer claim of zero wrong container numbers is not backed by an audited accuracy benchmark or faint-stamp test set."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Deployed Gemini 3.5 Flash on Cloud Run to extract container IDs, COAs, and packing lists from messy emails, zip files, and scans."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Cross-checks extracted POs against proforma invoices, flags discrepancies, and links tracking IDs to live shipping-carrier APIs."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Editorial guidance recommends comparing extracted container numbers against supporting documents and routing conflicts for human review."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate extraction accuracy separately on a held-out slice of faint, overlapping, and handwritten stamps",
+    "Verify discrepancies between extracted PO line items and proforma invoices trigger conflict flags",
+    "Confirm mid-route purchase-order amendments update the central tracking record without losing prior links"
+  ],
+  "constraints": [
+    "Cross-check extracted container and tracking numbers against supporting documents and live carrier APIs",
+    "Route conflicting document extractions to human customs or logistics reviewers before ERP updates"
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

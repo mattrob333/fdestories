@@ -1,0 +1,51 @@
+{
+  "story_id": "how-ramp-built-expense-policy-agents-users-trust",
+  "deployment_cluster": "how-ramp-built-expense-policy-agents-users-trust",
+  "workflow": "Enterprise expense policy review, merchant identification, and receipt parsing agent",
+  "failure_mode": "Forced decisions caused hallucinations, confidence scores were uncalibrated, and lenient user approvals corrupted eval ground truth",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "LLMs hallucinated unverified facts when forced to decide and produced uncalibrated 70-80% confidence scores."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Raw user approvals were unreliable eval ground truth because finance teams were lenient on out-of-policy expenses."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Early agents lacked editable in-product policy context and structured SME-reviewed golden datasets."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Added an unsure escape hatch and Approve, Reject, and Needs review categories routing uncertain cases to human escalation."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built team-reviewed golden datasets for objective evals instead of treating raw user actions as ground truth."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Rolled out autonomy in stages from suggestions to subset execution before full autonomy."
+    }
+  ],
+  "eval_tests": [
+    "Given an ambiguous expense outside clear policy bounds, the agent selects Needs review instead of guessing Approve or Reject.",
+    "Given a policy decision, every claim in the agent's reasoning links to a verifiable expense policy section."
+  ],
+  "constraints": [
+    "Never force a binary Approve or Reject outcome or display uncalibrated LLM confidence scores to users.",
+    "Evaluate policy agents against team-reviewed golden datasets rather than raw historical user approvals."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

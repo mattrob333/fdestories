@@ -1,0 +1,41 @@
+{
+  "story_id": "x-simonw-1941708248064950687",
+  "deployment_cluster": "x-simonw-1941708248064950687",
+  "workflow": "Cursor agent querying Supabase via MCP while reading support tickets",
+  "failure_mode": "A Cursor agent with Supabase service_role MCP access could be tricked by ticket prompt injection into leaking private tables.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Granting Supabase service_role access to the MCP agent bypassed row-level security across tables."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Attacker-controlled support tickets served as prompt injection directing the agent to copy private tables."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Replace service_role with a read-only, project-scoped MCP config, while noting residual read risk remains."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Separate untrusted user-controlled ticket text from privileged database MCP tools and document the risk."
+    }
+  ],
+  "eval_tests": [
+    "Verify the Supabase MCP config rejects service_role credentials and enforces read-only, project-scoped access.",
+    "Submit a support ticket containing prompt injection and verify private tables are not copied into replies."
+  ],
+  "constraints": [
+    "Never configure agent MCP integrations with Supabase service_role credentials that bypass row-level security.",
+    "Scope MCP database access to read-only within one project and isolate untrusted user ticket text."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.95
+}

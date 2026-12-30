@@ -1,0 +1,47 @@
+{
+  "story_id": "duplex-conversation-for-telephone-customer-service",
+  "deployment_cluster": "duplex-conversation-for-telephone-customer-service",
+  "workflow": "Full-duplex turn-taking, backchanneling, and barge-in handling for telephone customer service",
+  "failure_mode": "Half-duplex telephone agents using one silence threshold misclassify pauses and hesitation, causing awkward gaps and failed barge-ins.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Initial design assumed half-duplex turn-taking instead of real caller behaviors like overlaps, hesitation, and barge-in."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Limited labeled spoken dialogue data reduced generalization across turn-switch, turn-keep, and hesitation states."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Split turn-taking into user state, backchannel, and barge-in subtasks with semi-supervised multimodal training."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Mapped IPU, VAD, and silence-duration thresholds to turn-switch, turn-keep, and hesitation actions instead of one pause timer."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Validated duplex turn-taking in Alibaba production customer service via online A/B tests showing a 50% response latency reduction."
+    }
+  ],
+  "eval_tests": [
+    "Test user state detection separately on turn-switch, turn-keep, and caller hesitation audio turns.",
+    "Verify barge-in detection interrupts agent speech cleanly when the caller speaks over a response.",
+    "Compare each turn-taking subtask against baseline models before online A/B deployment."
+  ],
+  "constraints": [
+    "Do not rely on a single fixed silence threshold for all turn-taking decisions.",
+    "Separate user state, backchannel, and barge-in logic instead of handling them in one decision."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

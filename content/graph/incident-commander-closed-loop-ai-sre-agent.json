@@ -1,0 +1,51 @@
+{
+  "story_id": "incident-commander-closed-loop-ai-sre-agent",
+  "deployment_cluster": "incident-commander-closed-loop-ai-sre-agent",
+  "workflow": "Closed-loop AI SRE incident root-cause analysis and hotfix PR agent",
+  "failure_mode": "LLM-only SRE agents blamed innocent commits during outages, acted on untrusted diffs, and claimed unverified fixes",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Asking an LLM to pick culprit commits without deterministic temporal and path scoring caused false blame during outages."
+    },
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "Demo agents proposed patches and claimed resolution without trace visibility, diff validation, or post-fix telemetry checks."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Untrusted commit messages, authors, and diffs entered prompts without delimiters or strict schema validation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Scored candidate commits deterministically before LLM calls and used EvidenceVerifier to strip unverified SHAs."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Wrapped untrusted commit data in delimiters, validated output schemas, and ran remediation checks in network-isolated Docker."
+    },
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "implemented",
+      "note": "Verified Sentry webhook HMAC and idempotency keys, and gated resolution status on post-fix tests and baseline error deltas."
+    }
+  ],
+  "eval_tests": [
+    "Given an external infrastructure outage with no code culprit, the agent abstains and avoids blaming innocent recent PRs.",
+    "Given an LLM-cited commit SHA missing from the fetched GitHub commit map, EvidenceVerifier strips it and triggers human review."
+  ],
+  "constraints": [
+    "Assign a 0.0 correlation score to any commit timestamped after the alert and never fall back to current time.",
+    "Require human approval at a persisted checkpoint before creating any hotfix PR and verify fixes in isolated tests."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

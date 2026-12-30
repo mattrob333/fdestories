@@ -1,0 +1,41 @@
+{
+  "story_id": "openai-jarvis-morgan-stanley-adoption",
+  "deployment_cluster": "morgan-stanley-evals",
+  "workflow": "Wealth advisor assistant and embedded enterprise AI pilot rollout",
+  "failure_mode": "Technical prototype outpaced frontline workflow discovery and advisor trust, delaying adoption by months.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "High-leverage workflow bottlenecks stayed hidden until engineers embedded directly across the client value chain."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "After a six-to-eight-week build, earning advisor trust required four months of pilots, evals, and operator iteration."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "Embedded engineers learned daily workflows and measured value-chain time sinks such as 70-80% chip debugging before building."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Ran four months of post-build pilots, collecting evaluations and iterating with wealth advisors to reach about 98% adoption."
+    }
+  ],
+  "eval_tests": [
+    "Pilot evaluations test disputed advisor answers against real daily wealth-management tasks.",
+    "Discovery mapping measures where frontline staff spend time before scoping agent capabilities."
+  ],
+  "constraints": [
+    "Embed engineers with frontline operators to map value-chain bottlenecks before scoping features.",
+    "Budget dedicated pilot, evaluation, and SME iteration months beyond the initial technical build."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.89
+}

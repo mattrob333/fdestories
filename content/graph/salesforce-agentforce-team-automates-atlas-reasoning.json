@@ -1,0 +1,53 @@
+{
+  "story_id": "salesforce-agentforce-team-automates-atlas-reasoning",
+  "deployment_cluster": "salesforce-agentforce-team-automates-atlas-reasoning",
+  "workflow": "AI-assisted engineering, debugging, and code review for the Atlas Reasoning Engine",
+  "failure_mode": "Self-evaluating AI produced confidently wrong code fixes, final-answer checks passed by chance despite flawed trajectories, and fragmented incident knowledge hid prior fixes.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Models favored their own outputs when grading their own work, and final-answer checks missed flawed intermediate reasoning and tool calls."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Incident learnings were fragmented across disconnected modules and titles, while obsolete codebase knowledge risked context bloat."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Without reusable trajectory regression datasets, scenario replay, and mutation tests, nondeterministic reasoning flaws went undetected."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Separated generator and judge models across layered evaluations and required engineer sign-off to eliminate self-preference bias."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Evaluated full agent trajectories, tool calls, and decisions using scenario tests, replay, and mutation testing on a reusable regression dataset."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Unified incidents, fixes, code, and Slack bridge notes into one semantic knowledge base while pruning outdated and superseded entries."
+    }
+  ],
+  "eval_tests": [
+    "Verify full agent reasoning trajectories and tool calls rather than grading only the final output.",
+    "Confirm no model evaluates its own generated fix and high-impact changes require engineer sign-off.",
+    "Run scenario replay and mutation tests against the regression dataset before accepting automated fixes."
+  ],
+  "constraints": [
+    "Never allow an AI model to grade its own code fixes or reasoning outputs.",
+    "Prune superseded fixes and outdated knowledge regularly to avoid retrieval context bloat.",
+    "Restrict autonomous execution to verifiable, bounded, or reversible engineering tasks."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

@@ -1,0 +1,40 @@
+{
+  "story_id": "x-eugeneyan-1964103249230774682",
+  "deployment_cluster": "x-eugeneyan-1964103249230774682",
+  "workflow": "Production AI evaluation suite maintenance and trace auditing",
+  "failure_mode": "Saturated green eval suites stopped exposing new failure modes, hiding remaining product defects from teams relying on automated dashboards.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Existing green/red eval suites saturated and stopped surfacing new product failure modes."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Relying on automated evaluators without direct product testing and user complaint review missed emerging defects."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Inspect production traces, read user complaints, and use the product directly alongside automated evaluators."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Convert each newly observed failure mode from traces or complaints into a repeatable eval check."
+    }
+  ],
+  "eval_tests": [
+    "Add a repeatable eval case for each newly observed failure mode surfaced in traces or complaints.",
+    "Audit raw traces whenever existing eval suites saturate at passing scores."
+  ],
+  "constraints": [
+    "Pair automated eval dashboards with ongoing trace inspection, direct product use, and complaint review."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

@@ -1,0 +1,51 @@
+{
+  "story_id": "difficulty-aware-curation-for-a-deployed-35b-document-vlm",
+  "deployment_cluster": "difficulty-aware-curation-for-a-deployed-35b-document-vlm",
+  "workflow": "On-premise document field extraction across heterogeneous workflows using a VLM",
+  "failure_mode": "Privacy barred cloud LLMs, sub-10B VLMs failed quality, large or reasoning-mode models broke cost and 10s SLAs, and raw web PDFs lacked hard layouts.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Large multi-GPU baselines and reasoning-mode inference were too expensive per document and breached the 10-second 95th-percentile latency SLA."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Unfiltered Common Crawl PDFs contained corrupt text layers, skewed layouts, and overly easy samples lacking layout diversity."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Open-source VLMs under 10B parameters fell short of production extraction quality thresholds at document-flow scale."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Fine-tuned a 35B-total, 3B-active MoE VLM in non-reasoning mode to serve heterogeneous workflows on one H100 below the 10-second SLA."
+    },
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Built a Difficulty-Aware Data Curation pipeline filtering out corrupt text layers and easy PDFs to keep hard, layout-diverse samples."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Calibrated a quality-adjusted cost model from production telemetry tying per-field accuracy to human confirmation and correction costs."
+    }
+  ],
+  "eval_tests": [
+    "Benchmark held-out document extraction on a single H100 to verify 95th-percentile latency stays under the 10-second SLA.",
+    "Score candidate models on quality-adjusted cost incorporating production confirmation and correction rates, not raw accuracy alone."
+  ],
+  "constraints": [
+    "Keep personal document processing on private infrastructure rather than routing to external cloud APIs.",
+    "Filter open-domain PDFs for layout diversity, clean text layers, and extractability before fine-tuning."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.89
+}

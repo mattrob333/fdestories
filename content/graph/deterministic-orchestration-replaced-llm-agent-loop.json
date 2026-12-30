@@ -1,0 +1,51 @@
+{
+  "story_id": "deterministic-orchestration-replaced-llm-agent-loop",
+  "deployment_cluster": "deterministic-orchestration-replaced-llm-agent-loop",
+  "workflow": "Automated invoice field extraction and validation pipeline",
+  "failure_mode": "A 12-step LLM agent loop averaged 6.8 calls, $0.42 per invoice, 8.4s latency, and 68% reproducibility due to nondeterministic tool sequencing.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Letting the LLM control multi-step orchestration, preprocessing, and error re-prompting made tool sequences vary across runs and hurt reproducibility."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Iterative agent steps accumulated growing conversation history and averaged 6.8 LLM calls per invoice, driving $0.42 cost and 8.4s latency."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Re-prompting the LLM on tool failures instead of deterministic schema validation and rule-based repair added latency and correction drift."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Hard-coded the pipeline sequence and deterministic preprocessing, cutting calls from 6.8 to 1.0, tokens from 14,000 to 1,200, and cost 100x."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Validated single-shot JSON extraction against strict schemas with deterministic rule-based repair in under 100ms, raising reproducibility to 99.8%."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Escalate failed invoice extractions to human review only after deterministic schema validation and rule-based repair fail."
+    }
+  ],
+  "eval_tests": [
+    "Verify invoice pipeline runs with exactly one LLM call per document and deterministic preprocessing before extraction.",
+    "Assert repeated runs on identical held-out invoices produce matching schema-valid outputs and deterministic repair behavior."
+  ],
+  "constraints": [
+    "Do not let an LLM choose control-flow steps or retry loops when workflow stages and output schemas are fixed in advance.",
+    "Apply deterministic schema validation and rule-based repair before escalating failed extractions to humans."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

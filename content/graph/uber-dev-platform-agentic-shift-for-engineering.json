@@ -1,0 +1,53 @@
+{
+  "story_id": "uber-dev-platform-agentic-shift-for-engineering",
+  "deployment_cluster": "uber-dev-platform-agentic-shift-for-engineering",
+  "workflow": "Enterprise engineering agentic coding, legacy migrations, and code review triage",
+  "failure_mode": "Agents could not reach 10-to-15-year-old legacy systems without MCP endpoints, GPU and token costs escalated to CFO review, and IDE-focused developers resisted adoption.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Sophisticated and archaic 10-to-15-year-old legacy code was hard for agents to reach and MCP endpoints were difficult to configure across systems."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "High GPU, memory, and uncontrolled token usage escalated AI engineering costs from self-funded budgets to CFO approval."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Developer adoption lagged because engineers preferred writing code in IDEs and resisted top-down workflow directives."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Built Minions to separate planning on a stronger model from execution on lower-cost models, matching model cost to task."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Built Code Inbox with smart review assignment by ownership, compliance, history, time zone, and calendar plus batched Slack alerts."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Targeted repetitive toil first and drove adoption through peer promoters sharing concrete wins rather than top-down mandates."
+    }
+  ],
+  "eval_tests": [
+    "Verify Minions routes planning steps to the stronger model and execution steps to lower-cost models without developer friction.",
+    "Test MCP endpoints against 10-to-15-year-old legacy systems for complete read and write reachability before agent rollout.",
+    "Confirm Code Inbox batches non-urgent alerts and assigns reviews matching ownership, compliance, time zone, and availability."
+  ],
+  "constraints": [
+    "Expose legacy codebases through MCP endpoints before expecting coding agents to operate across older services.",
+    "Separate high-capability planning models from lower-cost execution models and track token spend by team.",
+    "Batch review notifications and gate assignments on ownership, compliance, and calendar availability."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

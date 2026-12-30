@@ -1,0 +1,51 @@
+{
+  "story_id": "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
+  "deployment_cluster": "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
+  "workflow": "77-class banking customer intent classification in CPU production serving",
+  "failure_mode": "Zero-shot Claude fell below TF-IDF (81.9% vs 91.1%), and int8 ONNX accuracy collapsed from 93.6% on Apple CPU to 77.4% on non-VNNI x86.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Intent names alone did not convey Banking77 label boundaries to zero-shot Claude, while overlapping intent families caused errors."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Quantized ONNX exports were validated on Apple CPU (93.6%) without testing on non-VNNI x86 serving CPUs where 16-bit sums overflowed."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Zero-shot Claude Haiku scored 81.9% without retrieved label examples, trailing a 91.1% TF-IDF logistic regression baseline."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Fine-tuned ModernBERT (93.4% test accuracy) and switched ONNX export to 7-bit weights, reaching 91.3% accuracy at 3.9ms p50 CPU latency."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Carved validation from train, benchmarked TF-IDF (91.1%), ran single-pass paired McNemar tests, and verified target x86 CPU accuracy."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Retrieved 10 TF-IDF labeled examples into Claude prompts to define intent boundaries, raising accuracy from 81.9% to 94.3%."
+    }
+  ],
+  "eval_tests": [
+    "Run quantized ONNX export accuracy tests on the exact target serving CPU architecture (checking VNNI support) before deploy.",
+    "Benchmark against a TF-IDF logistic regression baseline and evaluate held-out test data once with paired McNemar tests."
+  ],
+  "constraints": [
+    "Never tune hyperparameters or select random seeds on the held-out test set; carve validation strictly from training data.",
+    "Validate every quantized model export on the target production CPU kernel rather than a developer laptop."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

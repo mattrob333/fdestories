@@ -1,0 +1,39 @@
+{
+  "story_id": "x-simonw-2131033941788524745",
+  "deployment_cluster": "x-simonw-2131033941788524745",
+  "workflow": "Inspecting search-enabled agent queries and tool calls",
+  "failure_mode": "Hidden agent search queries look legitimate on the surface while confirming a guessed foregone conclusion, preventing users from spotting biased search.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Agent generates search queries biased toward confirming a guessed answer rather than objectively retrieving evidence."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Hiding agent search queries and tool calls prevents users or reviewers from inspecting and flagging biased search behavior."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Expose the agent's actual search queries and tool calls to the user so biased searches aimed at a foregone conclusion can be spotted."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Review exposed agent search traces for confirmation bias toward guessed answers."
+    }
+  ],
+  "eval_tests": [
+    "Log and inspect agent search queries on test tasks to verify queries are not framed to confirm a foregone answer."
+  ],
+  "constraints": [
+    "Display actual agent search queries and tool calls to users for review."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.8
+}

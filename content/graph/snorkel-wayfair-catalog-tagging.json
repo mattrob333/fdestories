@@ -1,0 +1,46 @@
+{
+  "story_id": "snorkel-wayfair-catalog-tagging",
+  "deployment_cluster": "snorkel-wayfair-catalog-tagging",
+  "workflow": "Product attribute and style catalog tagging across over 40M Wayfair home goods products",
+  "failure_mode": "Zero-shot CLIP worked on only about 5% of catalog tagging cases with inaccurate high-confidence predictions, while noisy supplier tags and manual labeling failed to scale.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Generic zero-shot CLIP missed fine-grained home-goods domain nuances, succeeding on roughly 5% of cases with inaccurate high-confidence errors."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Supplier-provided catalog tags were incomplete, inaccurate, and inconsistent across merchants, creating noisy ground truth."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Manual outsourced labeling took eight weeks for 6,000 images and lacked fast iteration with category managers on confusing tag pairs."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Built 46 specialized tag models using programmatic weak supervision and denoised labeling functions, outperforming supplier-label models by 20 points."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Kept category managers, suppliers, and data scientists in the loop to inspect errors like Geometric vs Chevron and add targeted negative examples."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate specialized tag models on reviewed held-out samples including confusing class pairs like Geometric versus Chevron.",
+    "Compare model tag precision against supplier-provided baseline labels and audit high-confidence disagreements."
+  ],
+  "constraints": [
+    "Do not treat noisy merchant-supplied product tags as gold-standard ground truth.",
+    "Validate generic zero-shot vision models on fine-grained catalog classes before scaling."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

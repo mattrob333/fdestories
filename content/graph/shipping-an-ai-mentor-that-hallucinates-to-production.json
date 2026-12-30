@@ -1,0 +1,53 @@
+{
+  "story_id": "shipping-an-ai-mentor-that-hallucinates-to-production",
+  "deployment_cluster": "shipping-an-ai-mentor-that-hallucinates-to-production",
+  "workflow": "AI Mentor providing streaming coding hints and multi-turn chat on a Go learning platform",
+  "failure_mode": "AI Mentor hallucinated wrong answers to paying students in production while over-100k-token evals ran slowly, hit API limits, and degraded instruction following.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Oversized prompt contexts over 100k tokens degraded instruction compliance and LLM unpredictability caused hallucinations in production."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Running parallel eval workers with contexts over 100k tokens and repeated iterations drove high cost and hit API rate limits."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Team shipped a demo-quality MVP and expanded courses before having fast, non-trivial regression evals to verify response accuracy."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Replaced a single blocking HTTP handler with an event-driven Pub/Sub and SSE streaming flow and concurrent BigQuery history fetches."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Built a Go eval runner with caching and retries executed sequentially from cheapest workers to control cost and API limits."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Monitor production Mentor responses after rollout to detect hallucinated hints that mislead students."
+    }
+  ],
+  "eval_tests": [
+    "Run cached non-trivial eval cases against real production models sequentially from cheapest workers without hitting API limits.",
+    "Verify instruction adherence and hallucination behavior across target prompt context sizes before promoting changes.",
+    "Test Pub/Sub, SSE streaming, and concurrent BigQuery history reads under retries for ordering and race safety."
+  ],
+  "constraints": [
+    "Do not run long LLM generation and retries inside a single blocking HTTP handler.",
+    "Never mock the production model in quality evals or rely on trivial test cases.",
+    "Include caching and checkpoint retries in eval runners before scaling dataset size."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

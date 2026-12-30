@@ -1,0 +1,52 @@
+{
+  "story_id": "dropbox-dash-production-ai-search-with-knowledge-graphs",
+  "deployment_cluster": "dropbox-dash-production-ai-search-with-knowledge-graphs",
+  "workflow": "Enterprise AI search and retrieval across over 50 SaaS applications with ACL enforcement",
+  "failure_mode": "Federated MCP search escalated token costs and missed shared org content, while graph databases broke hybrid retrieval latency and entity resolution.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Federated MCP retrieval forced chatbot reasoning over large unindexed result sets, escalating token costs and latency."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Connected SaaS apps represented people inconsistently without a canonical person identity model, hurting cross-app retrieval and ranking."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Over 50 SaaS apps had inconsistent API quirks, rate limits, and ACL models that generic MCP connectors could not handle natively."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Built custom connectors for over 50 SaaS apps handling API quirks, rate limits, and per-app ACL enforcement inside the indexed context engine."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Created a canonical people identity model and indexed asynchronous knowledge bundles instead of a separate graph database for cross-app links."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Replaced token-heavy federated MCP retrieval with fast index-based hybrid BM25 and vector multi-pass ranking plus MCP super tools."
+    }
+  ],
+  "eval_tests": [
+    "Verify unauthorized users never receive or rank documents restricted by source SaaS app ACLs in company-wide index queries.",
+    "Check that cross-app person queries resolve via canonical people IDs and lift NDCG retrieval quality.",
+    "Confirm LLM-as-a-judge relevancy scores correlate with blind human evaluator judgments on sampled multi-app queries."
+  ],
+  "constraints": [
+    "Enforce per-app ACLs during index retrieval and ranking rather than post-filtering generated answers.",
+    "Resolve canonical entity and person IDs across SaaS sources before deploying cross-app graph or knowledge-bundle ranking."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.89
+}

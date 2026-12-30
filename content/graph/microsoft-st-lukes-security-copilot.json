@@ -1,0 +1,5 @@
+{
+  "story_id": "microsoft-st-lukes-security-copilot",
+  "skip": true,
+  "reason": "Positive vendor case study reporting Security Copilot time savings in SOC phishing triage with no AI system breakdown, defect, or failure mechanism."
+}

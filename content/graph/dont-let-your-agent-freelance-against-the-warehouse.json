@@ -1,0 +1,51 @@
+{
+  "story_id": "dont-let-your-agent-freelance-against-the-warehouse",
+  "deployment_cluster": "dont-let-your-agent-freelance-against-the-warehouse",
+  "workflow": "Enterprise Text-to-SQL analytics over a multi-domain thousand-table data warehouse",
+  "failure_mode": "Text-to-SQL agent guessed tables and returned metrics off by an order of magnitude due to conflicting business terms and oversized schemas.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Teams across Operations, Finance, and Trust & Safety defined terms like active rider differently with no governed semantic or join layer."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Enterprise warehouse with thousands of tables and hundreds of columns exceeded prompt context capacity under full-schema injection."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Sending metric questions straight to open-ended agentic SQL generation bypassed existing deterministic metric lookups."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "suggested",
+      "note": "Anchor federated domain terms, valid fact tables, and join rules in a versioned semantic layer with pre-SQL term disambiguation."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Route queries via progressive disclosure from cheapest deterministic metric lookup to Semantic RAG before Tier-3 agentic fallback."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Version the semantic layer like code and run retrieval and SQL correctness evaluations on every definition change."
+    }
+  ],
+  "eval_tests": [
+    "Verify ambiguous terms matching multiple federated domain definitions trigger a clarifying question before SQL generation.",
+    "Confirm known KPI queries resolve at Tier 1 deterministic lookup without invoking Tier 3 multi-step agentic reasoning."
+  ],
+  "constraints": [
+    "Do not inject full multi-thousand-table warehouse schemas directly into the agent prompt.",
+    "Evaluate Semantic RAG on cross-domain join failures before investing in formal OWL and SHACL ontologies."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.89
+}

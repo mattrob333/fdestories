@@ -1,0 +1,53 @@
+{
+  "story_id": "stripe-ai-agent-compliance-review-automation",
+  "deployment_cluster": "stripe-ai-agent-compliance-review-automation",
+  "workflow": "Enhanced Due Diligence compliance research and review",
+  "failure_mode": "Fragmented signals and varying jurisdiction rules slowed compliance reviewers, while unbounded agents risked rabbit-holing and missing requirements.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Unbounded agents lacked structural rails to cover all regulatory requirements and could rabbit-hole on low-priority areas."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Risk rules and thresholds varied across jurisdictions, increasing reviewer errors and load during jurisdiction switching."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "End-to-end compliance reviews exceeded agent working memory until broken into small task-sized steps."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Decomposed reviews into small DAG tasks with rails so subtasks fit agent working memory and enabled incremental evaluation."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Restricted agents to research with full tool audit logs while keeping human analysts in control of final compliance decisions."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Centralized LLM access through an Agent Service proxy for routing, caching, fallbacks, and noisy-neighbor isolation."
+    }
+  ],
+  "eval_tests": [
+    "Verify each DAG research task executes within defined rails without rabbit-holing past regulatory checklist steps.",
+    "Test jurisdiction-specific risk rules and thresholds across distinct regulatory regions before sign-off.",
+    "Confirm every agent tool call and result is logged in the audit trail before reaching the human reviewer."
+  ],
+  "constraints": [
+    "Keep final compliance decisions with human analysts and restrict agents to bounded research tasks.",
+    "Orchestrate compliance checks inside a deterministic DAG rather than open-ended end-to-end autonomy.",
+    "Log every tool invocation and response to maintain a complete regulatory audit trail."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

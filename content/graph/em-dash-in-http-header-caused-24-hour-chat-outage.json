@@ -1,0 +1,52 @@
+{
+  "story_id": "em-dash-in-http-header-caused-24-hour-chat-outage",
+  "deployment_cluster": "em-dash-in-http-header-caused-24-hour-chat-outage",
+  "workflow": "Streaming LLM chat requests over HTTP from backend to OpenRouter",
+  "failure_mode": "A non-ASCII em dash and accented character in an X-Title HTTP header raised UnicodeEncodeError in httpx before streaming started, causing a silent 24-hour outage.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "A branding commit placed non-ASCII characters in an HTTP header without ASCII validation, raising UnicodeEncodeError in httpx before sending."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Probes used max_tokens 50 instead of production 4000, and pre-stream exceptions sent zero SSE bytes leaving UI and logs silent."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "No pre-deploy integration test exercised request construction with actual HTTP headers and production settings."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Replaced non-ASCII characters in the X-Title HTTP header with ASCII in a 6-line fix while keeping diacritics in UI copy."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Surface backend exceptions occurring before SSE streaming starts and flag zero-byte streams on the frontend instead of silent UI."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Run probes at production token and timeout settings and validate HTTP header encoding before deployment."
+    }
+  ],
+  "eval_tests": [
+    "Run httpx build_request with production headers and verify ASCII encoding succeeds without UnicodeEncodeError.",
+    "Verify health probes use production max_tokens and timeout settings matching live chat traffic.",
+    "Confirm frontend displays an explicit error state when an SSE stream closes with zero bytes."
+  ],
+  "constraints": [
+    "Restrict all HTTP header values to ASCII characters and keep diacritics in UI copy only.",
+    "Capture and report backend exceptions occurring before the SSE response stream starts."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

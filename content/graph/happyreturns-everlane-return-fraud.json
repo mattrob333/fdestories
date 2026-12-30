@@ -1,0 +1,46 @@
+{
+  "story_id": "happyreturns-everlane-return-fraud",
+  "deployment_cluster": "happyreturns-everlane-return-fraud",
+  "workflow": "Retail e-commerce return verification and fraud audit pipeline",
+  "failure_mode": "Visually similar item swaps evade intake checks while broad fraud flags delay legitimate refunds",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Mail-in return workflows lacked physical intake checks and catalog comparisons for lookalike swaps."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Evaluating fraud catch rate without tracking flag rate and legitimate refund delays hides customer friction."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Return Bar staff scan and physically verify items at drop-off before issuing refunds."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Behavioral scoring flags under 1% of returns for a 2-3 day Return Vision hub audit before refund."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Track legitimate refund delays alongside the under-1% flag rate and 18% confirmed fraud rate."
+    }
+  ],
+  "eval_tests": [
+    "Given a lookalike dupe or different style in the same color, Return Vision flags the catalog mismatch within 3 days.",
+    "Given normal customer returns, behavioral scoring keeps the flagged delay rate under 1% to preserve fast refunds."
+  ],
+  "constraints": [
+    "Keep physical drop-off scanning as the high-volume gate before running costly vision audits.",
+    "Measure confirmed fraud rate alongside flag rate and valid customer refund delay."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

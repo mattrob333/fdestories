@@ -1,0 +1,53 @@
+{
+  "story_id": "acca-audit-agents-human-led",
+  "deployment_cluster": "acca-audit-agents-human-led",
+  "workflow": "Whole-population financial audit review and exception triage using embedded audit AI agents",
+  "failure_mode": "Audit agents surface flags without reconstructable transaction evidence while most organizations lack tested AI-failure response plans and drift monitoring.",
+  "root_causes": [
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "Surveyed leaders report governance lag, with only one in five organizations having tested an AI-failure response plan."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "inferred",
+      "note": "Continuous whole-population audit models can degrade over time without ongoing post-release drift monitoring."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Machine-generated exception flags lack verifiable audit trails unless deterministically linked to source transactions and tests."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "EY tests and certifies audit agent capabilities before release and monitors them afterwards for model drift."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "EY and KPMG keep auditors in the decision loop, having agents surface source-referenced flags while professionals judge accuracy."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Test an AI-failure response plan and assign explicit governance accountability separately for internal audit tools and client AI."
+    }
+  ],
+  "eval_tests": [
+    "Verify every agent exception flag includes a valid source transaction reference and the exact test identifier that produced it.",
+    "Check that an independent auditor can reconstruct and reproduce a sampled agent finding solely from logged evidence.",
+    "Confirm pre-release certification checks pass and drift alerts trigger when flagged exception rates shift across cohorts."
+  ],
+  "constraints": [
+    "Every audit agent task assignment, review note, and exception flag must link to source transaction evidence.",
+    "Agents may surface findings and draft requests, while human auditors retain final judgment and sign-off authority.",
+    "Separate governance controls for internal audit AI tooling from procedures for auditing client-deployed AI."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.72
+}

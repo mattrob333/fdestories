@@ -1,0 +1,43 @@
+{
+  "story_id": "teaching-databricks-genie-field-jargon-for-plant-operators",
+  "deployment_cluster": "teaching-databricks-genie-field-jargon-for-plant-operators",
+  "workflow": "Plant operator text-to-SQL querying and maintenance work-order creation",
+  "failure_mode": "Text-to-SQL agent misread plant jargon, time scopes, and fault rules, confidently blaming upstream supply instead of machine jams.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Machine nicknames, fault slang, and shift time scopes lived outside database metadata, causing wrong SQL assumptions."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Connecting the agent directly to tables without collecting operator language beforehand caused confident wrong answers."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Split field jargon into aliases, rules, and scopes, encoding machine IDs in Genie ontology and jam rules in instructions."
+    },
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "suggested",
+      "note": "Recommended interviewing target operators to collect, classify, and validate local jargon before go-live."
+    }
+  ],
+  "eval_tests": [
+    "Test identical operator questions before and after encoding jargon to verify old filler and starving resolve to jam codes.",
+    "Verify relative time scopes like last night and micro-stop apply the plant-specific shift and duration filters.",
+    "Verify work-order actions created from the app attach the verified machine ID and root-cause context."
+  ],
+  "constraints": [
+    "Collect and classify frontline jargon into aliases, rules, and scopes before exposing text-to-SQL tools.",
+    "Encode operational rules and time windows in semantic definitions and agent examples, not just synonym lists.",
+    "Maintain plant-specific definitions separately where machine nicknames or shift patterns vary by site."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

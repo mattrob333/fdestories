@@ -1,0 +1,52 @@
+{
+  "story_id": "mit-nanda-95-percent-pilots-fail",
+  "deployment_cluster": "mit-nanda-95-percent-pilots-fail",
+  "workflow": "Enterprise generative AI pilot deployments across sales, marketing, and back-office workflows",
+  "failure_mode": "95% of enterprise GenAI pilots stall with no measurable P&L impact as static tools fail to adapt to real workflows.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Pilots excelled in boardroom demos but stalled in field workflows because tools lacked context, customization, and enterprise integration."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "reported",
+      "note": "Sanctioned tools could not retain operator feedback or learn over time, driving over 90% of firms to shadow personal AI usage."
+    },
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "inferred",
+      "note": "Over half of GenAI budgets targeted sales and marketing without a clear P&L baseline while higher-ROI back-office pain points were missed."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Pick one defined pain point—prioritizing back-office ROI—and measure whether the workflow changes cost or quality before scaling."
+    },
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "suggested",
+      "note": "Empower line managers and test whether candidate tools retain feedback and adapt to real workflow context before running a pilot."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "suggested",
+      "note": "Verify tools retain operator feedback and include continuous evaluation loops tied to line-manager workflows."
+    }
+  ],
+  "eval_tests": [
+    "Pilot candidate demonstrates workflow context retention and adaptation across repeated operator feedback cycles.",
+    "Pilot evaluation measures concrete cost or quality change on a single defined back-office or operational pain point."
+  ],
+  "constraints": [
+    "Scope each pilot to one recurring workflow pain point with measured cost or quality outcomes.",
+    "Budget discovery, evaluation, and workflow integration upfront rather than only software licenses.",
+    "Prefer specialized vendor partnerships over solo internal builds unless proprietary workflow logic is the moat."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

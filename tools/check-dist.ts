@@ -66,7 +66,9 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
 {
   const required = [
     'api/index.json',
+    'api/graph.json',
     'api/jobs.json',
+    'graph.html',
     'jobs.html',
     'llms.txt',
     'llms-full.txt',
@@ -91,6 +93,16 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
       if (diff.length) fail('2. api/index.json does not match content/stories. Run `python scripts/validate_content.py`.', diff);
     } catch {
       fail('2. dist/api/index.json is not valid JSON. Run `python scripts/validate_content.py`.');
+    }
+  }
+  if (!missing.includes('api/graph.json')) {
+    try {
+      const g = JSON.parse(read(join(DIST, 'api/graph.json'))) as { counts?: { stories_extracted?: number } };
+      if (!g.counts || typeof g.counts.stories_extracted !== 'number' || g.counts.stories_extracted <= 0) {
+        fail('2. dist/api/graph.json has no extracted stories. Run `python scripts/validate_content.py`.');
+      }
+    } catch {
+      fail('2. dist/api/graph.json is not valid JSON. Run `python scripts/validate_content.py`.');
     }
   }
   if (!missing.includes('api/jobs.json') && existsSync(join(ROOT, 'content/jobs.json'))) {

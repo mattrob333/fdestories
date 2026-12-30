@@ -1,0 +1,41 @@
+{
+  "story_id": "x-moeidsaleem-2124865561406427476",
+  "deployment_cluster": "x-moeidsaleem-2124865561406427476",
+  "workflow": "Real-time voice sales agent response pipeline",
+  "failure_mode": "Voice agent had a 2.1-second reply gap that felt like a dropped call while dashboards reported a misleading 40 ms p50.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Internal dashboard timed the wrong log event and reported 40 ms p50 instead of the 2.1 s reply gap."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "An extra LLM router hop before the model provider added unnecessary latency to the voice reply path."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Measured true caller-to-rep gap from stereo recordings against an 840 ms human call baseline."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Removed the LLM router to call the provider directly and split latency budgets, cutting median gap to 900 ms."
+    }
+  ],
+  "eval_tests": [
+    "Measure caller speech-end to bot speech-start latency from stereo audio recordings rather than logs.",
+    "Compare median reply gap against the 840 ms human sales call baseline after routing or voice changes."
+  ],
+  "constraints": [
+    "Measure voice reply latency from stereo recordings using caller speech-end to bot speech-start.",
+    "Call the model provider directly without an LLM router hop unless its latency is budgeted."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.95
+}

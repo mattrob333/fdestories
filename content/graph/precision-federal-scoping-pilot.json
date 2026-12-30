@@ -1,0 +1,53 @@
+{
+  "story_id": "precision-federal-scoping-pilot",
+  "deployment_cluster": "precision-federal-scoping-pilot",
+  "workflow": "Enterprise and federal AI pilot scoping and governance",
+  "failure_mode": "AI pilots stall for weeks waiting on data access approvals, renegotiate thresholds after results arrive, and lack a decision owner or realistic eval set.",
+  "root_causes": [
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "reported",
+      "note": "Pilots start without a named decision owner, measured baseline, or pre-agreed success threshold and go or no-go kill gate."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Teams treat data custodian, legal, and security approvals as minor tasks and omit how frontline decisions will actually change."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Teams evaluate on clean deduplicated exports with random splits and inconsistent denominators rather than messy time-split production intake."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Complete a six-field scoping charter locking decision owner, baseline, metric unit, data approvals, failure regime, and dated kill gate."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Run a two-rater baseline inter-rater exercise and evaluate on time-split production intake including messy scans and rare classes."
+    },
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "suggested",
+      "note": "Map data custodians, legal basis, and reviewer workload on bad days upfront before starting build provisioning."
+    }
+  ],
+  "eval_tests": [
+    "Hold out evaluation data strictly by time window rather than random split and verify rare case types are represented.",
+    "Compute inter-rater agreement between two domain staff adjudicating historical decisions before setting model targets.",
+    "Verify metric scoring uses one locked denominator unit, either field-level or document-level, across baseline and pilot."
+  ],
+  "constraints": [
+    "Do not start pilot provisioning until all six scoping fields, including named decider and kill date, are filled.",
+    "Place unresolved data custodian, privacy, and security approvals ahead of the build schedule.",
+    "Log input, model version, output, and reviewer decision from day one when using decide-with-review."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

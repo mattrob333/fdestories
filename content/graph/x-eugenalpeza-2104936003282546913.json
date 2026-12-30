@@ -1,0 +1,51 @@
+{
+  "story_id": "x-eugenalpeza-2104936003282546913",
+  "deployment_cluster": "x-eugenalpeza-2104936003282546913",
+  "workflow": "Telecom supply-chain order-handling enterprise agents",
+  "failure_mode": "Agents lacked executable operating knowledge because order history mixed mistakes with legitimate undocumented exceptions, and FDE translation did not scale.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Historical order data mixed non-compliance mistakes with legitimate undocumented exceptions, leaving agents without executable rules."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "FDE-translated procedures lacked named owners, versions, tests, and rollback paths, preventing scalable handoff."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Team assumed company history taught valid procedures instead of working with operators to separate exceptions from mistakes."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "suggested",
+      "note": "Have operators separate historical mistakes from legitimate undocumented exceptions and approve procedures from evidence."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "suggested",
+      "note": "Store operator-approved procedures with explicit versions rather than fine-tuning blindly on raw company history."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Assign every executable procedure a named owner, test suite, and tested rollback path before deployment."
+    }
+  ],
+  "eval_tests": [
+    "Test approved procedures on representative orders covering both standard rules and legitimate exceptions.",
+    "Verify agents escalate unapproved historical exception patterns instead of imitating past mistakes."
+  ],
+  "constraints": [
+    "Require operator approval of versioned procedures before exposing them to agents or fine-tuning.",
+    "Assign every executable procedure a named owner, version, test suite, and rollback path."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

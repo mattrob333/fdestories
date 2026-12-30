@@ -1,0 +1,52 @@
+{
+  "story_id": "doordash-ask-doordash-platform-for-domain-agents",
+  "deployment_cluster": "doordash-ask-doordash-platform-for-domain-agents",
+  "workflow": "Multi-domain consumer assistant orchestrating Restaurant, Grocery, and Reservations agents",
+  "failure_mode": "Monolithic agent bloated token costs and confused models as tools grew, while per-turn orchestrator routing added follow-up latency.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Re-routing every follow-up turn and loading all domain instructions and tools each turn inflated input tokens, latency, and confusion."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Packing multi-domain tools and policies into one agent context degraded model reasoning and tool selection as features grew."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Domain-specific quality criteria were coupled in a monolith until shared evaluation gates isolated domain behavior during upgrades."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Split monolithic assistant into specialized Restaurant, Grocery, and Reservations domain agents with domain-owned tools and criteria."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Pinned follow-up turns to the active domain agent and loaded only relevant skills and tools dynamically per turn to curb token bloat."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Centralized tracing, rollout controls, and shared evaluation gates alongside domain criteria, enabling model upgrades with lower latency."
+    }
+  ],
+  "eval_tests": [
+    "Verify follow-up turns inside the same domain skip orchestrator re-routing while out-of-scope turns return control cleanly.",
+    "Check that dynamic skill selection loads only turn-relevant instructions and tools rather than the full domain catalog.",
+    "Gate shared gateway and model upgrades against per-domain evaluation suites before rolling out to production traffic."
+  ],
+  "constraints": [
+    "Do not load unused domain tools and instructions into the context window on every conversation turn.",
+    "Keep domain prompts, tools, and evaluation criteria owned by domain teams while centralizing auth and streaming."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

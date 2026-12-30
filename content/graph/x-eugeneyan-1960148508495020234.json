@@ -1,0 +1,40 @@
+{
+  "story_id": "x-eugeneyan-1960148508495020234",
+  "deployment_cluster": "x-eugeneyan-1960148508495020234",
+  "workflow": "LLM evaluation harness hill-climbing and output quality review",
+  "failure_mode": "Teams used one-click eval harness numbers as a crutch and skipped reading raw generated outputs, leaving qualitative issues unaddressed in the last 20%.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Teams leaned on aggregate eval harness scores as a crutch and skipped qualitative review of raw generated responses."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Eval harnesses lacked coverage for qualitative defects only visible when inspecting raw outputs."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Read raw generated responses and inspect underlying data after each harness run rather than relying on numbers alone."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Add new targeted evals to the harness for qualitative issues uncovered during raw output inspection."
+    }
+  ],
+  "eval_tests": [
+    "Inspect a sample of raw generated responses after each eval run to catch qualitative defects.",
+    "Add repeatable eval checks for every qualitative defect uncovered in raw response review."
+  ],
+  "constraints": [
+    "Do not rely on automated eval scores without reading raw generated outputs."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

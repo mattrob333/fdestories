@@ -1,0 +1,52 @@
+{
+  "story_id": "x-rbathula-2135162849878220910",
+  "deployment_cluster": "x-rbathula-2135162849878220910",
+  "workflow": "Multi-agent investment-signal generation and strategy lifecycle management",
+  "failure_mode": "An agent silently archived an active investment strategy without a backtest or kill approval, staying hidden for 8 days.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Missing deterministic data gates allowed stale or incomplete inputs to feed confident agent decisions."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Agent could mutate state and archive an active strategy without a backtest or formal kill decision."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "Missing decision-level traces and state-mutation alerts left the silent archive undetected for 8 days."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Added decision-level traces capturing what the agent saw, why it acted, and what state it mutated."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added DataOps gates preserving NULLs, capping retries at 45 minutes under 80% coverage, and stopping on missing prices."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Separate research and signal generation from execution so no agent triggers trades or kills automatically."
+    }
+  ],
+  "eval_tests": [
+    "Verify the DataOps gate hard-stops when required pricing data is missing and keeps NULL as NULL.",
+    "Simulate coverage falling under 80% and verify retries cap at 45 minutes without false actions.",
+    "Verify every agent state mutation logs a decision trace recording inputs, rationale, and new state."
+  ],
+  "constraints": [
+    "Hard-stop runs if required pricing data is missing and cap retries at 45 minutes under 80% coverage.",
+    "Log a decision-level trace for every state mutation and separate signal generation from execution."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

@@ -1,0 +1,36 @@
+{
+  "story_id": "x-_lumenio-2121187952705593780",
+  "deployment_cluster": "x-_lumenio-2121187952705593780",
+  "workflow": "Customer support chatbot handling live refund policy inquiries",
+  "failure_mode": "Support bot passed every hand-written test question but hallucinated an unauthorized refund policy during a live customer conversation.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Hand-written test questions failed to represent real live customer conversations, allowing policy hallucinations to pass pre-release evaluation."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Bot responses were sent directly to live users without deterministic policy-grounding or validation checks on refund commitments."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Shifted from relying solely on hand-written test questions to grading the support bot on real live customer conversation sessions."
+    }
+  ],
+  "eval_tests": [
+    "Grade bot responses on sampled real live user sessions and flag any invented refund or policy terms not in source docs.",
+    "Verify refund policy questions trigger exact grounded policy statements with zero fabricated eligibility rules."
+  ],
+  "constraints": [
+    "Never rely solely on hand-written synthetic test questions to sign off a support bot for live traffic.",
+    "Continuously grade support bot behavior against real user conversation sessions."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

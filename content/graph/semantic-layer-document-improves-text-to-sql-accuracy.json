@@ -1,0 +1,41 @@
+{
+  "story_id": "semantic-layer-document-improves-text-to-sql-accuracy",
+  "deployment_cluster": "semantic-layer-document-improves-text-to-sql-accuracy",
+  "workflow": "Natural-language text-to-SQL analytics querying over ClickHouse retail data",
+  "failure_mode": "Schema-only prompts forced LLMs to guess missing business logic, causing schema-linking errors, confident hallucinations, and 45.5% to 50.5% text-to-SQL accuracy.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Questions were under-specified relative to business measures, conventions, and disambiguation rules not encoded in the database schema."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Evaluating schema-only prompts or swapping frontier models without a paired benchmark hid that missing semantic context caused the errors."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Added a 4 KB hand-authored markdown semantic-layer document defining measures, conventions, and disambiguation rules, raising accuracy 17 to 23 points."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Used a paired single-shot evaluation protocol on 100 retail questions with identical model, harness, and judge to isolate semantic-context gains."
+    }
+  ],
+  "eval_tests": [
+    "Compare text-to-SQL execution accuracy on the same question set with schema only versus schema plus semantic-layer doc.",
+    "Verify generated SQL uses documented measure definitions and disambiguation conventions rather than guessing joins."
+  ],
+  "constraints": [
+    "Supply explicit business measures, conventions, and disambiguation rules alongside raw database schemas.",
+    "Assign an owner to curate and maintain the semantic-layer document as metrics evolve."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

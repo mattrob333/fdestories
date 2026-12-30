@@ -1,0 +1,53 @@
+{
+  "story_id": "document-ai-breaks-at-schema-validation-and-queue-design",
+  "deployment_cluster": "document-ai-breaks-at-schema-validation-and-queue-design",
+  "workflow": "Multi-page document extraction pipeline feeding ERP, webhooks, and spreadsheets",
+  "failure_mode": "DocPipeline extracted fields with inconsistent formats and silent nulls that broke downstream writes, while one unreadable page crashed entire 20-page jobs with no retry.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Extraction outputs bypassed schema validation, type coercion, and required-field checks, passing malformed dates, amounts, and nulls downstream."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Pipeline relied on raw model formatting instead of deterministic normalization and per-document schema contracts for dates, currency, and tax rates."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Team assumed extracted fields meant usable data without validating real production documents against exact downstream types and formats."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added per-document-type schema validation after extraction with type coercion, format normalization, and null required-field flagging."
+    },
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Split OCR and extraction into separate ocr_queue and ocr_results queues with per-page retries, dead-letter state, and fallback OCR routing."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Routed only low-confidence fields below the 0.7 to 0.8 threshold to human review instead of blocking clean fields in an entire document."
+    }
+  ],
+  "eval_tests": [
+    "Submit documents with written dates, currency symbols, and null required fields and verify normalization or explicit validation failure.",
+    "Inject one unreadable page into a 20-page job and verify healthy pages complete while only the failed page retries or enters dead-letter.",
+    "Submit an invoice with 18 high-confidence fields and 2 low-confidence fields and verify only the 2 uncertain fields route to review."
+  ],
+  "constraints": [
+    "Maintain a distinct per-document-type schema and run deterministic validation before any downstream ERP or webhook write.",
+    "Isolate OCR and extraction in separate per-page queues so schema retries never re-run OCR unnecessarily.",
+    "Route human review at field-level confidence thresholds rather than blocking entire documents."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

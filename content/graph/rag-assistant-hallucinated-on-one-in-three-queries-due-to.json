@@ -1,0 +1,43 @@
+{
+  "story_id": "rag-assistant-hallucinated-on-one-in-three-queries-due-to",
+  "deployment_cluster": "rag-assistant-hallucinated-on-one-in-three-queries-due-to",
+  "workflow": "Internal pre-sales and support RAG knowledge assistant",
+  "failure_mode": "RAG assistant hallucinated with wrong or invented citations on roughly one in three production queries because offline evals used internal document wording.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Original 47-question eval set used internal engineering vocabulary instead of customer phrasing, inflating precision@5 from 0.53 to 0.81."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Top-5 retrieval had no similarity score threshold or reranker, passing marginal chunks to a generator that synthesized instead of abstaining."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added a corpus-calibrated 0.70 cosine threshold and two-stage retrieval (top-15 with cross-encoder rerank to top-4) to block weak chunks."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Rebuilt the evaluation set from 47 to 137 customer-phrased and ambiguous abstention queries to mirror live distribution."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate retrieval precision@5 on queries phrased in customer vocabulary rather than internal product terminology.",
+    "Submit ambiguous or out-of-corpus queries scoring under 0.70 cosine similarity and verify the assistant abstains cleanly.",
+    "Verify two-stage retrieval fetches top-15 candidates, reranks with cross-encoder, and passes at most top-4 chunks."
+  ],
+  "constraints": [
+    "Calibrate similarity score thresholds specifically per corpus rather than copying values from other deployments.",
+    "Require abstention when retrieved chunks fail the 0.70 relevance threshold instead of synthesizing citations.",
+    "Refresh the evaluation set every two weeks with sampled production queries."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

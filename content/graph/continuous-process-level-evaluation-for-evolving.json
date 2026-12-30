@@ -1,0 +1,47 @@
+{
+  "story_id": "continuous-process-level-evaluation-for-evolving",
+  "deployment_cluster": "continuous-process-level-evaluation-for-evolving",
+  "workflow": "Continuous evaluation of evolving enterprise agent skills across models and harnesses",
+  "failure_mode": "Outcome-only checks missed process deviations in 162 of 175 passing runs, hiding wrong tool scopes, skipped readbacks, wrong-table writes, and cross-model sensitivity.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Outcome-only evaluations checked final numbers and ignored tool selection, arguments, order, and database state."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Identical skill specification variants produced different process compliance across models and agent harnesses."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Runs executed wrong tool scopes, skipped readbacks, and wrong-table writes without trajectory validation gates."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Combined outcome checks with programmatic process checks and materialized reusable template regression tests."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Use programmatic checks first and restrict LLM judges to narrow cases where exact matching is brittle."
+    }
+  ],
+  "eval_tests": [
+    "Verify evaluation assertions inspect tool selection, arguments, execution order, and database table integrity.",
+    "Verify regression suites run every skill specification variant across all target models and harnesses.",
+    "Verify tests fail when an agent skips required readbacks or writes to the wrong table even if outputs match."
+  ],
+  "constraints": [
+    "Never approve agent skill revisions based solely on final numerical output accuracy.",
+    "Prefer programmatic trajectory checks and limit LLM judges to cases where exact matching fails."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

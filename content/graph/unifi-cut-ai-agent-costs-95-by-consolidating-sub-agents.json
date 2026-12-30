@@ -1,0 +1,43 @@
+{
+  "story_id": "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
+  "deployment_cluster": "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
+  "workflow": "Multi-row go-to-market web research agent and automated LLM-as-a-judge evaluation",
+  "failure_mode": "Spinning up around twenty fork sub-agents per row caused full prompt cache misses and runaway costs, while same-family judge models masked errors via mode collapse.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Running many sub-agents across thousands of rows and spawning around twenty forks wiped out prompt caches and drove excessive spend."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Using an LLM-as-a-judge from the same model distribution as the agent caused mode collapse and groupthink-like agreement."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Consolidated sub-agents into one main agent using the Responses API with previous response IDs for limited forks, reaching about 95 percent cache hits and 90 to 95 percent lower cost."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Switched to an adversarial judge model from a different distribution than the production agent to eliminate agreement bias."
+    }
+  ],
+  "eval_tests": [
+    "Monitor prompt cache hit rate across batched rows and alert if fork count drops caching below plan limits.",
+    "Audit LLM judge disagreements using an adversarial judge from a different model family than the agent.",
+    "Verify sub-agent forks pass the previous response ID so retained thinking traces preserve cache prefix hits."
+  ],
+  "constraints": [
+    "Consolidate sub-agents into a single main agent wherever possible and cap fork sub-agents to roughly 10 to 15.",
+    "Track prompt cache hit rate as a primary cost metric rather than relying on provider defaults.",
+    "Never use the same model family for both the production agent and the evaluation judge."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

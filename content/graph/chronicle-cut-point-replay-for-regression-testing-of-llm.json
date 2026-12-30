@@ -1,0 +1,37 @@
+{
+  "story_id": "chronicle-cut-point-replay-for-regression-testing-of-llm",
+  "deployment_cluster": "chronicle-cut-point-replay-for-regression-testing-of-llm",
+  "workflow": "Regression testing of multi-step LLM agent fixes in continuous integration",
+  "failure_mode": "Non-deterministic inference and changing tool state prevented reproducing failures, while stubbing every boundary bypassed guard code and missed unsafe actions.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Existing tracing tools could not test code fixes against recorded incidents because re-runs failed to repeat trajectories."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Stub-every-boundary replay baselines caught zero mutants because they bypassed live execution of guarded tool and router code."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Recorded boundary crossings as immutable envelopes and ran cut-point replay in CI, catching every mutant and passing fixes across all 6 incidents."
+    }
+  ],
+  "eval_tests": [
+    "Run cut-point replay in CI with guarded tool code live to verify faulty code fails and guarded fixes pass on recorded incidents.",
+    "Verify full envelope replay issues zero model calls and produces bit-stable outputs across repeated runs.",
+    "Assert recorded boundary envelopes redact secrets and volatile fields before storage."
+  ],
+  "constraints": [
+    "Do not stub every boundary when regression-testing a guard or router fix; run modified boundaries live via cut points.",
+    "Do not treat recorded replay as faithful for boundaries that depend on unrecorded hidden state like clocks or databases."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

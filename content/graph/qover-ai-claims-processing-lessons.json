@@ -1,0 +1,53 @@
+{
+  "story_id": "qover-ai-claims-processing-lessons",
+  "deployment_cluster": "qover-ai-claims-processing-lessons",
+  "workflow": "Insurance customer communication, claim intake, and evidence verification",
+  "failure_mode": "AI claims automation struggled when policy documents lacked frontline FAQ edge cases and when AI was inserted into weak claim forms and handoff processes.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "AI was inserted into weak claim forms, document capture, and handoff workflows, causing downstream process breakdowns."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Policy documents omitted unwritten FAQ nuances and product-specific edge cases that human agents knew only as tribal knowledge."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Structured claim validation and policy condition checks were initially approached with AI instead of form fixes and deterministic rules."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Redesigned claim forms and converted policy conditions into deterministic rule checks, automating up to 50% of claims without AI."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Reviewed every AI answer manually for weeks on each new product until quality matched human agents, keeping HITL exception flows."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Documented human-agent edge cases and fed unanswered post-launch queries into the knowledge base, growing resolvable queries by 50%."
+    }
+  ],
+  "eval_tests": [
+    "Audit 100% of AI responses on every newly launched insurance product until customer satisfaction matches human agent scores.",
+    "Test structured claim intake against deterministic policy rules and verify straightforward claims resolve without LLM invocation.",
+    "Sample unanswered production queries into the knowledge base and verify updated coverage before reducing manual review."
+  ],
+  "constraints": [
+    "Automate deterministic form checks and policy rules first, reserving AI for complex document verification.",
+    "Disclose AI usage to claimants and provide a non-AI fallback option in compliance with EU AI Act expectations.",
+    "Review every AI response on newly onboarded insurance products before scaling straight-through processing."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

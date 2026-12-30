@@ -1,0 +1,53 @@
+{
+  "story_id": "x-kibsoft_mk-2115481132783509605",
+  "deployment_cluster": "x-kibsoft_mk-2115481132783509605",
+  "workflow": "Enterprise RAG retrieval with structure-aware chunking and access filtering",
+  "failure_mode": "Production RAG accuracy fell to 54% due to mid-sentence chunking, missed error codes or SKUs, and post-retrieval ACL checks.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Character-count chunking ignored document structure and section headings, cutting answers mid-sentence."
+    },
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Access filtering ran after retrieval instead of inside the search query, wasting context and risking data leaks."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Semantic vector search alone failed to match exact error codes and product SKUs without keyword matching."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Replaced character-count chunking with structure-aware chunking keeping section headings attached to paragraphs."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Filtered user access levels inside the search query so unauthorized documents never entered retrieved context."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Combined vector search with keyword search and reranking, lifting retrieval accuracy from 54% to 81%."
+    }
+  ],
+  "eval_tests": [
+    "Test retrieval on exact error codes and product SKUs to verify top-3 hits return exact matches.",
+    "Verify unauthorized documents for a user role are excluded inside the search query before entering context.",
+    "Verify structure-aware chunks retain section headings attached to paragraphs without mid-sentence cuts."
+  ],
+  "constraints": [
+    "Enforce user access filters inside the search query before ranking or context assembly.",
+    "Use structure-aware chunking that keeps section headings attached to their paragraphs.",
+    "Combine vector and keyword search with reranking within the accepted latency budget."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

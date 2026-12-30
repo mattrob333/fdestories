@@ -1,0 +1,52 @@
+{
+  "story_id": "langchain-schneider-llmops",
+  "deployment_cluster": "langchain-schneider-llmops",
+  "workflow": "Enterprise LLMOps observability, evaluation, and deployment across 60 plus AI products",
+  "failure_mode": "Classical MLOps and split tracing/testing tools prevented debugging, cross-stage lineage, and guardrail checks across 60 plus agents.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Separate tracing, testing, and release tools plus raw logs prevented measuring prompt changes or tracing a failure back to its release."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Without dedicated LLMOps evaluation tooling, teams lacked precise measurement for prompt or model changes and readiness validation."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Splitting dev and prod into separate workspaces broke the workflow for SMEs to turn production traces into offline eval datasets."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Co-located dev through prod in one LangSmith workspace per product with a lightweight eval CLI and maturity gate reviews."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Granted SMEs a least-privilege role to annotate prod traces in queues (active in 20% of products) and feed offline eval datasets."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Self-hosted LangSmith on AWS EKS inside the corporate security perimeter to satisfy strict critical-infrastructure data residency."
+    }
+  ],
+  "eval_tests": [
+    "Verify any failed production request trace can be linked directly back to the exact deployment release and dataset.",
+    "Verify automated maturity checks report instrumentation, offline eval suites, online evaluators, and feedback reuse before promotion.",
+    "Confirm SME annotation queues operate with least-privilege access without exposing developer runtime controls."
+  ],
+  "constraints": [
+    "Co-locate dev, QA, pre-prod, and prod traces in one workspace per AI product rather than splitting by environment.",
+    "Keep all agent telemetry and data inside the corporate perimeter when critical-infrastructure residency applies."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

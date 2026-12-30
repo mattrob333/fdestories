@@ -1,0 +1,36 @@
+{
+  "story_id": "x-_asimbiswal-2031066994167173290",
+  "deployment_cluster": "x-_asimbiswal-2031066994167173290",
+  "workflow": "Natural-language-to-SQL query generation over large enterprise databases",
+  "failure_mode": "NL2SQL agents generated syntactically valid SQL with wrong column and filter assumptions, such as filtering a sparse brand column instead of name patterns.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Agents made plausible but incorrect column and filter assumptions on messy schemas because true filter rules lived in unrecorded tribal knowledge."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "inferred",
+      "note": "Recurring data misconceptions were not stored as reusable corrections or matched against the in-progress SQL draft."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "suggested",
+      "note": "Store recurring schema and filter corrections as reusable tribal knowledge and retrieve them against the in-progress SQL draft before execution."
+    }
+  ],
+  "eval_tests": [
+    "Verify NL2SQL retrieval queries correction knowledge against the draft SQL filter and replaces sparse brand filters with reliable patterns.",
+    "Test generated SQL on known sparse enterprise columns to confirm queries return expected rows instead of empty sets."
+  ],
+  "constraints": [
+    "Never assume a database column matching a filter name is populated without verifying data density.",
+    "Retrieve schema correction knowledge against the in-progress SQL draft rather than only the user question."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

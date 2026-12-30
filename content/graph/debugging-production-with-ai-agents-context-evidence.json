@@ -1,0 +1,52 @@
+{
+  "story_id": "debugging-production-with-ai-agents-context-evidence",
+  "deployment_cluster": "debugging-production-with-ai-agents-context-evidence",
+  "workflow": "AI agent-assisted production incident diagnosis and remediation across logs and code",
+  "failure_mode": "Agents confidently misdiagnosed outages from missing end timestamps, swallowed tracebacks, and dev-environment errors mixed into production context.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Runner logged step start without completion timestamps and blanket exception handlers swallowed full tracebacks, misleading agent diagnosis."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Sub-agent queries lacked mandatory environment filters and bounded read-only scoping, allowing dev errors to pollute production evidence."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Agent and human both misread log silence instead of isolating the frozen async event loop with timing measurements."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Restrict debugging agents to read-only credentials and one bounded query with explicit production environment and time-window filters."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Preserve full tracebacks in error trackers and add step completion and timing measurements whenever competing hypotheses arise."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Require cited evidence for every agent claim and constrain pipeline diagnosis to a closed set of known root causes with evidence signatures."
+    }
+  ],
+  "eval_tests": [
+    "Verify sub-agent log queries enforce production environment and bounded time-window filters so dev errors cannot leak in.",
+    "Confirm error tracking preserves full stack tracebacks and step completion timestamps before running agent triage.",
+    "Require every agent root-cause claim to cite specific log, metric, or commit evidence before human approval."
+  ],
+  "constraints": [
+    "Debugging agents must use read-only credentials scoped to explicit environment and time-window bounds.",
+    "Do not accept log silence as root-cause proof without completion timestamps or timing measurements."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

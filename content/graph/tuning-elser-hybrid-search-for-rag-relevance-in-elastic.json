@@ -1,0 +1,52 @@
+{
+  "story_id": "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
+  "deployment_cluster": "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
+  "workflow": "Customer support RAG search over 300,000-plus support articles and product docs",
+  "failure_mode": "Default hybrid search failed to weight exact CVE IDs and version numbers, retrieving irrelevant top-3 docs and causing uninformed LLM answers.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Relying on semantic search without tuned keyword and phrase weighting failed to match exact CVE identifiers and version numbers."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Default hybrid search settings were used before evaluating top-3 retrieval relevance on exact-identifier CVE and version queries."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "The RAG pipeline generated LLM responses even when top-3 retrieved documents were irrelevant to the query."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Paired BM25 cross_fields multi_match with tuned minimum_should_match, stemmed phrase boosts, and ELSER text_expansion semantic search, raising top-3 relevance about 75 percent."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Inspect and measure top-3 retrieval relevance on CVE and version-number queries before generation or prompt tuning."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Block or refuse LLM answer generation when top-3 retrieved documents fail relevance checks."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate top-3 retrieval relevance on exact CVE identifier and product version comparison queries before scoring LLM text.",
+    "Verify long queries with three or more words apply tuned minimum_should_match and phrase boosts across title, summary, and body.",
+    "Confirm the assistant refuses or abstains rather than generating answers when top-3 retrieved documents are irrelevant."
+  ],
+  "constraints": [
+    "Pair deterministic keyword and phrase boosts with semantic search for exact identifiers like CVEs and version numbers.",
+    "Fix top-3 retrieval relevance on exact-term queries before tuning downstream LLM prompts."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

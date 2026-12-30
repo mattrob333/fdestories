@@ -1,0 +1,51 @@
+{
+  "story_id": "zingle-ai-code-reviewer-for-data-teams-catches-cost",
+  "deployment_cluster": "zingle-ai-code-reviewer-for-data-teams-catches-cost",
+  "workflow": "Reviewing high-volume SQL, dbt, Airflow, and Spark pull requests",
+  "failure_mode": "AI-assisted coding overwhelmed manual review of 60+ weekly dbt PRs, letting syntactically valid SQL merge and trigger a $50k Snowflake full-refresh bill.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Code reviews checked SQL syntax without pre-merge warehouse cost estimation, sandbox data diffs, or lineage impact checks."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "reported",
+      "note": "Senior data engineers lacked capacity to review 60+ weekly PRs as AI-assisted coding increased volume, forcing minimal reviews."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Missing checks for merge keys, table cardinality, and downstream model lineage allowed costly full refreshes and broken dashboards."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Built pre-merge SQL parsing, warehouse cost estimation, and governance rules for PII, docs, ownership, and merge keys."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Executed changed SQL in a safe sandbox to compare real data diffs for duplicate rows, row growth, and exploding joins before merge."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Traced column and model lineage to downstream dashboards and notified affected owners before merging changes."
+    }
+  ],
+  "eval_tests": [
+    "Run changed dbt and SQL models in a sandbox and check data diffs for unexpected row growth or duplicate rows before merge.",
+    "Estimate bytes scanned and compute cost on every PR and verify downstream dashboard lineage owners are notified."
+  ],
+  "constraints": [
+    "Block or flag PRs that trigger full refreshes on large tables or break downstream dashboard lineage.",
+    "Enforce data-quality governance checks for PII, merge keys, ownership, and documentation on every data PR."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

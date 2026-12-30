@@ -1,0 +1,52 @@
+{
+  "story_id": "eval-predicted-15-cheaper-production-cost-2-1x-due",
+  "deployment_cluster": "eval-predicted-15-cheaper-production-cost-2-1x-due",
+  "workflow": "Production triage model routing and prompt-cached inference",
+  "failure_mode": "Offline eval predicted 15% savings, but live triage cost spiked 2.1x ($0.73 to $1.56) due to 77% endpoint cache hits and 1.8x session context growth.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Live sessions grew 1.8x in context via tool results and retries while the new endpoint achieved 77% cache hits versus 95 to 97% prior."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Offline eval sent frozen cases once to a quiet endpoint, masking production cache misses and multi-turn context growth."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Relying on list token pricing or raw token volume rather than dollar cost per session by serving endpoint obscured spend drivers."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "Rolled triage back to the prior default model within an hour via a single setting change and limited the new model to explicit requests."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Monitored live cache hit rate, context per call, round trips, and per-session dollar cost attributed by actual serving endpoint."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Restricted rollout to one task type first and treated the first hour of live canary traffic as the promotion gate."
+    }
+  ],
+  "eval_tests": [
+    "Track live prompt cache hit rate, context per call, and round trips per session during the first hour of canary traffic.",
+    "Verify cost telemetry attributes spend to the actual serving endpoint including fallback calls.",
+    "Confirm model default rollback executes in a single configuration change without redeployment."
+  ],
+  "constraints": [
+    "Never promote a candidate model to default based solely on list token price or quiet-endpoint offline evals.",
+    "Require a one-setting rollback path and live per-session dollar monitoring before canarying a model."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

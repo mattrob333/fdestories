@@ -1,0 +1,41 @@
+{
+  "story_id": "distyl-no-one-hands-right-answer",
+  "deployment_cluster": "distyl-no-one-hands-right-answer",
+  "workflow": "Automated student work grading against human evaluation rubrics",
+  "failure_mode": "AI grader applied an ambiguous rubric consistently, producing grades human reviewers disagreed with while appearing like model error.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Ambiguous rubric wording failed to separate performance levels, causing human graders to apply inconsistent ground truth."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Graders were not calibrated together on disputed rubric boundaries before building and tuning the automated grading model."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Used an LLM pass to surface rubric ambiguities as targeted questions for human calibration sessions, then graded from shared interpretation."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "suggested",
+      "note": "Review disputed examples with customer stakeholders and rewrite rubric rules explicitly around areas of reviewer disagreement."
+    }
+  ],
+  "eval_tests": [
+    "Measure inter-rater agreement across independent human reviewers on fresh rubric examples before tuning model prompts.",
+    "Verify system flags ambiguous rubric criteria for human calibration instead of guessing between conflicting interpretations."
+  ],
+  "constraints": [
+    "Do not scale model complexity or token budgets to resolve accuracy plateaus until ground-truth rubric consistency is verified.",
+    "Require shared human grader calibration on disputed performance-level boundaries before locking automated grading criteria."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.88
+}

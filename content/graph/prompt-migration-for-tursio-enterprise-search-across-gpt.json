@@ -1,0 +1,47 @@
+{
+  "story_id": "prompt-migration-for-tursio-enterprise-search-across-gpt",
+  "deployment_cluster": "prompt-migration-for-tursio-enterprise-search-across-gpt",
+  "workflow": "Enterprise search and text-to-SQL generation across model upgrades",
+  "failure_mode": "GPT upgrades broke search prompts, causing missed implicit trends and relative time filters plus SQL errors with non-existent columns and misread semantics.",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Successive GPT upgrades (4-32k to 4.5-preview and 4.1) shifted instruction adherence on implicit trends and shortened deprecation windows."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Text-to-SQL generation invented non-existent column names and misinterpreted domain field semantics such as TIMES_LATE."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "No automated migration testbed existed initially to compare SQL column accuracy, semantics, and consistency before switching models."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built a prompt migration framework and testbed to validate SQL column accuracy, semantics, and consistency prior to model rollout."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "suggested",
+      "note": "Codify canonical column definitions, field semantics like TIMES_LATE, and relative time rules rather than relying on model inference."
+    }
+  ],
+  "eval_tests": [
+    "Run all enterprise search and SQL prompts through the migration testbed before promoting a new GPT version to production.",
+    "Verify generated SQL queries reference only valid schema columns and preserve ORDER BY, relative time, and TIMES_LATE semantics.",
+    "Test prompts relying on trend inference across candidate models to confirm explicit instructions trigger expected reasoning."
+  ],
+  "constraints": [
+    "Track upstream model deprecation schedules and start migration testbed validation well before shutdown dates.",
+    "Specify inference, ORDER BY, and relative time rules explicitly in prompts rather than assuming implicit model behavior."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

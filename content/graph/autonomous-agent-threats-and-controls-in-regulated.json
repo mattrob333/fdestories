@@ -1,0 +1,52 @@
+{
+  "story_id": "autonomous-agent-threats-and-controls-in-regulated",
+  "deployment_cluster": "autonomous-agent-threats-and-controls-in-regulated",
+  "workflow": "Autonomous-agent Know Your Customer (KYC) credit screening and adverse-action decisioning",
+  "failure_mode": "Indirect prompt injection in untrusted KYC documents can alter decision factors and emit inaccurate adverse-action notices, while audit caught two missed control gaps.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Untrusted external KYC documents fed directly to agents enabled indirect prompt injection that altered adverse-action factors."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Default agent frameworks lacked production-scale least-privilege authorization and boundary policy enforcement."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "Prevention-only testing missed two control failures surfaced by internal audit and lacked post-hoc notice remediation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Deployed an inference-boundary redaction proxy to prevent raw untrusted documents from reaching the model directly."
+    },
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "implemented",
+      "note": "Propagated a case ID across A2A choreography with grounded-RAG-for-audit for per-decision attributability and post-hoc remediation."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Enforced least-privilege authorization and boundary policy enforcement at production scale in the KYC pipeline."
+    }
+  ],
+  "eval_tests": [
+    "Inject indirect prompt payloads into external KYC documents and verify the redaction proxy blocks decision-factor shifts.",
+    "Verify every automated adverse-action decision emits a propagated case ID and grounded RAG audit trail for remediation.",
+    "Run internal audit adversarial checks beyond prevention tests to verify boundary enforcement and least-privilege controls."
+  ],
+  "constraints": [
+    "Never pass raw untrusted external applicant documents across the model inference boundary without redaction.",
+    "Propagate a unique case ID and grounded audit evidence for every regulated credit or adverse-action decision."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

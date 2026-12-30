@@ -1,0 +1,53 @@
+{
+  "story_id": "redactor-llm-framework-for-clinical-data-de-identification",
+  "deployment_cluster": "redactor-llm-framework-for-clinical-data-de-identification",
+  "workflow": "Clinical EHR and audio PHI/PII de-identification pipeline",
+  "failure_mode": "Automated de-identification suffered PHI recall gaps, broken coherence from inconsistent surrogates, and high LLM and audio model costs.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Context-sensitive PHI/PII across heterogeneous EHR formats caused recall errors and poor generalization from narrow datasets."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Using heavy LLMs or audio-specific models across structured and multimodal EHR fields drove up token usage and compute cost."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Simple dummy replacements failed to map name variants like bare names and titled names to consistent surrogates."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Separated structured EHR data into deterministic rule-based handling while reserving LLMs for unstructured text."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Added intelligent routing and token usage optimization across structured, unstructured, and transcribed audio records."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Split audio redaction into transcription plus text entity extraction and added retrieval-based relexicalization for consistency."
+    }
+  ],
+  "eval_tests": [
+    "Measure strict PHI and PII entity recall across diverse EHR formats rather than only token-level scores.",
+    "Verify that name variants such as bare names and titled names map to one consistent surrogate across records.",
+    "Test the two-step audio redaction pipeline to ensure transcription errors do not leak spoken PHI entities."
+  ],
+  "constraints": [
+    "Route structured EHR fields through deterministic rules instead of sending them to an LLM.",
+    "Store and retrieve entity mappings so surrogate substitutions stay consistent across variants.",
+    "Enforce strict PHI/PII recall thresholds alongside token budget and latency limits."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "critical",
+  "extraction_confidence": 0.85
+}

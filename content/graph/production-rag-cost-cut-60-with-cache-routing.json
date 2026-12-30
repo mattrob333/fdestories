@@ -1,0 +1,43 @@
+{
+  "story_id": "production-rag-cost-cut-60-with-cache-routing",
+  "deployment_cluster": "production-rag-cost-cut-60-with-cache-routing",
+  "workflow": "Production RAG search and response generation",
+  "failure_mode": "Unoptimized RAG pipeline billed $4,200 in one week due to 10-chunk injection (8,000 tokens), no caching, no tier routing, 420-token prompts, and uncapped 2,400-token outputs.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Every query hit the top-tier model with 10 unranked chunks, a 420-token prompt, no semantic cache, and no per-intent maxTokens cap."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Prompt token length, per-query cost, chunk count, and cache hit metrics were not instrumented per call before optimization."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Added Redis semantic cache (62% hit rate), 0.78 chunk relevance floor, query-tier routing, prompt compression, and per-intent output caps."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Instrumented per-query cost, input and output tokens, model tier, latency, and cache hit rate prior to each pipeline change."
+    }
+  ],
+  "eval_tests": [
+    "Submit repeat queries above the 0.92 cosine threshold and verify Redis semantic cache serves hits without invoking the LLM.",
+    "Pass low-relevance chunks under the 0.78 score floor and confirm they are dropped before prompt assembly.",
+    "Trigger maximum generation length on each intent class and verify hard maxTokens caps stop output between 150 and 800 tokens."
+  ],
+  "constraints": [
+    "Enforce a 0.78 chunk relevance floor and cap injected context to at most 3 chunks.",
+    "Enforce hard per-intent maxTokens limits rather than allowing unbounded response lengths.",
+    "Never store semantic caches client-side on shared workstations to avoid cross-user privacy leaks."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.95
+}

@@ -1,0 +1,48 @@
+{
+  "story_id": "great-expectations-validation-gates-in-a-lakehouse",
+  "deployment_cluster": "great-expectations-validation-gates-in-a-lakehouse",
+  "workflow": "Lakehouse data validation gates across bronze ingest, gold tables, and BI or AI chat consumers",
+  "failure_mode": "Source schema drift was silently cast downstream and bad data reached gold tables feeding AI chat because dbt tests ran only post-build",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Upstream type changes like numeric(18,4) widened to numeric(20,6) were silently cast downstream without alerting."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "dbt tests ran only after model materialization, failing to block malformed rows or contract breaks before writes."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Reliance on deprecated dbt-expectations and sunsetting GX Cloud risked broken validation tooling."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Place Checkpoint A before bronze ingest to reject malformed rows and Checkpoint B after gold to halt Airflow partition swaps."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Schedule Checkpoint C hourly or daily to compare gold row counts and distributions against a 30-day baseline and alert on drift."
+    }
+  ],
+  "eval_tests": [
+    "Inject widened numeric columns or null key rows before bronze ingest and verify Checkpoint A rejects them",
+    "Simulate a business-rule failure on gold staging and verify Checkpoint B halts the Airflow partition swap",
+    "Inject a shifted gold distribution against the 30-day baseline and verify Checkpoint C raises a drift alert"
+  ],
+  "constraints": [
+    "Separate ingest reject gates, gold partition-swap halt gates, and scheduled drift alert gates",
+    "Do not rely solely on post-build dbt tests to prevent bad data from entering bronze or gold layers",
+    "Avoid unmaintained dbt-expectations or sunsetting GX Cloud for new lakehouse validation pipelines"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.88
+}

@@ -1,0 +1,46 @@
+{
+  "story_id": "hive-ooda-agent-framework-for-erp-automation",
+  "deployment_cluster": "hive-ooda-agent-framework-for-erp-automation",
+  "workflow": "Construction ERP purchase order and invoice reconciliation automation",
+  "failure_mode": "Synchronous chat/DAG agents, UI automation, and single-call inference entered infinite loops and broke on messy ERP errors",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "UI-based computer use broke on UI changes and synchronous DAGs crashed on messy asynchronous ERP states."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Agents entered infinite loops on repeated action failures with no mechanism forcing a strategy shift."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Single stochastic inference calls were not reliable enough for production ERP reconciliation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Added a failure threshold forcing a strategy shift after 3 failed actions to break infinite loops."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Replaced static DAGs with an OODA loop generating runtime code and a Best-of-3 verification loop over inference."
+    }
+  ],
+  "eval_tests": [
+    "Given a repeated tool failure occurring 3 times, the stress threshold triggers a strategy shift rather than an infinite loop.",
+    "Given an ERP API exception, the harness serializes the stack trace as an observation without crashing the long-running workflow."
+  ],
+  "constraints": [
+    "Use headless ERP APIs instead of brittle screenshot-based UI automation for production reconciliation.",
+    "Enforce hard failure thresholds and cost ceilings on reflection and Best-of-3 verification loops."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

@@ -1,0 +1,52 @@
+{
+  "story_id": "doordash-decoupled-search-grounding-cut-search-costs-over",
+  "deployment_cluster": "doordash-decoupled-search-grounding-cut-search-costs-over",
+  "workflow": "Multi-agent search grounding for QIU catalog evidence and structured JSON/enum/Boolean extraction",
+  "failure_mode": "Native provider search hid cost and latency, duplicated cross-agent queries, and broke JSON, enum, and Boolean output contracts.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Native search coupled retrieval to LLM calls with no shared cache or depth control, paying repeatedly for duplicate queries across agents."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Injecting unframed search results into the generation stream induced verbosity that broke strict JSON, enum, and Boolean contracts."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Provider-bundled native search hid per-query search cost, retrieval depth, and latency breakdown from platform telemetry."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Built Decoupled Search Grounding MCP gateway with provider routing, tunable retrieval depth, and exact/semantic caching with TTLs."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Separated reasoning from retrieval behind an MCP gateway returning evidence as structured tool responses outside the generation stream."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Instrumented gateway telemetry per query for provider, cache hit outcome, retrieval depth, latency, search cost, and accuracy."
+    }
+  ],
+  "eval_tests": [
+    "Verify structured-output queries with grounding enabled adhere strictly to JSON, enum, and Boolean schemas without verbose text.",
+    "Check that repeated queries across agents hit the shared exact or semantic cache within configured provider TTL bounds.",
+    "Benchmark decoupled grounding accuracy and cost against native search across retrieval depths on held-out production QIU queries."
+  ],
+  "constraints": [
+    "Do not rely on prompt instructions alone to preserve JSON, enum, or Boolean output contracts when search grounding is active.",
+    "Tune per-provider cache TTLs explicitly so high cache hit rates do not serve stale results on recency-sensitive queries."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.91
+}

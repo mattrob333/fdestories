@@ -1,0 +1,53 @@
+{
+  "story_id": "experimental-assessment-of-ai-systems-for-contract",
+  "deployment_cluster": "experimental-assessment-of-ai-systems-for-contract",
+  "workflow": "Legal contract clause classification and high-severity risk detection",
+  "failure_mode": "Contract AI models missed 18.2% of high-severity risks, dropped 28.4% across jurisdictions, and varied 14.7% on identical inputs.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "GPT-4 missed 18.2% of high-severity risks with 14.7% decision variation, and Legal-BERT dropped 28.4% across US and UK contracts."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Standard F1 testing did not surface severity-weighted misses, cross-jurisdiction drops, or identical-input inconsistency."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Autonomous use lacked deterministic FNRP and jurisdiction-degradation thresholds to block unsafe sign-off."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Evaluated a three-tier human-in-the-loop review framework that cut attorney review time by 64% while keeping 99.7% risk coverage."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Fine-tuned Legal-BERT reached 0.923 clause F1 and cut per-document cost from $0.2478 to $0.0087 versus frontier models."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Benchmark severity-weighted F1 and cross-jurisdiction drops, blocking autonomous rollout if FNRP exceeds 0.15 or drop exceeds 25%."
+    }
+  ],
+  "eval_tests": [
+    "Verify identical contract inputs yield consistent risk verdicts across repeated runs without dropping high-severity flags.",
+    "Measure False-Negative Risk Penalty and Severity-Weighted F1 separately across US and UK jurisdictions and M&A vs NDA types.",
+    "Block autonomous contract sign-off when FNRP exceeds 0.15 or cross-jurisdiction performance drops over 25%."
+  ],
+  "constraints": [
+    "Block autonomous contract approval when False-Negative Risk Penalty exceeds 0.15 or cross-jurisdiction drop exceeds 25%.",
+    "Route complex M&A contracts and high-severity flags through three-tier attorney human-in-the-loop review.",
+    "Require severity-weighted F1 and identical-input consistency checks rather than standard F1 alone."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

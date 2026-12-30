@@ -1,0 +1,52 @@
+{
+  "story_id": "ai-email-auto-responder-shipped-without-a-kill-switch",
+  "deployment_cluster": "ai-email-auto-responder-shipped-without-a-kill-switch",
+  "workflow": "Fine-tuned LLM customer email auto-responder",
+  "failure_mode": "Weekly fine-tune learned sarcastic tone from spam tickets, slipped past clean offline evals, and took 4 hours to disable without a kill switch.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Offline evaluation dataset omitted realistic spam-like and joking inputs that triggered sarcastic replies."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "Feature was hardcoded without a feature-flag kill switch, requiring a 4-hour emergency code deploy to disable."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "inferred",
+      "note": "Untrusted spam tickets containing joking and testing inputs contaminated the weekly fine-tuning corpus."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Add a staging-tested feature-flag kill switch with defined fallback and keep the prior model version for fast rollback."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Clean spam patterns from training data and expand offline evals with realistic failure and adversarial inputs."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Apply a tunable confidence threshold and human review before sending public-facing AI suggestions."
+    }
+  ],
+  "eval_tests": [
+    "Run offline evals with held-out spam, joking, and adversarial tickets to verify sarcastic replies are rejected.",
+    "Test flipping the feature-flag kill switch in staging to confirm AI disables without a code deploy and runs fallback.",
+    "Verify confidence thresholds route low-confidence or sensitive replies to human review rather than auto-sending."
+  ],
+  "constraints": [
+    "Require a tested feature-flag kill switch and fallback path before enabling any customer-facing AI responder.",
+    "Exclude spam and test tickets from fine-tuning datasets and retain the previous stable model version for rollback."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

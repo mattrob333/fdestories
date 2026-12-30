@@ -1,0 +1,46 @@
+{
+  "story_id": "deploying-automated-ticket-router-across-ibm-enterprise",
+  "deployment_cluster": "deploying-automated-ticket-router-across-ibm-enterprise",
+  "workflow": "Automated NLP ticket routing to support teams across 67 IBM product missions",
+  "failure_mode": "Product version updates caused routing drift while mission-specific terminology and skill labels prevented a single global classifier from working.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Each of the 67 product missions used unique domain terminology and local skill-label definitions ranging from a few to over 100 labels."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Frequent software product updates across versions caused deployed ticket-routing model behavior to drift without fresh training data."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Used centralized ML infrastructure to vectorize technical ticket text with TF-IDF and select the highest-confidence LR or SVM prediction per mission."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Enabled human-in-the-loop review to correct predicted skill labels before final ticket assignment."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Monitored deployed routing models in production to detect behavioral drift as software products evolved."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate per-mission first-time routing accuracy on recent ticket data reflecting current software versions.",
+    "Verify confidence calibration so highest-confidence selection accurately separates auto-routed from human-corrected tickets."
+  ],
+  "constraints": [
+    "Maintain mission-specific skill-label taxonomies rather than forcing one shared label set across product families.",
+    "Refresh training datasets when software products release major version changes."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

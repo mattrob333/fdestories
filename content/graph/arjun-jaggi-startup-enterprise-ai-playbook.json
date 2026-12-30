@@ -1,0 +1,51 @@
+{
+  "story_id": "arjun-jaggi-startup-enterprise-ai-playbook",
+  "deployment_cluster": "arjun-jaggi-startup-enterprise-ai-playbook",
+  "workflow": "Enterprise AI vendor pilot scoping, security due diligence, and production transition",
+  "failure_mode": "AI pilots stall in a 6-to-18-month POC-to-pilot gap when security, legal, integration, exit criteria, and operational controls are deferred until after technical demos.",
+  "root_causes": [
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "reported",
+      "note": "Technical POCs proceeded without early internal champions, parallel budget/security tracks, or written phase exit criteria."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "POCs lacked clear error accountability, escalation paths, output logging, and kill switches for consequential failures."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "Startup capability demos omitted connectors and data-exposure boundaries needed by the buyer's production stack."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Run technical, security, legal, and budget tracks in parallel from week one with written exit gates and outcome metrics."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Ship POCs with output logging by default, data lineage, escalation SLAs, and a kill switch before deployment."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Gate rollout across a 4-to-8-week sandbox pilot, an 8-to-16-week supervised phase with human review, and commercial SLAs."
+    }
+  ],
+  "eval_tests": [
+    "Verify written exit criteria, an internal champion, and parallel security/legal owners exist before pilot kickoff.",
+    "Confirm sandboxed pilot logs all model outputs, tracks data lineage, and triggers a working kill switch on demand."
+  ],
+  "constraints": [
+    "Do not advance a pilot past sandbox without completed security review, DPA, and defined phase exit criteria.",
+    "Enforce human-in-the-loop review on consequential outputs during supervised deployment on real data."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

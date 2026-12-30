@@ -1,0 +1,52 @@
+{
+  "story_id": "vapi-voice-ai-findings-from-field",
+  "deployment_cluster": "vapi-voice-ai-findings-from-field",
+  "workflow": "Enterprise voice AI customer support, qualification, and scheduling calls",
+  "failure_mode": "Voice agents passed scripted demos but stalled conversations with slow turn-taking pauses, drifted toward caller speech styles, and failed varied accents or multi-step visual tasks.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Clean scripted demos missed real-world failures across diverse accents, demographics, interruptions, and varied phrasing beyond keywords."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Teams overlooked caller-heard turn-taking silence gaps and tracked containment instead of sub-minute resolution time."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Without personality guardrails, voice agents gradually adopted the speech style of callers and broke brand consistency."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Measure turn-by-turn latency and caller-heard pause before first speech, benchmarking issue resolution under one minute."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Test real audio recordings covering diverse accents, demographics, interruptions, silence, and transfers scored on intent rather than keywords."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Enforce brand and personality guardrails from day one so voice agents stay on-task and resist mirroring caller speech styles."
+    }
+  ],
+  "eval_tests": [
+    "Test real audio across diverse accents, demographics, interruptions, and transfers for intent recognition rather than keyword hits.",
+    "Measure caller-heard pause before first spoken response per turn and flag multi-minute unresolved calls.",
+    "Run multi-turn caller personas to verify the voice agent maintains brand tone without mimicking caller speech styles."
+  ],
+  "constraints": [
+    "Scope voice agents to narrow conversational workflows and exclude complex multi-step or visually dependent tasks.",
+    "Enforce brand and personality guardrails from day one and train on real call recordings instead of clean scripts."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

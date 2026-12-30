@@ -1,0 +1,51 @@
+{
+  "story_id": "arstechnica-air-canada-chatbot-liability",
+  "deployment_cluster": "air-canada-chatbot",
+  "workflow": "Customer support chatbot answering bereavement fare and refund policy inquiries",
+  "failure_mode": "Customer-facing support chatbot invented a 90-day retroactive bereavement refund rule that contradicted Air Canada's published policy, causing negligent misrepresentation liability.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Chatbot made binding refund eligibility statements without deterministic checks against published bereavement fare rules."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "inferred",
+      "note": "Chatbot responses were not grounded in a single canonical, up-to-date source of truth matching the static policy page."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Policy-answering chatbot was shipped as an experiment without pre-release accuracy tests against published fare rules."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Validate policy claims like refund windows and eligibility rules against the canonical published policy before replying."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Run a regression suite comparing chatbot answers against published policy pages for pre-booking and post-travel queries."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Escalate refund commitments, bereavement fares, and policy exceptions to human agents authorized to approve them."
+    }
+  ],
+  "eval_tests": [
+    "Test post-travel bereavement refund queries and verify the bot rejects retroactive claims matching the published policy.",
+    "Check that policy responses cite the current published policy terms and never invent undocumented claim deadlines."
+  ],
+  "constraints": [
+    "Never allow a customer-facing bot to state refund deadlines or policy commitments not grounded in canonical policy.",
+    "Route bereavement fare and post-travel refund exception requests to authorized human support staff."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

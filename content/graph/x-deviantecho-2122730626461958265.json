@@ -1,0 +1,31 @@
+{
+  "story_id": "x-deviantecho-2122730626461958265",
+  "deployment_cluster": "x-deviantecho-2122730626461958265",
+  "workflow": "Multi-column PDF ingestion and chunking for RAG retrieval",
+  "failure_mode": "Single-extractor PDF parsing interleaved text across two columns into garbled streams and split chunks mid-thought, degrading RAG retrieval.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "PDF extraction read multi-column layouts out of order, interleaving columns into garbled text and splitting chunks mid-thought."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Routed each PDF by layout to PyMuPDF or PDFMiner before chunking, recovering over 30% of multi-column layouts and lifting top-5 precision about 28%."
+    }
+  ],
+  "eval_tests": [
+    "Verify extracted text preserves reading order without interleaved columns on multi-column PDFs before chunking.",
+    "Measure top-5 retrieval precision on held-out multi-column PDF queries after layout-based extractor routing."
+  ],
+  "constraints": [
+    "Route each PDF to PyMuPDF or PDFMiner by layout before chunking.",
+    "Block chunking until extraction output preserves multi-column reading order."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.95
+}

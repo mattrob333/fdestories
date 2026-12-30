@@ -1,0 +1,51 @@
+{
+  "story_id": "x-colintjarvis-2113264496512762130",
+  "deployment_cluster": "x-colintjarvis-2113264496512762130",
+  "workflow": "Forward-deployed enterprise AI delivery for manufacturing and telecom voice",
+  "failure_mode": "Custom FDE glue code and uncalibrated demos masked model capability gaps (60% initial voice eval) and blocked repeatable customer handoff.",
+  "root_causes": [
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "Custom FDE glue code accumulated during delivery and deployment steps were not repeatable for later customers without FDE help."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Base model gaps kept telecom voice key evals around 60%, preventing production readiness until failure cases reached Research."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Teams risked treating demo success as production readiness instead of gating launches on key production evals."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Turned field failures into production evals and gated telecom voice rollout on surpassing the 90% eval ship threshold."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Migrated field implementations onto a reusable Codex harness, eliminating roughly 90% of custom glue code."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Package repeatable field workflows into shared skills and product capabilities so customers can operate without FDEs."
+    }
+  ],
+  "eval_tests": [
+    "Gate production rollout on key domain eval suites clearing the ship threshold rather than demo passes.",
+    "Verify a new customer deployment runs on reusable harness skills without custom per-customer glue code."
+  ],
+  "constraints": [
+    "Do not scale custom deployments before proving a working system on key production evals.",
+    "Convert repeatable field work into harness skills and feed unresolved model failures back to Research."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

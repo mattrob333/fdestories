@@ -1,0 +1,53 @@
+{
+  "story_id": "oracle-19c-to-sql-server-2022-migration-preprocessing",
+  "deployment_cluster": "oracle-19c-to-sql-server-2022-migration-preprocessing",
+  "workflow": "Database schema and query migration preprocessing from Oracle 19c to SQL Server 2022",
+  "failure_mode": "Default migration mappings risked garbling Unicode, truncating timestamps, rounding numbers, and exposing production data.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Oracle 19c and SQL Server 2022 differ on VARCHAR2 encoding, DATE time precision, NUMBER defaults, empty strings, and CONNECT BY."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Each DATE and NUMBER column and empty-string versus NULL policy required explicit business judgment."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Default automated type conversions risked silent data corruption without pre-fixed acceptance criteria."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Withheld real data using DDL and synthetic rows, enforced AI safety guardrails (2 blocks), and gated 29 batches on human approval."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Enforced explicit NVARCHAR, DATETIME2(0), BIGINT, and DECIMAL(p,s) type mappings across verified batches."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Advises fixing expected conversion values with rationale comments before reviewing migration tool output."
+    }
+  ],
+  "eval_tests": [
+    "Synthetic verification over one million rows preserves Japanese Unicode characters and seconds-level timestamps.",
+    "DECIMAL mappings preserve exact integer and fractional precision without floating-point rounding.",
+    "All 29 migration batches apply to the target verification machine with zero errors under human approval gates."
+  ],
+  "constraints": [
+    "Share only DDL, error logs, execution metadata, and synthetic data with external AI migration tools.",
+    "Fix expected conversion values in an acceptance document before reviewing generated migration output.",
+    "Require human approval gates before applying any migration batch to the target database."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

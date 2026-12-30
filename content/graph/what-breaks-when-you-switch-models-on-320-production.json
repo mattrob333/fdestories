@@ -1,0 +1,51 @@
+{
+  "story_id": "what-breaks-when-you-switch-models-on-320-production",
+  "deployment_cluster": "what-breaks-when-you-switch-models-on-320-production",
+  "workflow": "Production model migration across customer support policy replies and invoice extraction",
+  "failure_mode": "Replacement models with higher average scores still broke previously passing policy cases, violated tool schemas, and multiplied cost via hidden reasoning tokens.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Aggregate net scores hid item-level churn where every replacement model broke cases that the baseline model handled correctly."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Unvalidated outputs and tool arguments allowed models to send country names instead of ISO codes, refund pending auths, and mistype order IDs."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Candidate models shifted behavior on refund approval and promo-code rules and invented unsupported policy conditions."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Freeze items, prompts, and judges at temperature 0 and compare fixed versus broke counts item by item before migrating models."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Enforce gateway schema validation and state checks on tool calls to block non-ISO codes, mistyped IDs, and pending-auth refunds."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Measure total tokens, cost per answer, and median latency end-to-end rather than relying on model list-price ratios."
+    }
+  ],
+  "eval_tests": [
+    "Compare old and candidate models item by item at temperature 0 and report separate fixed and broke counts.",
+    "Verify tool gateways reject non-ISO country codes, mistyped order IDs, and refund calls on pending authorizations."
+  ],
+  "constraints": [
+    "Never approve a model migration using aggregate net scores without item-level regression counts.",
+    "Validate all tool call arguments against strict schemas and state rules at the gateway."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

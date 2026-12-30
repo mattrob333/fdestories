@@ -1,0 +1,53 @@
+{
+  "story_id": "openai-in-house-data-agent-with-six-context-layers",
+  "deployment_cluster": "openai-in-house-data-agent-with-six-context-layers",
+  "workflow": "Internal natural-language analytics and text-to-SQL over enterprise warehouse",
+  "failure_mode": "Text-to-SQL agent misread similar tables from schema alone and struggled with overlapping tools and rigid prompts.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "70,000 datasets had overlapping schemas while table meaning, grain, and freshness lived in pipeline code rather than metadata."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Overlapping tools created choice ambiguity and rigid prescriptive prompts degraded performance on varied analytical questions."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "The agent needed curated QA pairs and golden SQL dataframe comparisons to evaluate changes systematically."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Added Codex-enriched pipeline code analysis for table semantics and a self-learning memory for recurring constraints."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Evaluated generated SQL and result dataframes against curated QA pairs and golden SQL queries."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "Playbook advises enforcing permission checks on Slack, Docs, Notion context and live runtime queries."
+    }
+  ],
+  "eval_tests": [
+    "Query pairs over similar tables select the dataset matching pipeline grain and freshness.",
+    "Generated SQL and resulting dataframes match curated golden SQL answers under model grading.",
+    "Previously corrected filter constraints are recalled from memory on repeat queries."
+  ],
+  "constraints": [
+    "Derive table purpose, grain, primary keys, and freshness from pipeline code, not schema metadata alone.",
+    "Consolidate overlapping tools to eliminate tool-selection ambiguity for the agent.",
+    "Use high-level goal guidance rather than rigid step-by-step scripts for varied queries."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

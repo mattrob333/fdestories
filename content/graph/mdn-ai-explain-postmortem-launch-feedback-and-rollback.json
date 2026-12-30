@@ -1,0 +1,47 @@
+{
+  "story_id": "mdn-ai-explain-postmortem-launch-feedback-and-rollback",
+  "deployment_cluster": "mdn-ai-explain-postmortem-launch-feedback-and-rollback",
+  "workflow": "Code example explanation assistant on MDN documentation",
+  "failure_mode": "MDN AI Explain shipped to all users instead of a gated cohort on an untested GPT-3.5 snapshot (0613 vs 0301), serving inaccurate code explanations and forcing a rollback.",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Testing ran on gpt-3.5-turbo-0301 while production deployed gpt-3.5-turbo-0613, causing model-version behavior shifts and inaccurate explanations."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "No deterministic expected-output test suite or full-corpus screening ran against the actual production model snapshot prior to launch."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "Disabled AI Explain on July 1, 2023 within hours of the GitHub issue to halt inaccurate explanations while reviewing community feedback."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Screened all 25,820 unique code examples against gpt-3.5-turbo-0301 using GPT-4 validation before manual review of common and edge cases."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Planned future experiments restricted to logged-in users or voluntary UX cohorts marked as experimental with issue reporting."
+    }
+  ],
+  "eval_tests": [
+    "Run the full example evaluation suite on the exact pinned model snapshot scheduled for production deployment.",
+    "Verify launch feature flags restrict experimental AI outputs to logged-in or opt-in cohorts rather than all public visitors.",
+    "Combine automated checks with manual SME review on common and edge code examples before enabling public access."
+  ],
+  "constraints": [
+    "Never deploy a different model snapshot in production than the one validated in offline testing.",
+    "Gate experimental accuracy-sensitive features behind cohort flags with explicit failure disclaimers and issue reporting."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

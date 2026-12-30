@@ -1,0 +1,52 @@
+{
+  "story_id": "ask-doordash-agent-memory-system",
+  "deployment_cluster": "ask-doordash-agent-memory-system",
+  "workflow": "Personalized grocery and restaurant assistant memory retrieval and prompt injection",
+  "failure_mode": "Raw top-K similarity memory retrieval ignored task intent and recency, caused intent misunderstandings, and pulled oversized order or conversation payloads that bloated context.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Loading full order histories or conversation payloads before relevance filtering bloated prompt context cost and caused wasted searches."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Memory retrieval lacked freshness rules, timescale layers, and explicit-override handling between durable and session signals."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Without a stored vocabulary index and intent resolution, the agent relied on semantic similarity over exact brand/category keys."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Built a four-stage serving pipeline (intent resolution, query planning, filtered retrieval/ranking, prompt injection) instead of raw top-K."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Split memory into long-term versioned blocks, in-session signals, and explicit conversational layers with per-layer freshness rules."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Injected a per-session Memory Bank Index of stored tokens per namespace so agents search real vocabulary instead of guessing."
+    }
+  ],
+  "eval_tests": [
+    "Verify explicit conversational preferences override inferred long-term memory immediately within the same session.",
+    "Test that query planning applies task-specific freshness floors and category filters rather than dumping full order history.",
+    "Confirm the agent queries only tokens listed in the Memory Bank Index instead of guessing unstored namespace keys."
+  ],
+  "constraints": [
+    "Never load full order history or conversation payloads into prompts before task-intent relevance filtering.",
+    "Apply explicit user corrections immediately rather than waiting for offline long-term memory updates."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

@@ -1,0 +1,48 @@
+{
+  "story_id": "ironclad-ai-assist-gpt4",
+  "deployment_cluster": "ironclad-ai-assist-gpt4",
+  "workflow": "Automated first-pass contract redlining inside a legal contract lifecycle editor",
+  "failure_mode": "Unconstrained generative redlining rewrites surrounding contract text and harms negotiation posture unless edits are strictly minimal, playbook-grounded, and user-approved.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Models that rewrite whole clauses instead of following strict minimal-edit instructions disrupt legal negotiation posture."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Generic model style diverges from approved legal positions unless anchored to each company's contract playbook."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Grounded AI Assist redlines in company-specific AI Playbooks of pre-approved clauses and language rules before generation."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Restricted edits to minimal track-changes modifications on flagged clauses, with per-suggestion accept/reject and an AI off toggle."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Configured the API integration so customer contract data is not used to train or improve upstream models by default."
+    }
+  ],
+  "eval_tests": [
+    "Compare generated track-changes redlines against source contracts and verify unchanged neighboring clauses have zero edits.",
+    "Verify every proposed redline traces to an explicit company playbook rule rather than ungrounded stylistic rewrites.",
+    "Confirm users can accept or reject individual redlines, disable AI completely, and contract data stays excluded from model training."
+  ],
+  "constraints": [
+    "Constrain automated contract redlines to minimal modifications on playbook-flagged clauses shown as track changes.",
+    "Require explicit lawyer accept or reject control per suggestion and preserve a full AI disable toggle.",
+    "Verify API terms exclude customer contract payloads from upstream model training by default."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.82
+}

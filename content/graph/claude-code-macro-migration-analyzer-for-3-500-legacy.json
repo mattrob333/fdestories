@@ -1,0 +1,5 @@
+{
+  "story_id": "claude-code-macro-migration-analyzer-for-3-500-legacy",
+  "skip": true,
+  "reason": "Legacy Excel VBA-to-SharePoint migration tooling case study built with Claude Code using deterministic OVBA parsing and rules; no AI system failure, risk, or defect postmortem is reported."
+}

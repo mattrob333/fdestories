@@ -1,0 +1,42 @@
+{
+  "story_id": "epic-sepsis-model-cribbing-clinicians",
+  "deployment_cluster": "epic-sepsis-model",
+  "workflow": "Early inpatient sepsis risk prediction in Epic EHR workflows",
+  "failure_mode": "Evaluating Epic Sepsis Model with post-recognition orders and cultures inflated AUROC from 0.47 to 0.62 and high-risk flagging from 62% to 87%.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Post-hoc evaluation leakage included orders and treatments encoding clinician suspicion, inflating AUROC from 0.47 to 0.62."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Scoring alerts across entire hospitalizations masked weak pre-recognition flagging and lack of clinical lead time."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Freeze features to the pre-recognition decision moment and require leakage ablations comparing pre- vs post-recognition scores."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Measure incremental detection and time-to-treatment lead time over clinician recognition rather than whole-stay AUC alone."
+    }
+  ],
+  "eval_tests": [
+    "Freeze input features before sepsis criteria and blood-culture orders and score AUROC strictly in that window.",
+    "Run a leakage ablation comparing pre-recognition vs full-stay scores and flag large drops.",
+    "Measure incremental detection rate and lead time over unassisted clinician recognition."
+  ],
+  "constraints": [
+    "Exclude orders, cultures, and treatments logged after clinical suspicion from early-warning evaluation.",
+    "Report lead time relative to clinical recognition alongside sensitivity and AUROC."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "critical",
+  "extraction_confidence": 0.92
+}

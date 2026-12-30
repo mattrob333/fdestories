@@ -1,0 +1,53 @@
+{
+  "story_id": "adaptive-ticket-routing-with-retrieval-augmented",
+  "deployment_cluster": "adaptive-ticket-routing-with-retrieval-augmented",
+  "workflow": "Regulated on-premises security incident ticket routing",
+  "failure_mode": "Static rules and supervised classifiers suffered concept drift under evolving routing policies, while cloud LLMs violated data sovereignty and lacked analyst labels.",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Supervised routing classifiers suffered concept drift as organizational routing policies evolved over time."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "reported",
+      "note": "Limited analyst capacity prevented continuous manual labeling to keep models aligned with misrouting feedback."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "inferred",
+      "note": "Static routing rules and trained weights could not reflect continuously evolving queue policies without fresh examples."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Captured routine analyst corrections as error signals and unchanged predictions past a calibrated time threshold as implicit confirmation."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Retrieved similar resolved tickets as demonstrations, constrained outputs to demonstrated queues, and invoked an on-prem LLM only on conflicts."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Deployed the entire retrieval and LLM conflict-resolution stack on-premises to meet strict data-sovereignty constraints."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate weighted F1 over multi-month production ticket streams against supervised and zero-shot baselines.",
+    "Verify predicted routing queues are strictly constrained to queues present in retrieved historical demonstrations.",
+    "Verify analyst overrides and calibrated unchanged-ticket thresholds update retrieval demonstrations without external cloud calls."
+  ],
+  "constraints": [
+    "Run all retrieval and LLM inference strictly on-premises with zero external cloud calls for regulated tickets.",
+    "Constrain routing outputs to queues supported by retrieved historical demonstrations.",
+    "Invoke the on-premises LLM only when retrieved ticket demonstrations disagree."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

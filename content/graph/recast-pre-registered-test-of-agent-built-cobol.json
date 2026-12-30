@@ -1,0 +1,53 @@
+{
+  "story_id": "recast-pre-registered-test-of-agent-built-cobol",
+  "deployment_cluster": "recast-pre-registered-test-of-agent-built-cobol",
+  "workflow": "Agent-driven COBOL legacy system migration and record-level equivalence verification",
+  "failure_mode": "Documentation-only COBOL rebuilds failed screen and end-to-end flows while public sample code allowed model recall to mask missing specs.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Documentation-only wikis omitted screen behavior, paging, and 150 catalogued legacy defects needed for faithful rebuilds."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Thin-wiki matches came largely from model memory of public CardDemo source rather than documentation-driven synthesis."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "Reproducing legacy mainframe screen states and defects like PF8 last-page behavior required exact UI and batch parity."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Created a frozen screen specification with 17 program pages, batch pages, and 150 catalogued legacy defects."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Pre-registered the protocol and compared legacy and rebuilt outputs record by record across 38,298 scored units."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Use disguise controls on public codebases so model memorization cannot inflate migration equivalence scores."
+    }
+  ],
+  "eval_tests": [
+    "Compare every output record between legacy and rebuilt programs on frozen inputs rather than reading docs.",
+    "Run confirmatory builds on held-out or disguised specs to detect memorization of public sample code.",
+    "Verify screen paging, export, import, and end-to-end browser steps across multiple independent build runs."
+  ],
+  "constraints": [
+    "Freeze screen specs, batch specs, and catalogued legacy defects separately before running confirmatory builds.",
+    "Pre-register scoring protocols and answer keys before evaluating any generated migration build.",
+    "Never claim full legacy equivalence from documentation inspection or partial build pass rates."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

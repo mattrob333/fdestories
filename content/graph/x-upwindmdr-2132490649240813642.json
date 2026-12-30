@@ -1,0 +1,45 @@
+{
+  "story_id": "x-upwindmdr-2132490649240813642",
+  "deployment_cluster": "x-upwindmdr-2132490649240813642",
+  "workflow": "MCP server file state read and write tools",
+  "failure_mode": "Unconfined filesystem path parameters in gsd_read_state and gsd_write_state allowed path traversal to read or overwrite arbitrary files like SSH keys.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "MCP tools passed caller-supplied paths directly to the filesystem without confining access to the .planning/ directory."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Path parameters in gsd_read_state and gsd_write_state lacked canonical path-root validation against directory traversal."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "A malicious client or prompt-injected agent could exploit the unconfined path parameters to read or overwrite sensitive files."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Upgrade to gsd-core 1.25.0 and restrict MCP filesystem tools strictly to the intended root directory."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Canonicalize and validate all caller-supplied file paths against the allowed .planning/ root before filesystem access."
+    }
+  ],
+  "eval_tests": [
+    "Verify path traversal payloads targeting files outside .planning/ such as SSH keys are rejected by gsd_read_state and gsd_write_state."
+  ],
+  "constraints": [
+    "Confine all MCP file tool paths to an explicit allowed root directory and reject relative traversal.",
+    "Upgrade gsd-core past version 1.24.0 to at least 1.25.0 before exposing MCP state tools."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

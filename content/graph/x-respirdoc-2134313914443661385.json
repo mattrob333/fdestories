@@ -1,0 +1,41 @@
+{
+  "story_id": "x-respirdoc-2134313914443661385",
+  "deployment_cluster": "x-respirdoc-2134313914443661385",
+  "workflow": "Ambient clinical voice-to-note scribing for outpatient consultations",
+  "failure_mode": "Polished scribe drafts masked major factual errors in 11.8% of notes, with 45.2% stemming from ASR mishearings.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Nearly half (45.2%) of major clinical errors originated in speech-to-text transcription of drugs, symptoms, and negations."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Overall good or very good clinician ratings masked major factual mistakes present in 11.8% of evaluated notes."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "suggested",
+      "note": "Evaluate and improve the ASR transcription layer separately from the LLM note-generation model."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Require physicians to retain chart ownership and check clinical facts line-by-line before signing notes."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate ASR transcripts on held-out outpatient audio with drug names, symptoms, and negations separately from note drafts.",
+    "Verify evaluation metrics report major factual error rates independently of overall clinician draft ratings."
+  ],
+  "constraints": [
+    "Evaluate and tune the ASR transcription layer independently from the downstream note-generation LLM.",
+    "Require physician line-by-line verification of clinical facts before any ambient scribe note is signed."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

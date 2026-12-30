@@ -1,0 +1,41 @@
+{
+  "story_id": "when-the-model-retires-llm-migration-in-open-source",
+  "deployment_cluster": "when-the-model-retires-llm-migration-in-open-source",
+  "workflow": "Production LLM version and endpoint lifecycle migration upon provider model retirement",
+  "failure_mode": "82 percent of applications migrated only after upstream model shutdown caused production failures, exacerbated by hard-coded model IDs and short notice.",
+  "root_causes": [
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "Teams delayed migration past retirement cutoffs, causing 82 percent of observed migrations to occur only after model shutdown broke apps."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "94 percent of migrating applications hard-coded direct model identifiers, requiring code edits when upstream providers retired endpoints."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Track published shutdown dates for all active models, remove hard-coded model identifiers, and migrate proactively before cutoff."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Run an item-level regression evaluation suite on replacement models prior to the retirement deadline."
+    }
+  ],
+  "eval_tests": [
+    "Audit codebase to verify zero hard-coded model identifiers remain and configuration can switch endpoints cleanly.",
+    "Run the regression evaluation suite against the replacement model endpoint ahead of the published retirement date."
+  ],
+  "constraints": [
+    "Never hard-code provider model identifiers directly inside application source code.",
+    "Complete model migration testing before the provider retirement cutoff, not after failure."
+  ],
+  "earliest_detection_phase": "handoff-maintenance",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

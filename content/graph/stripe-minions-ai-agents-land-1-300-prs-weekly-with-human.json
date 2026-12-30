@@ -1,0 +1,53 @@
+{
+  "story_id": "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
+  "deployment_cluster": "stripe-minions",
+  "workflow": "Unattended coding agent PR generation from Slack, Jira, and docs",
+  "failure_mode": "Local laptop work trees choked parallel coding agents, huge codebases risked blowing context and cost, and high PR volume shifted bottlenecks to human review.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Scanning an entire large codebase risked blowing agent context windows and raising token cost."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Running multiple agent work trees on local laptops caused resource contention and lacked isolated cloud boundaries."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Assuming coding agents start in local editors missed Slack or Jira triggers and review-bottleneck shifts."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Executed parallel agents inside isolated cloud environments and kept human review as the final merge gate."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Enforced automated CI confidence checks on every agent pull request regardless of author type."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "Maintained blue-green deployment with rollback capability as the production safety net for agent-authored merges."
+    }
+  ],
+  "eval_tests": [
+    "Verify agent PRs pass the full automated CI test suite before reaching human review.",
+    "Confirm isolated cloud agent environments cannot access local developer credentials or affect parallel runs.",
+    "Verify blue-green rollback cleanly reverts an agent-authored merge in deployment testing."
+  ],
+  "constraints": [
+    "Run parallel coding agents in isolated cloud environments rather than local laptop work trees.",
+    "Require identical CI checks, human review, and blue-green rollback controls for agent and human PRs.",
+    "Scope codebase access with targeted tools and documentation rather than scanning the full repository."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.89
+}

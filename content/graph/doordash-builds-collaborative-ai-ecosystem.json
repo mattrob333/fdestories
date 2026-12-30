@@ -1,0 +1,51 @@
+{
+  "story_id": "doordash-builds-collaborative-ai-ecosystem",
+  "deployment_cluster": "doordash-builds-collaborative-ai-ecosystem",
+  "workflow": "Internal enterprise knowledge search and schema-aware Text-to-SQL analytics across data tools",
+  "failure_mode": "Agents lacked schema filter values across siloed wikis and warehouses, risking wrong or empty SQL and sensitive data exposure.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Metric definitions, table choices, and exact column filter values were scattered across wikis, Slack, and warehouses, hidden from models."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "LLM-generated SQL lacked pre-execution linting, query-plan checks, and statistical sanity validation against zero-row or slow runs."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Applying autonomous agents to certified, recurring high-stakes reports before deterministic workflows compromised speed and auditability."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Built directed-graph deterministic workflows first for certified recurring high-stakes reports before introducing ReAct autonomy."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Combined BM25 plus dense retrieval with RRF and enriched schemas via DescribeTable AI cached examples and column filter values."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added Zero-Data Statistical Query Validation with SQL linting and EXPLAIN checks so agents fix queries without seeing sensitive rows."
+    }
+  ],
+  "eval_tests": [
+    "Verify SQL linter and EXPLAIN validator catch inefficient plans and empty-result filter errors without exposing sensitive row data.",
+    "Check that schema enrichment supplies valid country and product-type filter values in generated WHERE clauses."
+  ],
+  "constraints": [
+    "Never expose sensitive warehouse row data to the LLM during automated SQL validation and query repair.",
+    "Establish deterministic directed workflows for certified recurring reports before enabling open-ended ReAct agents."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.89
+}

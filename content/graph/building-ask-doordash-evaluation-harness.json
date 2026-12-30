@@ -1,0 +1,52 @@
+{
+  "story_id": "building-ask-doordash-evaluation-harness",
+  "deployment_cluster": "building-ask-doordash-evaluation-harness",
+  "workflow": "Ask DoorDash agentic ordering and grocery assistant evaluation",
+  "failure_mode": "Grading chat text alone missed hidden tool-call failures, manual review could not scale, and the grocery agent leaked internal skill language to users.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Evaluating user-facing chat alone missed hidden tool calls, model outputs, and rendered widgets that determined session outcomes."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Past sessions could not be replayed against modified agents, leaving teams dependent on sparse, skewed employee feedback."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Prompt design mixed internal skill language with user-facing rules, allowing internal reasoning and system language to leak to users."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Calibrated an LLM judge on a held-out human-labeled set with criterion-specific trace views, scaling to 2,000 auto-graded sessions daily."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built simulated-user offline replay and binary rubric checks, cutting regression time from over 6 hours to 20 minutes and raising quality 8 points."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Separated internal skill language from user-facing communication rules in prompt architecture to eliminate reasoning leakage."
+    }
+  ],
+  "eval_tests": [
+    "Reconstruct full session traces including hidden tool calls and widgets before running binary rubric checks.",
+    "Verify LLM judge scores match blind human labels on a held-out calibration dataset as rubrics evolve.",
+    "Assert user-facing responses contain zero internal skill names, tool jargon, or leaked reasoning traces."
+  ],
+  "constraints": [
+    "Never grade multi-step agent sessions from final visible chat messages alone without tool-call trajectories.",
+    "Separate internal skill instructions from user-facing response rules and test changes via simulation before rollout."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

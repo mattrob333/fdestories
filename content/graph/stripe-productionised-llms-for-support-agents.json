@@ -1,0 +1,53 @@
+{
+  "story_id": "stripe-productionised-llms-for-support-agents",
+  "deployment_cluster": "stripe-productionised-llms-for-support-agents",
+  "workflow": "Support agent response suggestion pipeline",
+  "failure_mode": "Out-of-the-box GPT gave plausible wrong answers, offline scores failed to predict low agent adoption, and online accuracy lacked direct labels.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Out-of-the-box pre-training was outdated, incomplete, or mixed with instructions from another payments company."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Insufficient UX discovery meant support agents stuck to existing habits and used generated prompts far less than expected."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Offline scores missed production adoption drops and direct online accuracy labels were infeasible at support scale."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Split support assistance into sequential fine-tuned classification, topic identification, generation, and tone stages."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Built an online match-rate heuristic comparing suggested drafts against actual responses support agents sent."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Recommended shipping each pipeline stage in shadow mode to validate expectations and debug components before launch."
+    }
+  ],
+  "eval_tests": [
+    "Run each pipeline stage in shadow mode and measure match rate between suggested drafts and responses agents send.",
+    "Test generated responses against current Stripe support policies to reject answers mixing external company rules.",
+    "Verify support-agent adoption and workflow fit with representative agents in pre-launch UX testing."
+  ],
+  "constraints": [
+    "Do not treat offline evaluation scores as proof of agent adoption or online accuracy.",
+    "Validate support-agent UX fit and ship pipeline stages in shadow mode before full launch.",
+    "Instrument online proxy metrics and invest in expert-maintained training labels over newer models."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.91
+}

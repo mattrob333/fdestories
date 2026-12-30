@@ -1,0 +1,53 @@
+{
+  "story_id": "gsk-scales-databricks-genie-across-37-manufacturing-sites",
+  "deployment_cluster": "gsk-scales-databricks-genie-across-37-manufacturing-sites",
+  "workflow": "Enterprise AI BI natural-language analytics with Databricks Genie across 37 manufacturing sites",
+  "failure_mode": "Unmodeled tables, long prose instructions, and routing simple queries to Genie caused 34s latency, quality drift, and stakeholder distrust",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Across 37,000 plus tables, supply chain business logic and jargon were not modeled in the data layer, forcing models to rederive logic."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Simple and repeated queries were sent directly to Genie instead of faster SQL or cache paths, causing 34s latency."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Long plain-text instruction sequences in Genie spaces caused context degradation and answer quality drift."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Modeled business logic into Unity Catalog materialized views, joins, gold tables, and parameterized SQL examples instead of long prose."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Routed simple and repeated queries to SQL tools and a semantic cache before Genie, cutting load 64% and latency from 34s to 22s."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Benchmarked every Genie space change against a gold-standard SQL set via automated CI/CD rather than creator testing."
+    }
+  ],
+  "eval_tests": [
+    "Run the gold-standard SQL benchmark suite in CI/CD on every Genie space change before deployment",
+    "Verify simple or repeated queries hit SQL tools or semantic cache rather than invoking Genie",
+    "Trace request hops end to end to verify latency meets site targets under multi-site load"
+  ],
+  "constraints": [
+    "Model supply chain business logic in Unity Catalog views and gold tables rather than long prompts",
+    "Route simple and repeated questions through SQL tools and semantic caching before escalating to Genie",
+    "Gate every Genie space update on automated gold-standard SQL benchmarks and hop-level tracing"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

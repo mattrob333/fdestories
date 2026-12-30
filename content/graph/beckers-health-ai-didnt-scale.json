@@ -1,0 +1,36 @@
+{
+  "story_id": "beckers-health-ai-didnt-scale",
+  "deployment_cluster": "beckers-health-ai-didnt-scale",
+  "workflow": "Hospital operational queue automation pilot at MUSC Health",
+  "failure_mode": "Pilot automated 30 to 40 percent of the queue, missing stakeholders' unagreed 85 percent expectation and causing MUSC Health to decline scaling.",
+  "root_causes": [
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "reported",
+      "note": "Stakeholders expected 85 percent clearance from unrelated benchmarks while the vendor viewed 30 to 40 percent as success because no shared bar was set."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Operational leaders expected a finished packaged EHR-like product rather than months of internal build-and-iterate work."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Agree on the minimum useful clearance rate, realistic ceiling, and build-versus-buy scope in writing before starting a pilot."
+    }
+  ],
+  "eval_tests": [
+    "Verify stakeholders and vendor sign off on a local baseline and minimum target clearance rate before pilot kickoff.",
+    "Measure both automated queue clearance rate and handling time of remaining unautomated cases during the pilot."
+  ],
+  "constraints": [
+    "Do not import target automation rates from unrelated organizations without local baseline validation.",
+    "Document in writing whether the pilot is a packaged product or custom development before kickoff."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

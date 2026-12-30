@@ -1,0 +1,53 @@
+{
+  "story_id": "stripe-payment-method-factory-reusable-agent-prompts",
+  "deployment_cluster": "stripe-payment-method-factory-reusable-agent-prompts",
+  "workflow": "Multi-step payment method integration coding via agent factory",
+  "failure_mode": "LLM orchestration proved slow and unreliable, a single master prompt hit context and PR limits, and static prompts rotted as the codebase evolved.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "High-level LLM orchestrator was slow and expensive, often implementing steps itself instead of reliably delegating."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "One master prompt for all steps hit agent context limits and created oversized PRs prone to merge conflicts."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Over 100 saved reusable prompts became stale as codebase provisioning and investigation pointers evolved."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Replaced the high-level LLM orchestrator with predictable code-based orchestration delegating steps to isolated agents."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Split integrations into planning and discrete execution steps, mapping each step to one hardened prompt and one PR."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Ran a parallel observer agent and fed transcripts, learning logs, and review comments into continuous prompt updates."
+    }
+  ],
+  "eval_tests": [
+    "Run a parallel observer agent over implementation transcripts to flag re-learned knowledge, tool failures, and wasted retries.",
+    "Verify code-based orchestrator delegates each planned integration step to an isolated agent producing one scoped PR.",
+    "Test reusable prompt updates against recent codebase provisioning changes before merging prompt edits."
+  ],
+  "constraints": [
+    "Coordinate multi-step agent delegation in deterministic code rather than a high-level LLM orchestrator.",
+    "Map each discrete integration step to one scoped prompt and one human-reviewable pull request.",
+    "Feed run transcripts, error logs, and PR review comments back into regular prompt maintenance."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

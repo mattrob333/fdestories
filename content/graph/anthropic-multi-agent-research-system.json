@@ -1,0 +1,42 @@
+{
+  "story_id": "anthropic-multi-agent-research-system",
+  "deployment_cluster": "anthropic-multi-agent-research-system",
+  "workflow": "Multi-agent breadth-first web and enterprise research orchestration",
+  "failure_mode": "Single agents failed breadth-first queries on context limits, while multi-agent workers incurred 15x token cost, duplicated searches, or missed questions.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Single-agent context windows and sequential search failed breadth-first multi-entity research queries."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Multi-agent execution consumed roughly 15x chat tokens and overlapping worker routing caused duplicate searches or gaps."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Decomposed breadth-first queries across parallel subagents with isolated context windows, distinct tools, and condensed summaries."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Assign distinct sub-questions, source boundaries, and stopping rules while explicitly budgeting 15x token costs against task value."
+    }
+  ],
+  "eval_tests": [
+    "Verify subagent assignments have non-overlapping source boundaries and distinct questions so searches are not duplicated.",
+    "Check synthesized lead-agent answers for missing evidence or unanswered sub-questions from worker trajectories.",
+    "Evaluate internal breadth-first benchmarks while separating model upgrade effects from token-budget confounds."
+  ],
+  "constraints": [
+    "Reserve multi-agent orchestration for valuable, breadth-first tasks where parallel subtasks do not share dense dependencies.",
+    "Give every subagent an isolated context window, explicit stopping rule, and condensed output contract."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

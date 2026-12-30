@@ -1,0 +1,53 @@
+{
+  "story_id": "what-breaks-at-mcp-scale-failure-modes-and-block",
+  "deployment_cluster": "what-breaks-at-mcp-scale-failure-modes-and-block",
+  "workflow": "Enterprise MCP tool server integration and multi-server agent invocation at scale",
+  "failure_mode": "MCP tool definitions bloated context, schema renames broke 2 to 5 percent of callers, retries duplicated side effects, and exposed servers lacked auth.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Parameter renames broke 2 to 5 percent of hardcoded callers despite dynamic discovery, and removing Last-Event-ID left stream retries unsafe."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Connected MCP servers loaded full tool definitions into context, consuming around 55,000 tokens for five servers before the first user message."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Publicly exposed MCP servers listed tools without credentials, and shadow servers operated without authentication or clear ownership."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Reduced exposed surface to three workflow tools (search, fetch, code sample search) and distributed OAuth tokens via native keychains."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Supported both old and new parameter names during schema deprecation windows, stopping the 2 to 5 percent caller breakage."
+    },
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "suggested",
+      "note": "Enforce application-level idempotency checks in side-effecting MCP tools to make lost-stream retries safe."
+    }
+  ],
+  "eval_tests": [
+    "Replay a lost-stream retry against side-effecting MCP tools and verify duplicate actions are rejected by idempotency checks.",
+    "Test callers against both deprecated and renamed tool parameters during schema transitions and verify zero request failures.",
+    "Probe MCP server endpoints without credentials and verify tool listings are blocked unless valid OAuth tokens are provided."
+  ],
+  "constraints": [
+    "Support both old and new parameter names throughout schema deprecation windows.",
+    "Enforce application-level idempotency keys on all side-effecting MCP tool calls.",
+    "Require authentication and native keychain OAuth distribution for all internal MCP servers."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

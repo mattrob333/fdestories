@@ -1,0 +1,46 @@
+{
+  "story_id": "x-chiarofino-2133842640554582504",
+  "deployment_cluster": "x-chiarofino-2133842640554582504",
+  "workflow": "Enterprise PDF structured JSON extraction benchmarking",
+  "failure_mode": "Selecting by tok/s hid that a higher-throughput model was 31% slower per PDF due to reasoning tokens and produced unclosed JSON on 2 of 20 PDFs.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Raw tok/s throughput misled selection because Inkling-2-Mini took 12.95 s per PDF versus 8.95 s for Mistral 5 Nano."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Default reasoning settings burned extra thinking tokens during extraction, slowing document latency and leaving unclosed JSON on 2 of 20 PDFs."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Measured end-to-end seconds per PDF, valid-JSON rate, and value F1 with deterministic scoring across 20 ExtractBench PDFs."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Set reasoning_effort to low for structured document extraction to avoid excess thinking tokens and truncated JSON."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Apply required serving stack patches on new hardware and replay failed PDFs alongside passing regression cases."
+    }
+  ],
+  "eval_tests": [
+    "Score extraction runs using end-to-end seconds per PDF, valid-JSON rate, and value F1 instead of token throughput.",
+    "Replay the 2 failed PDFs after lowering reasoning_effort and confirm previously passing PDFs still return valid JSON."
+  ],
+  "constraints": [
+    "Set reasoning_effort to low for structured PDF extraction tasks.",
+    "Validate serving stack patches on new GPU hardware before relying on extraction benchmarks."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

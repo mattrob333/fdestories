@@ -1,0 +1,53 @@
+{
+  "story_id": "ramp-financial-llm-benchmarks-for-ocr-policy-and-routing",
+  "deployment_cluster": "ramp-financial-llm-benchmarks-for-ocr-policy-and-routing",
+  "workflow": "Financial document OCR, AP autocoding, partner compliance review, and fund routing",
+  "failure_mode": "Ambiguous dates, non-standard financial line items, sparse user corrections, and compliance false negatives degraded accuracy and risk.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Invoice OCR failed on ambiguous dates and derived fields, and financial statements used non-standard company line item names."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Invoice fields depended on business-specific patterns and financial statement naming and derived metrics varied across companies."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Sparse user corrections for wrong fund routing weakened evaluation signal, while strict-only tolerance hid large misses."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Benchmarked specialized models per task on cost, latency, and accuracy Pareto frontiers instead of assuming higher reasoning wins."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Curated non-trivial ground-truth routing samples instead of relying on sparse overrides, and tested strict plus tolerance match rates."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Used past submitted bills for business-specific invoice patterns and grounded smart routing with web search and past failure examples."
+    }
+  ],
+  "eval_tests": [
+    "Measure both strict exact-match and tolerance match rates on financial statements to expose large-miss behavior.",
+    "Evaluate fund routing on curated non-trivial ground-truth samples rather than sparse user correction logs.",
+    "Test invoice OCR on ambiguous dates and derived fields when supplied with historical submitted bills."
+  ],
+  "constraints": [
+    "Select models per task from cost, latency, and accuracy benchmarks rather than defaulting to high reasoning.",
+    "Track compliance false-negative rates separately from aggregate accuracy to block prohibited businesses.",
+    "Supply historical bill context for business-specific invoice fields absent from the raw document."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

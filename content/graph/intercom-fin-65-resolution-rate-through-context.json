@@ -1,0 +1,46 @@
+{
+  "story_id": "intercom-fin-65-resolution-rate-through-context",
+  "deployment_cluster": "intercom-fin",
+  "workflow": "Customer service query resolution via Fin AI agent",
+  "failure_mode": "Offline evals and reliance on base model upgrades failed to capture or drive production customer resolution gains.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Offline evaluations failed to capture messy human communication or detect real 0.1 percentage point resolution changes."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Relying on offline evals or intuition instead of production resolution tracking masked small real-world performance deltas."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Iterated retrieval, re-ranking, prompting, and workflow design across many rounds, driving most of the over 30-point gain."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Ran overpowered production A/B tests to measure real resolution rate changes down to 0.1 percentage points."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Playbook recommends backtesting new models offline first before validating them with live production A/B tests."
+    }
+  ],
+  "eval_tests": [
+    "Run production A/B test powered to detect at least 0.1 percentage point change in customer resolution rate.",
+    "Verify retrieval, re-ranking, and prompting changes against real messy customer queries before rollout."
+  ],
+  "constraints": [
+    "Do not rely on offline evals or intuition alone to judge resolution quality.",
+    "Do not assume base model upgrades replace retrieval, re-ranking, and workflow tuning."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

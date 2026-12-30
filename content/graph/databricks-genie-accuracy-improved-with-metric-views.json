@@ -1,0 +1,52 @@
+{
+  "story_id": "databricks-genie-accuracy-improved-with-metric-views",
+  "deployment_cluster": "databricks-genie-accuracy-improved-with-metric-views",
+  "workflow": "Enterprise text-to-SQL analytics querying via Databricks Genie Spaces",
+  "failure_mode": "Genie answered at roughly 50 percent accuracy and guessed fiscal rules because sprawling tables lacked documentation, metric definitions conflicted, and regression tests were absent.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Genie queried undocumented tables with unclear columns, guessed fiscal rules, and hit conflicting team metric definitions."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "No production-grade regression harness existed to monitor Genie answers as underlying tables and semantics changed."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Teams relied on prompt tweaks and LLM guessing instead of codifying formulas, joins, and fiscal logic in metric views."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Curated core tables with column descriptions (raising accuracy to mid 60s) and codified formulas in Unity Catalog metric views (reaching roughly 85 percent)."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Built a YAML-driven internal metric store enforced in CI to block duplicate definitions and assign one certified owner per metric."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built a nightly regression harness testing expected user questions, SQL, and results and alerting owners on divergence before users noticed."
+    }
+  ],
+  "eval_tests": [
+    "Verify Genie returns expected SQL and query results on curated user questions before Space publication.",
+    "Verify CI rejects any YAML metric store commit that introduces duplicate or unowned metric definitions.",
+    "Verify nightly regression runs alert the metric owner when SQL or result outputs diverge from baseline."
+  ],
+  "constraints": [
+    "Fix schema descriptions and codify business metrics in governed views before tuning prompts.",
+    "Enforce one certified owner and single canonical formula per metric in CI."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

@@ -1,0 +1,47 @@
+{
+  "story_id": "x-eugeneyan-2125418696248095188",
+  "deployment_cluster": "x-eugeneyan-2125418696248095188",
+  "workflow": "Benchmark evaluation and agent reliability scoring",
+  "failure_mode": "Buggy benchmark graders failed correct work in 8 of 12 public evals, average pass rate masked inconsistent agents, and criterion-passing outputs still hallucinated.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Grader bugs caused false negatives and false positives in 8 of 12 public evals, while Harvey LAB all-pass outputs still showed hallucinations."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Reporting only average pass rate concealed inconsistent agent reliability across repeated runs."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Inspect benchmark graders for bugs before trusting scores and check criterion-passing outputs for hallucinations."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Prefer deterministic checks in evaluation graders wherever possible."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Track and report pass^k consistency across repeated runs alongside average pass rate."
+    }
+  ],
+  "eval_tests": [
+    "Audit grader logic against manually verified passing and failing cases to catch false negatives and positives.",
+    "Measure pass^k across repeated runs on the same task to verify consistent agent reliability.",
+    "Sample criterion-passing outputs and check for hallucinations."
+  ],
+  "constraints": [
+    "Report pass^k alongside average pass rate rather than relying on a single average.",
+    "Use deterministic eval checks wherever possible and audit grader logic before release."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

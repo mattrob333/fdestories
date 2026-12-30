@@ -1,0 +1,52 @@
+{
+  "story_id": "aws-llm-caching-cost-latency",
+  "deployment_cluster": "aws-llm-caching-cost-latency",
+  "workflow": "Enterprise LLM prompt-prefix and semantic request-response caching layer",
+  "failure_mode": "Uncached repeated prompts spike token costs and latency, while naive semantic caching risks stale policy answers, cross-domain contamination, PII leaks, and thundering-herd spikes.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Recomputing long static prefixes across calls and synchronized cache expiries drove redundant token spend and latency spikes."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Cached responses served outdated answers after knowledge-base or policy updates when invalidation was missing."
+    },
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Shared unpartitioned caches risked cross-tenant/domain contamination and persisting PII across cached responses."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Cache static prompt prefixes first and require at least 60% call coverage before adding semantic caching layers."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "suggested",
+      "note": "Pair volatility-matched TTLs and expiry jitter with proactive cache deletion whenever knowledge bases or policies change."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "Partition cache keys and indices by tenant or domain context and filter cached entries for PII to prevent cross-domain leaks."
+    }
+  ],
+  "eval_tests": [
+    "Update a policy document, trigger proactive invalidation, and verify the next query returns the updated policy version.",
+    "Submit identical queries from two distinct tenant/domain contexts and verify zero cross-partition cache hits.",
+    "Measure cache hit rate in production and confirm coverage meets at least 60% before retaining semantic caching."
+  ],
+  "constraints": [
+    "Segregate every cache namespace by tenant and domain context and validate cached entries for PII.",
+    "Apply randomized TTL jitter and proactive invalidation on knowledge-base edits; drop semantic cache if under 60% coverage."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

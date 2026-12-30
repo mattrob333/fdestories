@@ -1,0 +1,53 @@
+{
+  "story_id": "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
+  "deployment_cluster": "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
+  "workflow": "Financial services accounting ledger reconciliation agent",
+  "failure_mode": "A null ledger value broke a formatting tool and triggered an unconstrained loop of over 15,000 calls in under an hour, costing roughly $50,000 and locking production databases.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "No recursion cap, consecutive-failure halt, or dollar ceiling existed, allowing over 15,000 high-cost calls in under an hour."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Agent held direct read and write database access beyond task scope, causing severe ledger locking during the loop."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Formatting tool lacked deterministic null and schema guards, turning a single corrupted ledger value into repeated failures."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Enforce hard dollar ceilings, bounded recursion and rate limits in code, consecutive-failure circuit breakers, and smaller models for routine parsing."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Restrict agents to least-privilege role-based database permissions rather than broad direct read and write access."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Pair budget observability with an automated kill switch that halts execution rather than only sending alerts."
+    }
+  ],
+  "eval_tests": [
+    "Inject null and malformed ledger inputs to verify formatting tools fail fast without infinite retries.",
+    "Verify the hard recursion cap and consecutive-failure circuit breaker halt execution before hitting spend limits.",
+    "Verify database credentials enforce least-privilege access so a stalled agent cannot lock active ledger tables."
+  ],
+  "constraints": [
+    "Enforce recursion limits, rate limits, and hard dollar ceilings in code rather than prompt instructions.",
+    "Pair spend monitoring with an automated kill switch on consecutive failures, not notification-only alerts.",
+    "Grant agents minimal role-based database permissions and route routine parsing to smaller models."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

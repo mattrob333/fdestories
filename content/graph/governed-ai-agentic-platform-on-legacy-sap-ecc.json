@@ -1,0 +1,53 @@
+{
+  "story_id": "governed-ai-agentic-platform-on-legacy-sap-ecc",
+  "deployment_cluster": "governed-ai-agentic-platform-on-legacy-sap-ecc",
+  "workflow": "Governed BizOps copilot and agents over manual exports from legacy SAP ECC 6.0",
+  "failure_mode": "Legacy SAP ECC lacked APIs, manual exports dropped rows silently, and retrieval produced convincing wrong answers on financial data",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "SAP ECC 6.0 lacked HANA, Fiori, or OData APIs, forcing reliance on transaction codes, ALV grid exports, and email."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Document retrieval answered quantitative database questions from approximately the right rows, producing convincing wrong money answers."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Manual export and ingestion lacked strict reconciliation checks, allowing rows to disappear between spreadsheet and summary."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Ingestion gates fail the import unless status, pointer update, and reconciliation balance, keeping prior good data live."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Replaced free-form retrieval with 83 governed AI tools and a 170-entry semantic catalog shared by dashboards and agents."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Enforces server-side ABAC checks and 12 RBAC roles with 34 permissions so users only query their own accounts."
+    }
+  ],
+  "eval_tests": [
+    "Drop or alter a row in a staged SAP export and verify the ETL gate aborts without overwriting live data",
+    "Query financial KPIs like PBT and verify answers route through governed tools to the declared source",
+    "Verify server-side ABAC and RBAC reject drill-downs on accounts outside the caller ownership scope"
+  ],
+  "constraints": [
+    "Do not use free-form document retrieval to answer quantitative financial or inventory questions",
+    "Halt ETL live pointer updates whenever export row-count or reconciliation balance checks fail",
+    "Enforce account and order-line permissions on the server rather than hiding data in the UI"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

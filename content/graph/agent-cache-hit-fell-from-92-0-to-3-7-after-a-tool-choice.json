@@ -1,0 +1,48 @@
+{
+  "story_id": "agent-cache-hit-fell-from-92-0-to-3-7-after-a-tool-choice",
+  "deployment_cluster": "agent-cache-hit-fell-from-92-0-to-3-7-after-a-tool-choice",
+  "workflow": "Agent session and summary request prompt-cache assembly",
+  "failure_mode": "Passing tool_choice: 'none' on summary requests caused the provider to strip tools and miss the prefix cache, dropping cache hit rate from 92.0% to 3.7% and raising latency to 36.7s.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Model provider API silently altered rendered prompt structure when tool_choice: 'none' was set, invalidating the cache key."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Aggregate cache hit metrics lacked separate section fingerprints for tools, system prompt, and prefix messages."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Inconsistent request assembly across session and summary paths bypassed prefix caching, driving token cost and latency spikes."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Moved volatile data into a turn-scoped tail runtimeSnapshot, unified request building, and removed tool_choice from summary requests to preserve prefix cache hits."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Added three-part prefix fingerprinting across tools, system prompt, and prefix messages to isolate any cache-busting drift immediately."
+    }
+  ],
+  "eval_tests": [
+    "Assert summary and session requests share one request builder and produce identical tool, system, and prefix hashes.",
+    "Verify volatile runtime state, memory, and timestamps are appended only at the message tail.",
+    "Measure cache hit rate across all offered prompt tokens including side summary requests."
+  ],
+  "constraints": [
+    "Keep the system prompt and prefix append-only with volatile context placed exclusively at the message tail.",
+    "Share one canonical request-building path across session and summary calls without divergent tool_choice flags.",
+    "Fingerprint tools, system prompt, and message prefix separately and include side requests in cache hit denominators."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

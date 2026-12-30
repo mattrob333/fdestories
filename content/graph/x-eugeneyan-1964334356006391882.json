@@ -1,0 +1,40 @@
+{
+  "story_id": "x-eugeneyan-1964334356006391882",
+  "deployment_cluster": "x-eugeneyan-1964334356006391882",
+  "workflow": "Product evaluation metric selection and harness design",
+  "failure_mode": "Off-the-shelf platform metrics like faithfulness, cohesion, and helpfulness did not match the user problem, producing noisy evals and causing teams to give up.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Teams used generic platform metrics such as faithfulness, cohesion, and helpfulness that measured noise instead of the user problem."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Teams selected generic eval metrics before defining the actual user problem to measure."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Write evaluations aligned directly to the specific user problem instead of generic faithfulness or helpfulness scores."
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Define the target user problem and desired product outcome before choosing evaluation metrics."
+    }
+  ],
+  "eval_tests": [
+    "Verify evaluation criteria map directly to failure modes of the user problem rather than generic proxy scores."
+  ],
+  "constraints": [
+    "Define the actual user problem before selecting evaluation metrics.",
+    "Avoid relying solely on generic faithfulness, cohesion, or helpfulness scores."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

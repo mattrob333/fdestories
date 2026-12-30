@@ -1,0 +1,51 @@
+{
+  "story_id": "fine-tuned-small-models-match-frontier-llms-on-fixed",
+  "deployment_cluster": "fine-tuned-small-models-match-frontier-llms-on-fixed",
+  "workflow": "Fixed-label enterprise text classification and semantic query routing",
+  "failure_mode": "Defaulting to frontier LLMs inflated classification cost and latency 8.5x, while semantic routers forced off-topic queries onto wrong routes.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Using prompted frontier LLM APIs for fixed-label classification ran 8.5x slower on average and cost far more than small encoders."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Default best-route-wins routers lacked an out-of-scope confidence threshold, forcing off-topic queries into mismatched routes."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Published sentiment, topic, and survey benchmarks failed to measure real enterprise routing and yes/no classification performance."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "suggested",
+      "note": "Fine-tune BERT, DistilBERT, or RoBERTa on fixed label sets, or use SetFit and embedding routers when labeled data is scarce."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Fit a confidence threshold with labeled out-of-scope examples so off-topic queries trigger a no-route result instead of a wrong route."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Start with deterministic rules or TF-IDF plus logistic regression as a CPU baseline before adopting neural models."
+    }
+  ],
+  "eval_tests": [
+    "Verify query routers return a no-route fallback when given out-of-scope queries below the calibrated confidence threshold.",
+    "Benchmark a TF-IDF or rule baseline against fine-tuned encoders and frontier LLMs on domain-specific routing and yes/no tasks."
+  ],
+  "constraints": [
+    "Reserve frontier LLMs for unlabelled, weekly-changing, or multi-step tasks rather than fixed-label classification.",
+    "Require an explicit out-of-scope class and calibrated confidence threshold before shipping any semantic router."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

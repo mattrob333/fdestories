@@ -1,0 +1,41 @@
+{
+  "story_id": "x-andrewleeward-2130382576594325558",
+  "deployment_cluster": "x-andrewleeward-2130382576594325558",
+  "workflow": "Customer support agent refund and escalation order-lookup workflow",
+  "failure_mode": "Legacy prompt instruction forcing an extra order re-check after refunds and escalations raised cost per ticket 23% with no accuracy gain.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Forcing the support agent to look up the order again after every refund or escalation added 23% cost per ticket across 44 tickets with no gain."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Legacy prompt patches built for older models stayed in production across model swaps without ablation testing."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "On every model swap, ablate each patch instruction with and without it on prior failure cases and remove redundant ones."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Drop extra order re-check instructions when a stronger model resolves tricky cases accurately without redundant tool calls."
+    }
+  ],
+  "eval_tests": [
+    "Run ablation tests with and without each legacy prompt instruction across old failure cases during model upgrades.",
+    "Verify the support agent matches answers to policy and resulting order records without redundant re-check calls."
+  ],
+  "constraints": [
+    "Ablate legacy prompt workaround instructions on every model swap before keeping them in production.",
+    "Retain explicit re-check steps only when smaller models fail accuracy checks without them."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

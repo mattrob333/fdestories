@@ -1,0 +1,42 @@
+{
+  "story_id": "dlthub-debugging-docs-rag",
+  "deployment_cluster": "dlthub-debugging-docs-rag",
+  "workflow": "Internal documentation support Q&A chatbot for dlt pipelines",
+  "failure_mode": "Internal docs RAG assistant silently degraded to passing 3 of 14 support queries, hallucinating nonexistent functions and parameters.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Production RAG assistant lacked a representative real-user evaluation baseline, hiding failure modes until manual testing."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Assistant quality degraded silently in production over time as usage, expectations, and upstream model behavior shifted."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Generator hallucinated nonexistent APIs or failed to extract buried context and required environment constraints from passages."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Curated 14 real support queries probing sanity, needle-in-a-haystack, and abstention, graded manually against support ground truth."
+    }
+  ],
+  "eval_tests": [
+    "Verify assistant abstains with an explicit unknown response on out-of-domain queries instead of inventing functions or configs.",
+    "Check that answers to multi-constraint support questions include required environment caveats and match retrieved documentation.",
+    "Test needle-in-a-haystack support questions where the answer sits in a single sentence buried inside a long documentation page."
+  ],
+  "constraints": [
+    "Freeze the real-user evaluation set across iterations so score changes reflect system edits rather than eval-set drift.",
+    "Isolate generation changes from retrieval and chunking changes when testing repairs against the baseline."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

@@ -1,0 +1,53 @@
+{
+  "story_id": "dropbox-uses-llms-to-amplify-human-labeling-for-dash",
+  "deployment_cluster": "dropbox-uses-llms-to-amplify-human-labeling-for-dash",
+  "workflow": "Enterprise search relevance labeling and ranking model training for Dropbox Dash",
+  "failure_mode": "Unverified LLM relevance labels drift with small prompt edits, while direct query-time LLM ranking hits context and latency limits.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "LLM relevance judgments varied with model quality and instruction clarity, with small prompt changes causing regressions."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Using large LLMs directly for live query-time ranking exceeds latency and context budgets instead of routing to a compact ranker."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Manual prompt edits without an automated regression target against human labels risk silent labeling regressions."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Used LLMs offline as teachers to scale training data for a compact XGBoost relevance ranking model in production."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Calibrated LLM relevance judges against a 1-to-5 human reference set and used DSPy optimization, amplifying labeling 100x and lowering MSE."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Run repeated regression tests on prompt edits against human-labeled reference examples before regenerating training labels."
+    }
+  ],
+  "eval_tests": [
+    "Compare offline LLM judge scores against held-out human 1-to-5 relevance labels before generating training data.",
+    "Verify prompt edits or DSPy runs do not regress mean squared error on held-out human-labeled query-document pairs.",
+    "Check end-to-end query latency with the trained XGBoost ranker serving top documents within production budgets."
+  ],
+  "constraints": [
+    "Do not deploy large LLMs directly in the live query-time ranking path.",
+    "Do not use LLM-generated labels for training without calibrating against human reference labels.",
+    "Enforce compliance boundaries before sending proprietary customer content to offline LLM evaluators."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

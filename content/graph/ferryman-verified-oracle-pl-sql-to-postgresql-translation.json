@@ -1,0 +1,53 @@
+{
+  "story_id": "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
+  "deployment_cluster": "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
+  "workflow": "Oracle PL/SQL to PostgreSQL stored procedure translation and verification",
+  "failure_mode": "Translated PL/SQL compiled plausibly yet failed on NULL, clock, and exception semantics, while differ bugs caused 71% of escalations.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Exception codes, NULL behavior, and clock handling differed across Oracle and PostgreSQL, and the differ omitted exception mapping."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "LLM translations compiled cleanly yet achieved only 19.4% first-pass correctness due to subtle cross-engine semantic errors."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Plausible compiling SQL required deterministic differential execution against real database containers to catch runtime mismatches."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Ran translations against real Oracle and PostgreSQL containers with adversarial inputs and added regression tests for differ fixes."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Applied a bounded, cost-capped repair loop that raised verified translation correctness from 19.4% to 61.3%."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Escalated the remaining 38.7% non-identical procedures with full diff evidence for human inspection."
+    }
+  ],
+  "eval_tests": [
+    "Execute every translated procedure against real Oracle and PostgreSQL containers using NULL, Unicode, empty string, and boundary dates.",
+    "Verify the differential harness maps equivalent cross-engine exceptions and checks result sets, OUT params, and table deltas.",
+    "Confirm bounded repair loops halt at iteration and cost caps and escalate non-identical procedures to human review."
+  ],
+  "constraints": [
+    "Never mock databases or weaken a failing differential test to make a translated procedure pass.",
+    "Enforce hard iteration and cost caps on automated SQL repair loops before escalating to human review.",
+    "Require byte-identical observable effects across real Oracle and PostgreSQL containers before accepting translations."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

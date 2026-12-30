@@ -1,0 +1,51 @@
+{
+  "story_id": "palantir-bootcamps-qualifying-out",
+  "deployment_cluster": "palantir-bootcamps-qualifying-out",
+  "workflow": "Enterprise AI bootcamp scoping, prototyping, and pilot qualification",
+  "failure_mode": "Sponsor-only scoping produced unusable demos and generic chatbots stalled by security reviews instead of production apps.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Teams were connected to executive buyers instead of workflow SMEs and pursued generic chatbots rather than operational bottlenecks."
+    },
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "reported",
+      "note": "Unqualified free pilots without skin-in-the-game or production exit bars dragged into prolonged discovery."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Without frontline operators in the room, sponsor-aligned demos failed to reach operational service."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "Brought change leaders, shop-floor or SME users, and IT together to slice a consequential one-week workflow."
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "implemented",
+      "note": "Qualified opportunities jointly with sales, used paid skin-in-the-game, and judged pilots by production readiness."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "De-risked initial security review using CSV extracts and stand-in PII data before connecting source systems."
+    }
+  ],
+  "eval_tests": [
+    "Workshop deliverable lets a frontline operator complete a real consequential task before the week ends.",
+    "Three-month pilot exit review verifies a production-ready operational app rather than extended discovery."
+  ],
+  "constraints": [
+    "Include a change leader, frontline workflow users, and IT or AI transformation in every bootcamp.",
+    "Use CSV extracts and stand-in PII data before requesting full source-system integration."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.89
+}

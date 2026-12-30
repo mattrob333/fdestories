@@ -1,0 +1,52 @@
+{
+  "story_id": "cisco-outshift-agent-costs",
+  "deployment_cluster": "cisco-outshift-agent-costs",
+  "workflow": "Multi-agent task execution, verification, and cost attribution",
+  "failure_mode": "Multi-agent systems silently skipped evidence checks and compounded cognitive failures, multiplying resource usage over fourfold while token and error meters stayed flat or dropped.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Token and error metering tracked spend by model or team without attributing failed, redundant, or unverified work."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Loosening evidence-explanation prompts let agents skip required verification checks and approve unexamined work without raising errors."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Repeated searches, retries, and unresolved repair attempts consumed over four times the resources of successful runs."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Report cost per verified outcome and attribute spend by failure root cause including downstream repair costs."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Enforce evidence-explanation requirements as mandatory verification controls rather than optional prompt verbosity."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Enforce retry caps, count tasks hitting limits, and add coordination controls where trace failures begin."
+    }
+  ],
+  "eval_tests": [
+    "Verify agent approval steps fail a check if required evidence citations are missing or unverified.",
+    "Verify cost traces link all retries, abandoned runs, and downstream repairs to a single task ID.",
+    "Verify agents halt and log a limit-hit event when retries reach the configured cap."
+  ],
+  "constraints": [
+    "Measure cost per verified outcome rather than raw token spend or completed task count.",
+    "Never treat lower token usage or zero errors as proof that verification checks succeeded."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

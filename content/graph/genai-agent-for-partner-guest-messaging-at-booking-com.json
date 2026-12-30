@@ -1,0 +1,53 @@
+{
+  "story_id": "genai-agent-for-partner-guest-messaging-at-booking-com",
+  "deployment_cluster": "booking-com-genai",
+  "workflow": "Partner-guest messaging reply agent using LangGraph, templates, and reservation tools",
+  "failure_mode": "Partner messaging agent risked wrong or outdated replies, high multi-step latency and token cost, and uneven multilingual retrieval quality",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Source reports LLM generation without sufficient context or policy checks risked outdated or incorrect automatic answers."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Source reports unnecessary tool calls and token use in multi-step workflows increased latency and compute cost."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Source reports a single embedding model performed unevenly across languages, degrading multilingual retrieval."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Agent prefers partner templates, generates custom replies only with sufficient context, and abstains on restricted or low-confidence cases."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Internal gateway runs PII redaction, do-not-answer topic checks, and prompt-injection detection before LLM calls."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Pre-selects required tools from query and context and runs them concurrently to curb unnecessary calls and token cost."
+    }
+  ],
+  "eval_tests": [
+    "Verify agent abstains or routes to human review when guest asks about restricted topics such as refunds",
+    "Test PII redaction and prompt-injection gateway block sensitive data before any model call executes",
+    "Benchmark template retrieval recall per locale separately for English and non-English guest messages"
+  ],
+  "constraints": [
+    "Prefer verified partner templates before generating custom text and abstain when context or confidence is low",
+    "Block restricted topics, PII, and prompt injections at an internal gateway prior to LLM generation",
+    "Route non-English queries through language-specific embedding models rather than a single global embedder"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

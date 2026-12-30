@@ -1,0 +1,48 @@
+{
+  "story_id": "evaluating-netflix-show-synopses-with-llm-as-a-judge",
+  "deployment_cluster": "evaluating-netflix-show-synopses-with-llm-as-a-judge",
+  "workflow": "Automated LLM-as-a-Judge quality and factuality scoring for Netflix show synopses",
+  "failure_mode": "Single all-criteria judge prompts, uncalibrated 1-to-4 Likert scores, and broad factuality checks caused low human agreement and inaccurate reasoning.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Uncalibrated 1-to-4 Likert rubrics yielded low writer agreement, while early judges failed on subjective examples and factuality reasoning."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Overloading a single judge prompt across all criteria and broad factuality context degraded scoring accuracy."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Quality criteria lacked shared definitions and an error taxonomy until eight calibration rounds with creative writers."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Ran eight calibration rounds with binary scores and disagreement review (~80% writer agreement), reaching 85%+ judge agreement on a ~600-synopsis golden set."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Split scoring into dedicated per-criterion judges with rationales and narrow factuality agents taking the minimum score."
+    }
+  ],
+  "eval_tests": [
+    "Verify per-criterion judges achieve high binary agreement against the held-out ~600-synopsis creative-writer golden set.",
+    "Confirm any single narrow factuality agent failure causes the composite factuality check to fail.",
+    "Measure inter-rater agreement among human creative writers before using labels to calibrate LLM judges."
+  ],
+  "constraints": [
+    "Do not pack all evaluation criteria into a single monolithic judge prompt.",
+    "Use binary criteria scores with an explicit error taxonomy rather than uncalibrated Likert scales.",
+    "Restrict each factuality agent to one narrow check with only the relevant ground-truth context."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.94
+}

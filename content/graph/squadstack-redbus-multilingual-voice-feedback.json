@@ -1,0 +1,48 @@
+{
+  "story_id": "squadstack-redbus-multilingual-voice-feedback",
+  "deployment_cluster": "squadstack-redbus-multilingual-voice-feedback",
+  "workflow": "Multilingual post-trip passenger feedback voice calls",
+  "failure_mode": "First Voice AI version inherited human WhatsApp-link friction and targeted four languages at once, keeping rating capture low.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "First Voice AI replicated the telecaller off-call WhatsApp link instead of fixing passenger drop-off friction first."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Focusing on cheap per-call rates without tracking usable in-call rating capture masked low feedback conversion."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Rolled out Voice AI one language at a time starting with Hinglish before expanding sequentially to regional languages."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Moved rating capture into the live call without external links and encoded retry cadence and daily ingestion in the platform."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Tracked connectivity, abrupt disconnects, qualification, and good-feedback capture per language with flat call duration."
+    }
+  ],
+  "eval_tests": [
+    "Verify voice agent captures passenger rating conversationally during the call without sending an external link.",
+    "Test qualification and feedback-capture rates per language separately while confirming average call duration stays flat.",
+    "Verify retry scheduler triggers two same-day attempts and one next-day attempt within the three-day feedback window."
+  ],
+  "constraints": [
+    "Harden the voice workflow in one pilot language before rolling out additional regional languages.",
+    "Capture feedback ratings directly in conversation rather than offloading users to external links or apps.",
+    "Enforce call retry cadence and daily ratings ingestion in deterministic platform scheduling."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.88
+}

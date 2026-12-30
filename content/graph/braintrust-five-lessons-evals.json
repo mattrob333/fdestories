@@ -1,0 +1,52 @@
+{
+  "story_id": "braintrust-five-lessons-evals",
+  "deployment_cluster": "braintrust-five-lessons-evals",
+  "workflow": "Enterprise LLM evaluation and iteration loops across Braintrust customer teams",
+  "failure_mode": "Teams relied on synthetic-only evals, generic scorers, and system-prompt tweaks while missing tool-context and output-format failures in real traces.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Synthetic-only datasets and ready-made generic scorers missed unanticipated real user behaviors and team-specific product requirements."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Teams lacking continuous production-trace eval suites and aspirational tests could not adopt new models quickly or validate features pre-ship."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Verbose tool APIs and JSON output formats confused models and consumed tokens, whereas switching one tool from JSON to YAML doubled success."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Feed real production traces continuously into eval datasets, turn bugs into eval cases fast, and keep aspirational suites for model swaps."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Replace generic out-of-the-box scorers with custom scorers written to reflect exact product behavior requirements."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Design LLM-friendly tool endpoints and switch an internal tool output format from JSON to YAML, doubling its success rate."
+    }
+  ],
+  "eval_tests": [
+    "Replay newly discovered production bugs as regression eval cases before shipping prompt or model updates.",
+    "Verify custom scorers measure team-specific product requirements rather than relying solely on generic metrics.",
+    "Compare tool success rates across compact output formats such as YAML versus JSON when optimizing agent context."
+  ],
+  "constraints": [
+    "Include real production traces alongside synthetic cases in every regression evaluation dataset.",
+    "Audit tool interfaces, retrieved context, and output formats before iterating on system prompt wording."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

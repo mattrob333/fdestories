@@ -1,0 +1,53 @@
+{
+  "story_id": "retry-after-stream-start-timeout-re-bills-full",
+  "deployment_cluster": "retry-after-stream-start-timeout-re-bills-full",
+  "workflow": "Long-context agent conversation with prompt caching and stream-start retry recovery",
+  "failure_mode": "Retries after 30s stream-start timeouts stripped cache_control or shifted breakpoints, re-billing 244K-token conversations every 15s.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "A 30s retry timeout cap conflicted with 240K-plus token time-to-first-byte and drove hot 15s retries without backoff or a breaker."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Steady-state caching looked healthy, but failure recovery was not monitored for cache_read versus cache_creation_input_tokens."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "The retry path rebuilt the message list and stripped cache_control or shifted breakpoints instead of preserving payloads."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Raised streamStartTimeoutMs to 180000 locally; adding exponential backoff and a circuit breaker would cap retry storm spend."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Preserve cache_control and cache breakpoint positions byte-for-byte on retries instead of rebuilding the message list."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Log per-request cache_read and cache_creation_input_tokens at the proxy to catch retry cache misses immediately."
+    }
+  ],
+  "eval_tests": [
+    "Simulate a stream-start timeout at 240K tokens and verify retries send a byte-identical payload with cache_control intact.",
+    "Verify consecutive stream-start timeouts trigger exponential backoff and a circuit breaker instead of fixed 15s loops.",
+    "Confirm retry timeout caps match or exceed the documented stream-start default for large contexts."
+  ],
+  "constraints": [
+    "Never rebuild message lists or strip cache_control headers on retry paths.",
+    "Enforce exponential backoff and a consecutive failure circuit breaker on stream-start timeouts.",
+    "Align retry timeout ceilings with large-context time-to-first-byte requirements."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

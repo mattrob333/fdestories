@@ -1,0 +1,51 @@
+{
+  "story_id": "palantir-alums-lessons-ssaraf",
+  "deployment_cluster": "palantir-alums-lessons-ssaraf",
+  "workflow": "Forward-deployed enterprise pilot delivery and product handoff",
+  "failure_mode": "Executive-sponsored pilots hit middle-management data blocks and shipped fragile demo-only code requiring product rewrites.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Top-down executive introductions ran into middle-management IT access hoops and missing operator time on the ground."
+    },
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "inferred",
+      "note": "Free pilots pivoted on a single close meeting without upfront administrator access or unpaid-work limits."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "Last-minute demo hacks and field-built code created technical debt that core product teams had to rewrite."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "Embedded field engineers and deployment strategists onsite to access data, integrate systems, and iterate with users."
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Advises locking admin access, operator sessions, a decision date, and unpaid-work caps before committing the team."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Advises budgeting explicitly for core product engineering to retrofit and clean up field-built pilot code."
+    }
+  ],
+  "eval_tests": [
+    "Pilot prototype handles live customer workflows beyond pre-scripted demo question types.",
+    "IT data access and operator working sessions are confirmed active before field deployment starts."
+  ],
+  "constraints": [
+    "Arrange administrator data access and operator working sessions before committing a pilot team.",
+    "Set a firm decision date and cap on unpaid pilot work prior to kickoff."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.86
+}

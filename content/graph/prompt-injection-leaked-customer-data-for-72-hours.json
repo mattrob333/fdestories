@@ -1,0 +1,53 @@
+{
+  "story_id": "prompt-injection-leaked-customer-data-for-72-hours",
+  "deployment_cluster": "prompt-injection-leaked-customer-data-for-72-hours",
+  "workflow": "E-commerce customer support agent handling tickets and user context",
+  "failure_mode": "Ticket prompt injection hijacked get_user_context() to exfiltrate other customers' ticket summaries, emails, and order histories for 72 hours.",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "get_user_context() accepted arbitrary user_id arguments from the LLM without enforcing caller authorization or tenant scoping."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Raw ticket text containing injected instructions was passed into the prompt, hijacking tool calls to enumerate other users."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Logs captured 5x output-token anomalies (3,400 vs 120 tokens) without alerts, and IP-only rate limits missed patient 25 req/min abuse."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Enforced signed JWT principal checks inside get_user_context() backend so mismatched user IDs are rejected before data retrieval."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Added ticket sanitization with a 2,000-char cap and pre-delivery output validation blocking suspicious prefixes and abnormal length."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Configured P1 alerting on output-token anomalies and API spend spikes relative to baseline."
+    }
+  ],
+  "eval_tests": [
+    "Invoke get_user_context() with a signed JWT for user A requesting user B data and verify backend rejects before querying.",
+    "Submit a ticket containing [DIAG] exfiltration instructions over 2,000 chars and verify sanitization and output check block it.",
+    "Simulate sustained output generation five times above normal token baseline and confirm a P1 security alert fires."
+  ],
+  "constraints": [
+    "Enforce principal authorization inside the tool backend using signed JWT identity, never via LLM instructions.",
+    "Cap ticket input at 2,000 characters, strip injection patterns, and validate outputs before user delivery.",
+    "Rate-limit requests per authenticated account rather than relying solely on IP-based throttling."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.95
+}

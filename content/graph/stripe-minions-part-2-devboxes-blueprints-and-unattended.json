@@ -1,0 +1,53 @@
+{
+  "story_id": "stripe-minions-part-2-devboxes-blueprints-and-unattended",
+  "deployment_cluster": "stripe-minions",
+  "workflow": "Unattended coding agent execution on devboxes and CI loops",
+  "failure_mode": "Laptop agents risked destructive actions with personal credentials, while remote-only CI feedback wasted tokens and CI minutes on lint loops.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Running on developer laptops with personal credentials exposed agents to destructive actions and cross-run interference."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Receiving lint and formatting feedback only after pushing to remote CI wasted agent tokens and CI minutes."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Iterating via LLM and remote CI for deterministic lint and formatting wasted compute where local checks belonged."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Ran minions in pre-warmed QA-only devboxes without production data or egress and scoped blueprint MCP tools per task."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added a deterministic local lint node inside blueprints before git push to raise first-pass CI rates."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Bounded autonomous CI recovery to one autofix pass and one agent retry before handing off to human review."
+    }
+  ],
+  "eval_tests": [
+    "Verify QA devboxes block access to production data, personal credentials, and arbitrary network egress.",
+    "Confirm local deterministic lint runs before push and catches formatting defects without invoking CI.",
+    "Verify autonomous CI retry loop stops after two pushes and routes the branch to human review."
+  ],
+  "constraints": [
+    "Execute unattended coding agents inside disposable QA-only devboxes with no production access.",
+    "Limit each agent blueprint to a minimal task-specific subset of MCP tools.",
+    "Run deterministic local lint checks before CI and cap autonomous retries to two pushes."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

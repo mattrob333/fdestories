@@ -1,0 +1,53 @@
+{
+  "story_id": "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+  "deployment_cluster": "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+  "workflow": "Multi-tenant B2B talent management SaaS LLM features (GFoundry with n8n and Claude)",
+  "failure_mode": "Shared provider rate limits, unvalidated n8n tool schema drift, and prompt cache misses broke multi-tenant SaaS agents in prod.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Shared LLM provider capacity hit rate limits across tenants, and n8n upgrades 2.4.7 to 2.6.3 drifted tool schemas."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Unmonitored prompt cache misses inflated token costs and drained shared provider rate limits faster."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Team adopted observability before assertions and lacked end-state evaluations or schema contract tests."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Added queueing between the application and model provider to isolate tenant traffic and apply backpressure."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Added per-tenant budgeting and structured prompts so prompt caches survive routine product updates."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Extended tenant isolation enforcement across prompt assembly, prompt caches, and observability layers."
+    }
+  ],
+  "eval_tests": [
+    "Round-trip all tool schemas through every model provider validator in CI on workflow-engine upgrades.",
+    "Simulate burst load from one tenant and verify queueing isolates other tenants from shared rate-limit errors.",
+    "Verify prompt templates, cache keys, and observability spans enforce strict per-tenant isolation."
+  ],
+  "constraints": [
+    "Enforce tenant isolation across prompts, caches, and observability spans in addition to databases.",
+    "Gate workflow-engine and tool-schema updates behind automated provider contract tests.",
+    "Insert queueing and per-tenant spend budgets between application traffic and external model providers."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

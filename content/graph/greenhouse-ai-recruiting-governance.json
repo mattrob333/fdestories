@@ -1,0 +1,53 @@
+{
+  "story_id": "greenhouse-ai-recruiting-governance",
+  "deployment_cluster": "greenhouse-ai-recruiting-governance",
+  "workflow": "AI-assisted candidate screening, matching, ranking, and interviewing in recruiting",
+  "failure_mode": "Uninventoried recruiting AI screened or ranked applicants without clear human review, dispute owners, bias audits, or regulatory tracking",
+  "root_causes": [
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "Teams introduced automated scoring without assigning people to review disputes, own approvals, or retire noncompliant tools."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Regulatory rules and model behavior evolve across jurisdictions, causing one-time vendor approvals to decay over time."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Vendor bias and fairness claims are often ungrounded, and only 21% of recruiters are confident screening AI is well tuned."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Keep final hiring and scoring decisions with humans, require review before rejection, and provide an applicant appeal or opt-out path."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Assign named decision owners, document AI inventories and encounter points, and maintain admin on/off controls to retire features."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Run monthly bias and outcome monitoring for high-risk screening or matching tools and quarterly or annual reviews for lower-risk features."
+    }
+  ],
+  "eval_tests": [
+    "Trace a disputed automated screening score end to end to verify a named reviewer can inspect and override it",
+    "Audit every active recruiting feature to confirm candidate data is excluded from training vendor models",
+    "Verify plain-language AI disclosures appear at every candidate encounter point before screening begins"
+  ],
+  "constraints": [
+    "Inventory all existing and planned hiring AI tools and assign named owners before applicant exposure",
+    "Require meaningful human review with override authority before AI screening or rejection affects applicants",
+    "Conduct recurring bias audits and annual policy refreshes rather than relying on one-time vendor approval"
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

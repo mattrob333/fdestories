@@ -1,0 +1,53 @@
+{
+  "story_id": "golden-dataset-for-sec-filing-rag-212-questions-exposed",
+  "deployment_cluster": "golden-dataset-for-sec-filing-rag-212-questions-exposed",
+  "workflow": "SEC EDGAR financial filing RAG retrieval and numeric Q&A evaluation pipeline",
+  "failure_mode": "SEC filing RAG returned superseded filings, hurt numeric lookup recall via reranking, mixed non-GAAP web figures, and misread tables",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Manual chat-window testing hid five pipeline defects until a 212-question per-category golden dataset exposed them."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Financial tables flattened into pipe-separated rows scored poorly in reranking and caused generation to misread columns and units."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Ranking lacked superseded-version awareness, causing amendments and restatements to lose to originals on 11 of 23 temporal queries."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built a 212-question dataset with interchangeable evidence paths and scored retrieval and generation separately per category."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Added as_of acceptance date filtering so retrieval excludes filings published after the query reference date."
+    },
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "suggested",
+      "note": "Preserving table structure and units rather than flattening rows into pipe-separated text avoids reranker and numeric column errors."
+    }
+  ],
+  "eval_tests": [
+    "Track Recall@5 and MRR per question category so overall averages cannot hide numeric lookup drops",
+    "Verify temporal queries with as_of cutoffs retrieve latest amended or restated filings over originals",
+    "Score generation accuracy separately on gold chunks to catch table column, unit, and subtotal errors"
+  ],
+  "constraints": [
+    "Score retrieval and generation independently using evidence-path schemas rather than flat chunk lists",
+    "Enforce as_of date cutoffs and amendment precedence in retrieval for temporal financial queries",
+    "Disable general web fallback for authoritative GAAP filing questions"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

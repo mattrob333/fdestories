@@ -1,0 +1,52 @@
+{
+  "story_id": "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
+  "deployment_cluster": "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
+  "workflow": "Support and developer Q&A chatbot over docs, KB, and codebase",
+  "failure_mode": "Support engineers abandoned the original docs-only vector chatbot because chunking fragmented citations and lacked codebase depth.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "The original chatbot answered from docs alone, whereas support engineers manually checked docs, KB articles, and codebase in sequence."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Chunking docs into embeddings in a vector database fragmented citations and context and required constant reindexing."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "inferred",
+      "note": "Vector index required constant reindexing as documentation changed, hurting retrieval reliability."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "Modeled the rebuilt Deep Agent directly on support engineers' actual three-step docs, knowledge base, and codebase workflow."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Split docs, KB, and codebase search into specialized subagents returning filtered insights, plus fast createAgent for simple queries."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Added middleware for guardrails, retries, model fallback, and caching, and routed simple queries to Haiku 4.5 in 3 to 6 tool calls."
+    }
+  ],
+  "eval_tests": [
+    "Verify simple docs queries complete within 3 to 6 tool calls and under 15 seconds using fast single-agent mode.",
+    "Verify code-debugging queries invoke codebase search and return filtered citations without bloating the orchestrator context.",
+    "Inspect LangSmith traces and A/B test prompt variants for unnecessary tool calls, speed, and answer accuracy."
+  ],
+  "constraints": [
+    "Do not send raw unfiltered search results from subagents back to the main orchestrator.",
+    "Separate fast single-agent routing for simple docs queries from Deep Agent codebase investigation."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

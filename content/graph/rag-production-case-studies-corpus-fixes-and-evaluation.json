@@ -1,0 +1,53 @@
+{
+  "story_id": "rag-production-case-studies-corpus-fixes-and-evaluation",
+  "deployment_cluster": "rag-production-case-studies-corpus-fixes-and-evaluation",
+  "workflow": "Enterprise RAG search and support automation across corpus parsing, graph retrieval, and evals",
+  "failure_mode": "Fixed-length chunking, broken table parsing, malformed parameters, and incomplete eval reporting hid baselines and degraded RAG reliability.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Fixed-length chunking split ticket problems from solutions, and standard PDF loaders broke policy tables without preserving structure."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "About 10 percent of LinkedIn model responses contained malformed parameters from unvalidated output format errors."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Write-ups reported relative gains without disclosing eval set size, absolute quality scores, and production outcomes together."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "LinkedIn parsed tickets into structured trees and Uber built a custom Google Docs loader converting tables to markdown."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "LinkedIn added a defensive parser for model output parameters, cutting format errors from about 10 percent to 0.01 percent."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Build a subject-expert golden set, calibrate an LLM judge against it, and evaluate routing, retrieval, and generation separately."
+    }
+  ],
+  "eval_tests": [
+    "Test table-heavy policy documents to verify parsed chunks preserve full row-to-header structure.",
+    "Verify defensive output parsers catch malformed model parameters and trigger fallback retrieval cleanly.",
+    "Audit eval reports to require eval set size, absolute baseline scores, and production outcome metrics together."
+  ],
+  "constraints": [
+    "Fix document parsing, chunk structure, and metadata before swapping foundation models.",
+    "Validate generated model parameters with a deterministic parser before downstream execution.",
+    "Fall back to plain-text retrieval or human review when structured graph queries fail."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

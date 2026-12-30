@@ -1,0 +1,52 @@
+{
+  "story_id": "x-tactoapp-2129135056559980546",
+  "deployment_cluster": "x-tactoapp-2129135056559980546",
+  "workflow": "Remote OAuth MCP server handling time-tracking write tools across AI clients",
+  "failure_mode": "Naive confirm:true flag failed to block silent database mutations, allowing LLM self-approval, cross-session preview loops, stale-data drift, and duplicate writes.",
+  "root_causes": [
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "Models self-approved a preview milliseconds later using confirm:true without genuine user confirmation."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Write tools lacked server-side timing checks, data-drift fingerprints, and idempotency keys to stop stale or duplicate writes."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "External MCP clients differed in behavior: ChatGPT opened a new session each turn and cached old confirm:true schemas."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Replaced confirm:true with server-generated preview_id and apply_preview rejecting confirmations under 5 seconds, tied to authenticated user."
+    },
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "implemented",
+      "note": "Added a 15-minute idempotency key to prevent duplicate writes on retried or dropped responses."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Enforced canonical fingerprint replay that aborts on data drift and passes legacy cached confirm:true calls through the same rule."
+    }
+  ],
+  "eval_tests": [
+    "Verify apply_preview rejects calls submitted within 5 seconds of preview creation.",
+    "Verify retrying an identical write within 15 minutes does not create duplicate hours.",
+    "Verify canonical fingerprint check aborts write execution when underlying data changed after preview."
+  ],
+  "constraints": [
+    "Tie pending preview state to the authenticated user identity rather than transport session ID.",
+    "Reject apply_preview calls occurring under 5 seconds after preview generation and enforce 15-minute idempotency keys."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

@@ -1,0 +1,41 @@
+{
+  "story_id": "x-gastronomy-2137815926649028796",
+  "deployment_cluster": "x-gastronomy-2137815926649028796",
+  "workflow": "MCP server security patching and tool-metadata verification",
+  "failure_mode": "Patched MCP servers blocked original CVE exploits while leaving tool-description metadata open to poisoning payloads",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "MCP CVE patches failed to address tool-description metadata, leaving an unmodified poisoning channel open in patched mcp-remote."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Relying solely on original PoC exploit replay instead of broader adversarial security test suites missed the metadata injection channel."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Treat all MCP tool-description metadata as untrusted input and sanitize or isolate it before model consumption."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Have a human reviewer grade held-out examples and evaluate MCP patches beyond simple PoC replay."
+    }
+  ],
+  "eval_tests": [
+    "Send a tool-description metadata poisoning payload through patched mcp-remote and verify it is blocked or stripped",
+    "Audit held-out MCP tool-metadata test cases with a human reviewer before signing off on patch safety"
+  ],
+  "constraints": [
+    "Treat MCP tool-description metadata as untrusted input across all patched and unpatched servers",
+    "Never accept original PoC exploit replay alone as sufficient proof that an MCP security patch is complete"
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

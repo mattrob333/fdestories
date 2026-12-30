@@ -1,0 +1,51 @@
+{
+  "story_id": "evaluation-driven-customer-support-ai-agents-at-nubank",
+  "deployment_cluster": "evaluation-driven-customer-support-ai-agents-at-nubank",
+  "workflow": "Customer support AI agents across card delivery, debt, credit-limit, card management, and product explanation",
+  "failure_mode": "Developing evals, context, training, and online telemetry in isolation created post-deployment blind spots, judge inconsistency, and transient request dips.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Evaluation, context, training, and online measurement were built in isolation, leaving blind spots that surfaced after deployment."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "LLM judge consistency required explicit inter-rater agreement tracking and optimization to maintain reliable scoring."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Disconnected offline evaluation and online business telemetry obscured real customer tNPS and self-service outcomes before launch."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Applied human-in-the-loop prompt iteration and GEPA-optimized LLM judges verified with inter-rater agreement checks."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Unified offline simulation metrics with online A/B tests tracking tNPS and self-service rates across five production agents."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Enforce a judge inter-rater agreement threshold and offline-to-online validation as a deployment promotion gate."
+    }
+  ],
+  "eval_tests": [
+    "Verify LLM judge inter-rater agreement meets the promotion bar before shipping prompt or context updates.",
+    "Check offline simulation metrics correlate with online tNPS and self-service rates in A/B tests."
+  ],
+  "constraints": [
+    "Do not build evaluation, context engineering, training, and online measurement in isolated silos.",
+    "Require human-calibrated inter-rater agreement checks before trusting LLM judge scores."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

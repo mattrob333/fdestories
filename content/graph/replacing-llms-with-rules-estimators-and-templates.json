@@ -1,0 +1,48 @@
+{
+  "story_id": "replacing-llms-with-rules-estimators-and-templates",
+  "deployment_cluster": "replacing-llms-with-rules-estimators-and-templates",
+  "workflow": "Company headcount estimation, profile role assignment, chat moderation, and onboarding messages",
+  "failure_mode": "LLMs guessed un-auditable headcount bands, wasted calls on low-base-rate chat and flat templates, and could not stop six writers from regressing roles.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "LLMs were used for headcount, moderation, and welcome text where rules, statistical estimators, or templates matched or beat them."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Six uncoordinated write paths overwrote specific profile roles with generic values within a day because no single gate existed."
+    },
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "The LLM headcount classifier could not abstain on unknown companies and ignored known facts like 800 open roles."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Replaced LLM moderation and welcome text with pattern rules and templates, and built a log10 statistical headcount estimator."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added one write gate in the user update path across all six writers, plus hard floors and abstention on the headcount estimator."
+    }
+  ],
+  "eval_tests": [
+    "Verify the headcount estimator abstains when uncertainty is wide and obeys hard floors from open-role counts.",
+    "Test all six profile write paths through the shared update gate to confirm generic roles cannot overwrite specific ones.",
+    "Measure reply rates for personalized versus template welcome messages before keeping LLM generation live."
+  ],
+  "constraints": [
+    "Require abstention capability and fact-level auditability for estimation and classification outputs.",
+    "Enforce one shared write gate before storage whenever multiple code paths update the same field.",
+    "Check the bad-case base rate and existing database facts before invoking an LLM on every row."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.95
+}

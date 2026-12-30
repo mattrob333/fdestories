@@ -1,0 +1,52 @@
+{
+  "story_id": "booking-com-scaled-modular-agentic-ai-with-small",
+  "deployment_cluster": "booking-com-genai",
+  "workflow": "Travel search, personalized filtering, and customer support routing at Booking.com",
+  "failure_mode": "Heavy models were too slow for search, initial intent detection misrouted complex topics to humans, and unconsented memory risked feeling intrusive.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Heavy reasoning models were too slow to meet user latency expectations in search and recommendation workflows."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Initial intent detection lacked coverage for complicated topics, labeling them as other and escalating unnecessarily to human agents."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Fixed search filters alone could not capture personalized customer context like hot tubs without natural-language intent parsing."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Paired an LLM orchestrator with retrieval, tool calling, and smaller BERT-scale models per task, doubling accuracy and raising bandwidth 1.5 to 1.7x."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built in-house evaluations to enforce brand-specific precision rules that generic monitoring tools did not cover."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Require explicit user consent and natural privacy-respecting handling before launching long-term customer memory."
+    }
+  ],
+  "eval_tests": [
+    "Measure end-to-end latency on search and recommendation routes to verify small-model routing meets user speed expectations.",
+    "Run brand-specific custom evaluation suites to verify factual accuracy and policy precision across complex support topics.",
+    "Verify complex customer queries route to appropriate tools or retrieval rather than defaulting to the other bucket."
+  ],
+  "constraints": [
+    "Use the smallest model that meets task accuracy and reserve heavy LLMs for reasoning-intensive factual steps.",
+    "Require explicit user consent before persisting or surfacing long-term customer memory."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

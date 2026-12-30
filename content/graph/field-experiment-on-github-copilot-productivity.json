@@ -1,0 +1,5 @@
+{
+  "story_id": "field-experiment-on-github-copilot-productivity",
+  "skip": true,
+  "reason": "Randomized field experiments measuring GitHub Copilot PR productivity with positive outcomes and only trial-design caveats (compliance, contamination, power), not an AI system breakdown."
+}

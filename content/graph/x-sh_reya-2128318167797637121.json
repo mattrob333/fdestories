@@ -1,0 +1,41 @@
+{
+  "story_id": "x-sh_reya-2128318167797637121",
+  "deployment_cluster": "x-sh_reya-2128318167797637121",
+  "workflow": "Production trace analytics and ad-hoc LLM evaluation queries",
+  "failure_mode": "Ad-hoc AI eval predicates over production traces cannot be pre-indexed, forcing full-table LLM-judge scans at query time with high latency and cost.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Running LLM judges at query time on every trace row turned unknown ad-hoc eval and debug questions into expensive full scans."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Trace queries relied on per-row LLM calls without first indexing deterministic trace fields and known predicates."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Plan and budget for query-time LLM calls on unindexable AI functions instead of running unthrottled full scans across all traces."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Index deterministic trace attributes and known predicates up front before falling back to query-time AI functions."
+    }
+  ],
+  "eval_tests": [
+    "Verify known trace filter predicates resolve using pre-indexed fields without triggering per-row LLM judge calls.",
+    "Measure query latency and token spend when executing an unindexed AI predicate across a representative trace sample."
+  ],
+  "constraints": [
+    "Pre-index deterministic trace fields and known evaluation attributes before query time.",
+    "Require an explicit cost and scan-budget plan before running query-time LLM judges over traces."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

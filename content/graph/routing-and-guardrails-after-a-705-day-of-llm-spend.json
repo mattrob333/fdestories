@@ -1,0 +1,53 @@
+{
+  "story_id": "routing-and-guardrails-after-a-705-day-of-llm-spend",
+  "deployment_cluster": "routing-and-guardrails-after-a-705-day-of-llm-spend",
+  "workflow": "Multi-model Claude coding and monitoring agent workflows with Slack and cron integration",
+  "failure_mode": "A monitoring session burned $381 in 1,145 Opus turns, omitted Agent model flags inherited Opus defaults (90.3% of $4,691 monthly cost), and mega-sessions bloated cache_read to 42%.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Repeated ScheduleWakeup cycles ran on Opus for 1,145 turns ($381), and omitted model parameters inherited Opus defaults."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Non-judgment state polling ran through continuous LLM turns instead of deterministic cron shell checks."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Agent invocations lacked a required model parameter check and turn or context caps to block silent Opus defaults and mega-sessions."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Added explicit model routing (Haiku for lookups, Sonnet default, Opus for architecture), 2K-token subagent summaries, and /clear after 50 turns or 40% context."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Offloaded recurring state polling to deterministic cron shell scripts so Claude is invoked only when an anomaly or threshold triggers."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Enforce an explicit model parameter on every Agent call and check historical pass rates before tightening quality gates."
+    }
+  ],
+  "eval_tests": [
+    "Verify every Agent call specifies an explicit model tier so routine file searches never default to Opus.",
+    "Confirm recurring monitoring uses cron polling and invokes an LLM only when a threshold or anomaly fires.",
+    "Check that tool outputs over 2K tokens route to a Haiku summarizer and sessions reset after 50 turns or 40% context."
+  ],
+  "constraints": [
+    "Never omit the model parameter on Agent calls or leave session defaults on Opus.",
+    "Offload non-judgment polling to cron scripts instead of scheduled LLM wakeup loops.",
+    "Clear agent sessions at 50 turns or 40% context use to cap linear cache_read cost growth."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

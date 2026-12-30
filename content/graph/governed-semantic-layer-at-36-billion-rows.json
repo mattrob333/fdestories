@@ -1,0 +1,53 @@
+{
+  "story_id": "governed-semantic-layer-at-36-billion-rows",
+  "deployment_cluster": "governed-semantic-layer-at-36-billion-rows",
+  "workflow": "Enterprise analytics semantic layer and AI text-to-SQL assistants at 36-billion-row scale",
+  "failure_mode": "Duplicated business logic caused conflicting KPIs, Direct Lake hit capacity guardrails, and all three AI assistants hallucinated on edge cases",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Business logic was recreated separately across cubes, Power BI datasets, Excel macros, and SQL views, yielding conflicting KPIs."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Microsoft Fabric Direct Lake hit model complexity and capacity sizing guardrails, requiring a DirectQuery fallback."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Even with a semantic layer, hallucinations still appeared on edge cases across all three AI assistants tested."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Built Bronze, Silver, and Gold Delta tables in Databricks and mirrored Gold into OneLake for Direct Lake Power BI Semantic Models."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "Assigned both a business owner and a data steward to every certified KPI to prevent metric drift and designed DirectQuery fallback."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Playbook recommends testing AI-readiness with ground-truth prompts across real assistants rather than assuming semantic layers suffice."
+    }
+  ],
+  "eval_tests": [
+    "Run ground-truth edge-case prompts across every AI assistant and check outputs against Gold tables",
+    "Verify all BI dashboards and AI assistants return identical values for the same certified KPI",
+    "Trigger Direct Lake complexity or capacity limits and verify queries fall back cleanly to DirectQuery"
+  ],
+  "constraints": [
+    "Maintain one centralized Gold semantic layer rather than per-tool or per-assistant metric definitions",
+    "Assign both a business owner and a data steward for every certified KPI",
+    "Provision DirectQuery as a planned fallback when Direct Lake hits capacity or complexity guardrails"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

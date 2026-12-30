@@ -1,0 +1,5 @@
+{
+  "story_id": "crowdstrike-infios-agentic-soc",
+  "skip": true,
+  "reason": "Positive vendor case study about pre-AI SOC alert overload and benefits of deploying 26 specialized agents; no AI failure or defect is reported."
+}

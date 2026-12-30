@@ -1,0 +1,5 @@
+{
+  "story_id": "databricks-fde-launch",
+  "skip": true,
+  "reason": "Vendor FDE launch announcement covering legacy data migration and positive customer outcomes with no concrete technical AI failure mechanism."
+}

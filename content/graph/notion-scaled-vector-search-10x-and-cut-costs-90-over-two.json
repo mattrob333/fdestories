@@ -1,0 +1,53 @@
+{
+  "story_id": "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
+  "deployment_cluster": "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
+  "workflow": "Vector search indexing and embedding pipeline for Notion AI Q&A",
+  "failure_mode": "Workspace-sharded pods hit capacity within a month while metadata-only edits triggered full-page re-chunking and dual Spark-plus-API embedding costs.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "No span-level hash check separated text changes from metadata edits like permissions, forcing full re-chunking and re-embedding on every page edit."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Paying separately for Spark/EMR preprocessing and rate-limited third-party per-token embedding APIs drove excessive embedding costs."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Third-party embedding API rate limits and per-token pricing forced custom pipelining around external API bottlenecks."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Stored dual 64-bit xxHash values per span in DynamoDB so pure metadata edits skip re-embedding and issue a PATCH, cutting volume by 70 percent."
+    },
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Used generation-based shard routing to avoid re-shard downtime, moved to serverless storage-compute separation, and migrated to turbopuffer."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Migrating online embeddings from Spark/EMR plus third-party APIs to self-hosted open-source models on Ray to unify preprocessing and inference."
+    }
+  ],
+  "eval_tests": [
+    "Apply a permission-only metadata edit to a page and verify span hashing issues a PATCH without calling the embedding pipeline.",
+    "Edit one span in a multi-span page and verify only the changed span hash triggers re-embedding.",
+    "Simulate rapid workspace onboarding near shard capacity and verify generation routing provisions new shards without downtime."
+  ],
+  "constraints": [
+    "Separate text and metadata hashes per span so metadata-only updates bypass re-chunking and re-embedding.",
+    "Decouple vector storage and compute and use namespace or generation routing instead of live re-sharding.",
+    "Track preprocessing compute separately from per-token embedding API spend to avoid double-paying."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.87
+}

@@ -1,0 +1,53 @@
+{
+  "story_id": "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
+  "deployment_cluster": "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
+  "workflow": "High-volume customer support email parsing and RAG-assisted routing",
+  "failure_mode": "Unbounded Celery retries on malformed JSON burned $42,000 in a weekend, synchronous LLM latency caused three SEV-1s, and missing org_id filters leaked tenant data.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Celery tasks with unlimited retries and a 1-second countdown looped on malformed JSON to burn $42,000, while uncached thread histories spiked spend to $800 daily."
+    },
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Pinecone vector retrieval lacked an org_id filter prior to prompt construction, leaking documents across customer tenants."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Replacing a deterministic regex parser with GPT-4 inside synchronous Django views blocked Gunicorn workers when latency hit 15 seconds."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Added exponential backoff with jitter and hard retry caps, and cached cheaper-model thread summaries in Redis for 86,400 seconds, cutting daily spend 80 percent."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Enforced org_id and is_public filters inside Pinecone vector retrieval before prompt construction."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "Added a circuit breaker routing traffic back to the legacy regex parser whenever LLM error rates exceeded 5 percent."
+    }
+  ],
+  "eval_tests": [
+    "Verify Pinecone retrieval scopes every query with mandatory org_id and is_public filters before prompt assembly.",
+    "Simulate malformed JSON and 429 throttling to confirm Celery stops at the hard retry cap with exponential backoff and jitter.",
+    "Verify error rates over 5 percent trip the circuit breaker to the legacy regex parser instead of flooding Zendesk queues."
+  ],
+  "constraints": [
+    "Never place third-party LLM calls in synchronous web request handlers or configure unbounded retries on schema failures.",
+    "Enforce tenant org_id and visibility filters inside vector retrieval before prompt construction, never post-generation.",
+    "Maintain a deterministic circuit-breaker fallback and hard daily billing limits rather than dumping failures to staff queues."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "critical",
+  "extraction_confidence": 0.96
+}

@@ -1,0 +1,52 @@
+{
+  "story_id": "silent-retrieval-degradation-seven-failure-modes-that",
+  "deployment_cluster": "silent-retrieval-degradation-seven-failure-modes-that",
+  "workflow": "Self-hosted RAG document ingestion, embedding, enrichment, and vector retrieval pipeline",
+  "failure_mode": "Seven RAG pipeline defects caused 91% scanned-page loss, 45% embedding truncation, 1,803 empty completions, and 23.2% rank-1 errors while schema and health checks passed.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Pipeline lacked pre-embedding token fit guards, endpoint prefix contract tests, and content checks on enrichment completions."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Page classifier marked 91% of scanned text pages as blank with no error, preventing recoverable document text from entering the corpus."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Health and ledger checks validated state presence and isolated objects rather than query-passage alignment, empty content, or target collections."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added a pre-embedding token fit guard counting truncations, a pinned endpoint prefix contract test, and content checks on enrichment completions."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Implemented a self-retrieval recall probe to verify query-passage vector alignment rather than relying on isolated object schema validity."
+    },
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "suggested",
+      "note": "Audit scanned-page OCR and blank-page classifiers directly by counting and reading samples rather than trusting classifier verdicts."
+    }
+  ],
+  "eval_tests": [
+    "Verify pre-embedding fit guards reject or count chunks exceeding the target embedding model token ceiling.",
+    "Run endpoint contract tests verifying query and document embedding endpoints apply matching asymmetric task prefixes.",
+    "Execute a self-retrieval recall probe and fail pipelines when enrichment outputs are empty or health checks read the wrong collection."
+  ],
+  "constraints": [
+    "Never certify ingestion or enrichment completion from state ledger presence without inspecting output content.",
+    "Recalibrate chunk sizes and verify prefix contracts whenever changing embedding models or endpoints."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

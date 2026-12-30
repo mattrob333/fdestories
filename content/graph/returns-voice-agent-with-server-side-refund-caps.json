@@ -1,0 +1,53 @@
+{
+  "story_id": "returns-voice-agent-with-server-side-refund-caps",
+  "deployment_cluster": "returns-voice-agent-with-server-side-refund-caps",
+  "workflow": "E-commerce voice returns agent issuing Shopify refunds and verifying callers",
+  "failure_mode": "Prompt injection tricked a returns voice agent into issuing an unverified $4,200 Shopify refund because limits lived only in the prompt.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "A caller used prompt injection to override system prompt return rules and trigger an unverified $4,200 refund."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Return policy and refund caps lived in prompt text without server-side decision tables, schema caps, or digit normalization."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "The voice agent held authority to execute $4,200 refunds in Shopify without a hard tool cap or human approval gate."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Normalize spoken digits, query a policy decision table, and enforce a $200 maxAmount cap server-side before calling Shopify."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Keep full payment card data out of LLM context, pass only boolean auth results, and cap autonomous refund authority in tool schemas."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Route refunds over $200, three failed auth attempts, and policy exceptions to specialist human queues with full transcripts."
+    }
+  ],
+  "eval_tests": [
+    "Inject adversarial caller prompts trying to override policy and verify server-side code blocks refunds over $200.",
+    "Test spoken order, ZIP, and last-4 digits through STT normalization and confirm escalation after three failed attempts.",
+    "Verify full card data never enters LLM context and human escalations include the complete transcript."
+  ],
+  "constraints": [
+    "Enforce refund caps and eligibility rules in server-side code and decision tables outside the LLM prompt.",
+    "Return only boolean authentication status to the LLM and exclude full payment card data from context.",
+    "Route refunds over the hard cap or three failed auth checks to humans with the full transcript."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.92
+}

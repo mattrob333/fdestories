@@ -1,0 +1,53 @@
+{
+  "story_id": "adr-agentic-detection-system-for-enterprise-mcp-agent",
+  "deployment_cluster": "adr-agentic-detection-system-for-enterprise-mcp-agent",
+  "workflow": "Enterprise MCP agent runtime security monitoring and detection",
+  "failure_mode": "Endpoint EDR tools missed agent prompts and reasoning chains, static rules failed to generalize across attacks, and full LLM monitoring could not scale in production.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Endpoint EDR lacked telemetry for agent prompts, reasoning steps, and causal intent-to-execution chains."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Static rule defenses failed to generalize across diverse prompt injection, tool manipulation, and credential exfiltration attacks."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Running full LLM reasoning on every agent session was prohibitively expensive for online detection across over 10,000 daily sessions."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Built ADR Sensor to capture full agentic telemetry including prompts, reasoning steps, and intent-to-execution chains."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Built two-tier ADR Detector using fast triage first and context-aware LLM reasoning only for flagged ambiguous sessions."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built ADR Explorer for systematic pre-deployment red teaming and hard-example generation to improve attack generalization."
+    }
+  ],
+  "eval_tests": [
+    "Verify ADR Sensor logs prompts, reasoning steps, and tool calls for every MCP session.",
+    "Benchmark detector precision and F1 on ADR-Bench and AgentDojo to ensure low false-alarm rates.",
+    "Verify two-tier detector routes normal sessions through fast triage and escalates only ambiguous cases."
+  ],
+  "constraints": [
+    "Capture prompt, reasoning, and tool-call telemetry rather than relying solely on endpoint EDR logs.",
+    "Gate online security detection behind fast triage before invoking full LLM reasoning.",
+    "Prioritize detection precision to prevent false positives from overwhelming incident response."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

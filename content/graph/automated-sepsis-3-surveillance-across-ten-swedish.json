@@ -1,0 +1,5 @@
+{
+  "story_id": "automated-sepsis-3-surveillance-across-ten-swedish",
+  "skip": true,
+  "reason": "Clinical validation study of a deterministic Sepsis-3 EHR algorithm across ten facilities showing high transfer accuracy (90.5% sensitivity, 98.4% specificity) with no AI system breakdown."
+}

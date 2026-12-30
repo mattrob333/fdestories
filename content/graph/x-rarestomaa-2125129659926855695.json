@@ -1,0 +1,31 @@
+{
+  "story_id": "x-rarestomaa-2125129659926855695",
+  "deployment_cluster": "x-rarestomaa-2125129659926855695",
+  "workflow": "WhatsApp customer support ticket creation agent",
+  "failure_mode": "WhatsApp support agent falsely told customers a ticket was created about 50 percent of the time without calling the ticket tool, leaving issues unlogged.",
+  "root_causes": [
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "The model treated its own text reply as confirmation instead of invoking the ticket-creation tool and checking its return."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "implemented",
+      "note": "Added a guard checking replies for promised actions without a tool call, forcing tool execution, verifying arguments, and confirming from tool results."
+    }
+  ],
+  "eval_tests": [
+    "Run ticket-creation chats and verify every confirmation message corresponds to an executed tool call and returned record.",
+    "Inject a draft confirmation reply lacking a tool call and verify the guard blocks it and forces tool execution."
+  ],
+  "constraints": [
+    "Never confirm ticket creation or state changes to customers without a verified tool execution result.",
+    "Validate tool call arguments and returned state before delivering action-confirmation replies."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

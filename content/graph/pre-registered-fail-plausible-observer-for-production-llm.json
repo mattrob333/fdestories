@@ -1,0 +1,53 @@
+{
+  "story_id": "pre-registered-fail-plausible-observer-for-production-llm",
+  "deployment_cluster": "pre-registered-fail-plausible-observer-for-production-llm",
+  "workflow": "LLM agent runtime monitoring and silent failure detection",
+  "failure_mode": "70% of silent failures escaped tests; content observer missed 16 of 24 incidents, hallucinated 10 defects, and had 0/4 novel recall.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "LLM judge inherited the defect taxonomy and hallucinated verdicts without verbatim evidence; status checks stayed green on semantic failures."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Content-reading observer could not see 16 of 24 ground-truth incidents that lacked user-facing artifacts, such as silent gateway failures and omissions."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Prior audit mechanism had write authority to apply fixes directly, causing three production incidents before being restricted to read-only."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added five sabotage-validated deterministic signals ahead of the judge and required verbatim evidence citations or verdicts were discarded."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Pre-registered flip criteria and ran shadow mode with a frozen protocol before promoting the observer to enforcing mode."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Restricted the observer to read-only access inside the daily observation job so it can detect issues without mutating runtime state."
+    }
+  ],
+  "eval_tests": [
+    "Disable each deterministic detector and verify its target postmortem incident fails detection in sabotage testing.",
+    "Feed an LLM judge verdict lacking verbatim source evidence and confirm the runtime discards it as ungrounded.",
+    "Attempt a state-mutating action from the observer job and confirm read-only permissions block any runtime modification."
+  ],
+  "constraints": [
+    "Observer must remain strictly read-only and never apply automated fixes to production runtime state.",
+    "Discard any LLM judge verdict that does not cite verbatim evidence from the observed output.",
+    "Freeze shadow-mode flip criteria and exclusion rules before reading live evaluation data."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

@@ -1,0 +1,52 @@
+{
+  "story_id": "langchain-engineering-principles-for-production-llm",
+  "deployment_cluster": "langchain-engineering-principles-for-production-llm",
+  "workflow": "Production LLM agent orchestration and context management",
+  "failure_mode": "Appending tool outputs bloated context, degraded attention well below advertised limits, and left autonomous agents unchecked.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Effective working context was far lower than advertised limits as attention and instruction following degraded with length."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Appending search results and tool outputs on every turn drove context bloat, latency, cost, and unchecked wrong-path runs."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Static benchmarks saturated quickly as models improved and failed to reflect real production failures or user feedback."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "suggested",
+      "note": "Recommended reducing, offloading, and isolating context via sub-agents, atomic tools, and structured workflows for well-defined tasks."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Recommended tracing from day one and turning real production failures and user feedback into iterative evaluation sets."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Recommended adding human-in-the-loop approval checkpoints for security-sensitive or high-impact autonomous agent actions."
+    }
+  ],
+  "eval_tests": [
+    "Verify effective task accuracy and instruction adherence as conversation and tool-result length grows toward production bounds.",
+    "Replay raw production trace failures with user feedback in evaluation suites instead of relying only on static benchmarks.",
+    "Verify high-impact or security-sensitive tool calls pause for explicit human approval before execution."
+  ],
+  "constraints": [
+    "Do not rely on advertised million-token windows or prompt caching to prevent context rot.",
+    "Do not bind 100 or more tools to one agent; prefer atomic tools, workflows, and isolated sub-agents."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

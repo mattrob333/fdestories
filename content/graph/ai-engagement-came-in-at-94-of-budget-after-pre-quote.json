@@ -1,0 +1,47 @@
+{
+  "story_id": "ai-engagement-came-in-at-94-of-budget-after-pre-quote",
+  "deployment_cluster": "ai-engagement-came-in-at-94-of-budget-after-pre-quote",
+  "workflow": "Enterprise B2B SaaS AI engagement scoping and data pipeline readiness",
+  "failure_mode": "Scoping AI projects before auditing siloed IDs, undocumented schema shifts, and batch pipelines caused massive rework or impossible delivery.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Four siloed systems held unreconciled customer IDs and 60 percent of historical data had undocumented schema shifts."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Existing batch pipelines could not support near-realtime signals assumed in scoping without major retrofitting."
+    },
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "reported",
+      "note": "Sales committed delivery scope before auditing data readiness, burying data prep costs without factual go or no-go gates."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "implemented",
+      "note": "Ran a two-week pre-quote data audit to rescope work and tied deployment milestones and payments to three factual data quality gates."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "suggested",
+      "note": "Reconcile customer IDs across event systems and verify historical schema stability before training or deployment."
+    }
+  ],
+  "eval_tests": [
+    "Verify customer IDs reconcile into one unified customer view across all four event systems before quoting.",
+    "Audit historical training tables for undocumented mid-stream schema changes and exclude or backfill broken ranges.",
+    "Confirm existing pipelines meet signal latency needs before committing near-realtime AI features to scope."
+  ],
+  "constraints": [
+    "Audit warehouse schemas and pipeline health before quoting or signing delivery commitments.",
+    "Tie deployment milestones to passing data quality gates rather than fixed calendar dates."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

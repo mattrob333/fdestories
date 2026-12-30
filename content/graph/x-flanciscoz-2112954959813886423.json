@@ -1,0 +1,29 @@
+{
+  "story_id": "x-flanciscoz-2112954959813886423",
+  "deployment_cluster": "x-flanciscoz-2112954959813886423",
+  "workflow": "Live voice AI agent conversational response latency",
+  "failure_mode": "Voice agents appeared fast on TTFT dashboards while prospects experienced about 950ms of silence from last spoken word to first heard audio reply.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Teams optimized model TTFT on dashboards and ignored end-to-end latency from caller's last word to first heard audio."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Measure and track perceived latency from the caller's last word to first audio output separately from model TTFT."
+    }
+  ],
+  "eval_tests": [
+    "Measure elapsed time from caller last word to first heard audio on live voice calls alongside model TTFT."
+  ],
+  "constraints": [
+    "Track last-word-to-first-audio perceived latency separately from model TTFT on dashboards."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.95
+}

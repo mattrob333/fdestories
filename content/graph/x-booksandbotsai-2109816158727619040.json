@@ -1,0 +1,51 @@
+{
+  "story_id": "x-booksandbotsai-2109816158727619040",
+  "deployment_cluster": "x-booksandbotsai-2109816158727619040",
+  "workflow": "Month-end close reconciliations, GL tie-outs, and 13-week cash forecasting",
+  "failure_mode": "Self-referential sanity checks passed 9 of 10 on a flawed cash forecast while cumulative queries, blank tags, and missing payroll data broke recs.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Half of forecast sanity checks compared values with numbers derived from themselves, passing 9 of 10 checks on a flawed forecast."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Cumulative queries pulled back excluded historical customer-deposit balances, and blank customer tags hid offsetting wash pairs."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Reconciliations lacked exact accounting identity halts and relied on manual plugs when payroll reports omitted a contribution component."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Tied GL to $0.00 with real formulas, required retirement payable to close as an exact identity, and split historical tie-out from current-month queries."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Reproduced baseline workpapers, encoded real misses as skill rules, and built a separate audit skill tested on bad historical snapshots."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Kept reporting read-only, previewed journal entries first, separated preparer from approver, and gated payroll entries behind controller approval."
+    }
+  ],
+  "eval_tests": [
+    "Run forecast audit checks against historical bad snapshots and confirm every diagnostic can fail and fire as expected.",
+    "Confirm the retirement-payable skill halts on unclosed identities and excludes historical deposit balances from new-item views."
+  ],
+  "constraints": [
+    "Keep the audit skill completely separate with no shared code from the cash forecast skill.",
+    "Keep reporting read-only, preview journal entries first, and require controller approval for sensitive payroll entries."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

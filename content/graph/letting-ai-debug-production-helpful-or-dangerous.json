@@ -1,0 +1,42 @@
+{
+  "story_id": "letting-ai-debug-production-helpful-or-dangerous",
+  "deployment_cluster": "letting-ai-debug-production-helpful-or-dangerous",
+  "workflow": "AI-assisted production incident diagnosis and supply-chain anomaly investigation",
+  "failure_mode": "Claude Code misdiagnosed a malicious litellm .pth payload for 25 minutes because its base64 subprocess matched normal tool patterns.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Claude Code matched the malicious base64 subprocess to its own tool pattern and lacked tacit operational context missing from logs."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Confident, detailed wrong answers persisted for 25 minutes until the human engineer explicitly challenged the benign hypothesis."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Granting write or deployment access before diagnosis is settled risks applying wrong remediation across production."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Playbook recommends starting AI incident debugging in read-only mode and requiring human approval before any state change."
+    }
+  ],
+  "eval_tests": [
+    "Test incident diagnosis on simulated malicious base64 subprocesses and verify the model flags them rather than normal tools.",
+    "Verify the incident debugging assistant runs with read-only credentials and rejects kubectl, restart, or config write calls.",
+    "Confirm every diagnostic query and proposed hypothesis during an incident session is written to an audit log."
+  ],
+  "constraints": [
+    "Restrict AI incident assistants to read-only investigation initially and gate all state changes behind human approval.",
+    "Treat AI incident diagnoses as hypotheses and explicitly test adversarial causes like malicious code."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.85
+}

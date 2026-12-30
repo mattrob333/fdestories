@@ -1,0 +1,53 @@
+{
+  "story_id": "microsoft-text-to-sql-frontier",
+  "deployment_cluster": "microsoft-text-to-sql-frontier",
+  "workflow": "Natural-language-to-SQL analytics agents querying poorly documented enterprise databases",
+  "failure_mode": "Text-to-SQL agents generated syntactically valid queries that returned wrong answers due to undocumented schemas, missing business formulas, reasoning loops, and brittle eval matching.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Undocumented schemas, missing foreign keys, and implicit business formulas caused valid SQL to omit 3 of 8 cost fields (46% underestimate) or misinterpret values."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Agents answered prematurely without inspecting available tables or became stuck in unproductive reasoning loops."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Strict structural eval checks marked semantically equivalent SQL results wrong due to column counts, aliases, or whitespace differences."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Added field-level metadata and domain hints, lifting Genie from 9.50% to 69.23%, Copilot CLI to 80.77%, and Agent Framework to 69.23%."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Equipped agents with schema inspection and query_db runtime SQL validation; removing query access dropped Agent Framework to 38.46%."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Used Genie's 3-iteration feedback loop to store corrected SQL patterns and joins, raising accuracy from 69.23% to 88.50%."
+    }
+  ],
+  "eval_tests": [
+    "Run held-out multi-table SQL queries covering refunds, cancellations, and cost aggregations and compare result sets against ground truth.",
+    "Disable runtime query_db execution and verify whether schema-only generation fails, confirming runtime SQL validation stays enabled.",
+    "Test semantically equivalent queries with different column aliases or whitespace and verify bipartite result matching scores them as passing."
+  ],
+  "constraints": [
+    "Provide field-level metadata, join paths, and explicit business formulas instead of expecting models to infer them.",
+    "Require schema-inspection tools and runtime trial SQL execution before returning final query answers.",
+    "Evaluate text-to-SQL outputs by result-set equivalence and store corrected SQL patterns in a domain feedback loop."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

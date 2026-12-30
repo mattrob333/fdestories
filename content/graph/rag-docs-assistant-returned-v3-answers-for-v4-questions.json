@@ -1,0 +1,53 @@
+{
+  "story_id": "rag-docs-assistant-returned-v3-answers-for-v4-questions",
+  "deployment_cluster": "rag-docs-assistant-returned-v3-answers-for-v4-questions",
+  "workflow": "Docs RAG assistant answering versioned product configuration questions",
+  "failure_mode": "Assistant gave fluent v3 answers to v4 questions because unversioned fixed-size chunks split table headers and retrieved wrong versions.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Chunks lacked version metadata and queries did not filter by version, pulling v3 chunks in 47 of 120 bad chats."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Fixed 800-token windows with 100-token overlap split tables and headings, leaving 31 of 120 bad chats with headerless rows."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Team judged answers only by reading them before launch and never measured retrieval quality with a labelled eval set."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Chunked along Markdown structure to retain headings, table headers, and page context in every chunk."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Stored version as a filterable column and enforced server-side version filters in retrieval with hnsw.ef_search raised to 100."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built a 260-question eval set measuring recall at 8, wrong-version share, and MRR separately from answers, with CI and nightly checks."
+    }
+  ],
+  "eval_tests": [
+    "Verify v4 queries retrieve only v4 chunks when v3 and v4 share similar text, keeping wrong-version share near zero.",
+    "Check that ingested table-row chunks retain their column headers and parent Markdown headings.",
+    "Run the held-out 260-question retrieval eval measuring recall at 8, MRR, and wrong-version share separately from answer text."
+  ],
+  "constraints": [
+    "Store document version as a filterable column and enforce filtering in the database query, never in the prompt.",
+    "Chunk along Markdown boundaries rather than fixed token windows for documents with tables and headings.",
+    "Combine dense vector search with PostgreSQL full-text search via reciprocal rank fusion for exact keys and flags."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

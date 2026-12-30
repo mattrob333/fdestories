@@ -1,0 +1,51 @@
+{
+  "story_id": "x-jsanjayce-2135840980603387959",
+  "deployment_cluster": "x-jsanjayce-2135840980603387959",
+  "workflow": "Production LLM model version upgrades and agent tool execution",
+  "failure_mode": "Model version upgrade silently changed tool-call order, padded JSON fields, and corrected invalid inputs it should have rejected without raising errors",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Upgrading to a newer model version with higher benchmark scores silently altered tool-call order, padded JSON, and accepted invalid inputs without crashing."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Input rejection and strict schema rules were left to the model instead of deterministic code, allowing the upgraded model to silently fix invalid inputs."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Public benchmark scores were relied upon instead of replaying recent production traces and diffing behavioral outputs before the model swap."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Pin exact model versions without latest aliases, replay recent production traces, and diff tool order, refusals, length, and schema behavior before upgrading."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Enforce hard input-rejection and JSON schema rules in deterministic code rather than relying on model behavior."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Roll out model upgrades via canary deployment with the prior pinned model version one feature flag away for rollback."
+    }
+  ],
+  "eval_tests": [
+    "Replay recent production traces against candidate model versions and diff tool-call order, refusal rates, and JSON fields",
+    "Verify invalid inputs are strictly rejected by deterministic validation rather than silently corrected by the model"
+  ],
+  "constraints": [
+    "Pin exact model version IDs in production and prohibit floating latest aliases",
+    "Enforce input rejection rules in deterministic code and deploy model upgrades behind a canary feature flag"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

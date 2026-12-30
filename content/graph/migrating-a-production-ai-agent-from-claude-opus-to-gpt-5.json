@@ -1,0 +1,53 @@
+{
+  "story_id": "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
+  "deployment_cluster": "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
+  "workflow": "Production website-building AI agent migrated from Claude Opus 4.8 to GPT-5.6 Sol",
+  "failure_mode": "Eval harness penalized parallel calls, GPT-5.6 invented optional tool params causing 52% empty reads, and cache misses raised cost 50%.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Eval harness assumed Opus sequential tool calls, penalizing GPT-5.6 parallel calls, and silently defaulted omitted minScore to 1.0."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Tool accepted GPT-5.6 invented defaults for 25 optional parameters as real values, causing 52% empty file reads."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Provider-specific caching rules across OpenAI and Claude APIs dropped partial-prefix cache hits and drove a 50% cost increase."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Triaged failures against full tool-call traces and fixed harness bias against parallel calls before rerunning the redesign eval suite."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Transformed optional tool properties to required nullable anyOf schemas for OpenAI and stripped nulls before validation, cutting empty reads to 0%."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Rebuilt OpenAI prompt caching with explicit prompt_cache_breakpoint markers and shared prompt_cache_key, cutting cost from $3.06 to $2.22 per build."
+    }
+  ],
+  "eval_tests": [
+    "Eval harness executes batched and parallel tool calls without failing trajectories on step-count assumptions.",
+    "Provider schema adapter maps unused optional tool fields to null and strips them so empty file reads stay at zero.",
+    "Static 29K-token prompt prefix hits OpenAI prompt cache across conversations via shared prompt_cache_key."
+  ],
+  "constraints": [
+    "Fix and verify eval harness trace assumptions before comparing cross-model pass rates.",
+    "Enforce nullable provider-boundary schemas rather than prompting models to omit parameters.",
+    "Set explicit minScore thresholds in eval datasets rather than relying on silent 1.0 fallbacks."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

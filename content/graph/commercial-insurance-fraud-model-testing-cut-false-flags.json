@@ -1,0 +1,52 @@
+{
+  "story_id": "commercial-insurance-fraud-model-testing-cut-false-flags",
+  "deployment_cluster": "commercial-insurance-fraud-model-testing-cut-false-flags",
+  "workflow": "Commercial insurance fraud scoring and SIU claim-review routing",
+  "failure_mode": "Evaluation used AUC alone while four diverging feature-logic copies produced inconsistent scores and unvalidated EKS releases routed 37 percent clean claims to SIU.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Releases relied on a 0.87 AUC metric instead of precision at the operating threshold or false positives by state."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Four separate versions of feature logic lived in Snowflake SQL, notebooks, Airflow, and FastAPI preprocessing."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Releases shipped from notebook signoff via Jenkins and Slack approval without operating-threshold or slice tests."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built a versioned Python and Pytest CI harness testing precision, recall, false-positive rate, and queue impact."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Consolidated feature transforms into a single Dockerized Python library shared across CI and FastAPI scoring."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Ran challenger models in 7-day shadow mode followed by a 10 percent Kubernetes canary with automatic rollback guardrails."
+    }
+  ],
+  "eval_tests": [
+    "Verify CI runs identical Dockerized feature transforms as production FastAPI scoring on masked claims.",
+    "Verify Pytest gate checks precision, false-positive rate, and queue impact by state at operating threshold.",
+    "Verify canary automatically rolls back if override rate, false positives, or p95 latency breaches thresholds."
+  ],
+  "constraints": [
+    "Maintain one shared feature-transformation library for training, CI evaluation, and live scoring.",
+    "Gate live claim-routing changes behind shadow mode and canary checks on operating-threshold metrics."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

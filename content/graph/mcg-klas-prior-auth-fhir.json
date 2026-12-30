@@ -1,0 +1,5 @@
+{
+  "story_id": "mcg-klas-prior-auth-fhir",
+  "skip": true,
+  "reason": "Positive healthcare HL7 FHIR/CQL interoperability case study describing pre-automation fax/portal bottlenecks, with no AI failure, defect, or incident."
+}

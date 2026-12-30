@@ -1,0 +1,47 @@
+{
+  "story_id": "airbnb-dynamic-response-agentic-orchestration-replaces",
+  "deployment_cluster": "airbnb-dynamic-response-agentic-orchestration-replaces",
+  "workflow": "Multilingual customer support routing, tool orchestration, and reply generation",
+  "failure_mode": "Monolithic blended responder mixed routing and prose in one trace, causing 2.14 percent action hallucinations, 8.3 percent selector precision, and latency risks.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Blended model produced unsupported action language and wrong entity cards without typed action IDs or backend membership checks."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Combining routing, retrieval, action selection, and prose wording in one blended model degraded precision to 8.3 percent."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Separated a large orchestrator for bounded tool routing from a smaller generator producing replies over a validated context contract."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Enforced typed entity selection, typed action IDs, and backend membership validation before generation, cutting action hallucination to zero."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Rolled out in two stages with fallback to the legacy path, validating structured routing before enabling the tool-mediated retrieval loop."
+    }
+  ],
+  "eval_tests": [
+    "Replay identical conversation turns to verify typed action hallucination stays zero and selector precision meets targets.",
+    "Verify backend rejects any action ID, reason code, or entity ID absent from validated tool-return membership sets.",
+    "Benchmark end-to-end P90 latency including translation stays under the 10-second budget on production-like traffic."
+  ],
+  "constraints": [
+    "Validate all entity IDs, reason codes, and action IDs in backend code before passing context to the generator.",
+    "Isolate routing and tool selection from prose generation and cap orchestrator ReAct execution at three steps."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

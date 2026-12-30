@@ -1,0 +1,52 @@
+{
+  "story_id": "litecycle-phimex-customs-processor",
+  "deployment_cluster": "litecycle-phimex-customs-processor",
+  "workflow": "Customs broker document extraction and Softpak declaration preparation",
+  "failure_mode": "Varied multi-document PDF scans and supplier commodity-code mismatches risked blocked customs declarations and slow manual retyping.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Digital and scanned supplier files varied widely in layout and sometimes bundled multiple documents inside a single PDF."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Mapping supplier codes to EU commodity codes, linking supporting docs, and splitting containers required customs logic."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Any unverified field or commodity-code error in a customs file could block the official declaration."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "implemented",
+      "note": "Mapped seven real shipments upfront and set a go/no-go threshold of at least 90 percent critical fields correct."
+    },
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Separated bundled documents inside single scans and attached source file, page, and location provenance per field."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Flagged doubtful fields like mismatched commodity codes for specialist review before one-click export to Softpak."
+    }
+  ],
+  "eval_tests": [
+    "Verify at least 90 percent of critical customs fields extract accurately across representative single and multi-container shipments.",
+    "Click a flagged commodity-code field and confirm the UI opens the exact source file, page, and bounding location.",
+    "Verify multi-document single-scan PDFs separate into distinct items and per-container declarations prior to Softpak export."
+  ],
+  "constraints": [
+    "Attach source location and confidence per extracted field rather than relying on a single file score.",
+    "Require customs specialist approval before transmitting extracted declarations into Softpak."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

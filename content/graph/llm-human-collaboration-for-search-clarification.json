@@ -1,0 +1,42 @@
+{
+  "story_id": "llm-human-collaboration-for-search-clarification",
+  "deployment_cluster": "llm-human-collaboration-for-search-clarification",
+  "workflow": "Search clarification annotation using LLM ensemble and selective human review",
+  "failure_mode": "LLMs produced inconsistent, poorly calibrated, prompt-sensitive labels on subjective multi-dimensional search clarification tasks.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "LLMs struggled with nuanced multi-dimensional judgments and varied noticeably with prompt phrasing and settings."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Model predictions were inconsistent and poorly calibrated, making standalone LLMs unreliable as ground truth."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Used confidence thresholds and inter-model disagreement to route uncertain cases to humans, cutting effort up to 45 percent."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Evaluated four LLMs zero-shot and few-shot using human annotation guidelines to measure calibration and consistency."
+    }
+  ],
+  "eval_tests": [
+    "Test prompt phrasing variations on clarification tasks and confirm uncalibrated outputs are not accepted blindly.",
+    "Verify cases with low model confidence or inter-model disagreement route automatically to human annotators.",
+    "Benchmark zero-shot and few-shot LLM labels directly against human annotations under identical guidelines."
+  ],
+  "constraints": [
+    "Do not use standalone LLMs as ground-truth generators on subjective multi-dimensional annotation tasks.",
+    "Route low-confidence or model-disagreeing predictions to selective human review."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

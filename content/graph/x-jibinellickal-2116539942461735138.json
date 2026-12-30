@@ -1,0 +1,51 @@
+{
+  "story_id": "x-jibinellickal-2116539942461735138",
+  "deployment_cluster": "x-jibinellickal-2116539942461735138",
+  "workflow": "Malayalam real-time voice agent call handling",
+  "failure_mode": "Blocking pipeline calls, TTS batching, and quiet-room-only testing caused 7-second greeting latency and broken Malayalam ASR on noisy calls",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Weak ASR, STT errors, and robotic TTS on Malayalam accents, background noise, and interruptions broke real-world calls."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Testing v0 only in a quiet room omitted real-call noise, regional accents, and interruption edge cases."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Synchronous event-loop blocking, 1.3s fixed sleep, per-chunk resampling, and full-sentence TTS batching pushed greeting latency to 7 seconds."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Rebuilt on Pipecat to remove blocking DB calls and 1.3s sleep, fix resampling, and stream TTS, cutting greeting latency from 7s to about 900ms."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Tuned ASR, LLM, and TTS with real Malayalam call data and avoided slow thinking models to handle noise and keep turns near 900ms."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Evaluate greeting latency by stage and test VAD and turn-taking on noisy real-call audio rather than quiet rooms."
+    }
+  ],
+  "eval_tests": [
+    "Verify greeting and turn-response latency stays under 1 second across ASR, LLM, and TTS stages",
+    "Test ASR accuracy, VAD, and interruption handling on noisy real Malayalam calls with regional accents"
+  ],
+  "constraints": [
+    "Never run blocking database calls, fixed sleeps, or full-sentence TTS batching on the live voice event loop",
+    "Avoid slow thinking models in synchronous live voice turns and test with real noisy call audio"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

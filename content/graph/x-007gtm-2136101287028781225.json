@@ -1,0 +1,43 @@
+{
+  "story_id": "x-007gtm-2136101287028781225",
+  "deployment_cluster": "x-007gtm-2136101287028781225",
+  "workflow": "Agent harness context compaction and file-reading workflow",
+  "failure_mode": "Context compaction evicts needed files that the agent repeatedly re-reads in an infinite livelock, burning 132M input tokens with zero output.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Compaction thrash caused infinite re-read loops across 6 harnesses and 132M tokens with zero output, while 46 step-cap patches failed."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Add a progress monitor detecting zero new unseen tool calls or write tool-argument pairs instead of relying solely on step limits."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Size the compaction threshold to the working set and persist durable working-set memory outside the rolling summary."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Replay the failed livelock case in regression tests while confirming previously passing cases still work."
+    }
+  ],
+  "eval_tests": [
+    "Replay the failed multi-file task and verify the harness completes without repeating identical read calls.",
+    "Verify durable working-set references remain accessible after context compaction triggers on large file sets.",
+    "Confirm previously passing tasks still complete successfully after updating compaction thresholds."
+  ],
+  "constraints": [
+    "Terminate loops when consecutive tool calls yield no unseen reads or new write arguments.",
+    "Keep durable working-set state outside the rolling context compaction summary.",
+    "Size the context compaction threshold to accommodate the active working set."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

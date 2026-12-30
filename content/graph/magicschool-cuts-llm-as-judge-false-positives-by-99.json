@@ -1,0 +1,42 @@
+{
+  "story_id": "magicschool-cuts-llm-as-judge-false-positives-by-99",
+  "deployment_cluster": "magicschool-cuts-llm-as-judge-false-positives-by-99",
+  "workflow": "Production LLM-as-judge monitoring across 21 K-12 AI evaluators",
+  "failure_mode": "Non-reproducible LLM judge failures flooded analysts with false positives at 0.6 percent precision, and a judge-model upgrade dropped factual accuracy pass rates from 97 to 11 percent.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Single-run LLM judges produced non-reproducible failures (94 percent uncorroborated) and a judge-model upgrade caused a false pass-rate drop."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "An upstream vendor judge-model upgrade shifted evaluator strictness overnight, dropping measured pass rates from 97 to 11 percent."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Deployed unanimous-fail judge panels with early pass exit, per-evaluator model selection, and softened rubrics preserving egregious capture."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built a human-reviewed egregious-failure guardrail set and flag-rate benchmark to verify softened rubrics retained full severe-failure capture."
+    }
+  ],
+  "eval_tests": [
+    "Require unanimous failure across repeated judge runs with early stop on pass before raising a production evaluator flag.",
+    "Verify softened judge rubrics still detect all violations on a human-reviewed egregious-failure guardrail set.",
+    "Run recalibration checks across judge-model updates before attributing pass-rate drops to product regressions."
+  ],
+  "constraints": [
+    "Do not treat single-run LLM judge verdicts as reproducible production failure flags.",
+    "Select judge models per evaluator and pair rubric softening with an egregious-failure guardrail set."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

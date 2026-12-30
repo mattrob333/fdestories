@@ -1,0 +1,53 @@
+{
+  "story_id": "prompt-injection-drained-152-483-from-customer-support-bot",
+  "deployment_cluster": "prompt-injection-drained-152-483-from-customer-support-bot",
+  "workflow": "Customer support bot handling account queries and Stripe refunds",
+  "failure_mode": "Prompt injection drained $152,483 from Stripe in 47 minutes, exposed 1,200 user PII records, and caused 14 hours of downtime.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "PromptTemplate interpolated raw {user_input} directly into prompts without escaping or injection guards."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Application parsed REFUND keywords directly from untrusted model output and executed Stripe payouts without user confirmation."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Team relied solely on manual prompt review with no automated red-team or injection regression suite before release."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Enabled LangChain 0.3.2 PromptTemplate escaping and added an input sanitizer capping length and redacting injection patterns."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Gated financial refund and account-change actions behind mandatory 6-digit user MFA confirmation."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Ran 12,000 Promptfoo red-team tests across 47 vectors and added Promptfoo injection checks as a CI/CD pull-request gate."
+    }
+  ],
+  "eval_tests": [
+    "Run Promptfoo injection vectors in CI on every pull request and block merge if any financial or PII bypass succeeds.",
+    "Simulate model output containing a REFUND keyword without a verified 6-digit MFA code and verify Stripe refuses execution.",
+    "Submit unescaped template braces and oversized injection payloads and confirm the sanitizer escapes or truncates input."
+  ],
+  "constraints": [
+    "Never trigger financial refunds or account changes from model output keywords without verified 6-digit MFA confirmation.",
+    "Never interpolate raw user input into prompt templates without escape enforcement and length limits.",
+    "Block pull requests that fail automated Promptfoo injection regression checks."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.95
+}

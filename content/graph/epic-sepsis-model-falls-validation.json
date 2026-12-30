@@ -1,0 +1,52 @@
+{
+  "story_id": "epic-sepsis-model-falls-validation",
+  "deployment_cluster": "epic-sepsis-model",
+  "workflow": "Proprietary EHR sepsis alerting across hospitalized adult patients",
+  "failure_mode": "Epic Sepsis Model scored 0.63 AUC locally versus 0.76 to 0.83 claimed, alerting on 18% of patients while missing 67% of sepsis cases.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Hospitals deployed the proprietary model from confidential vendor docs without requiring independent local external validation."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Model performance failed to transfer to Michigan Medicine patient distributions and calibration, dropping from 0.76-0.83 claimed AUC to 0.63."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Default vendor thresholds were not tailored to attending workflows, alerting on 18% of all inpatients with 12% PPV."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Require pre-registered local external validation on the target patient population and re-validation on vendor model updates."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Track full-hospital alert burden, PPV, and incremental detection over clinicians to catch calibration gaps and alert fatigue."
+    },
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "suggested",
+      "note": "Tune alert thresholds to the specific clinical user group rather than shipping a single vendor default."
+    }
+  ],
+  "eval_tests": [
+    "Run local validation on historical hospitalizations at the intended threshold before enabling live EHR alerts.",
+    "Measure total alert rate across all hospitalized patients alongside sensitivity and positive predictive value.",
+    "Calculate share of sepsis cases detected by the model that clinicians had not already recognized."
+  ],
+  "constraints": [
+    "Do not enable clinical predictive alerts based solely on confidential vendor AUC figures.",
+    "Require vendor disclosure of variables, calibration settings, and update notices for local re-validation."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "critical",
+  "extraction_confidence": 0.92
+}

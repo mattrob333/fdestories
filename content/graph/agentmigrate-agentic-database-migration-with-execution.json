@@ -1,0 +1,47 @@
+{
+  "story_id": "agentmigrate-agentic-database-migration-with-execution",
+  "deployment_cluster": "agentmigrate-agentic-database-migration-with-execution",
+  "workflow": "Oracle PL/SQL to PostgreSQL procedural database migration",
+  "failure_mode": "Rule-based and single-shot LLM SQL translations compiled cleanly yet produced functionally wrong procedural results.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "LLM translations compiled without execution-based diffing against source baselines to verify result equivalence."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Rule-based transpilers failed on Oracle procedural constructs like DECLARE blocks, cursors, and exception handlers."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Complex 500 to 1000 line objects suffered cascading failures across collection mappings, scoping, and INOUT chains."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Ran a closed-loop L0 compilation, L1 executability, and L2 result-equivalence diff workflow against source baselines."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Applied Oracle-to-PostgreSQL conversion rules for types, functions, exceptions, and package decomposition before testing."
+    }
+  ],
+  "eval_tests": [
+    "Verify migrated procedural objects compile at L0 and execute without runtime errors at L1 on the target database.",
+    "Diff target outputs and state changes at L2 against captured source Oracle baselines for identical test inputs.",
+    "Test procedural objects of 500 to 1000 lines with collection types, cursors, and INOUT chains for logic failures."
+  ],
+  "constraints": [
+    "Never treat SQL compilation or L1 execution success alone as proof of functional equivalence.",
+    "Specify collection type mappings and numeric, NULL, and type equivalence tolerances before conversion."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

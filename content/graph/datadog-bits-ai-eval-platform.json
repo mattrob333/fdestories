@@ -1,0 +1,47 @@
+{
+  "story_id": "datadog-bits-ai-eval-platform",
+  "deployment_cluster": "datadog-bits-ai",
+  "workflow": "Autonomous SRE incident investigation across telemetry and monitors",
+  "failure_mode": "Improvements in one investigation slice silently degraded other scenarios while clean-world eval snapshots overstated production accuracy.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Team lacked replayable offline labels with production context because live re-runs did not scale and expired telemetry broke reproducibility."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Early snapshots captured only root-cause signals without real-world distractors, creating an open-book bias that overstated production accuracy."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Feature updates silently degraded unrelated investigation scenarios without triggering crashes or test failures."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Saved query-based world snapshots with confirmed causes excluding post-incident clues, segmented by slice and run weekly with deviation alerts."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Injected realistic noise from related components into snapshots and paired agent-assisted validation with human review and confidence scores."
+    }
+  ],
+  "eval_tests": [
+    "Replay saved incident queries excluding post-decision evidence and assert pass rate across all technology and monitor segments.",
+    "Include non-faulty related components as distractors in eval snapshots to verify the agent rejects red herrings.",
+    "Run the full segmented eval suite weekly and fail on accuracy regressions in previously passing slices."
+  ],
+  "constraints": [
+    "Eval snapshots must store queries and pre-decision signals without leaking post-incident root-cause evidence.",
+    "Flag low-confidence generated labels for human review before admitting them to the regression set."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

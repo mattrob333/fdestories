@@ -1,0 +1,37 @@
+{
+  "story_id": "ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model",
+  "deployment_cluster": "ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model",
+  "workflow": "Mattrx Insights enterprise analytics AI agent execution",
+  "failure_mode": "Unbounded loops up to 41 iterations, snowballing raw JSON context, and default premium model calls drove pilot cost to 0.90 dollars per run.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "No iteration, token, spend, or retry caps, uncompacted 10-50 KB tool outputs, and default premium model routing caused cost spikes."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Added role-based model tiering, context compaction with byte-stable prefix caching, and iteration, token, and cost budgets."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Gate every cost, compaction, or routing change through an evaluation set with a hard quality floor."
+    }
+  ],
+  "eval_tests": [
+    "Verify iteration, token, and spend limits terminate loops and return a budgeted partial answer with a gap ticket.",
+    "Check cached system and tool prefixes contain no volatile timestamps or UUIDs that cause cache misses.",
+    "Run the evaluation set after model tiering and context compaction to confirm scores stay above the quality floor."
+  ],
+  "constraints": [
+    "Cap agent iterations, input tokens, and dollar spend per run instead of capping max_tokens globally.",
+    "Compact raw tool JSON outputs and strip volatile timestamps or UUIDs from cached prompt prefixes."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

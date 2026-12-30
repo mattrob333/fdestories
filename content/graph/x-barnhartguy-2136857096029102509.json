@@ -1,0 +1,51 @@
+{
+  "story_id": "x-barnhartguy-2136857096029102509",
+  "deployment_cluster": "x-barnhartguy-2136857096029102509",
+  "workflow": "Text-to-SQL enterprise data agent analytics queries",
+  "failure_mode": "Of 214 failed text-to-SQL trials, 202 executed cleanly and returned plausible wrong rows while ambiguous definitions skewed results 2.5x.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Ambiguous business definitions like qualified deal yielded three valid SQL queries whose outputs differed by 2.5x."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Error monitoring marked 202 failed trials healthy because the generated SQL executed cleanly without runtime errors."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Initial pass rate was roughly 50% before building gold SQL, rubric, and unanswerable evaluation suites."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built an eval suite with gold SQL, rubrics for ambiguous queries, and unanswerable tests, lifting pass rate from 50% to 89%."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Calibrated the LLM judge against human labels and refused to trust judge scores under roughly 90% human agreement."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "suggested",
+      "note": "Codify canonical metric definitions like qualified deal so SQL queries do not diverge across ambiguous interpretations."
+    }
+  ],
+  "eval_tests": [
+    "Run unambiguous queries against known-good gold SQL and fail any trial whose returned rows do not match.",
+    "Run unanswerable test queries and fail the agent if it invents a number instead of abstaining."
+  ],
+  "constraints": [
+    "Do not trust an LLM judge score when agreement with human-labeled held-out examples falls under 90%.",
+    "Grade SQL outputs against known-good results rather than treating error-free execution as healthy."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

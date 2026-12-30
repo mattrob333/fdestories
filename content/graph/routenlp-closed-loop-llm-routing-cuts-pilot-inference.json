@@ -1,0 +1,52 @@
+{
+  "story_id": "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
+  "deployment_cluster": "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
+  "workflow": "Tiered LLM query routing, conformal cascading, and closed-loop distillation for enterprise inference",
+  "failure_mode": "Sending over 70% routine queries to frontier models drove costs past $200K per month, while decoupled portfolios failed to improve cheaper tiers and static thresholds drifted.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Over 70% of queries were routine and within smaller-model capability, driving monthly inference spend past $200K."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Smaller model tiers failed on systematic query clusters when treated as a fixed portfolio without targeted distillation."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "inferred",
+      "note": "Static conformal cascade thresholds initialized on 500 samples risked exceeding the 5% violation target in production without monitoring."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Deployed a difficulty-aware router and conformal cascading across tiered models in an 8-week pilot, cutting inference cost 58% and p99 latency to 387 ms."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Clustered escalation failures and distilled the top 30% hardest failures plus 20% random data into cheaper tiers, cutting costs 21.7% vs 9.4% untargeted."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Monitor conformal cascade calibration and violation rates in production after initialization so thresholds stay within the 5% violation target."
+    }
+  ],
+  "eval_tests": [
+    "Verify routine queries route to cheaper model tiers and keep p99 latency under 387 ms while meeting pilot acceptance targets.",
+    "Confirm targeted distillation on clustered escalation failures outperforms untargeted distillation at equal training data volume.",
+    "Check that production cascade violation rates stay within the 5% target beyond initial 500-sample conformal calibration."
+  ],
+  "constraints": [
+    "Log escalation failures with router representations and retrain cheaper tiers periodically via closed-loop distillation.",
+    "Treat conformal cascade thresholds as initial baselines that require continuous production monitoring and recalibration."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

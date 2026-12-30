@@ -1,0 +1,52 @@
+{
+  "story_id": "ambient-ai-scribes-reduce-documentation-time-but-show",
+  "deployment_cluster": "ambient-ai-scribes-reduce-documentation-time-but-show",
+  "workflow": "Clinical ambient AI scribe transcription and EHR note generation",
+  "failure_mode": "Clinical ambient scribes produced frequent omissions, occasional clinically significant hallucinations, and a 70 percent simulated note error rate.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Teams adopted scribes on time-savings metrics without standardized, specialty-specific evals measuring omissions and hallucinations."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "ASR and generative models omitted clinical details and hallucinated facts in complex specialty documentation."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Rollouts overlooked specialty workflow redesign, clinician note-review loops, and medico-legal requirements."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Require standardized, specialty-specific validation measuring omission and hallucination rates rather than time saved alone."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Keep mandatory clinician review and correction in the loop before committing generated ambient scribe notes to the EHR."
+    },
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "suggested",
+      "note": "Redesign clinical workflows and complete medico-legal reviews with practitioners before routine specialty adoption."
+    }
+  ],
+  "eval_tests": [
+    "Measure clinical omission and hallucination rates per medical specialty in addition to documentation time saved.",
+    "Audit simulated and real encounter notes for clinically significant factual errors before expanding routine clinical use.",
+    "Verify clinicians can inspect, edit, and sign off on generated notes inside the EHR workflow before final commitment."
+  ],
+  "constraints": [
+    "Do not approve ambient scribes for routine specialty use based solely on time-savings metrics.",
+    "Require clinician-in-the-loop review and medico-legal clearance prior to routine EHR deployment."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "critical",
+  "extraction_confidence": 0.85
+}

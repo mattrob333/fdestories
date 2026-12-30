@@ -1,0 +1,52 @@
+{
+  "story_id": "natural-language-to-sql-needs-a-semantic-layer-not-just",
+  "deployment_cluster": "natural-language-to-sql-needs-a-semantic-layer-not-just",
+  "workflow": "BigQuery and Looker Studio Pro natural-language-to-SQL agents querying Google Analytics 4 data",
+  "failure_mode": "NL-SQL generated plausible queries using wrong attribution fields, wrong string casing, nonsensical bot filters, and inconsistent day-to-day outputs.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Models lacked semantic definitions for session versus first-user attribution, lowercase value conventions, and undefined terms like bot traffic."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "inferred",
+      "note": "Looker Studio Pro agent produced different answers day to day and later refused access despite unchanged permission settings."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Plausible SQL executed without deterministic validation against value casing, column attribution scope, or verified query templates."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "suggested",
+      "note": "Define business terms, attribution scope, value casing, and vetted template queries in a semantic layer or glossary before exposing raw schemas."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Use BigQuery Gemini as an accelerator behind SQL-literate analysts who critique and validate generated SQL before sharing results."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Track BigQuery query costs for conversational analytics agents rather than leaving ad-hoc query spend unmonitored."
+    }
+  ],
+  "eval_tests": [
+    "Test NL-SQL against known GA4 benchmark questions and assert session-level attribution fields and lowercase filters match.",
+    "Reject or flag generated SQL referencing undefined business metrics absent from the semantic glossary."
+  ],
+  "constraints": [
+    "Never expose raw data warehouse schemas to NL-SQL agents without a semantic glossary.",
+    "Require SQL-literate human review before treating generated analytics queries as authoritative.",
+    "Monitor BigQuery query execution costs for conversational analytics agents."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.91
+}

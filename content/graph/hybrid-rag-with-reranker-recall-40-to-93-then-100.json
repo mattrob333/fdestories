@@ -1,0 +1,51 @@
+{
+  "story_id": "hybrid-rag-with-reranker-recall-40-to-93-then-100",
+  "deployment_cluster": "hybrid-rag-with-reranker-recall-40-to-93-then-100",
+  "workflow": "Enterprise hybrid vector and lexical RAG retrieval pipeline",
+  "failure_mode": "Exact-ID misses, magnet-doc starvation, stale orphan chunks, and broken chunking held initial top-3 recall at 40%",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "A deleted document left 23 stale orphan chunks in the index that dominated retrieval results."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Unmeasured CPU reranking latency was 463ms per pair instead of the roughly 40ms initially claimed."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Ingestion chunking and indexing failures caused remaining misses on the harder evaluation set."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built a recall-at-top-3 eval harness with a harder test set to diagnose and re-measure each ingestion and ranking change."
+    },
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Implemented section-aware chunking, a routed history index, and ingestion fixes raising harder-set recall from 88% to 100%."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Fused full-corpus BM25 with vector search (70/30), capped at 3 chunks per source, and added a cross-encoder reranker."
+    }
+  ],
+  "eval_tests": [
+    "Given an exact identifier query such as a migration ID, full-corpus BM25 fusion surfaces the matching source in the top 3.",
+    "Given a large document and a small fact document, the 3-chunk per-source cap prevents candidate starvation before reranking."
+  ],
+  "constraints": [
+    "Run full-corpus BM25 over all documents rather than rescoring only the vector candidate pool.",
+    "Gracefully disable reranking and return retriever order if the cross-encoder reranker fails."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

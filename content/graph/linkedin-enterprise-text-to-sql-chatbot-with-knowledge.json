@@ -1,0 +1,52 @@
+{
+  "story_id": "linkedin-enterprise-text-to-sql-chatbot-with-knowledge",
+  "deployment_cluster": "linkedin-enterprise-text-to-sql-chatbot-with-knowledge",
+  "workflow": "Enterprise natural-language-to-SQL analytics chatbot for PMs, engineers, and ops",
+  "failure_mode": "Large dynamic data-lake schemas and missing semantics caused SQL hallucinations, syntax errors, and 53% internal benchmark accuracy.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Large enterprise schemas, semantic ambiguity, and missing table context made table selection and query logic unreliable."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Missing or stale enterprise semantics in generation context across a dynamic data lake caused hallucinated SQL."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Generated SQL needed post-generation checks to catch and repair syntax errors and hallucinations before user display."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Built a knowledge graph indexing metadata, query logs, wikis, and code, plus team clustering to narrow relevant tables."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added automatic post-generation correction to detect and fix SQL hallucinations and syntax errors before display."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Evaluated enterprise responses on an internal benchmark with expert review, measuring 53 percent correct or close to correct."
+    }
+  ],
+  "eval_tests": [
+    "Grade generated SQL on the internal enterprise benchmark with domain experts assessing semantic accuracy beyond syntax.",
+    "Verify team and product-area clustering excludes unrelated or rarely accessed intermediate tables from SQL context.",
+    "Confirm automatic query correction catches and fixes syntax errors and hallucinated columns prior to user display."
+  ],
+  "constraints": [
+    "Augment raw schemas with a continuously updated knowledge graph of metadata, query logs, wikis, and code.",
+    "Run automatic syntax and hallucination validation on generated SQL before presenting results to users."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

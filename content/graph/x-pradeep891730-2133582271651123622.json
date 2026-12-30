@@ -1,0 +1,46 @@
+{
+  "story_id": "x-pradeep891730-2133582271651123622",
+  "deployment_cluster": "x-pradeep891730-2133582271651123622",
+  "workflow": "Automated COBOL-to-Python legacy mainframe code migration",
+  "failure_mode": "A frontier model passed visible migration tests but failed half the hidden cases due to an extra page-break byte on page two.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "One model emitted an extra byte before page breaks on page two and another failed to finish long reasoning."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Visible test cases passed while missing multi-page byte defects exposed only by unseen hidden tests."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "Mainframe COBOL report formatting requires strict byte-exact control-character parity across pages."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Graded migrations byte-exact against original COBOL outputs using 2 visible and 10 hidden test cases."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Have a reviewer grade a held-out example before trusting aggregate benchmark pass scores."
+    }
+  ],
+  "eval_tests": [
+    "Run byte-exact output diffing against original COBOL runs across multi-page reports past page two.",
+    "Evaluate migrated programs on held-out hidden test cases unseen by the model during generation."
+  ],
+  "constraints": [
+    "Grade legacy migrations with byte-exact parity against original outputs on hidden multi-page cases.",
+    "Ask a human reviewer to grade a held-out example before trusting aggregate benchmark scores."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.88
+}

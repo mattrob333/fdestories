@@ -1,0 +1,53 @@
+{
+  "story_id": "production-agent-fleet-cost-cache-writes-dominated-model",
+  "deployment_cluster": "production-agent-fleet-cost-cache-writes-dominated-model",
+  "workflow": "Production agent fleet cost optimization and routing",
+  "failure_mode": "Cache writes consumed 62.9% of spend while logs omitted cache fields, 265 of 271 eval assertions asserted nothing, and mid-thread switches wiped warm caches.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Warehouse logs summed only root-graph messages and omitted cache-read and cache-write fields; only 0.78% of traces had user feedback."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Legacy evaluation suite always passed because 265 of 271 assertions checked nothing, describing intent instead of verifiable behavior."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Mid-thread model routing discarded per-model warm prompt caches and triggered 45,659-token cold writes, while loops and effort drove spend."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Replaced per-request model routing with execution-budget middleware enforcing tool ceilings, effort, context policy, and a blast-radius floor."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Quarantined the legacy non-failing eval suite and scoped a golden evaluation set with failing assertions as a prerequisite gate."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Log cache-read, cache-write, and turn-level trace fields across production traces before designing routing or budget policies."
+    }
+  ],
+  "eval_tests": [
+    "Verify every test case in the golden evaluation suite contains executable assertions that can actually fail on regressions.",
+    "Check production token extraction logs to confirm cache-read and cache-write counts are recorded alongside model tokens.",
+    "Test mid-thread execution to verify model identity stays pinned or cache breakpoints sit after budget resolution."
+  ],
+  "constraints": [
+    "Never switch models mid-thread when a warm per-model prompt cache is active.",
+    "Place prompt cache breakpoints strictly after execution-budget resolution, never before.",
+    "Apply blast-radius floors that may raise execution budgets during spikes but never lower them."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

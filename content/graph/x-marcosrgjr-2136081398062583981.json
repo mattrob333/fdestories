@@ -1,0 +1,41 @@
+{
+  "story_id": "x-marcosrgjr-2136081398062583981",
+  "deployment_cluster": "x-marcosrgjr-2136081398062583981",
+  "workflow": "Infrastructure-as-code generation via AWS Serverless MCP Server",
+  "failure_mode": "Template injection in AWS Serverless MCP Server allowed untrusted agent content to create IAM roles when write mode was on.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Template injection allowed untrusted agent-supplied content to create IAM roles in generated infrastructure."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Write mode was enabled by default in the documented README config via the allow-write flag."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Disable write mode by default and test requests using a read-only identity with action-log inspection."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Upgrade to version 0.2.5 or newer and treat agent-supplied content as untrusted in infrastructure templates."
+    }
+  ],
+  "eval_tests": [
+    "Pass template-injection payloads in agent content and verify no IAM role creation is generated.",
+    "Repeat the IaC request with a read-only identity and inspect the action log for rejected writes."
+  ],
+  "constraints": [
+    "Run AWS Serverless MCP Server version 0.2.5 or newer with write mode disabled by default.",
+    "Treat all agent-supplied content as untrusted data inside infrastructure-as-code templates."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

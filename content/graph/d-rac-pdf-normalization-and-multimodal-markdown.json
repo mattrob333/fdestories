@@ -1,0 +1,47 @@
+{
+  "story_id": "d-rac-pdf-normalization-and-multimodal-markdown",
+  "deployment_cluster": "d-rac-pdf-normalization-and-multimodal-markdown",
+  "workflow": "Multi-format enterprise document ingestion, Markdown conversion, and RAG chunking",
+  "failure_mode": "Rule-based PDF extraction destroyed reading order and tables while fully agentic chunking incurred high token costs and hallucination risk from regenerating document text.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Rule-based extraction and OCR followed PDF geometry rather than reading order, flattening tables and losing headings."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Fully agentic chunking spent excessive output tokens repairing extraction errors and regenerating full source text."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Relying on an LLM to regenerate full text for chunk boundaries duplicated work deterministic ID parsing handles."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Normalized heterogeneous files to 200-DPI PDF page images and used one multimodal pass to emit Markdown with row-level table prose."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Parsed converted Markdown deterministically into ID-addressable units and planned chunks by identifier lists instead of regenerating text."
+    }
+  ],
+  "eval_tests": [
+    "Verify multi-column PDFs and dense tables preserve reading order and row-level prose after conversion.",
+    "Verify chunk planner emits ordered unit identifiers without regenerating source document text.",
+    "Verify heterogeneous inputs (DOCX, PPTX, XLSX, HTML, scans) render cleanly to capped 200-DPI images."
+  ],
+  "constraints": [
+    "Limit multimodal LLM use to a single page-conversion pass rather than regenerating text during chunking.",
+    "Convert tables into self-contained row-level prose statements before embedding."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

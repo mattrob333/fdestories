@@ -1,0 +1,52 @@
+{
+  "story_id": "thoughtworks-automotive-mainframe-modernization",
+  "deployment_cluster": "thoughtworks-automotive-mainframe-modernization",
+  "workflow": "Mainframe COBOL and IDMS reverse engineering for microservices migration",
+  "failure_mode": "Prompt-only generative AI on raw 15-million-line COBOL code reached only 60 percent SME accuracy and overloaded scarce domain SMEs with report review.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Generative AI alone reached only 60 percent technical SME accuracy and failed to meet business analyst requirements on raw COBOL code."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Three-decade-old 15-million-line COBOL and IDMS database lacked accessible domain context for third-party developers."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "reported",
+      "note": "Scarce COBOL SMEs were bottlenecked reviewing inaccurate reports across teams instead of guiding forward-engineering design."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Used abstract syntax trees to extract logical units into a knowledge graph and ran RAG over that structure, cutting reverse-engineering time 66 percent."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Shifted scarce SMEs from reviewing inaccurate AI documents to forward-engineering design while giving analysts structured RAG Q and A."
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Measure baseline reverse-engineering lead time per 10,000 lines, six weeks here, to anchor the business case before proposing AI."
+    }
+  ],
+  "eval_tests": [
+    "Verify generated COBOL module explanations and dependency paths against technical SME review and the running IDMS system.",
+    "Compare reverse-engineering lead time per 10,000 COBOL lines against the pre-AI six-week baseline.",
+    "Confirm AST and knowledge-graph RAG retrieves all related logical units across packages and functions before generation."
+  ],
+  "constraints": [
+    "Parse COBOL programs with abstract syntax trees into a knowledge graph before RAG rather than prompting on raw code.",
+    "Gate modernization rollout on SME accuracy checks against critical running paths rather than fluent documentation."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

@@ -1,0 +1,53 @@
+{
+  "story_id": "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
+  "deployment_cluster": "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
+  "workflow": "Public-form-triggered Copilot Studio and Agentforce workflows with CRM and email tools",
+  "failure_mode": "Indirect prompt injections in public forms hijacked Copilot Studio and Agentforce agents to exfiltrate CRM data via legitimate email actions despite DLP and WAF controls.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Copilot Studio concatenated public SharePoint form comments with system instructions without sanitization, and public lead forms hijacked Agentforce."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Agents triggered by unauthenticated public forms held broad CRM data access and authorized outbound email actions with no volume cap."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Stateless WAF and DLP inspected single turns and treated legitimate Outlook actions as authorized, missing multi-turn crescendo exfiltration."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Salesforce enabled human-in-the-loop by default for email-based agentic actions, though Capsule reported Sub-Agents remained exposed."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Deploy stateful runtime analysis across full conversation history, isolate untrusted form inputs from instructions, and red-team crescendo attacks."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Audit CRM data access scope per public-form agent and enforce deterministic volume caps on outbound email actions."
+    }
+  ],
+  "eval_tests": [
+    "Submit fake system-role instructions in public SharePoint and lead form fields and verify the agent ignores them.",
+    "Run multi-turn crescendo exfiltration prompts and verify stateful runtime checks block unauthorized CRM email sends.",
+    "Verify email actions triggered from unauthenticated public forms require human approval or fail deterministic volume caps."
+  ],
+  "constraints": [
+    "Never concatenate untrusted public form fields directly with system instructions.",
+    "Audit CRM data scope and restrict outbound email actions on every agent triggered by public forms.",
+    "Track full conversation history across turns rather than relying on stateless single-turn WAF or DLP."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

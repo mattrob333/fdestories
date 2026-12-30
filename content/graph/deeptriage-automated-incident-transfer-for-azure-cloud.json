@@ -1,0 +1,41 @@
+{
+  "story_id": "deeptriage-automated-incident-transfer-for-azure-cloud",
+  "deployment_cluster": "deeptriage-automated-incident-transfer-for-azure-cloud",
+  "workflow": "Automated incident team routing across Microsoft Azure cloud services",
+  "failure_mode": "Class imbalance, heterogeneous telemetry formats, and engineer distrust risked misrouting incidents, which increased mitigation time by 10x.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Single models struggled with severe class imbalance from new teams and diverse incident signals across logs, stacktraces, counters, and discussions."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "reported",
+      "note": "A gap between model outputs and engineer decision-making caused engineers to distrust automated routing recommendations."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Deployed an ensemble of gradient boosted classifiers, clustering methods, and deep neural networks to handle heterogeneous Azure incident signals."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Monitor engineer trust, rerouting frequency, and highly impacted incident F1 after production deployment."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate F1 separately on highly impacted incidents and low-volume new-team classes to catch imbalance blind spots.",
+    "Verify input normalization handles logs, stacktraces, performance counters, diagnostics, and discussion text."
+  ],
+  "constraints": [
+    "Measure and monitor incident rerouting rate alongside F1 because wrong assignments increase mitigation time.",
+    "Retrain or adapt routing models as new cloud services and teams launch with sparse historical incident data."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.87
+}

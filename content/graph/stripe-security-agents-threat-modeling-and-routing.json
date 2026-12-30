@@ -1,0 +1,53 @@
+{
+  "story_id": "stripe-security-agents-threat-modeling-and-routing",
+  "deployment_cluster": "stripe-security-agents-threat-modeling-and-routing",
+  "workflow": "Security ticket routing and automated threat modeling",
+  "failure_mode": "Security agents hallucinated internal tools and missing ticket details, skipped required specialists under open orchestration, and took ten minutes with excess tools.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Excess research tools drove routing runtime to ten minutes and open-ended orchestration skipped required specialists."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Lacking human-authored golden cases early risked missing regressions such as JSON formatting dropping accuracy by 10 percent."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Without lookup tools or abstention rules, agents hallucinated internal tooling names and invented missing encryption details."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Trimmed routing research tools iteratively against baseline questions to two tools, cutting latency from ten minutes to thirty seconds."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Evaluated changes against human-authored golden cases from past reviews using LLM-as-judge semantic scoring."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Trained the agent to mark missing ticket details as unknown and route incomplete tickets to a conversational agent."
+    }
+  ],
+  "eval_tests": [
+    "Verify routing agent completes within target latency using at most two trimmed research tools without losing baseline accuracy.",
+    "Confirm sequential threat-modeling orchestration invokes every required specialist layer without skipping domains.",
+    "Test vague tickets with missing encryption details and verify the agent outputs unknown rather than fabricating values."
+  ],
+  "constraints": [
+    "Build human-authored golden test cases before prompt tuning to detect isolated regressions like JSON format drops.",
+    "Use fixed sequential orchestration when all specialist security checks must execute on every ticket.",
+    "Require explicit unknown abstention on incomplete inputs and keep human confirmation before sending threats."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

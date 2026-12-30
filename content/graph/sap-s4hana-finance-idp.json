@@ -1,0 +1,52 @@
+{
+  "story_id": "sap-s4hana-finance-idp",
+  "deployment_cluster": "sap-s4hana-finance-idp",
+  "workflow": "SAP S/4HANA Finance invoice extraction, line-item reconciliation, and posting",
+  "failure_mode": "High field accuracy masked failure to post: 26 of 100 test invoices missed mandatory line-item data, a 110-line invoice needed heavy rework, and low-volume supplier formats failed.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "One missing or wrong critical field blocked touchless posting, leaving 26 of 100 invoices unreconciled despite high overall field accuracy."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Fragmented business rules, unclear process ownership, and undefined essential-field and correctness criteria complicated finance controls."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Reporting a single field-level accuracy percentage obscured downstream posting failures and line-item complexity."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Defined essential header fields, correctness criteria, confidence review thresholds, and downstream validation-to-posting rules precisely."
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "implemented",
+      "note": "Locked a clearly scoped transaction population and agreed pre-implementation baseline, reducing average invoice cycle time by 43%."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Scoped and reported the 72% header-extraction metric separately from full touchless validation and posting rates."
+    }
+  ],
+  "eval_tests": [
+    "Report header extraction accuracy separately from end-to-end validated, approved, and posted invoice rates.",
+    "Verify invoices missing any mandatory line-item or tax field route to manual review instead of auto-posting.",
+    "Test extraction accuracy across both high-volume repeatable suppliers and long-tail multi-line invoices."
+  ],
+  "constraints": [
+    "Define essential fields, confidence thresholds, and posting control links before measuring touchless automation.",
+    "Validate SAP BTP licensing and scope-item entitlements early rather than assuming inclusion."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

@@ -1,0 +1,46 @@
+{
+  "story_id": "x-eyad_khrais-2131905936067633330",
+  "deployment_cluster": "x-eyad_khrais-2131905936067633330",
+  "workflow": "ServiceNow IT service-management agentic workflow and search",
+  "failure_mode": "ServiceNow IT agents used shared service accounts, held over-broad write access, broke SOX by approving for humans, and exposed restricted HR and CMDB records.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Agents ran on shared service accounts with over-broad write access and approved requests on behalf of humans, violating SOX."
+    },
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Agents read restricted HR cases and CMDB records that the requesting user was not permitted to see."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Use per-agent service accounts with scoped rotating OAuth, incremental write allowlists, and in-tool human approval routing."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "Enforce user ACL permissions at retrieval time so agents cannot access HR or CMDB data hidden from the requester."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Start agents read-only with shadow-mode discovery before granting incremental write permissions."
+    }
+  ],
+  "eval_tests": [
+    "Repeat search queries with a restricted requester account and verify no restricted HR or CMDB citations appear.",
+    "Verify SOX-governed approvals and restricted writes route to human approvers rather than executing via agent tokens."
+  ],
+  "constraints": [
+    "Enforce requester ACLs at retrieval and use per-agent service accounts with scoped rotating OAuth.",
+    "Route approvals to humans in-tool and start agents read-only in shadow mode before write allowlisting."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

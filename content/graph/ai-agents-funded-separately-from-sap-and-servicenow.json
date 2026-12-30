@@ -1,0 +1,52 @@
+{
+  "story_id": "ai-agents-funded-separately-from-sap-and-servicenow",
+  "deployment_cluster": "ai-agents-funded-separately-from-sap-and-servicenow",
+  "workflow": "Enterprise AI agent rollout on SAP, ServiceNow, and Salesforce",
+  "failure_mode": "Agents stalled in production on undocumented SAP custom code, duplicated plumbing, conflicting authorization rules, and unattributed token spend.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Years of SAP user exits, modified standard objects, and undocumented interfaces blocked released API actions in production."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Authorization definitions differed across core platforms, vendor prompt libraries, and spreadsheets without governance."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Costs were tracked as raw token counts rather than cost per completed workflow case."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "suggested",
+      "note": "Maintain one governed definition set for business terms and platform-level compliance controls configured by jurisdiction."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Tag AI spend to workflows and track cost per completed work, cases processed, and errors avoided."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Fund SAP clean-core remediation alongside shared integration, test suite, and monitoring services."
+    }
+  ],
+  "eval_tests": [
+    "Verify released production SAP APIs execute end-to-end reconciliation paths past custom user exits before go-live.",
+    "Confirm all AI tools resolve business terms like authorization against one single governed semantic definition.",
+    "Validate telemetry links AI token spend directly to completed workflow cases and unit cost per case."
+  ],
+  "constraints": [
+    "Do not approve agent pilots without funding required legacy clean-core and API remediation.",
+    "Store business definitions in one governed platform layer rather than vendor prompts or spreadsheets."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.89
+}

@@ -1,0 +1,47 @@
+{
+  "story_id": "agentic-vs-flow-based-voicebot-ikea-two-week-a-b-test",
+  "deployment_cluster": "agentic-vs-flow-based-voicebot-ikea-two-week-a-b-test",
+  "workflow": "Customer support voicebot tool selection and response generation",
+  "failure_mode": "Agentic voicebot raised recorded containment by 148 percent while increasing repeat contacts, call length, backend latency, and conversation cost.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Containment definition did not measure actual caller resolution, and per-turn cost masked total conversation cost."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Step-by-step tool selection added turns and tool calls, driving longer interactions, slower backend response, and higher total cost."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Added a control layer to limit which tools the agentic planner could select and a judge to verify drafted replies."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Measure actual caller resolution, 30-minute repeat contact, interaction length, latency, and conversation cost separately."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Account for total turns per conversation and enforce voice latency and turn budgets."
+    }
+  ],
+  "eval_tests": [
+    "Measure repeat contact within 30 minutes alongside containment so unresolved calls are not counted as wins.",
+    "Track turns, median backend latency, and full conversation cost against the flow-based baseline in A/B tests.",
+    "Verify the control layer blocks disallowed tools and the validation judge checks drafted replies before delivery."
+  ],
+  "constraints": [
+    "Define containment to exclude handovers, errors, early hang-ups, and 30-minute repeat contacts.",
+    "Evaluate voicebot economics using total model cost per conversation rather than cost per turn."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

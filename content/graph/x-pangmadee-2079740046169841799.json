@@ -1,0 +1,53 @@
+{
+  "story_id": "x-pangmadee-2079740046169841799",
+  "deployment_cluster": "x-pangmadee-2079740046169841799",
+  "workflow": "Enterprise RAG document Q&A with version, role ACL, and citation controls",
+  "failure_mode": "Demo RAG cited retired policies, risked cross-role leaks, fabricated answers on gaps, and missed accuracy on 100k chunks.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Version and status filters were not evaluated, allowing the RAG system to cite wrong versions or retired policies."
+    },
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Role ACLs were not evaluated, exposing the system to cross-role knowledge leaks."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Small-corpus hit rates on 24 queries failed to transfer when tested on a 100k-chunk enterprise index."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "suggested",
+      "note": "Enforce and evaluate document, version, and fragment citations while excluding retired policies."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "Enforce and test role-based ACL boundaries so roles cannot retrieve restricted knowledge."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Hand off to a human when no reliable source exists instead of fabricating an answer from similar text."
+    }
+  ],
+  "eval_tests": [
+    "Test synthetic superseded policy versions and verify retired policies are never retrieved or cited.",
+    "Query restricted knowledge as an unauthorized role and verify zero cross-role fragments appear.",
+    "Query missing topics with near-miss products and verify human handoff instead of fabricated text."
+  ],
+  "constraints": [
+    "Cite exact document, version, and fragment for every answer; exclude retired policies.",
+    "Enforce role-based access controls and hand off to a human when no reliable source exists.",
+    "Validate retrieval accuracy at target enterprise corpus scale instead of small demo corpora."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

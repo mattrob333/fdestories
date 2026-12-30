@@ -1,0 +1,52 @@
+{
+  "story_id": "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
+  "deployment_cluster": "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
+  "workflow": "Enterprise multi-cloud LLM routing, RAG grounding, and customer support chat",
+  "failure_mode": "Frequent model updates, oversubscribed provider quotas, multi-second latency, and unbenchmarked hallucination and jailbreak risks blocked enterprise and customer-facing GenAI launches.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Providers were oversubscribed due to GPU shortages, rationing tenant quotas and forcing burst-capacity negotiations."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "No clear public benchmarks existed for trust and safety, requiring custom hallucination and jailbreak testing per model."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Major LLM providers released new model versions every few months, shifting leaderboard rankings and forcing reselection."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Built a multi-cloud, multi-LLM router with semantic caching, rate limiting, usage tracking, and per-task model selection."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Added custom input and output guardrails per model for helpful, harmless, and honest behavior before customer launch."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Added billing dashboards plus load and latency benchmarks across every hosted and API model on CB-GPT."
+    }
+  ],
+  "eval_tests": [
+    "Verify customer-facing responses pass custom hallucination and jailbreak guardrail suites on each model.",
+    "Verify RAG answers cite Help Center articles matching the human support source of truth.",
+    "Verify load tests meet target latency and provider burst-quota limits before switching models."
+  ],
+  "constraints": [
+    "Route simple tasks like profanity checks to lightweight models and cache repeated queries.",
+    "Keep model routing provider-agnostic so use cases can switch as leaderboards or quotas change."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

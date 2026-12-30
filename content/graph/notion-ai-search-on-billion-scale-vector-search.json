@@ -1,0 +1,42 @@
+{
+  "story_id": "notion-ai-search-on-billion-scale-vector-search",
+  "deployment_cluster": "notion-ai-search-on-billion-scale-vector-search",
+  "workflow": "Notion AI RAG ingestion and billion-scale vector search across continuously edited workspaces",
+  "failure_mode": "Frequent user page edits drove 15 billion monthly embedding writes against 10 billion stored vectors while 25x vector expansion inflated storage cost.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Sizing storage and throughput by stored vector count understated 15B monthly edit writes and 25x embedding expansion."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Split ingestion into a batch bulk pipeline for initial workspace snapshots and a live pipeline for continuous page edits."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Adopted turbopuffer on object storage to support billion-scale vector storage, 100k/min peak writes, and 100 QPS reads."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Track monthly embedding churn, peak write rates, and vector expansion ratios alongside query latency when sizing stores."
+    }
+  ],
+  "eval_tests": [
+    "Load-test the vector store at peak 100,000 embeddings per minute write rate while sustaining 100 QPS query latency.",
+    "Verify bulk initial-enablement backfills stay isolated from live edit ingestion queues without stalling updates.",
+    "Verify workspace cost models multiply source text size by observed embedding storage expansion and edit frequency."
+  ],
+  "constraints": [
+    "Separate initial workspace bulk embedding snapshots from continuous live page-edit ingestion pipelines.",
+    "Size vector infrastructure by monthly re-embedding churn and expansion ratios rather than static stored object counts."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

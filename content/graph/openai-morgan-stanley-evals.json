@@ -1,0 +1,52 @@
+{
+  "story_id": "openai-morgan-stanley-evals",
+  "deployment_cluster": "morgan-stanley-evals",
+  "workflow": "Wealth advisor research summarization, knowledge search, and CRM meeting debriefs",
+  "failure_mode": "Research summaries and meeting notes risked omitting key conditions or introducing errors under strict financial compliance standards.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Scaling to 100,000 documents and multilingual clients required daily regression suites and meeting-type eval datasets."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Advisor skepticism required structured expert grading of summaries against source documents before reliance."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Plausible summaries risked omitting an exception that changes advice or introducing action-item errors without review."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Advisors and prompt engineers jointly graded summarization and translation evals to refine prompts and retrieval."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Ran daily regression testing on sample questions and meeting-type eval datasets to catch compliance weaknesses."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Kept advisors in the loop in Debrief to review and edit AI-drafted client notes before CRM integration."
+    }
+  ],
+  "eval_tests": [
+    "Advisors and prompt engineers grade summaries against source documents for omitted exceptions.",
+    "Daily regression suite checks retrieval and compliant outputs across the 100,000-document corpus.",
+    "Meeting-type eval datasets verify accurate action-item capture in Debrief drafts before CRM sync."
+  ],
+  "constraints": [
+    "Require zero data retention guarantees before processing regulated wealth data through external models.",
+    "Keep advisors as reviewers and editors of AI-generated meeting debrief notes before CRM finalization."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

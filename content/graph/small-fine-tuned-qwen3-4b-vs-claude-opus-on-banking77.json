@@ -1,0 +1,53 @@
+{
+  "story_id": "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77",
+  "deployment_cluster": "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77",
+  "workflow": "Intent classification and routing across 77 banking categories comparing fine-tuned 4B and frontier models",
+  "failure_mode": "Banking77 routing tests exposed noisy gold labels, sorted-batch order leakage, Haiku batch-length errors, and closed-set models unable to reject out-of-scope inputs.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Manual review of 22 shared errors found 7 wrong gold labels and 14 ambiguous messages, while sorted test batches leaked label order to Claude."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Claude Haiku 5.5 returned the wrong number of labels for batches of 25 due to batch-format handling rather than pure intent capability."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Full-data fine-tuned model was evaluated only on closed-set 77 intents without out-of-scope test cases, so it always forced an in-scope label."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Fine-tuned Qwen3-4B with LoRA on 9,993 labels (94.3% accuracy vs 94.2% for Claude Opus 5.5 with 5 examples) and trained an OOS router reaching 99.0% OOS recall."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Audited 22 shared errors manually, locked a fixed 500-message test set and seed, and shuffled batch order to prevent label-order leakage."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Route abstained or out-of-scope messages flagged by the router to human review instead of forcing a closed-set intent."
+    }
+  ],
+  "eval_tests": [
+    "Shuffle evaluation batch order before inference and verify accuracy does not rely on sorted label sequences.",
+    "Send out-of-scope messages to the intent router and verify the model abstains or rejects them instead of forcing one of 77 intents.",
+    "Assert batched model responses return the exact count of labels matching input batch size before scoring."
+  ],
+  "constraints": [
+    "Always shuffle evaluation batches so sorted dataset order cannot leak labels to the model.",
+    "Include out-of-scope abstention training and human review before deploying a closed-set intent router.",
+    "Audit shared top-system errors manually to separate wrong or ambiguous gold labels from model failures."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

@@ -1,0 +1,51 @@
+{
+  "story_id": "x-hwchase17-2053157547985834227",
+  "deployment_cluster": "x-hwchase17-2053157547985834227",
+  "workflow": "Production enterprise agent execution, tool calling, and monitoring",
+  "failure_mode": "Agents returned HTTP/uptime success while silently failing tasks via wrong tools, skipped approvals, or plausible wrong answers",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Monitoring covered only latency and uptime, leaving task failures such as wrong tools, skipped approvals, or wrong answers invisible."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Agents were granted unconstrained tool access without approval gates."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Agents shipped as one-off demos with no feedback path turning production failures into evaluation datasets."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Trace full agent trajectories and audit tool calls rather than monitoring only uptime and latency."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Constrain tool access and gate sensitive tool calls behind human-in-the-loop approval."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Maintain eval datasets from dogfooding and continuously feed production failures back into tests."
+    }
+  ],
+  "eval_tests": [
+    "Assert full agent trajectory uses the expected tool and pauses for human approval on sensitive calls",
+    "Replay logged production failure traces in the regression eval suite before deploying changes"
+  ],
+  "constraints": [
+    "Require human-in-the-loop approval gates and audit trails for all sensitive tool calls",
+    "Feed every observed production task failure back into the evaluation dataset"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

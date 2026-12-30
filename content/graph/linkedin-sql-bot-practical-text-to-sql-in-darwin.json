@@ -1,0 +1,53 @@
+{
+  "story_id": "linkedin-sql-bot-practical-text-to-sql-in-darwin",
+  "deployment_cluster": "linkedin-sql-bot-practical-text-to-sql-in-darwin",
+  "workflow": "Multi-agent Text-to-SQL query generation and repair inside DARWIN analytics workbench",
+  "failure_mode": "Missing metadata, millions of noisy or deprecated tables, and syntax-only metrics masked semantically wrong SQL queries.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Important tables lacked mandatory descriptions, and short questions carried implicit user context across millions of tables."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Tables were deprecated or replaced over time, shifting the warehouse source of truth."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Early recall and syntax metrics missed wrong business logic and failed to prove semantic correctness."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Certified expert descriptions for key tables and built a knowledge graph from DataHub schemas, logs, and domain knowledge."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Filtered retrieval by access popularity, org defaults, and DataHub signals to offboard deprecated tables."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Built over 130 ground-truth benchmark questions and calibrated LLM-as-judge against humans, achieving 75 percent agreement."
+    }
+  ],
+  "eval_tests": [
+    "Run the 130-plus ground-truth SQL benchmark and verify LLM-judge scores align with human expert ratings.",
+    "Verify deprecated DataHub tables are excluded from retrieved context when replacement tables exist.",
+    "Evaluate generated SQL on business-logic equivalence rather than passing on table recall or valid syntax alone."
+  ],
+  "constraints": [
+    "Certify table and field descriptions for high-value tables before scaling Text-to-SQL retrieval.",
+    "Automate deprecation offboarding from DataHub signals so superseded tables leave retrieval.",
+    "Calibrate LLM-as-judge SQL benchmarks against human expert scores."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

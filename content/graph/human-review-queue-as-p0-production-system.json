@@ -1,0 +1,51 @@
+{
+  "story_id": "human-review-queue-as-p0-production-system",
+  "deployment_cluster": "human-review-queue-as-p0-production-system",
+  "workflow": "Human-in-the-loop escalation and review queue for production AI support agents",
+  "failure_mode": "Unmonitored human review queue grew unbounded past reviewer capacity, tripling resolution latency while model metrics stayed green",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Dashboards tracked only model latency and success while escalated tickets waited over a day in an unmonitored queue."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "The review queue had no named owner, SLOs, or capacity plan when arrivals exceeded the 60 items per hour resolution rate."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "reported",
+      "note": "Reviewer decisions were never structured or piped back into agent evaluation and tuning."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Instrument queue depth, time-to-acknowledge, time-to-resolve, and abandonment rate alongside model metrics."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Assign one owner accountable for queue P95 latency, escalation rate, abandonment, and reviewer capacity."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "suggested",
+      "note": "Pipe reviewer decisions and structured reason codes into the evaluation dataset daily to track overturn rates."
+    }
+  ],
+  "eval_tests": [
+    "Given critical-path escalated items, end-to-end time-to-resolve stays under 5 minutes at P50 and under 15 minutes at P95.",
+    "Given a predictable intent such as a password reset, deterministic routing resolves it without entering the human queue."
+  ],
+  "constraints": [
+    "Cap review queue depth under 50 items per reviewer and track abandonment under 2% per case type.",
+    "Require structured reason codes rather than free-text comments on every human reviewer decision."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

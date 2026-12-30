@@ -1,0 +1,52 @@
+{
+  "story_id": "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
+  "deployment_cluster": "datadog-bits-ai",
+  "workflow": "Drafting incident postmortems from Datadog metadata and Slack discussions",
+  "failure_mode": "Postmortem drafts suffered from hallucinations, formatting drift, and up to 50x model cost-speed variance, risking user over-trust in unedited AI text.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Non-deterministic LLM generation from mixed structured and unstructured incident data caused hallucinations, repetition, and formatting drift."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Manual structured fields such as Customer Impact quickly became outdated compared to active Slack incident discussions."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Model choice between GPT-3.5 and GPT-4 created up to 50x cost and latency differences across draft sections."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Split postmortems into section-by-section drafts using an ensemble of models with section-specific instructions and lowered temperature."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Clearly labeled drafts, visually separated AI text from human edits, and exposed plain-text instructions so human authors retained control."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Combine quantitative checks with regular surveys of prior postmortem authors on draft accuracy and conciseness."
+    }
+  ],
+  "eval_tests": [
+    "Verify every generated postmortem section visually distinguishes AI-drafted text from human-authored text.",
+    "Check draft sections against structured Datadog metadata and Slack thread facts to flag unsupported claims.",
+    "Measure per-section cost and latency across candidate models to confirm the selected model meets budget targets."
+  ],
+  "constraints": [
+    "Require human author review and editing before publishing any AI-drafted postmortem.",
+    "Do not rely solely on manually maintained incident fields when live Slack context is available."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.88
+}

@@ -1,0 +1,52 @@
+{
+  "story_id": "longitudinal-aware-rag-evaluation-for-evolving-credit",
+  "deployment_cluster": "longitudinal-aware-rag-evaluation-for-evolving-credit",
+  "workflow": "Credit policy question answering with RAG over evolving documents",
+  "failure_mode": "Frequent policy revisions invalidated static RAG test sets and caused conventional longitudinal evaluation to show up to 25.7-point recall drops despite no system regression.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Policy revisions changed thresholds and tables several times per quarter, decaying static test sets without version alignment."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Conventional longitudinal evaluation did not stratify by gold-provision changes, mistaking corpus drift for a 25.7-point regression."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "inferred",
+      "note": "Fixed token windows risk splitting operative policy tables and losing subsection provenance for credit policy conditions."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Built deterministic subsection alignment across corpus versions with Stable, Evolved, Added, and Removed change-type stratification."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Built a versioned synthetic QA pipeline and a statement-level LLM judge calibrated against subject-matter experts."
+    },
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Segmented policy documents at subsection boundaries and extracted tabular constraints as structured rows with source citations."
+    }
+  ],
+  "eval_tests": [
+    "Align corpus subsections across versions and stratify QA evaluation items into Stable, Evolved, Added, and Removed classes.",
+    "Test for system regression exclusively on paired answer-invariant items rather than unstratified cross-version scores.",
+    "Verify extracted tabular policy constraints preserve row structure and every asserted condition cites a source subsection."
+  ],
+  "constraints": [
+    "Do not compare raw RAG scores across policy corpus revisions without change-type stratification.",
+    "Do not chunk policy documents with fixed token windows that split operative tables or strip subsection provenance."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

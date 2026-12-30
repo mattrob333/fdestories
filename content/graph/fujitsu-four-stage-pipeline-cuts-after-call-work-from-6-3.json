@@ -1,0 +1,52 @@
+{
+  "story_id": "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
+  "deployment_cluster": "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
+  "workflow": "Contact center voice transcription, PII masking, and CRM after-call work automation",
+  "failure_mode": "STT domain errors on messy audio degraded LLM summaries, PII masking added latency overhead, and 20-minute transcripts spiked token costs.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Heavy accents, poor audio, back-office chatter, and homophones like term life vs term right degraded STT transcripts before LLM processing."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Processing long 20-minute transcripts during scaling drove high API token costs, while PII masking added latency overhead."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Operators averaged 6.3 minutes of memory-based after-call note typing, nearly matching the 6.5-minute average call duration."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Split stereo audio into agent/customer channels, filtered chatter, and applied domain dictionaries and inverse text normalization in STT."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Masked credit card numbers and PII prior to LLM processing and added hallucination checks on generated summaries."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Generated structured JSON mapped directly to CRM fields using few-shot prompts and a predefined list of call reasons."
+    }
+  ],
+  "eval_tests": [
+    "Verify credit card numbers and PII are masked before any transcript reaches internal or external LLM processing stages.",
+    "Measure STT accuracy on domain insurance terms and spoken dollar amounts using stereo-separated noisy test audio.",
+    "Confirm LLM outputs valid structured JSON conforming to the predefined CRM call-reason list and passes hallucination checks."
+  ],
+  "constraints": [
+    "Never send unmasked PII, credit card numbers, or raw unseparated back-office chatter audio to the LLM.",
+    "Require structured JSON outputs mapped to predefined CRM call reasons and hallucination checks before CRM writeback."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

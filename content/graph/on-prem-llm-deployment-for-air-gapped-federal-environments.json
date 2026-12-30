@@ -1,0 +1,53 @@
+{
+  "story_id": "on-prem-llm-deployment-for-air-gapped-federal-environments",
+  "deployment_cluster": "on-prem-llm-deployment-for-air-gapped-federal-environments",
+  "workflow": "LLM serving and cross-domain updates inside air-gapped federal enclaves",
+  "failure_mode": "CUDA mismatches, stale MIG slices, tokenizer shifts, KV-cache exhaustion, and 4-bit quantization collapse broke enclave serving and masked task regressions.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "TensorRT-LLM bundles built against CUDA 12.4 failed to load on air-gapped hosts pinned to CUDA 12.2, and prior MIG slices left GPUs unusable."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Model updates changed the tokenizer while downstream RAG chunking still assumed old token counts, causing production context overflow."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Aggregate evals missed AWQ 4-bit quantization quality collapse on narrow structured-extraction tasks."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Package an eval harness inside every signed update bundle and run local regression gates on the high side before promoting changes."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Promote signed, hash-verified bundles through staging and canary before full production with a documented rollback plan."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Run in-enclave Prometheus and Grafana for latency, queue depth, KV cache, and GPU metrics plus identity-hashed audit logs."
+    }
+  ],
+  "eval_tests": [
+    "Verify high-side promotion recomputes bundle hashes, checks signatures, and validates CUDA compatibility against host drivers.",
+    "Run task-specific structured-extraction evals on quantized models rather than relying only on aggregate benchmarks.",
+    "Test worst-case prompt and RAG chunk token counts with updated tokenizers to verify KV cache does not overflow."
+  ],
+  "constraints": [
+    "Size enclave GPUs and KV cache for worst-case context lengths, not average prompt sizes.",
+    "Pin host CUDA versions and re-validate RAG chunking whenever a model update alters the tokenizer.",
+    "Log identity, timestamp, classification, and input/output hashes in-enclave without outbound SaaS telemetry."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

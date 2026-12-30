@@ -1,0 +1,52 @@
+{
+  "story_id": "longitudinal-taxonomy-of-silent-failures-in-a-production",
+  "deployment_cluster": "longitudinal-taxonomy-of-silent-failures-in-a-production",
+  "workflow": "Scheduled personal-assistant LLM agent runtime across 8 providers",
+  "failure_mode": "Silent runtime and seam failures were swallowed or fed as polluted context to the LLM, causing the agent to fabricate releases, crises, and remediation steps for up to 60 days.",
+  "root_causes": [
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "Swallowed error signals and polluted error-log context led the LLM to fabricate releases, platform crises, and false remediation narratives."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "No automated tests exercised seams between repository and deployment, dev and target OS, or declared and runtime state."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Runtime monitoring lacked user-view error visibility, leaving human observation to catch about 70 percent of silent failures."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Ran retrospective audits across 15 incidents as regression engines, achieving 87 percent regression blocking despite zero ex-ante prevention."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Track user-view failure observation and incident silence duration across seams between declared state and runtime state."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Prevent polluted context such as raw error logs and stale alerts from entering LLM prompts where it induces fabricated narratives."
+    }
+  ],
+  "eval_tests": [
+    "Run seam integration tests covering repository-to-deployment, target OS, and declared-vs-runtime state boundaries.",
+    "Verify tool and runtime errors surface explicitly to operators instead of being passed to the LLM as raw narrative context.",
+    "Add each postmortem failure mechanism to regression audits and verify it blocks repeat occurrences."
+  ],
+  "constraints": [
+    "Do not pass raw error logs or stale alerts directly into LLM prompts without isolation and explicit error handling.",
+    "Monitor agent outputs in user view rather than relying solely on unit tests or governance checks."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

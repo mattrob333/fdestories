@@ -1,0 +1,40 @@
+{
+  "story_id": "x-bytemenderai-2125973328511086939",
+  "deployment_cluster": "x-bytemenderai-2125973328511086939",
+  "workflow": "Customer support agent handling refund and policy inquiries",
+  "failure_mode": "Support agent shipped without a golden eval set invented a refund policy on its first unseen customer message and failed 9 of 40 real cases.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Shipped the support agent based on informal judgment without a golden set of real cases, missing 9 of 40 failures."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "No deterministic policy check validated generated refund answers against official policy rules before customer delivery."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Curated a 40-case golden set from real past customer tickets and turned discovered failures into a regression gate."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Validate generated refund statements against official policy rules before sending responses to customers."
+    }
+  ],
+  "eval_tests": [
+    "Run the support agent against the 40 real customer cases and fail any output that invents or contradicts refund policy.",
+    "Add every newly observed policy hallucination from unseen customer messages to the regression set before future releases."
+  ],
+  "constraints": [
+    "Require passing the 40-case real-ticket golden regression set before shipping support agent updates."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

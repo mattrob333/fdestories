@@ -1,0 +1,295 @@
+{
+  "version": "1.0",
+  "description": "Canonical causal ontology for FDE Stories Failure & Solution Graph. All per-story files in content/graph/*.json must reference only these IDs.",
+  "severities": ["critical", "high", "medium"],
+  "provenance_values": ["reported", "inferred"],
+  "fix_status_values": ["implemented", "suggested"],
+  "detection_phases": [
+    "discovery-scoping",
+    "data-integration",
+    "prototype-poc",
+    "evaluation-hardening",
+    "security-governance",
+    "production-rollout",
+    "adoption-training",
+    "handoff-maintenance"
+  ],
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "label": "Missing offline evals & golden sets",
+      "category": "measurement",
+      "description": "Teams shipped or tuned prompts and models without a curated, real-case evaluation dataset or CI regression suite."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "label": "Missing deterministic validation",
+      "category": "reliability",
+      "description": "Probabilistic model outputs bypassed schema, math, policy, or business-rule checks before downstream use or customer delivery."
+    },
+    {
+      "id": "ungrounded-action-confirmation",
+      "label": "Ungrounded action confirmation",
+      "category": "reliability",
+      "description": "Agents claimed an action succeeded or stated policy outcomes without verifying the actual API return, record ID, or system state."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "label": "Over-broad agent permissions",
+      "category": "security",
+      "description": "Agents held write, delete, or cross-environment credentials beyond the minimum scope needed for the assigned task."
+    },
+    {
+      "id": "post-retrieval-acl-leak",
+      "label": "Post-retrieval ACL leak",
+      "category": "security",
+      "description": "User permissions or tenant isolation were omitted or applied after retrieval/ranking, exposing restricted records."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "label": "Stale or unversioned knowledge",
+      "category": "data",
+      "description": "RAG indices and knowledge bases mixed superseded policies, outdated rules, or conflicting duplicates without effective-date filtering."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "label": "Unstructured layout & parsing loss",
+      "category": "data",
+      "description": "PDFs, scans, multi-column tables, spreadsheets, or audio lost structure during ingestion before model reasoning."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "label": "Undefined business semantics",
+      "category": "data",
+      "description": "Core metrics, statuses, entities, or SQL filter definitions differed across teams or lived implicitly in tribal knowledge."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "label": "Missing frontline workflow discovery",
+      "category": "scoping",
+      "description": "Solution was designed from slides or executive assumptions instead of observing actual operator steps, exceptions, and workarounds."
+    },
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "label": "Missing sponsor, baseline, or kill criteria",
+      "category": "scoping",
+      "description": "Projects began without a signed baseline, decision owner, ROI bar, or agreed Go/Iterate/Kill threshold."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "label": "Missing SME feedback & review loop",
+      "category": "adoption",
+      "description": "Engineers iterated without regular domain-expert grading, exception walkthroughs, or representative operator feedback."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "label": "Unbounded agent loops or costly routing",
+      "category": "cost-latency",
+      "description": "Missing loop breakers, spend caps, or excessive model calls/routing drove runaway token costs or severe latency spikes."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "label": "Wrong latency or metric instrumentation",
+      "category": "measurement",
+      "description": "Dashboards timed internal events, proxy metrics, or incomplete cohorts instead of real end-to-end user experience and outcomes."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "label": "LLM-judge bias or flawed eval design",
+      "category": "measurement",
+      "description": "Automated judges, test leakage, synthetic benchmarks, or position bias masked real-world failures and regressions."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "label": "Prompt injection or untrusted input",
+      "category": "security",
+      "description": "Untrusted documents, emails, web pages, or user messages hijacked agent instructions, tool calls, or data exfiltration paths."
+    },
+    {
+      "id": "silent-production-drift",
+      "label": "Silent production drift",
+      "category": "operations",
+      "description": "Upstream model updates, shifting data distributions, or changing user behavior degraded quality without alerting owners."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "label": "Missing Day-2 ownership & rollback",
+      "category": "operations",
+      "description": "Deployments lacked a named internal owner, runbook, tested rollback path, or kill switch after initial delivery."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "label": "Fragile legacy system integration",
+      "category": "architecture",
+      "description": "Brittle APIs, missing schemas, rate limits, undocumented ERP behaviors, or environment mismatches broke production workflows."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "label": "Model reasoning or context limit",
+      "category": "model",
+      "description": "Base model struggled with domain complexity, long-context needle loss, multi-hop reasoning, or instruction adherence."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "label": "Wrong AI vs deterministic code boundary",
+      "category": "architecture",
+      "description": "Teams asked an LLM to perform tasks better solved by plain code, rules, SQL, lookup tables, or simpler workflow automation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "label": "Golden eval set & CI regression gate",
+      "level": "deterministic",
+      "description": "Curate real redacted cases including edge cases and past incidents, and run binary pass/fail regression gates on every change.",
+      "related_template_slug": "golden-eval-and-guardrail-kit"
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "label": "Deterministic pre-execution validator",
+      "level": "deterministic",
+      "description": "Verify schemas, business rules, policy thresholds, totals, and output consistency with non-AI code before acting or replying.",
+      "related_template_slug": "golden-eval-and-guardrail-kit"
+    },
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "label": "Verified tool returns & idempotency keys",
+      "level": "deterministic",
+      "description": "Require explicit tool success responses and record IDs before user confirmation, and enforce idempotency keys on retries.",
+      "related_template_slug": "autonomy-ladder-hitl-signoff"
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "label": "Least-privilege task scoping & approvals",
+      "level": "architecture",
+      "description": "Bind agents to minimal read/write scopes, separate staging from production, and gate mutating actions behind human approval.",
+      "related_template_slug": "autonomy-ladder-hitl-signoff"
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "label": "Pre-retrieval ACL & tenant filtering",
+      "level": "deterministic",
+      "description": "Enforce user permissions and tenant IDs inside the retrieval query or tool boundary before ranking, caching, or generation.",
+      "related_template_slug": "ai-security-data-flow-brief"
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "label": "Versioned, curated knowledge store",
+      "level": "architecture",
+      "description": "Track effective dates, ownership, and superseded states in Git/structured docs so stale rules are excluded from active retrieval.",
+      "related_template_slug": "day-1-access-and-data-checklist"
+    },
+    {
+      "id": "layout-aware-document-parsing",
+      "label": "Layout-aware document parsing & OCR QA",
+      "level": "architecture",
+      "description": "Use structure-preserving table/PDF parsers with extraction checks and sample audits on messy real-world documents.",
+      "related_template_slug": "day-1-access-and-data-checklist"
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "label": "Verified semantic layer & canonical queries",
+      "level": "architecture",
+      "description": "Codify business metric definitions, entity joins, and vetted reference queries instead of letting agents guess schemas.",
+      "related_template_slug": "day-1-access-and-data-checklist"
+    },
+    {
+      "id": "frontline-workflow-rehearsal",
+      "label": "Frontline workflow & exception rehearsal",
+      "level": "process",
+      "description": "Walk through normal and messy real cases with operators to capture unwritten rules, handoffs, and true exceptions before coding.",
+      "related_template_slug": "pilot-charter-and-decision-brief"
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "label": "Signed pilot charter, baseline & kill bar",
+      "level": "process",
+      "description": "Lock a measured pre-AI baseline, single decision owner, scope boundary, and Go/Iterate/Kill threshold before kickoff.",
+      "related_template_slug": "pilot-charter-and-decision-brief"
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "label": "Contracted SME grading & feedback cadence",
+      "level": "process",
+      "description": "Book recurring operator review hours to inspect failures, resolve ambiguity, and grade production traces continuously.",
+      "related_template_slug": "fde-engagement-raci-matrix"
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "label": "Budget caps, loop breakers & smart routing",
+      "level": "deterministic",
+      "description": "Set hard spend ceilings, max-step circuit breakers, caching, and lightweight routing to smaller models where sufficient.",
+      "related_template_slug": "production-readiness-checklist"
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "label": "End-to-end user-perceived telemetry",
+      "level": "deterministic",
+      "description": "Instrument full request-to-outcome traces, user-heard latency, and segment-level success metrics rather than proxy timers.",
+      "related_template_slug": "production-readiness-checklist"
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "label": "Human-calibrated judge & eval audits",
+      "level": "bounded-ai",
+      "description": "Calibrate LLM judges against blind human labels, randomize order, and audit disagreements and unlabeled cohorts regularly.",
+      "related_template_slug": "golden-eval-and-guardrail-kit"
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "label": "Prompt-injection guardrails & sandboxing",
+      "level": "bounded-ai",
+      "description": "Separate untrusted data from instructions, isolate tool execution, filter outputs, and block unauthorized egress paths.",
+      "related_template_slug": "ai-security-data-flow-brief"
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "label": "Live drift & human-override monitoring",
+      "level": "architecture",
+      "description": "Alert on shifts in input distributions, confidence, error rates, and operator overrides/rejections after deployment.",
+      "related_template_slug": "production-readiness-checklist"
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "label": "Day-2 owner, runbook & rehearsed kill switch",
+      "level": "process",
+      "description": "Assign a named internal system owner, document incident recovery steps, and rehearse fallback/rollback before rollout.",
+      "related_template_slug": "fde-handoff-runbook-packet"
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "label": "Shadow mode & staged production rollout",
+      "level": "architecture",
+      "description": "Deploy read-only or shadow first with clear contracts, retries, and staged traffic ramp before turning on live execution.",
+      "related_template_slug": "production-readiness-checklist"
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "label": "Task decomposition & specialized models",
+      "level": "bounded-ai",
+      "description": "Split complex workflows into smaller verifiable steps, fine-tune compact models, or pair specialized retrievers per subtask.",
+      "related_template_slug": "production-readiness-checklist"
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "label": "Conventional code, rule, or process fix",
+      "level": "deterministic",
+      "description": "Replace unnecessary LLM steps with deterministic code, SQL, regex, workflows, or direct organizational process changes.",
+      "related_template_slug": "no-go-qualification-memo"
+    },
+    {
+      "id": "human-exception-routing",
+      "label": "Human exception routing & review queues",
+      "level": "bounded-ai",
+      "description": "Route low-confidence, high-stakes, or out-of-policy cases to human reviewers with clear escalation thresholds and audit trails.",
+      "related_template_slug": "autonomy-ladder-hitl-signoff"
+    },
+    {
+      "id": "fault-isolation-and-queue-design",
+      "label": "Fault isolation & resilient queue design",
+      "level": "architecture",
+      "description": "Split high-volume workloads into isolated queues, dead-letter lanes, and partial-completion checkpoints so single bad items do not stall batches.",
+      "related_template_slug": "production-readiness-checklist"
+    }
+  ]
+}

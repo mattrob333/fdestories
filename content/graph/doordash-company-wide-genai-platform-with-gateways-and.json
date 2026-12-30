@@ -1,0 +1,51 @@
+{
+  "story_id": "doordash-company-wide-genai-platform-with-gateways-and",
+  "deployment_cluster": "doordash-company-wide-genai-platform-with-gateways-and",
+  "workflow": "Company-wide LLM Gateway, open-model serving, and stateless MCP Agent Gateway",
+  "failure_mode": "Single-provider quotas risked outages, shared API keys hid team spend, and stateless agent gateways left recovery and opt-in guardrails open.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Direct coupling to single external LLM provider integrations left production services vulnerable to vendor quota outages."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Shared API key lacked team attribution, access policy separation, and budget enforcement across over 5,000 internal users."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "Stateless Agent Gateway left long-running session state, history, and crash recovery unresolved across decentralized user teams."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Replaced shared API key with team workspaces, budget attribution, and an MCP Agent Gateway enforcing identity, authorization, and rate limits."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Added portable LLM Gateway fallbacks and selectively migrated stable, proven workloads to self-hosted open-weight Qwen3 models."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Define ownership and runtime recovery procedures for long-running agent sessions and state persistence outside the stateless gateway."
+    }
+  ],
+  "eval_tests": [
+    "Verify LLM Gateway automatically fails over to an alternate provider when primary vendor quotas return rate-limit errors.",
+    "Check that MCP Agent Gateway rejects unauthorized tool calls and attributes token and tool usage to the caller workspace."
+  ],
+  "constraints": [
+    "Never share a single unattributed API key across teams for production LLM or MCP tool access.",
+    "Migrate workloads to self-hosted open models only after product fit and requirements stabilize, verified against frontier quality."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.88
+}

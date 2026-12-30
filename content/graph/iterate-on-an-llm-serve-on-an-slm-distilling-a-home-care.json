@@ -1,0 +1,52 @@
+{
+  "story_id": "iterate-on-an-llm-serve-on-an-slm-distilling-a-home-care",
+  "deployment_cluster": "iterate-on-an-llm-serve-on-an-slm-distilling-a-home-care",
+  "workflow": "Home-care caregiver-shift scheduling agent distilled to SLM",
+  "failure_mode": "Zero-shot 8B models produced 23% malformed outputs, early prompts over-rejected candidates, and teacher re-run consistency was only 72.7%.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Zero-shot 8B models produced malformed outputs in 23% of scored cases, and the frontier teacher reached only 72.7% self-agreement."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Soft profile tags were treated as hard vetoes in early prompts, causing the agent to approve only 2 of 49 candidates."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Small-model outputs lacked schema enforcement before scoring, letting 23% malformed responses through."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Iterated prompts on GPT-5.4-nano with live feedback until converged, then distilled 11.6k recorded decisions into Qwen3-8B via LoRA SFT."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Gated student promotion on teacher self-agreement noise floor plus blinded professional scheduler evaluation (48-29 student preference)."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Replayed held-out recorded production prompts byte-exact to verify 0.913 agreement before promotion."
+    }
+  ],
+  "eval_tests": [
+    "Verify malformed-output rate of candidate small models on held-out scheduling prompts before production serving.",
+    "Replay held-out recorded production decisions byte-exact and require student consistency at or above teacher noise floor.",
+    "Run blinded domain-expert review on student-teacher disagreements before promoting distilled models."
+  ],
+  "constraints": [
+    "Freeze agent behavior via prompt iteration on the frontier model before distilling to a small model.",
+    "Distill from recorded production decisions rather than synthetic imitations, and verify against teacher noise floor."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

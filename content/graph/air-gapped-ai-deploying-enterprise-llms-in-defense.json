@@ -1,0 +1,52 @@
+{
+  "story_id": "air-gapped-ai-deploying-enterprise-llms-in-defense",
+  "deployment_cluster": "air-gapped-ai-deploying-enterprise-llms-in-defense",
+  "workflow": "Enterprise LLM gateway and RAG deployment in air-gapped enclaves",
+  "failure_mode": "Supposedly air-gapped LLM stacks phoned home via NAT, external DNS, public CA checks, vendor telemetry, and cloud paging tools.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Connected defaults relied on external SaaS and services like Twilio, PagerDuty, public CA endpoints, and vendor control planes."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "Enclave operations lacked rewritten internal alerting runbooks, owned internal CA rotation, and signed offline update paths."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Teams conflated private VPCs using NAT and egress allowlists with true zero-egress air-gapped enclaves."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Enforce zero outbound packets by pre-staging models, vector DB, mirrors, and internal CA mTLS inside the enclave."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Deliver updates as signed physical-media bundles verified against pre-loaded keys and rewrite alert runbooks for internal channels."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Replace vendor cloud telemetry with on-prem Prometheus, Grafana, and Loki, exporting only via an approved one-way data diode."
+    }
+  ],
+  "eval_tests": [
+    "Verify zero outbound packets leave the enclave across NAT, external DNS, public CA checks, and vendor telemetry endpoints.",
+    "Test mTLS handshake and short-lived certificate rotation across gateway, GPU workers, and IdP using only the internal CA.",
+    "Confirm saturation alerts deliver via internal email or on-prem chat and signed offline media bundles verify before import."
+  ],
+  "constraints": [
+    "Define air-gapped as zero outbound traffic with no NAT, external DNS, or public CA dependencies.",
+    "Pre-stage all runtime dependencies and verify updates via signed physical media on the accredited cadence."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.85
+}

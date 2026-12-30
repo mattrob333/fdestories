@@ -1,0 +1,31 @@
+{
+  "story_id": "x-lintilla369-2125728121974358173",
+  "deployment_cluster": "x-lintilla369-2125728121974358173",
+  "workflow": "Production support agent executing knowledge-base search tool calls",
+  "failure_mode": "Support agents repeated identical knowledge-base searches in infinite loops, silently burning tokens until costs spiked.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Agent re-ran the exact same knowledge-base search repeatedly without a step limit or repeat detection."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Add a max step counter and per-step input logging to catch and stop repeated tool calls on the second pass."
+    }
+  ],
+  "eval_tests": [
+    "Verify the agent loop halts and flags a repeat when the same knowledge-base search input runs twice.",
+    "Verify execution terminates once the configured maximum step counter is reached."
+  ],
+  "constraints": [
+    "Enforce a hard maximum step counter on every agent execution loop.",
+    "Log per-step tool inputs and flag identical repeated calls on the second pass."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

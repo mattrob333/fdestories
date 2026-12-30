@@ -1,0 +1,52 @@
+{
+  "story_id": "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
+  "deployment_cluster": "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
+  "workflow": "Metallurgical failure root cause analysis with LLMs and RAG",
+  "failure_mode": "Adding RAG degraded MiMo-v2.5 root cause accuracy by 12.3 percentage points (76.4% to 64.1%) due to duplicate references and mechanistic retrieval mismatch.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Retrieved references shifted model reasoning negatively when surface semantics matched without matching underlying failure mechanisms."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Default dense retrieval returned duplicate references on 74.4% of queries due to duplicate entries in the knowledge index."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Assuming RAG improves domain reasoning without controlled statistical evaluation against a non-RAG baseline masked model-specific degradation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Validated automated verdicts with three independent domain experts, measuring 70.0% agreement on non-RAG and 84.0% on RAG outputs."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Benchmark a non-RAG baseline against dense, filtered, and lexical RAG with per-model statistical significance testing before rollout."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Skip retrieval and run the validated non-RAG baseline when retrieval degrades domain reasoning for a specific model family."
+    }
+  ],
+  "eval_tests": [
+    "Benchmark non-RAG baseline against dense, filtered dense, and BM25 RAG on identical held-out domain failure cases.",
+    "Run statistical significance tests per model family before enabling RAG, rather than generalizing across models.",
+    "Audit automated verdicts with independent domain experts and inspect retrieved chunks for duplicates and mechanistic mismatch."
+  ],
+  "constraints": [
+    "Never enable RAG in production without verifying it outperforms a non-RAG baseline for the exact target model.",
+    "Deduplicate retrieval outputs and screen for mechanistic mismatch beyond surface semantic similarity."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

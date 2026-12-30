@@ -1,0 +1,53 @@
+{
+  "story_id": "30-cves-in-60-days-mcp-attack-surface-analysis",
+  "deployment_cluster": "30-cves-in-60-days-mcp-attack-surface-analysis",
+  "workflow": "MCP server, client, and skill registry security governance",
+  "failure_mode": "Unauthenticated MCP servers, unsigned tool descriptions, unvalidated OAuth callbacks, and auto-approve modes exposed agents to poisoning and remote code execution.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Tool descriptions were unsigned free-text strings consumed as authoritative instructions, driving 71% of scan detections."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Auto-approve modes like Copilot YOLO executed tool calls without human confirmation, turning poisoning into RCE risk."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "mcp-remote failed to validate OAuth callback URLs and HTTP transports lacked mandatory authentication checks."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Treat tool descriptions and repo files as untrusted input, and scan skills with registry review gates before installation."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Require mandatory authentication for HTTP transports and disable auto-approve modes to force human confirmation before tool calls."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Validate OAuth callback URLs against allowlists and restrict redirects to block SSRF chaining and code injection."
+    }
+  ],
+  "eval_tests": [
+    "Verify MCP HTTP servers reject unauthenticated requests without valid OAuth tokens.",
+    "Verify OAuth callback validation blocks unallowlisted redirect URLs and SSRF targets.",
+    "Test poisoned tool descriptions and verify auto-approve is disabled so execution requires confirmation."
+  ],
+  "constraints": [
+    "Require authentication for HTTP MCP transports and define security controls for stdio transports.",
+    "Validate all OAuth 2.0 callback URLs and restrict redirects via an allowlist.",
+    "Disable auto-approve tool invocation modes in production so mutating or shell calls require confirmation."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

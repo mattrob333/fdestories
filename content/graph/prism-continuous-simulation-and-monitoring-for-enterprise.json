@@ -1,0 +1,42 @@
+{
+  "story_id": "prism-continuous-simulation-and-monitoring-for-enterprise",
+  "deployment_cluster": "prism-continuous-simulation-and-monitoring-for-enterprise",
+  "workflow": "Enterprise conversational agent prompt authoring and monitoring",
+  "failure_mode": "Silent LLM behavioral drift from sampling variation and undisclosed inference updates caused production prompt regressions across 35 enterprise agents.",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Temperature, sampling variation, and undisclosed inference-layer changes caused silent behavioral drift in production prompts."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Prompt frameworks treated optimization as a static compile-time step without multi-turn simulation or recurring regression checks."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Scheduled daily PRISM runs across 35 production agents on Yellow.ai V3, detecting behavioral drift regressions within 24 hours."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Generated requirement-based multi-turn simulations and LLM-judge pass or fail checks, iterating prompt repairs until all tests passed."
+    }
+  ],
+  "eval_tests": [
+    "Run full multi-turn conversation simulations covering tool calls, routing, and memory variables against a platform-faithful environment.",
+    "Execute the requirement-generated test suite on a daily schedule to flag production prompt drift within 24 hours.",
+    "After diagnosing a failed trace and updating only the frontend prompt, rerun the full suite until all tests pass."
+  ],
+  "constraints": [
+    "Repair only the agent-specific frontend prompt and never modify the platform-managed backend prompt.",
+    "Include all active tools, memory variables, and sub-agents in multi-turn simulation runs."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

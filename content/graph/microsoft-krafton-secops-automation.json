@@ -1,0 +1,47 @@
+{
+  "story_id": "microsoft-krafton-secops-automation",
+  "deployment_cluster": "microsoft-krafton-secops-automation",
+  "workflow": "Security operations alert investigation and triage on Defender XDR",
+  "failure_mode": "Open employee AI tool usage blurred legitimate developer activity with threats beyond human triage capacity, while single-model alert interpretations risked anchoring investigations.",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Company-wide generative AI adoption shifted endpoint activity patterns, blurring legitimate developer work with threats and overwhelming triage."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "A single model's early interpretation risked anchoring alert investigations when legitimate developer activity resembled malicious behavior."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Rolled out automation in phases from Power Automate alert formatting and notification to Security Copilot NL2KQL and autonomous evidence gathering."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Built an evidence-first pipeline with before-and-after network/process retrieval, three-persona debate, and multi-model cross-validation."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Kept final decisions and response actions like device isolation, block-indicator registration, and full scans strictly human-triggered via a button."
+    }
+  ],
+  "eval_tests": [
+    "Verify every alert investigation retrieves before-and-after network and process evidence before generating a verdict.",
+    "Require competing persona analysis and multi-model cross-validation on alerts before presenting a recommended disposition.",
+    "Confirm autonomous triage agents cannot execute device isolation, block registration, or full scans without human approval."
+  ],
+  "constraints": [
+    "Keep consequential response actions such as device isolation and indicator blocking strictly human-triggered.",
+    "Do not rely on a single-model verdict when legitimate developer activity can resemble security threats."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.88
+}

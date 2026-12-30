@@ -1,0 +1,51 @@
+{
+  "story_id": "x-sanity_io-2135858334314185074",
+  "deployment_cluster": "x-sanity_io-2135858334314185074",
+  "workflow": "MCP agent file upload and asset ingestion for Sanity",
+  "failure_mode": "Base64 uploads burned 161k tokens, CLI paths broke in sandboxes, and sync URL ingestion hit timeouts and rate limits.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Passing base64 file bytes through model context consumed about 161,000 tokens for a 178 KB image."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Routing binary uploads through LLM context or CLI login broke under sandboxed and egress-restricted agents."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Initial upload design assumed CLI login and direct agent egress rather than sandboxed agent constraints."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Moved bytes out of model context via server-side URL fetches and one-use upload URLs for local files."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Routed server-side public URL fetches through the Smokescreen SSRF-protecting proxy."
+    },
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Decoupled upload from ingestion using Redis operation IDs and batch status polling for up to 20 assets."
+    }
+  ],
+  "eval_tests": [
+    "Upload a 178 KB local and public asset via MCP and verify binary file bytes bypass model context tokens.",
+    "Run a 20-asset batch upload from an egress-restricted sandbox using async polling without client timeouts."
+  ],
+  "constraints": [
+    "Never pass binary or base64-encoded file payloads through LLM or MCP model context.",
+    "Fetch external asset URLs server-side only through an SSRF-protecting proxy with async polling."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

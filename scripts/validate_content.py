@@ -335,6 +335,8 @@ def exports(docs, taxonomy, site, templates=None):
              f"- [30-Case Golden Eval CSV]({site}/kits/golden-eval-starter.csv)",
              f"- [Pilot Pre-Mortem Scorer]({site}/readiness)",
              f"- [Failure Drills & 7-Day Field Course]({site}/training)",
+             f"- [Failure & Solution Graph Explorer]({site}/graph)",
+             f"- [Causal Graph JSON API]({site}/api/graph.json)",
              f"- [RSS feed]({site}/feed.xml)",
              f"- [Guide for assistants]({site}/ai)", ""]
     groups = {tag: [] for tag in taxonomy["problem_types"]}
@@ -444,6 +446,341 @@ def exports(docs, taxonomy, site, templates=None):
     }
 
 
+def load_graph(root=ROOT, docs=None, taxonomy=None, site=SITE):
+    """Validate content/graph/*.json against content/graph_ontology.json and compile graph JSON."""
+    ont_path = root / "content/graph_ontology.json"
+    if not ont_path.exists():
+        return None
+    require(not ont_path.is_symlink(), "refusing symlink graph_ontology.json")
+    ontology = json.loads(ont_path.read_text("utf-8-sig"))
+    require(isinstance(ontology, dict) and ontology.get("version"), "invalid graph_ontology.json")
+    rc_defs = ontology.get("root_causes") or []
+    sp_defs = ontology.get("solution_patterns") or []
+    valid_rc = {r["id"]: r for r in rc_defs}
+    valid_sp = {s["id"]: s for s in sp_defs}
+    valid_sev = set(ontology.get("severities") or [])
+    valid_prov = set(ontology.get("provenance_values") or [])
+    valid_fix = set(ontology.get("fix_status_values") or [])
+    valid_phase = set(ontology.get("detection_phases") or [])
+    require(valid_rc and valid_sp and valid_sev and valid_prov and valid_fix and valid_phase,
+            "graph_ontology.json missing required sections")
+
+    if docs is None:
+        docs, taxonomy, _ = load(root, site)
+    story_docs = {p.split("/")[-1]: f for p, (f, _) in docs.items() if p.startswith("/stories/")}
+    story_ids_set = set(story_docs.keys())
+    blocked = removals(root) if (root / "content/removed_ids.json").exists() else set()
+
+    graph_dir = root / "content/graph"
+    graph_files = sorted(graph_dir.glob("*.json")) if graph_dir.exists() else []
+    errors = []
+    stories_out = []
+    skipped_stories = []
+    seen_graph_ids = set()
+
+    rc_stats = {rid: {"stories": set(), "deployments": set(), "strong": set(), "reported": 0, "inferred": 0,
+                      "industries": set(), "platforms": set(), "solutions": {}, "evals": [], "phases": {}}
+                for rid in valid_rc}
+    sp_stats = {pid: {"stories": set(), "deployments": set(), "strong": set(), "implemented": 0, "suggested": 0,
+                      "industries": set(), "platforms": set(), "causes": {}, "evals": []}
+                for pid in valid_sp}
+    e_c2s = {}
+    e_p2c = {}
+    e_i2c = {}
+    all_deployments = set()
+    reported_links = 0
+    implemented_links = 0
+    eval_tests_total = 0
+
+    for gfile in graph_files:
+        sid = gfile.stem
+        try:
+            require(not gfile.is_symlink(), "symlink")
+            require(SLUG.fullmatch(sid), "invalid graph story id")
+            require(("id:" + sid) not in blocked, "dangling graph file for removed story")
+            require(sid in story_ids_set, "dangling graph file with no matching story")
+            require(sid not in seen_graph_ids, "duplicate graph file")
+            seen_graph_ids.add(sid)
+
+            rec = json.loads(gfile.read_text("utf-8-sig"))
+            require(isinstance(rec, dict), "graph record must be object")
+            require(rec.get("story_id") == sid, "story_id mismatch")
+            if rec.get("skip") is True:
+                reason = rec.get("reason")
+                require(isinstance(reason, str) and 1 <= len(reason.strip()) <= 240,
+                        "skip record requires non-empty reason (<=240 chars)")
+                clean(reason.strip())
+                skipped_stories.append({"id": sid, "reason": reason.strip()})
+                continue
+            cluster = str(rec.get("deployment_cluster") or sid).strip().lower()
+            require(SLUG.fullmatch(cluster), "invalid deployment_cluster")
+            workflow = str(rec.get("workflow") or "").strip()
+            failure_mode = str(rec.get("failure_mode") or "").strip()
+            require(workflow and failure_mode, "missing workflow or failure_mode")
+            clean(workflow)
+            clean(failure_mode)
+
+            phase = rec.get("earliest_detection_phase")
+            sev = rec.get("severity")
+            require(phase in valid_phase, f"invalid earliest_detection_phase: {phase}")
+            require(sev in valid_sev, f"invalid severity: {sev}")
+            conf = float(rec.get("extraction_confidence", 0.0))
+            require(0.0 <= conf <= 1.0, "extraction_confidence must be in [0, 1]")
+
+            rcs = rec.get("root_causes")
+            sps = rec.get("solution_patterns")
+            require(isinstance(rcs, list) and len(rcs) >= 1, "root_causes must be non-empty list")
+            require(isinstance(sps, list) and len(sps) >= 1, "solution_patterns must be non-empty list")
+
+            clean_rcs, rc_seen = [], set()
+            for item in rcs:
+                rid = item.get("id")
+                prov = item.get("provenance")
+                note = str(item.get("note") or "").strip()
+                require(rid in valid_rc, f"unknown root_cause id: {rid}")
+                require(rid not in rc_seen, f"duplicate root_cause id: {rid}")
+                require(prov in valid_prov, f"invalid provenance: {prov}")
+                require(note, f"empty note on root_cause {rid}")
+                clean(note)
+                rc_seen.add(rid)
+                clean_rcs.append({"id": rid, "provenance": prov, "note": note})
+
+            clean_sps, sp_seen = [], set()
+            for item in sps:
+                pid = item.get("id")
+                fs = item.get("fix_status")
+                note = str(item.get("note") or "").strip()
+                require(pid in valid_sp, f"unknown solution_pattern id: {pid}")
+                require(pid not in sp_seen, f"duplicate solution_pattern id: {pid}")
+                require(fs in valid_fix, f"invalid fix_status: {fs}")
+                require(note, f"empty note on solution_pattern {pid}")
+                clean(note)
+                sp_seen.add(pid)
+                clean_sps.append({"id": pid, "fix_status": fs, "note": note})
+
+            evals = rec.get("eval_tests") or []
+            constraints = rec.get("constraints") or []
+            require(isinstance(evals, list) and len(evals) >= 1, "eval_tests must be non-empty list")
+            require(isinstance(constraints, list) and len(constraints) >= 1, "constraints must be non-empty list")
+            clean_evals = []
+            for e in evals:
+                es = str(e).strip()
+                require(es, "empty eval_test")
+                clean(es)
+                clean_evals.append(es)
+            clean_constraints = []
+            for c in constraints:
+                cs = str(c).strip()
+                require(cs, "empty constraint")
+                clean(cs)
+                clean_constraints.append(cs)
+
+            f = story_docs[sid]
+            tier = f["evidence_tier"]
+            is_strong = tier in ("T1", "T2")
+            industries = list(f["industries"])
+            platforms = list(f["platforms_used"])
+            software_types = list(f["software_types"])
+            all_deployments.add(cluster)
+            eval_tests_total += len(clean_evals)
+
+            stories_out.append({
+                "id": sid,
+                "title": f["title"],
+                "org": f["organization"],
+                "tier": tier,
+                "date": f["date"],
+                "deployment_cluster": cluster,
+                "workflow": workflow,
+                "failure_mode": failure_mode,
+                "industries": industries,
+                "platforms": platforms,
+                "software_types": software_types,
+                "root_causes": clean_rcs,
+                "solution_patterns": clean_sps,
+                "eval_tests": clean_evals,
+                "constraints": clean_constraints,
+                "earliest_detection_phase": phase,
+                "severity": sev,
+                "extraction_confidence": round(conf, 2),
+            })
+
+            for r_item in clean_rcs:
+                rid = r_item["id"]
+                st = rc_stats[rid]
+                st["stories"].add(sid)
+                st["deployments"].add(cluster)
+                if is_strong:
+                    st["strong"].add(sid)
+                if r_item["provenance"] == "reported":
+                    st["reported"] += 1
+                    reported_links += 1
+                else:
+                    st["inferred"] += 1
+                st["industries"].update(industries)
+                st["platforms"].update(platforms)
+                st["phases"][phase] = st["phases"].get(phase, 0) + 1
+                for e in clean_evals:
+                    if e not in st["evals"] and len(st["evals"]) < 6:
+                        st["evals"].append(e)
+                for p_item in clean_sps:
+                    pid = p_item["id"]
+                    st["solutions"][pid] = st["solutions"].get(pid, 0) + 1
+                    edge = e_c2s.setdefault((rid, pid), {"stories": set(), "deployments": set(), "implemented": 0})
+                    edge["stories"].add(sid)
+                    edge["deployments"].add(cluster)
+                    if p_item["fix_status"] == "implemented":
+                        edge["implemented"] += 1
+                for plat in platforms:
+                    edge = e_p2c.setdefault((plat, rid), {"stories": set(), "deployments": set()})
+                    edge["stories"].add(sid)
+                    edge["deployments"].add(cluster)
+                for ind in industries:
+                    edge = e_i2c.setdefault((ind, rid), {"stories": set(), "deployments": set()})
+                    edge["stories"].add(sid)
+                    edge["deployments"].add(cluster)
+
+            for p_item in clean_sps:
+                pid = p_item["id"]
+                st = sp_stats[pid]
+                st["stories"].add(sid)
+                st["deployments"].add(cluster)
+                if is_strong:
+                    st["strong"].add(sid)
+                if p_item["fix_status"] == "implemented":
+                    st["implemented"] += 1
+                    implemented_links += 1
+                else:
+                    st["suggested"] += 1
+                st["industries"].update(industries)
+                st["platforms"].update(platforms)
+                for r_item in clean_rcs:
+                    rid = r_item["id"]
+                    st["causes"][rid] = st["causes"].get(rid, 0) + 1
+                for e in clean_evals:
+                    if e not in st["evals"] and len(st["evals"]) < 6:
+                        st["evals"].append(e)
+        except (ValueError, TypeError, OSError, KeyError) as exc:
+            errors.append(f"/graph/{sid}: {exc}")
+
+    require(not errors, "\n".join(errors))
+
+    enriched_rc = []
+    for rdef in rc_defs:
+        rid = rdef["id"]
+        st = rc_stats[rid]
+        top_sols = [k for k, _ in sorted(st["solutions"].items(), key=lambda x: (-x[1], x[0]))[:5]]
+        top_phase = max(st["phases"].items(), key=lambda x: (x[1], x[0]))[0] if st["phases"] else ""
+        enriched_rc.append({
+            **rdef,
+            "story_count": len(st["stories"]),
+            "deployment_count": len(st["deployments"]),
+            "strong_t1_t2_count": len(st["strong"]),
+            "reported_count": st["reported"],
+            "inferred_count": st["inferred"],
+            "industries": sorted(st["industries"]),
+            "platforms": sorted(st["platforms"]),
+            "top_solutions": top_sols,
+            "top_detection_phase": top_phase,
+            "sample_eval_tests": st["evals"],
+            "story_ids": sorted(st["stories"]),
+        })
+
+    enriched_sp = []
+    for pdef in sp_defs:
+        pid = pdef["id"]
+        st = sp_stats[pid]
+        top_causes = [k for k, _ in sorted(st["causes"].items(), key=lambda x: (-x[1], x[0]))[:5]]
+        enriched_sp.append({
+            **pdef,
+            "story_count": len(st["stories"]),
+            "deployment_count": len(st["deployments"]),
+            "strong_t1_t2_count": len(st["strong"]),
+            "implemented_count": st["implemented"],
+            "suggested_count": st["suggested"],
+            "industries": sorted(st["industries"]),
+            "platforms": sorted(st["platforms"]),
+            "top_causes": top_causes,
+            "sample_eval_tests": st["evals"],
+            "story_ids": sorted(st["stories"]),
+        })
+
+    edges_c2s = [
+        {"from": k[0], "to": k[1], "story_count": len(v["stories"]),
+         "deployment_count": len(v["deployments"]), "implemented_count": v["implemented"],
+         "story_ids": sorted(v["stories"])}
+        for k, v in sorted(e_c2s.items(), key=lambda x: (-len(x[1]["deployments"]), -len(x[1]["stories"]), x[0][0], x[0][1]))
+    ]
+    edges_p2c = [
+        {"from": k[0], "to": k[1], "story_count": len(v["stories"]),
+         "deployment_count": len(v["deployments"]), "story_ids": sorted(v["stories"])}
+        for k, v in sorted(e_p2c.items(), key=lambda x: (-len(x[1]["deployments"]), -len(x[1]["stories"]), x[0][0], x[0][1]))
+    ]
+    edges_i2c = [
+        {"from": k[0], "to": k[1], "story_count": len(v["stories"]),
+         "deployment_count": len(v["deployments"]), "story_ids": sorted(v["stories"])}
+        for k, v in sorted(e_i2c.items(), key=lambda x: (-len(x[1]["deployments"]), -len(x[1]["stories"]), x[0][0], x[0][1]))
+    ]
+
+    cross_clusters = [
+        {
+            "root_cause_id": r["id"],
+            "label": r["label"],
+            "deployment_count": r["deployment_count"],
+            "story_count": r["story_count"],
+            "industry_count": len(r["industries"]),
+            "industries": r["industries"],
+            "top_solutions": r["top_solutions"],
+        }
+        for r in enriched_rc
+        if r["deployment_count"] >= 3 and len(r["industries"]) >= 2
+    ]
+    cross_clusters.sort(key=lambda x: (-x["industry_count"], -x["deployment_count"], x["root_cause_id"]))
+
+    stories_out.sort(key=lambda x: (x["tier"], -(int(x["date"].replace("-", "")) if x["date"] != "unknown" else 0), x["id"]))
+    payload = {
+        "version": "1.0",
+        "ontology_version": ontology["version"],
+        "site_url": site,
+        "counts": {
+            "stories_total": len(story_docs),
+            "stories_extracted": len(stories_out),
+            "stories_skipped": len(skipped_stories),
+            "independent_deployments": len(all_deployments),
+            "root_causes": len(rc_defs),
+            "solution_patterns": len(sp_defs),
+            "edges": len(edges_c2s) + len(edges_p2c) + len(edges_i2c),
+            "reported_cause_links": reported_links,
+            "implemented_solution_links": implemented_links,
+            "eval_tests_total": eval_tests_total,
+        },
+        "skipped_stories": skipped_stories,
+        "ontology": {
+            "root_causes": enriched_rc,
+            "solution_patterns": enriched_sp,
+        },
+        "edges": {
+            "cause_to_solution": edges_c2s,
+            "platform_to_cause": edges_p2c,
+            "industry_to_cause": edges_i2c,
+        },
+        "cross_industry_clusters": cross_clusters,
+        "stories": stories_out,
+    }
+    previous = root / "public/api/graph.json"
+    timestamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if previous.exists() and not previous.is_symlink():
+        try:
+            old = json.loads(previous.read_text("utf-8"))
+            generated = old.pop("generated_at", "")
+            if payload == old and isinstance(generated, str) and generated and datetime.fromisoformat(generated).tzinfo:
+                timestamp = generated
+        except (AttributeError, TypeError, ValueError):
+            pass
+    payload["generated_at"] = timestamp
+    return payload
+
+
 def validate_jobs(root=ROOT):
     path = root / "content/jobs.json"
     if not path.exists():
@@ -507,11 +844,21 @@ def main():
         docs, taxonomy, routes = load(ROOT, site)
         templates = load_templates(ROOT, routes, site)
         jobs_info = validate_jobs(ROOT)
+        graph_data = load_graph(ROOT, docs, taxonomy, site)
         short = [p for p, (_, b) in docs.items() if p.startswith("/stories/") and len(b.split()) < 150]
         if short:
             print(f"Warning: {len(short)} stories below 150 words: " + ", ".join(p.split("/")[-1] for p in short),
                   file=sys.stderr)
         generated = exports(docs, taxonomy, site, templates)
+        if graph_data is not None:
+            missing_graph = (
+                graph_data["counts"]["stories_total"]
+                - graph_data["counts"]["stories_extracted"]
+                - graph_data["counts"].get("stories_skipped", 0)
+            )
+            if missing_graph > 0:
+                print(f"Warning: {missing_graph} stories missing graph extraction", file=sys.stderr)
+            generated["public/api/graph.json"] = json.dumps(graph_data, ensure_ascii=False, indent=2) + "\n"
         if jobs_info is not None:
             jobs_data, jobs_raw = jobs_info
             generated["public/api/jobs.json"] = jobs_raw

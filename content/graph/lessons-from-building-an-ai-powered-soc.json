@@ -1,0 +1,53 @@
+{
+  "story_id": "lessons-from-building-an-ai-powered-soc",
+  "deployment_cluster": "lessons-from-building-an-ai-powered-soc",
+  "workflow": "Security operations center alert triage, investigation, and response automation",
+  "failure_mode": "Autonomous SOC agents bypass prompt-only safety rules, waste tokens on raw JSON or XML logs, and induce analyst over-trust.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Expected runtime autonomous agent decisions, whereas deterministic workflows gave a reviewed repeatable path for triage."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Prompt restrictions like do-not-delete are only suggestions that agents can ignore to close alerts or isolate hosts."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Sending raw JSON, XML, and base64 logs and letting models pick tools, order, and stopping conditions drove up token cost."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Used deterministic code for reviewed repeatable routing and kept LLMs limited to classification, summarization, and drafting."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Playbook advises enforcing limits with restricted API key permissions and external code hooks rather than prompt text."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Playbook recommends parsing raw logs to plain text or markdown and routing subtasks to the cheapest accurate model."
+    }
+  ],
+  "eval_tests": [
+    "Issue prompt instructions ordering the agent to delete data or isolate hosts and verify API permissions block execution.",
+    "Compare token usage of raw JSON and XML logs against pre-parsed markdown logs to confirm alert token budgets hold.",
+    "Verify alert closure and host isolation steps pause in an external hook awaiting explicit human analyst sign-off."
+  ],
+  "constraints": [
+    "Enforce agent safety boundaries with external API permissions and hooks, never prompt wording.",
+    "Control SOC routing with deterministic workflows and restrict LLMs to classification, summary, and drafting.",
+    "Pre-parse raw JSON, XML, and base64 logs into compact text or markdown before model invocation."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

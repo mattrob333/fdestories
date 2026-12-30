@@ -1,0 +1,53 @@
+{
+  "story_id": "80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch",
+  "deployment_cluster": "80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch",
+  "workflow": "Commercial real estate PDF attribute extraction and review",
+  "failure_mode": "An 80-prompt PDF extraction pipeline shipped without evals or telemetry, causing operators to archive 70-80% of outputs while duplicates and rent-roll hallucinations went untracked.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Pipeline launched with 80 hardcoded prompts and zero automated tests, acceptance criteria, or baseline evals."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "No segmented dashboards or override audit trail existed, hiding concentrated errors and losing original AI values."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "LLM parsed massive tabular rent rolls and AI QA ran where deterministic deduplication and rule checks belonged."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Built dashboards segmented by contract type, deal type, and attribute using rolling batch averages, plus full human override audit trails."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Replaced failing AI QA with deterministic warnings for high-risk cases and removed the misleading 0-100 confidence score."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Backfilled baseline evals using a Python script against a diverse document set curated by domain experts."
+    }
+  ],
+  "eval_tests": [
+    "Run per-attribute evals on the expert-curated held-out set across contract types and deal types.",
+    "Verify deduplication check skips or flags PDFs already recorded before invoking LLM extraction.",
+    "Confirm deterministic warnings trigger on high-risk field anomalies and preserve original AI values on override."
+  ],
+  "constraints": [
+    "Do not deploy prompt pipelines without baseline evals, an AI Gateway trace log, and override audit trails.",
+    "Route massive tabular rent rolls to deterministic parsers rather than raw LLM prompts.",
+    "Exclude uncalibrated LLM confidence scores from operator workflows and replace AI QA with deterministic checks."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

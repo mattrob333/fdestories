@@ -1,0 +1,41 @@
+{
+  "story_id": "x-0xnon_-2129204487969779905",
+  "deployment_cluster": "x-0xnon_-2129204487969779905",
+  "workflow": "Overnight autonomous LLM agent batch execution on GCP Vertex AI",
+  "failure_mode": "Overnight agent loop burned 76,000 CAD on Vertex AI while async budget alerts fired 9 hours 42 minutes late and console showed zero owed mid-run.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Overnight agent loop ran uncapped without client-side retry or output limits or tight RPM/TPM quotas, while cloud budget alerts were async notifications."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Billing console showed 0 CAD owed mid-run and the anomaly alert fired 9 hours 42 minutes late, hiding live burn until a card charge bounced."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Clamp Cloud Quotas RPM and TPM to real needs, hard-cap max_output_tokens and retry loops client-side, and run overnight batches on prepaid keys."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Replay the failed runaway case under new caps and confirm previously passing workloads still succeed."
+    }
+  ],
+  "eval_tests": [
+    "Trigger a simulated retry loop and verify client-side loop breakers and max_output_tokens caps halt execution before quota exhaustion.",
+    "Verify Cloud Quotas RPM and TPM clamps block excess overnight batch traffic without waiting for async billing alerts."
+  ],
+  "constraints": [
+    "Never run overnight agent batches on uncapped post-paid billing projects without prepaid key limits.",
+    "Enforce client-side retry limits, max_output_tokens caps, and tight Cloud Quota RPM and TPM ceilings."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

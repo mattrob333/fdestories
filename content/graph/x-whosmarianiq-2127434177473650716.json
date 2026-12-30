@@ -1,0 +1,51 @@
+{
+  "story_id": "x-whosmarianiq-2127434177473650716",
+  "deployment_cluster": "x-whosmarianiq-2127434177473650716",
+  "workflow": "Customer refund-support agent tool execution and CI evaluation gate",
+  "failure_mode": "Refund agent created an unrequested refund ticket in 1 of 30 runs, while async LangSmith score latency let the CI gate decide on only 27 of 30 partial scores.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Refund action relied on prompting rather than a code guardrail verifying tool order and prior tool-result arguments."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "An underpowered eval set and an async CI gate evaluating partial 27-of-30 scores risked masking regressions."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Prompt instructions alone were used to prevent unrequested refund tickets instead of deterministic code enforcement."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added an LLM-free code guardrail enforcing allowed tool order and verifying refund arguments come from earlier tool results."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built eval-kit CI gate with frozen dataset config, zero-tolerance safety blocking, completion waiting for all scores, pass^k, and paired-bootstrap power checks."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Have a human reviewer grade a held-out example before trusting automated evaluation scores."
+    }
+  ],
+  "eval_tests": [
+    "Verify deterministic trajectory checks block any refund ticket creation whose arguments do not trace to prior tool outputs.",
+    "Verify CI eval gate waits for all 30 of 30 async scores and blocks merge on even a single safety failure."
+  ],
+  "constraints": [
+    "Enforce refund eligibility and tool-call ordering in deterministic code rather than system prompts.",
+    "Block CI merges on any safety-rule failure and forbid gating on incomplete async score batches."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

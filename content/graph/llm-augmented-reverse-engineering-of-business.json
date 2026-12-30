@@ -1,0 +1,52 @@
+{
+  "story_id": "llm-augmented-reverse-engineering-of-business",
+  "deployment_cluster": "llm-augmented-reverse-engineering-of-business",
+  "workflow": "Reverse engineering business requirements from legacy COBOL and PL/I codebases",
+  "failure_mode": "Raw-code prompting missed cross-program COBOL or PL/I business logic and failed to produce traceable stakeholder-ready artifacts.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Business logic was scattered across conditionals, table lookups, and copybooks with implicit domain semantics."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Single-function summaries and raw-code prompting lacked global cross-program control-flow and data-flow context."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Prompting LLMs directly on raw legacy code bypassed deterministic grammar parsing and static flow analysis."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Applied deterministic grammar parsing plus control-flow and data-flow analysis to build an enriched intermediate representation."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Used schema-constrained structured generation with bidirectional traceability links back to source code locations."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Validated outputs against a human-created gold set with SME adjudication, reaching 93 percent rule agreement."
+    }
+  ],
+  "eval_tests": [
+    "Compare generated BRDs and rule catalogues against the SME-adjudicated gold set for expert rule agreement.",
+    "Verify every generated requirement, rule, and CRUD mapping traces bidirectionally to valid COBOL or PL/I code locations.",
+    "Run JSON schema validation on all generated requirement outputs and reject malformed or untraceable entries."
+  ],
+  "constraints": [
+    "Run deterministic grammar parsing and control or data-flow analysis before LLM generation.",
+    "Enforce schema-constrained output with bidirectional source-code traceability on all artifacts."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

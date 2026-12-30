@@ -1,0 +1,47 @@
+{
+  "story_id": "catch-llm-regressions-before-a-model-upgrade-ships",
+  "deployment_cluster": "catch-llm-regressions-before-a-model-upgrade-ships",
+  "workflow": "Three-route enterprise agent regression testing during LLM upgrade",
+  "failure_mode": "Upgrading from Sonnet 5 to Sonnet 5.5 silently changed resolved dates to literal strings and downgraded urgent enums to high while passing JSON schemas.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "JSON schema validation passed payloads even when priority enums downgraded from urgent to high and date arguments became literal strings."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Embedding similarity scored 0.95 and an LLM judge missed the priority downgrade, masking structured-field regressions."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Invented playground prompts missed real edge cases and non-determinism caused the baseline to disagree with itself on 1 of 9 tickets."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Curated a frozen, PII-stripped golden set of 100 to 300 production turns stratified by route and gated model-string diffs in CI per route."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added deterministic checks for tool sets, argument regexes, enum equality, and strict JSON parsing before any LLM judge."
+    }
+  ],
+  "eval_tests": [
+    "Assert tool arguments match expected resolved formats via regex rather than accepting literal strings like today.",
+    "Verify enum fields such as priority match baseline production labels exactly instead of passing any schema-valid enum.",
+    "Run multiple replay samples per route in CI and inspect per-route latency and check drops individually."
+  ],
+  "constraints": [
+    "Run deterministic tool, argument regex, and enum equality assertions before invoking embedding or LLM-judge evals.",
+    "Report regression pass rates and latency per route rather than a single global average."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

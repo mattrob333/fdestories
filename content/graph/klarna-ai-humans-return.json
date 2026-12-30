@@ -1,0 +1,51 @@
+{
+  "story_id": "klarna-ai-humans-return",
+  "deployment_cluster": "klarna-support-ai",
+  "workflow": "Customer support chat automation and human escalation",
+  "failure_mode": "Optimizing support AI for headcount cost reduction degraded service quality and turned the bot into a shallow filter.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Using headcount replacement and cost as the dominant evaluation factor degraded resolution quality and brand trust."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Independent testing showed the bot merely recited docs with limited problem-solving depth, concentrating hard cases on humans."
+    },
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "inferred",
+      "note": "Deploying for aggressive headcount freeze without quality guardrails forced a strategic reversal to rehire human agents."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Restored flexible freelance human agents and guaranteed customers a clear, fast route to a human for complex or high-stakes issues."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Playbook recommends tracking unresolved contacts, repeat contacts for the same issue, and escalation outcomes alongside cost."
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Playbook recommends never using headcount-replaced as primary pilot metric and pricing the escalation cliff before launch."
+    }
+  ],
+  "eval_tests": [
+    "Track repeat contacts on the same issue and unresolved-escalation rates alongside cost per conversation.",
+    "Verify customers can reach a human agent directly and quickly when the bot cannot resolve complex problems."
+  ],
+  "constraints": [
+    "Never make headcount replacement or cost per chat the sole primary evaluation metric.",
+    "Guarantee a visible, non-penalized escalation path to a human agent before bot launch."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

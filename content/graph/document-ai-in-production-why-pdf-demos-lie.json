@@ -1,0 +1,52 @@
+{
+  "story_id": "document-ai-in-production-why-pdf-demos-lie",
+  "deployment_cluster": "document-ai-in-production-why-pdf-demos-lie",
+  "workflow": "Production PDF and scanned document extraction and RAG ingestion pipeline",
+  "failure_mode": "Document pipelines corrupt multi-column and table structure and return valid JSON with hallucinated values and no error signal.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Parsers interleaved multi-column text, flattened nested table headers, and naive chunking split records across chunk boundaries."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Pipelines trusted HTTP 200 and JSON schema validity without cross-field business-rule checks, letting wrong values commit silently."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Demo testing used clean PDF templates rather than representative production corpora with scans, skew, and irregular layouts."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "suggested",
+      "note": "Add deskew, DPI, and contrast preprocessing, preserve bounding boxes and reading order, and classify documents before extraction."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Validate cross-field business rules such as line-item sums equaling totals before database commit alongside schema checks."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Record field-level confidence scores with every extraction and route low-confidence or high-risk fields to human review."
+    }
+  ],
+  "eval_tests": [
+    "Verify parser preserves column reading order and merged-cell row-column relationships on multi-column and nested-table PDFs.",
+    "Check that post-extraction validator rejects JSON payloads whose line-item amounts fail to sum to the stated invoice total.",
+    "Confirm exhausted extraction retries land in a dead-letter queue rather than being silently dropped."
+  ],
+  "constraints": [
+    "Do not treat HTTP 200 and valid JSON syntax as proof of accurate semantic extraction before database commit.",
+    "Evaluate extraction pipelines on messy scanned, skewed, and multi-column documents rather than clean demo templates."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

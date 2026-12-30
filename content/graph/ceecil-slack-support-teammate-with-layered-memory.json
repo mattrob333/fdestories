@@ -1,0 +1,52 @@
+{
+  "story_id": "ceecil-slack-support-teammate-with-layered-memory",
+  "deployment_cluster": "ceecil-slack-support-teammate-with-layered-memory",
+  "workflow": "Internal engineering Slack support and incident memory teammate at Coinbase",
+  "failure_mode": "Stateless support agents lost cross-shift incident context, invented on-call facts when queried directly instead of via APIs, and served stale wiki answers.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Cheap paths queried an LLM for facts instead of using deterministic paging APIs or retrieved pages, causing the model to invent facts."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Compiled knowledge base pages grew stale relative to fast-changing operational context and lacked visible freshness signals."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Agents treated each Slack interaction as a blank slate with memory limited to one conversation, losing cross-timezone incident history."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Built a cost-ordered routing ladder resolving simple asks via API lookup first, retrieval second, and agent runtime last, with spend caps."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Hosted the knowledge corpus in Git for commit review and rollback, and displayed last-updated dates whenever quoting wiki pages."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Separated a Go service from the agent runtime so the agent cannot post to Slack directly, and enforced human-only pull-request merges."
+    }
+  ],
+  "eval_tests": [
+    "Verify deterministic requests like on-call lookups resolve via paging API without invoking the full agent runtime.",
+    "Confirm quoted wiki answers always display the page last-updated timestamp from the Git corpus.",
+    "Test kill switches disable observation workers and Slack posting immediately without requiring a service redeploy."
+  ],
+  "constraints": [
+    "Never allow the agent runtime to post directly to Slack or merge its own pull requests.",
+    "Enforce per-invocation, per-thread, and aggregate spend caps on agent runtime escalations."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

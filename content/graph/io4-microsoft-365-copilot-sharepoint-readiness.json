@@ -1,0 +1,47 @@
+{
+  "story_id": "io4-microsoft-365-copilot-sharepoint-readiness",
+  "deployment_cluster": "io4-microsoft-365-copilot-sharepoint-readiness",
+  "workflow": "Enterprise Microsoft 365 Copilot search across SharePoint and OneDrive",
+  "failure_mode": "Years of broad SharePoint sharing links and missing sensitivity labels left HR, payroll, and finance files exposed to Copilot search.",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Copilot respects existing permissions, so thousands of Anyone and org-wide links plus orphaned sites exposed HR and payroll files."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "Orphaned SharePoint sites whose owners had left retained unrevoked broad sharing links without governance."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Used SharePoint Advanced Management and Purview DSPM to audit links, apply four sensitivity labels, scope links, and restrict discovery."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "Assigned a named owner to every SharePoint site and appointed department Copilot champions for ongoing governance."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Ran a 3-week pilot with around 30 users on named use cases and leadership gate review before expanding to 120 users."
+    }
+  ],
+  "eval_tests": [
+    "Query Copilot using a standard non-privileged employee account and verify HR, payroll, and finance libraries are inaccessible.",
+    "Verify Purview auto-labeling classifies social-insurance numbers and banking details as Confidential or Highly Confidential.",
+    "Confirm restricted content discovery excludes uncleaned sensitive SharePoint sites from Copilot results."
+  ],
+  "constraints": [
+    "Audit sharing links, sensitivity labels, and site ownership before enabling Copilot licenses.",
+    "Every SharePoint site must have an active named owner and people-scoped rather than Anyone links."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.95
+}

@@ -1,0 +1,51 @@
+{
+  "story_id": "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
+  "deployment_cluster": "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
+  "workflow": "Automated classification of LLM case studies versus research prototypes",
+  "failure_mode": "Prompted Claude Haiku misclassified research prototypes at 65.67% accuracy, 6.45s latency, and $249.51 per 1K samples.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Prompted large models relied on zero-shot reasoning without task-specific training, scoring 65.67% on mixed-format articles."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Boundaries separating production case studies from research prototypes were uncodified until 100 articles were manually labeled."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Using prompted frontier API calls for narrow classification drove $249.51 per 1K samples and 6.45s average latency."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Fine-tuned ModernBERT on 834 labeled and 560 DeepSeek-classified examples, hitting 96.67% accuracy, 0.093s latency, and $1.11 per 1K."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Manually labeled 100 articles to define accept/reject taxonomy rules around operational metrics, iteration, and deployment evidence."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Replaced API calls with local ModernBERT inference and tuned batch size/gradient accumulation, cutting memory 81% (F1 0.921 to 0.893)."
+    }
+  ],
+  "eval_tests": [
+    "Compare accuracy, F1, latency, memory, and per-1K cost on the same 300-sample held-out set across prompted and fine-tuned models.",
+    "Verify the classifier rejects research prototypes containing technical jargon that lack production operational metrics."
+  ],
+  "constraints": [
+    "Compare candidate models strictly on identical sample sizes and held-out splits for apples-to-apples evaluation.",
+    "Require explicit production metrics and deployment evidence rather than technical jargon when classifying case studies."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

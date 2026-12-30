@@ -1,0 +1,53 @@
+{
+  "story_id": "x-accidentalai-2130287027786834208",
+  "deployment_cluster": "x-accidentalai-2130287027786834208",
+  "workflow": "Healthcare clinic policy Q&A over manuals, scanned tables, and internal chat history",
+  "failure_mode": "Vector RAG cited superseded 2021 rules for 2024 policy questions while over 500 scanned insurance tables and clinical diagrams were invisible to embeddings.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Vector retrieval mixed 13K-plus internal chat messages and superseded 2021 rules alongside 2024 updates, returning outdated policies confidently."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Over 500 scanned insurance tables and clinical diagrams were invisible to bge-m3 text embeddings during ingestion."
+    },
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "inferred",
+      "note": "Initial clinic RAG lacked role-based filtering across owner, doctor, and staff policy documents."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Moved policies from vector RAG to a 23-file Git-tracked markdown wiki with index.md, restricting AI writes to wiki/inbox/ behind human diff review."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Added YAML frontmatter with access roles (owner, doctor, staff) to filter retrieved policy documents at query time."
+    },
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Separated raw PDFs into an archive RAG and required human review of initial extractions on scanned tables and diagrams before commit."
+    }
+  ],
+  "eval_tests": [
+    "Query 2024 policy updates and verify answers cite only current wiki files with zero superseded 2021 rules.",
+    "Execute queries as staff and doctor roles and verify owner-only documents are excluded prior to generation.",
+    "Verify AI-generated policy edits land only in wiki/inbox/ and cannot modify committed wiki files directly."
+  ],
+  "constraints": [
+    "Filter policy documents by role frontmatter before retrieval and generation.",
+    "Restrict AI knowledge-base writes to wiki/inbox/ with mandatory human Git diff approval.",
+    "Exclude superseded policy versions and raw chat logs from the active Q&A corpus."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

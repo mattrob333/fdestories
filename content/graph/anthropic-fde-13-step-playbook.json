@@ -1,0 +1,52 @@
+{
+  "story_id": "anthropic-fde-13-step-playbook",
+  "deployment_cluster": "anthropic-fde-13-step-playbook",
+  "workflow": "Enterprise AI agent discovery, evaluation, governance, and production rollout",
+  "failure_mode": "Enterprise agents stalled before go-live or required rework due to late security reviews, wrong AI boundaries, synthetic evals, and missing owners.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Teams built LLM agents for deterministic workflows better solved by plain code, rules, OR solvers, or single API calls."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Evals used clean, hand-picked or synthetic cases lacking real production messiness and decision rationale."
+    },
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "reported",
+      "note": "Projects lacked a single decision owner and frozen written acceptance criteria, causing moving goalposts and go-live stalls."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Apply two readiness checkpoints to exit non-agentic cases, record baselines in an ARD, and lock written acceptance criteria before building."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Build versioned golden and held-out datasets from messy production snapshots preserving decision rationale, and run regression evals on updates."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Run production shadow mode early alongside live workflows so SMEs grade agent and baseline outputs on the same rubric before phased rollout."
+    }
+  ],
+  "eval_tests": [
+    "Run golden evals using messy production-proportion snapshots via mock MCP servers with a held-out split before hillclimbing.",
+    "Weight error-cost graders with SMEs so critical regulated mistakes fail the release gate.",
+    "Compare shadow-mode agent outputs against the live baseline process using an identical SME grading rubric before rollout."
+  ],
+  "constraints": [
+    "Start data access, environment provisioning, and security reviews on day one alongside discovery.",
+    "Freeze written acceptance criteria, entitlements, and rollback triggers with a single decision owner before prod testing."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

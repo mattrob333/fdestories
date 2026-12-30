@@ -1,0 +1,42 @@
+{
+  "story_id": "x-ig_mohan_k-2136414597150277657",
+  "deployment_cluster": "x-ig_mohan_k-2136414597150277657",
+  "workflow": "Telugu real-time voice agent turn detection and endpointing",
+  "failure_mode": "Unconfigured LiveKit 1.9 silently loaded an English-only CPU turn detector for Telugu voice calls, causing 832 ms end-of-utterance lag, 1300 ms freezes, and 860 MB extra RAM.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "With turn detection unset, LiveKit 1.9 silently loaded an unsupported local CPU detector and fell back to the English threshold."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "STT completed under 200 ms, masking the silent 665 ms LiveKit turn-detection overhead until full turn lag was measured."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Explicitly configured native multilingual semantic endpointing for Telugu, cutting LiveKit turn-detection overhead from 665 ms to 2 ms."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Measure latency from the caller's last word to the first audible reply and audit which framework defaults actually load."
+    }
+  ],
+  "eval_tests": [
+    "Measure latency from the caller's last Telugu word to the first audible reply across multi-turn voice sessions.",
+    "Verify startup logs load the configured multilingual turn detector rather than an English CPU fallback.",
+    "Check per-session RAM and turn-detection overhead under regional-language audio fixtures before release."
+  ],
+  "constraints": [
+    "Explicitly configure multilingual turn detection and audit framework model defaults at startup.",
+    "Instrument end-to-end caller-to-first-audio latency rather than relying on STT latency alone."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

@@ -1,0 +1,51 @@
+{
+  "story_id": "slack-internal-ai-tools-for-engineers-escalation-bot",
+  "deployment_cluster": "slack-internal-ai-tools-for-engineers-escalation-bot",
+  "workflow": "Internal Slack engineering escalation bot, search assistant, and unified LLM platform",
+  "failure_mode": "Channel escalation bots hallucinated answers when shared prompts and similarity thresholds failed to fit team-specific docs, while knowledge silos burdened on-call engineers.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Engineering knowledge was scattered across Slack channels, canvases, and external docs, driving manual on-call escalations and context switching."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Using uniform prompts, document filters, and similarity thresholds across teams caused channel-specific hallucinations."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Engineers strongly preferred IDE workflows (65%), requiring surface-specific adaptation beyond a single Slack or web interface."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Indexed channel documentation, message history, and Slack canvases in Amazon Bedrock Knowledge Bases with per-channel document filters."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added six-category post classification plus per-channel similarity thresholds, response-length limits, and prompts to suppress low-confidence answers."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Built a unified approved LLM platform with defined input/output schemas so internal tools route traffic through governed infrastructure."
+    }
+  ],
+  "eval_tests": [
+    "Verify channel posts below the configured per-channel similarity threshold or outside the six categories do not trigger auto-answers.",
+    "Confirm internal AI tool requests conform to unified platform input/output schemas and route only to approved LLMs."
+  ],
+  "constraints": [
+    "Configure prompts, document filters, and similarity thresholds per channel rather than globally.",
+    "Route all internal AI tool traffic through the approved unified LLM platform."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

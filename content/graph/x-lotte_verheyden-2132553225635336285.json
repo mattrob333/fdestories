@@ -1,0 +1,41 @@
+{
+  "story_id": "x-lotte_verheyden-2132553225635336285",
+  "deployment_cluster": "x-lotte_verheyden-2132553225635336285",
+  "workflow": "Production trace sampling and error analysis for LLM evaluation",
+  "failure_mode": "Reviewing only thumbs-down traces or dropping sampling as traffic grew distorted error analysis across production cohorts.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Reviewing only negative-feedback traces created an incomplete cohort that distorted the view of production errors."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Non-random trace selection bias masked failure modes across unlabeled traffic as volume scaled."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Combine user-signal sampling with random sampling so error analysis covers unlabeled traffic without distortion."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Design the product so users leave explicit, behavioral, conversational, and outcome signals while working."
+    }
+  ],
+  "eval_tests": [
+    "Verify trace sampling draws both signal-flagged traces and an unbiased random sample across traffic.",
+    "Verify product telemetry logs explicit, behavioral, conversational, and outcome user signals."
+  ],
+  "constraints": [
+    "Maintain continuous random trace sampling alongside user-signal sampling as traffic scales.",
+    "Capture explicit ratings, behavioral, conversational, and outcome signals in normal workflows."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.86
+}

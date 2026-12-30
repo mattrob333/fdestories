@@ -1,0 +1,31 @@
+{
+  "story_id": "x-ando_w-2075048886972907736",
+  "deployment_cluster": "x-ando_w-2075048886972907736",
+  "workflow": "Enterprise RAG knowledge base search with user access controls",
+  "failure_mode": "Enterprise RAG leaked a compensation plan to an unauthorized employee in week two because ACL checks ran after retrieval, forcing same-day takedown.",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Permissions were applied after retrieval, allowing unauthorized chunks into top-k and model context while crowding out authorized docs."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "Model user-document access in a many-to-many ACL table and filter via SQL JOIN or WHERE inside retrieval so top-k holds only authorized docs."
+    }
+  ],
+  "eval_tests": [
+    "Query restricted compensation documents as an unprivileged user and verify zero unauthorized chunks enter top-k.",
+    "Verify authorized documents are not crowded out of top-k when restricted documents share similar embeddings."
+  ],
+  "constraints": [
+    "Enforce user-document ACL filtering inside the retrieval query before ranking or generation.",
+    "Maintain an explicit many-to-many user-document permission mapping for all indexed knowledge."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.95
+}

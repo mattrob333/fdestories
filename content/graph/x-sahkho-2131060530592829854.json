@@ -1,0 +1,46 @@
+{
+  "story_id": "x-sahkho-2131060530592829854",
+  "deployment_cluster": "x-sahkho-2131060530592829854",
+  "workflow": "Trace-first production evaluation and agent harness debugging loop",
+  "failure_mode": "Harness bugs and uncalibrated LLM judges hid real production failure modes when teams skipped direct trace review.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Judging production outputs with uncalibrated LLM judges masked real failure modes."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "reported",
+      "note": "Delegating trace review prevented builders from grouping real observations into failure modes."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Teams jumped to writing evals before inspecting traces and fixing underlying harness bugs."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Read production traces directly, group observations into failure modes, and calibrate LLM judges against human labels."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Fix harness bugs first, then write sliced evals targeting specific failure modes observed in traces."
+    }
+  ],
+  "eval_tests": [
+    "Verify sliced evals cover each failure mode identified from directly inspected production traces after harness fixes.",
+    "Check LLM judge outputs against human-labeled trace slices before gating changes on automated scores."
+  ],
+  "constraints": [
+    "Inspect production traces directly and resolve harness bugs before authoring automated evals.",
+    "Calibrate automated LLM judges against human labels on grouped trace failure modes."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

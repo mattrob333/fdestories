@@ -1,0 +1,5 @@
+{
+  "story_id": "shopify-built-slack-agent-river-on-a-monorepo-and-nix",
+  "skip": true,
+  "reason": "Positive engineering architecture story on Shopify's World monorepo, Nix builds, and River/Aquifer platform; no AI system failure, security incident, or defect postmortem."
+}

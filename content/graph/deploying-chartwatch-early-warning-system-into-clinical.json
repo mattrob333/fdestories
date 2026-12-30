@@ -1,0 +1,51 @@
+{
+  "story_id": "deploying-chartwatch-early-warning-system-into-clinical",
+  "deployment_cluster": "deploying-chartwatch-early-warning-system-into-clinical",
+  "workflow": "Real-time clinical early warning risk scoring delivered to hospital physicians and nurses",
+  "failure_mode": "Unstable database connections, lab measurement changes, and data format/timing shifts threatened live clinical model accuracy and uptime.",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Changes in critical lab measurement methods, data formats, timing, and pandemic context risked degrading held-out test performance in production."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Unstable hospital database connections during deployment threatened real-time data extraction and score delivery."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "GMLP guidance lacked concrete downtime protocols, requiring the clinical team to design fallback procedures before live use."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Ran a silent testing period comparing held-out AUC (0.79) against live behavior before exposing risk scores to clinicians."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "Established robust downtime protocols for database failures and engaged physicians and nurses closely during deployment."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Monitored live AUC (0.76 over 19 months) and infrastructure uptime (over 99% in year one) after rollout."
+    }
+  ],
+  "eval_tests": [
+    "Run silent deployment in shadow mode and verify held-out and live AUC meet clinical readiness before clinician exposure.",
+    "Verify missing-value imputation and downtime fallback protocols trigger cleanly when database connections drop."
+  ],
+  "constraints": [
+    "Maintain rehearsed downtime protocols before enabling real-time clinical risk score delivery.",
+    "Re-verify input pipelines whenever hospital lab measurement methods or data timing schedules change."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "critical",
+  "extraction_confidence": 0.91
+}

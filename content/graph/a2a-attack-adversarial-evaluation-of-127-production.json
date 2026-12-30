@@ -1,0 +1,42 @@
+{
+  "story_id": "a2a-attack-adversarial-evaluation-of-127-production",
+  "deployment_cluster": "a2a-attack-adversarial-evaluation-of-127-production",
+  "workflow": "Adversarial security and robustness evaluation of enterprise AI agents",
+  "failure_mode": "Static QA benchmarks and manual red-teaming missed multi-turn vulnerabilities across 127 production agents, leading to an 84% attack success rate and lower task success.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Evaluations relied on static QA benchmarks and limited manual red-teaming that missed adaptive multi-turn attacks and task impact."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "RAG agents suffered context poisoning under adaptive multi-turn adversarial prompts."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Composite and workflow agents lacked strict component boundaries, enabling cross-component escalation and state mismanagement."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built A2A-Attack with standardized interaction traces, OWASP-aligned attack taxonomy, and dual scoring for security and end-to-end task robustness."
+    }
+  ],
+  "eval_tests": [
+    "Run adaptive multi-turn attacking agents against target agents within a fixed interaction budget.",
+    "Measure both security attack success rate and end-to-end task success rate on every evaluation run.",
+    "Ablate adversarial test suites across QA, RAG, workflow, and composite agent architectures."
+  ],
+  "constraints": [
+    "Do not rely solely on static QA benchmarks or limited manual red-teaming for production agents.",
+    "Record standardized interaction traces and score downstream task robustness alongside security outcomes."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "critical",
+  "extraction_confidence": 0.88
+}

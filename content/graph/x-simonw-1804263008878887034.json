@@ -1,0 +1,5 @@
+{
+  "story_id": "x-simonw-1804263008878887034",
+  "skip": true,
+  "reason": "Architectural observation noting production systems rely on BM25 full-text search; contains no AI failure, incident, or defect mechanism."
+}

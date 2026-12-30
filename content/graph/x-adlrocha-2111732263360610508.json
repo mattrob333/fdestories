@@ -1,0 +1,36 @@
+{
+  "story_id": "x-adlrocha-2111732263360610508",
+  "deployment_cluster": "x-adlrocha-2111732263360610508",
+  "workflow": "CI evaluation of a code-review agent using an automated judge",
+  "failure_mode": "Slow, expensive, and noisy generative LLM judge kept code-review evals out of CI and made red tests ambiguous.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Generative judge verdicts varied between runs, keeping evals out of CI and making red tests ambiguous between agent regressions and judge noise."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Replaced the generative LLM judge with an OpenAI Decisions API model, cutting cost roughly in half at 186 ms per verdict and 90.7% agreement."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Ran the code-review evaluation in CI on every commit once the decision model made verdict latency and cost viable."
+    }
+  ],
+  "eval_tests": [
+    "Compare decision-model verdicts against historical judge labels and confirm agreement stays near the team's 90.7% baseline.",
+    "Check judge confidence scores on repeated runs of unchanged agent outputs to flag unstable or flaky test cases."
+  ],
+  "constraints": [
+    "Flag low-confidence judge verdicts as flaky eval signals rather than treating every red CI test as an agent regression.",
+    "Keep judged code-review evals fast and cheap enough to execute in CI on every commit."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

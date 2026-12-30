@@ -1,0 +1,53 @@
+{
+  "story_id": "rippling-built-multi-agent-ai-across-hr-it-payroll",
+  "deployment_cluster": "rippling-built-multi-agent-ai-across-hr-it-payroll",
+  "workflow": "Multi-agent enterprise assistant across HR, IT, payroll, and finance",
+  "failure_mode": "Passing thousands of table schemas caused context bloat and entity ambiguity across domains while agents hallucinated long IDs.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Thousands of tables and shared terms like balance across health savings, cards, payroll, and time-off caused domain ambiguity."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Passing full schema chunks to the LLM caused severe context bloat that could not fit within expected response times."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "LLMs hallucinated when reciting long alphanumeric entity IDs across multi-step tool calls."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Used domain-first search, re-rankers, and dynamic domain-scoped skill injection, cutting context size by 100 to 500x."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Isolated write normalization in sandboxed deterministic code execution and pinned entity IDs in a REPL variable store."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Ran offline, 300 to 400 post-merge integration, about 10 deploy-blocking, and continuous LangSmith evals."
+    }
+  ],
+  "eval_tests": [
+    "Test ambiguous multi-domain queries like balance to confirm domain routing disambiguates HR, payroll, card, and finance entities.",
+    "Verify long alphanumeric IDs pass via REPL variable pinning without hallucination across multi-step write calls.",
+    "Run the deploy-blocking scenarios and post-merge integration eval suite before shipping agent updates."
+  ],
+  "constraints": [
+    "Identify the target domain first and inject domain-scoped skills instead of full cross-domain schemas.",
+    "Format write payloads using deterministic sandboxed code execution rather than LLM generation.",
+    "Pin entity IDs in a runtime variable store and require human PR review before merging trace-driven fixes."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

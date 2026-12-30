@@ -1,0 +1,53 @@
+{
+  "story_id": "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
+  "deployment_cluster": "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
+  "workflow": "RAG Q&A pipeline extracting and validating facts across messy multi-document PDF mortgage loan files",
+  "failure_mode": "Degraded PDFs hurt OCR, adversarial forged pages fooled dense retrieval and fuzzy metrics, and cross-encoder reranking demoted gold docs.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Badly degraded scanned mortgage PDFs degraded OCR quality prior to downstream chunking and retrieval."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Adversarial loan bundles injected semantically near-identical fake closing disclosures and instruction pages that fooled dense retrieval."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Fuzzy-similarity answer metrics nearly passed answers parroting injected values, and unequal-depth runs masked reranker degradation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Added PDF text-layer detection, dual-engine ChandraOCR with Tesseract 5 fallback, doc-type boundary splitting, and metadata-preserving chunks."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built a four-layer eval harness scoring OCR, classification, retrieval, and answers independently against frozen ground truth and adversarial distractor checks."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Added regex amount checks, used BM25 lexical matching on forged duplicates, and disabled the reranker per ADR-10 after equal-depth scoring showed it demoted gold docs."
+    }
+  ],
+  "eval_tests": [
+    "Answers that parrot injected distractor disclosure values fail explicit distractor detection checks.",
+    "Four-layer eval scores OCR, doc classification, retrieval hit rate, and answer pass rate separately on frozen ground truth.",
+    "Equal-depth retrieval ablation verifies BM25 and vector retrieval rank authentic closing disclosures above forged near-duplicates."
+  ],
+  "constraints": [
+    "Detect existing PDF text layers first and run dual-engine OCR fallback only on scanned pages.",
+    "Separate document types and boundaries before chunking and preserve page metadata.",
+    "Compare retriever and reranker configurations strictly at equal retrieval depth."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

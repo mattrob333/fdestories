@@ -1,0 +1,36 @@
+{
+  "story_id": "x-eforus_overseer-2136783738394824723",
+  "deployment_cluster": "x-eforus_overseer-2136783738394824723",
+  "workflow": "Agent-callable web fetch via yawlabs/fetch-mcp MCP server",
+  "failure_mode": "fetch-mcp SSRF guard checked only the initial URL and missed literal-IP redirects to 169.254.169.254, letting prompt injection steer agents to cloud metadata.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "The fetch-mcp SSRF guard validated only the initial URL and skipped redirect targets including literal IPs."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Untrusted inputs could steer the agent-callable fetcher via prompt injection into cloud metadata redirects."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Upgrade to fetch-mcp v0.7.1 and validate every HTTP redirect hop, including literal IPs, to block SSRF to cloud metadata."
+    }
+  ],
+  "eval_tests": [
+    "Send a URL redirecting to literal IP 169.254.169.254 and verify fetch-mcp blocks the redirect hop.",
+    "Repeat the fetch request with a read-only identity and inspect the action log for unauthorized egress."
+  ],
+  "constraints": [
+    "Upgrade fetch-mcp to v0.7.1 or newer and validate every redirect hop, including literal IPs.",
+    "Block agent fetch egress to cloud metadata IP 169.254.169.254 across all redirects."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.9
+}

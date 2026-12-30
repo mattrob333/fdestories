@@ -1,0 +1,53 @@
+{
+  "story_id": "one-agent-vs-six-subagents-measured-speed-cost",
+  "deployment_cluster": "one-agent-vs-six-subagents-measured-speed-cost",
+  "workflow": "Multi-agent vs single-agent coding workflow evaluation on repository tasks",
+  "failure_mode": "Six subagents inflated latency and tokens via redundant repo reads, while a single agent missed framework edge cases and replay evals leaked future solutions.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "In the six-agent flow, each subagent re-read repository context, driving high active time, token usage, and frequent human interventions."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Replayed eval tasks leaked solutions via git history, transcripts, plans, and sibling sandboxes, while reusable skills leaked task-specific hints."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "The single agent missed the Telescope double-count bug because it failed to inspect framework code calling shouldReport() before the handler."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Evaluated flows in parent-commit sandboxes fenced from git history and sibling runs against hidden tests and a pre-set win rule."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Adopted a hybrid with one writing agent, a reviewer, and one read-only qa subagent that restored edge-case detection at 44 percent less time."
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "implemented",
+      "note": "Locked a pre-run win rule requiring full behavior score, at least 30 percent time or token savings, and no extra interventions."
+    }
+  ],
+  "eval_tests": [
+    "Run replay tasks in fenced parent-commit sandboxes and verify agents cannot read future git history, transcripts, or sibling sandboxes.",
+    "Execute hidden behavioral tests on the hybrid flow to verify framework edge cases like Telescope double-counting are caught.",
+    "Verify reusable skills contain no task-specific hints learned from baseline eval runs."
+  ],
+  "constraints": [
+    "Fence replay evaluation sandboxes from git history, transcripts, plans, and sibling sandboxes.",
+    "Never write task-specific eval solutions into reusable agent skills.",
+    "Lock the pass/fail win rule before running comparisons and enforce hidden behavior tests alongside latency and token targets."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

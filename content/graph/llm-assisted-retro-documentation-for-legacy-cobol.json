@@ -1,0 +1,52 @@
+{
+  "story_id": "llm-assisted-retro-documentation-for-legacy-cobol",
+  "deployment_cluster": "llm-assisted-retro-documentation-for-legacy-cobol",
+  "workflow": "Air-gapped retro-documentation generation from legacy banking COBOL source code",
+  "failure_mode": "Outdated COBOL docs, confidential non-trainable codebases, and single-LLM semantic gaps risked hallucinated banking business logic.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Functional documentation was missing or outdated because it was not updated after code changes and incidents."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Single-LLM setups missed higher-level business semantics while generative models risked hallucinating banking logic."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Standard overlap metrics like BLEU and ROUGE correlate weakly with human judgment on technical fidelity and business relevance."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Built an orchestrated multi-LLM pipeline with expert-validated pre-processing and structured prompts in air-gapped infra."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Combined LLM-as-a-Judge scoring with human expert review across factual fidelity, readability, and business relevance."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Engaged COBOL experts to validate pre-processing and review semantic fidelity of generated documentation."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate generated COBOL docs against source code using hybrid LLM-as-a-judge and human expert fidelity review.",
+    "Compare single-LLM versus orchestrated multi-LLM outputs to verify semantic capture without fabricated rules.",
+    "Verify the entire documentation pipeline executes inside an air-gapped environment with zero external egress."
+  ],
+  "constraints": [
+    "Run confidential legacy COBOL retro-documentation strictly inside air-gapped environments.",
+    "Pair LLM-as-a-judge scoring with COBOL expert review rather than relying on BLEU or ROUGE metrics."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

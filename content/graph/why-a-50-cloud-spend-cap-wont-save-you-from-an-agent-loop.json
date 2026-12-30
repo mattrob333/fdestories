@@ -1,0 +1,47 @@
+{
+  "story_id": "why-a-50-cloud-spend-cap-wont-save-you-from-an-agent-loop",
+  "deployment_cluster": "why-a-50-cloud-spend-cap-wont-save-you-from-an-agent-loop",
+  "workflow": "Metered multi-step LLM agent execution behind cloud billing spend caps",
+  "failure_mode": "Async cloud billing caps lagged minutes behind a runaway agent loop, incurring 412 dollars in overage, cutting off all users, and orphaning mid-chain tool state.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Asynchronous batch-metered cloud spend caps lagged minutes behind live spend, letting a runaway prompt loop burn 412 dollars over the 50 dollar cap."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Lack of edge client attestation allowed unverified callers to reach inference, and project-wide service caps affected every user at once."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Multi-step LLM tool loops lacked ACID transaction boundaries, leaving orphaned committed state when infrastructure paused mid-chain."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Enforced a synchronous per-user token bucket in Firestore ACID transactions before and after LLM calls, keeping cloud spend caps only as a final cutoff."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Added Firebase App Check client attestation at the ingress edge to block unauthorized callers before model inference."
+    }
+  ],
+  "eval_tests": [
+    "Simulate a runaway agent loop and verify the per-user Firestore token bucket blocks excess calls before cloud billing caps trip.",
+    "Verify one runaway user session receives structured rate-limit errors while concurrent healthy users continue uninterrupted.",
+    "Verify requests lacking valid Firebase App Check attestation are rejected at the edge before model inference."
+  ],
+  "constraints": [
+    "Enforce synchronous per-user token budgets before each LLM call instead of relying on async billing caps.",
+    "Validate client attestation at the ingress edge before invoking LLM inference."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

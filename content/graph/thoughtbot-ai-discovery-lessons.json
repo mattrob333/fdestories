@@ -1,0 +1,53 @@
+{
+  "story_id": "thoughtbot-ai-discovery-lessons",
+  "deployment_cluster": "thoughtbot-ai-discovery-lessons",
+  "workflow": "Qualitative customer and SME discovery interview synthesis in healthcare and education",
+  "failure_mode": "AI interview synthesis flattened stakeholder disagreement and nuance, generated unvalidated absolutes, and risked exposing private healthcare notes.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Summarization flattened human nuance and role disagreement regardless of context size, while producing overconfident unvalidated absolutes."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Using AI for strategic prioritization and problem framing yielded tool-biased suggestions instead of questioning whether tools were needed."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Without daily human researcher debriefs, synthesized summaries omitted contradicting participant perspectives and emotional weight."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Ran non-negotiable daily team debriefs across parallel discovery tracks to preserve stakeholder nuance and emotional weight."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Demanded exact source and speaker citations for claims and validated cross-transcript hypotheses against workflow data and assumption trackers."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Redacted personal identifiers from healthcare discovery notes before AI use and avoided treating LLMs as storage systems."
+    }
+  ],
+  "eval_tests": [
+    "Verify every synthesized theme links directly to raw interview quotes and identifies which participant expressed it.",
+    "Check synthesis outputs for contradicting participant accounts across different job roles rather than flattened consensus.",
+    "Confirm healthcare and client discovery notes contain zero unredacted personal identifiers before prompt submission."
+  ],
+  "constraints": [
+    "De-identify all personal and organizational details before sending discovery notes to external AI tools.",
+    "Require exact source and speaker citations for every synthesized claim and validate hypotheses against workflow data.",
+    "Restrict AI to qualitative pattern processing while keeping strategic interpretation and trade-offs with human researchers."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

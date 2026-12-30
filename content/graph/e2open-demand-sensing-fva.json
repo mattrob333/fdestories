@@ -1,0 +1,41 @@
+{
+  "story_id": "e2open-demand-sensing-fva",
+  "deployment_cluster": "e2open-demand-sensing-fva",
+  "workflow": "Demand forecasting and planner override governance in supply-chain planning",
+  "failure_mode": "Unchecked manual overrides across 39% of forecast buckets degraded AI baseline accuracy from 62% to 67% MAPE with minus 5% Forecast Value Add.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Adjustment counts and aggregate consensus numbers masked negative Forecast Value Add because overrides were not scored against the baseline."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Planning teams lacked override governance rules and evidence thresholds before replacing the AI forecast baseline."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Saved original AI baselines and applied Forecast Value Add analysis comparing baseline versus planner-adjusted consensus against actuals."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Automated forecast buckets where the AI baseline won and shifted planner effort to targeted, evidence-based exceptions."
+    }
+  ],
+  "eval_tests": [
+    "Persist the unedited AI baseline forecast before every planner edit and score both against actual demand.",
+    "Break out Forecast Value Add by planning horizon and product segment to spot negative-value override patterns."
+  ],
+  "constraints": [
+    "Do not allow unmeasured manual overrides without recording the original AI baseline for comparison.",
+    "Require defined exception criteria and supporting evidence before planners override the baseline."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.88
+}

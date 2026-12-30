@@ -1,0 +1,51 @@
+{
+  "story_id": "portable-skill-agentic-rag-for-customer-support",
+  "deployment_cluster": "portable-skill-agentic-rag-for-customer-support",
+  "workflow": "Customer support resolution drafting and policy evidence retrieval over curated KB",
+  "failure_mode": "Portable skill agent matched human procedures on 99.2% of cases but lagged on evidence sufficiency at 83.3% and ran ten times slower.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Multiple agentic retrieval and drafting steps per case raised latency from ~8-9 s to ~90 s per case."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "inferred",
+      "note": "Policy and taxonomy drift made complex RAG stacks with re-rankers and query rewriters costly to maintain via model updates."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Agent achieved 99.2% procedural equivalence but only 83.3% evidence sufficiency on verbatim policy extraction."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Replaced learned RAG artifacts with a SKILL.md manual and structured wiki index over 2,700 Markdown pages with stable IDs."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added deterministic format-checking validation scripts to enforce step and output contracts."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Advises requiring human review of every generated support case in latency-tolerant workflows."
+    }
+  ],
+  "eval_tests": [
+    "Held-out evaluation across 132 real support cases measures both procedural equivalence and verbatim evidence sufficiency.",
+    "Deterministic validation scripts verify output format and cited source article identifiers before review."
+  ],
+  "constraints": [
+    "Deploy the portable skill pattern only for latency-tolerant workflows that can absorb about 90 seconds per case.",
+    "Require a mature corpus with stable document identifiers and human review on every generated case."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.94
+}

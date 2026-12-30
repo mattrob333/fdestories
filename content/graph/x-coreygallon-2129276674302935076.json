@@ -1,0 +1,41 @@
+{
+  "story_id": "x-coreygallon-2129276674302935076",
+  "deployment_cluster": "x-coreygallon-2129276674302935076",
+  "workflow": "Automated evaluation pipeline for a live financial-research agent",
+  "failure_mode": "Knowledge-cutoff LLM judge failed all 13 live financial reports, and an actionability judge had only 46% agreement with human labels.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "A correctness LLM judge rejected all 13 live 2026 stock reports due to its training cutoff, and an actionability judge had 46% human agreement."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Used LLM judges for deterministic checks like verifying a stock ticker's presence where a five-line code check worked."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Implemented cheap deterministic code evals, including a five-line check that caught a report missing Amazon's ticker."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Switch to faithfulness evals supplied with the agent's source material, calibrate judges against human labels, and tighten rubrics."
+    }
+  ],
+  "eval_tests": [
+    "Provide the faithfulness judge the same live source documents the agent used and confirm accurate reports are not rejected by cutoff.",
+    "Run deterministic code checks for required output fields like stock tickers before invoking LLM judges."
+  ],
+  "constraints": [
+    "Calibrate LLM judges against human-labeled held-out examples and audit disagreements before trusting scores.",
+    "Grade final outputs with deterministic code checks for structural rules rather than grading execution paths."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

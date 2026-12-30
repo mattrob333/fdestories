@@ -1,0 +1,53 @@
+{
+  "story_id": "linkedin-genai-agent-stack-multi-agent-orchestration",
+  "deployment_cluster": "linkedin-genai-agent-stack-multi-agent-orchestration",
+  "workflow": "Multi-agent Hiring Assistant orchestration on enterprise messaging infrastructure",
+  "failure_mode": "Monolithic agent design stalled on long-running parallel tasks, distributed state, and missing lifecycle telemetry and push delivery.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "A single monolithic agent could not handle complex long-running workflows needing parallel execution and failure isolation."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Dynamic LLM reasoning and downstream tool calls lacked correlated lifecycle observability across distributed requests."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "LLM cognitive limitations required human-in-the-loop checkpoints at key decision points rather than full autonomy."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Decomposed monolithic flows into modular gRPC-defined agents registered in a central skill registry."
+    },
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Built orchestration on existing messaging with FIFO delivery, parallel threads, persistent retries, push, sync, and fallbacks."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Instrumented LLM calls, tool invocations, and memory into privacy-safe OpenTelemetry spans correlated end to end."
+    }
+  ],
+  "eval_tests": [
+    "Replay aggregated execution traces through offline regression suites before rolling out model or prompt changes.",
+    "Verify parallel multi-agent message sequences keep FIFO ordering, persistent retries, and error fallbacks under load.",
+    "Check OpenTelemetry spans record LLM calls, tools, and memory without exposing sensitive user fields."
+  ],
+  "constraints": [
+    "Decompose complex workflows into schema-defined modular agents orchestrated over resilient messaging.",
+    "Gate key high-impact agent decisions behind human-in-the-loop approval or clarification steps.",
+    "Emit privacy-safe lifecycle traces and feed aggregated traces into offline evaluation datasets."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

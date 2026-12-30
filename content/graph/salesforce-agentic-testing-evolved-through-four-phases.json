@@ -1,0 +1,52 @@
+{
+  "story_id": "salesforce-agentic-testing-evolved-through-four-phases",
+  "deployment_cluster": "salesforce-agentic-testing-evolved-through-four-phases",
+  "workflow": "Service Cloud agent testing across multi-turn customer journeys and voice handoffs",
+  "failure_mode": "Agents reported success without changing records, single-turn lab tests missed multi-turn and airline-domain failures, and retrieval picked wrong similar KB articles.",
+  "root_causes": [
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "Agents reported task success without confirming underlying state changes or retrieved metrics."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Internal lab scenarios lacked customer industry terminology, multi-question emails, and full multi-turn journey coverage."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Agents struggled to disambiguate similar knowledge articles and maintain intent across later conversation turns."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "implemented",
+      "note": "Validated step traces, retrieved metrics, and underlying record state changes so tests confirm task completion rather than response text."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built multi-turn and agent-to-agent voice test scenarios modeled on customer deployments alongside deterministic assertions and 5,000-call load tests."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Sampled 50 to 60 simulated calls for in-depth evaluation alongside LLM judges and trace checks."
+    }
+  ],
+  "eval_tests": [
+    "Assert the underlying CRM record or booking actually changed rather than accepting a success message.",
+    "Run full multi-turn customer journeys with industry terminology and multi-question inputs instead of single-turn prompts.",
+    "Verify retrieval selects the exact target knowledge article when near-duplicate articles exist."
+  ],
+  "constraints": [
+    "Never replace deterministic state-change assertions with an LLM judge alone.",
+    "Include real customer domain terms and multi-turn handoffs in pre-release evaluation suites."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

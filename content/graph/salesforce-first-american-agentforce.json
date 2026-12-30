@@ -1,0 +1,52 @@
+{
+  "story_id": "salesforce-first-american-agentforce",
+  "deployment_cluster": "salesforce-first-american-agentforce",
+  "workflow": "Playbook-grounded sales assistant for CRM digests, updates, and outbound drafts at First American",
+  "failure_mode": "Unverified agent writes or outbound messages risked corrupting CRM records or sending inaccurate statements under a sales representative's name in a regulated title insurer.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Allowing an autonomous sales agent to write CRM records or send customer messages directly creates compliance and reputational exposure."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Relying on model judgment alone without hard consent rules could let unverified facts reach customers or overwrite trusted CRM data."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Without unified account history and a grounded sales playbook, reps struggled to translate fragmented data across four systems into next steps."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Enforced a propose-then-approve architecture where no CRM record is modified and no outbound message is sent without explicit sales rep consent."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Configured hard guardrails and Einstein Trust Layer grounding so the assistant answers only in scope, never speculates beyond data, and refuses prompt overrides."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Grounded all five assistant use cases in a unified Data 360 sales playbook and aggregated account history before deploying the AI consumption layer."
+    }
+  ],
+  "eval_tests": [
+    "Verify the agent cannot create, update, or delete any CRM record without explicit human rep approval.",
+    "Confirm outbound customer drafts are held for rep review and never sent autonomously.",
+    "Test that off-topic requests and prompt override attempts are refused or redirected."
+  ],
+  "constraints": [
+    "Enforce propose-then-approve consent for all CRM writes and outbound communications by rule, not prompt training.",
+    "Aggregate trusted CRM data and sales playbooks before layering an AI consumption assistant on top."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

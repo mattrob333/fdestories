@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "evaluation-measurement", "user-adoption-change-mgmt"]
 software_types: ["customer-support-automation", "rag-enterprise-search"]
-platforms_used: ["anthropic-claude", "oracle"]
+platforms_used: []
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Airbnb built an Agent-in-the-Loop framework to collect feedback during live support work. Agents rated response pairs, adoption decisions, knowledge relevance, and missing knowledge. The team fed those signals into retrieval, ranking, and generation training."
 key_takeaways: ["Live agent feedback creates a data flywheel for retrieval, ranking, and generation.", "Missing knowledge needs faster capture than preference and relevance signals.", "Virtual-judge filtering plus sampled human checks can control annotation quality."]

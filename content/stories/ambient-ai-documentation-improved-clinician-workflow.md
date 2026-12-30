@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["healthcare"]
 problem_types: ["evaluation-measurement", "user-adoption-change-mgmt", "workflow-orchestration"]
 software_types: ["ambient-clinical-documentation"]
-platforms_used: ["abridge", "workday"]
+platforms_used: ["abridge"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "production-rollout", "evaluation-hardening"]
 summary: "The team surveyed ambulatory clinicians before and after Abridge ambient AI documentation rollout. Clinicians reported easier documentation workflow and faster note completion. Most respondents reported lower documentation burden, less after-hours work, lower burnout risk, and higher job satisfaction."
 key_takeaways: ["Clinicians reported significantly easier documentation workflow after Abridge use.", "Clinicians reported significantly easier note completion after Abridge use.", "Specialty type and days of use did not significantly affect survey responses."]

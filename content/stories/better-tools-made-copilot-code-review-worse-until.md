@@ -1,10 +1,10 @@
 ---
 id: "better-tools-made-copilot-code-review-worse-until"
 title: "Better tools made Copilot code review worse until instructions matched reviewer workflow"
-author: "GitHub Engineering"
+author: "Napalys Klicius"
 organization: "GitHub"
 date: "2026-07-10"
-url: "https://enggist.vercel.app/post/abd90df4-0b8f-4496-b0ca-0e580105ec56"
+url: "https://github.blog/ai-and-ml/github-copilot/better-tools-made-copilot-code-review-worse-heres-how-we-actually-improved-it/"
 source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "evaluation-measurement"]
@@ -14,7 +14,7 @@ engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout
 summary: "GitHub replaced Copilot code review tools with shared Copilot CLI tools. Benchmarks showed higher cost and fewer useful comments. The team rewrote instructions to anchor the agent to the diff and ask targeted questions. Average review cost fell about 20% with the same review quality."
 key_takeaways: ["Workflow-specific instructions matter more than raw tool power.", "Trace inspection reveals behavior that final scores hide.", "Shared tools need product-specific instructions and benchmarks."]
 evidence_tier: "T2"
-evidence_note: "First-hand GitHub Engineering account with internal benchmark results."
+evidence_note: "First-hand GitHub engineering blog post by Napalys Klicius with internal benchmark results."
 usage_rights_status: "unknown"
 training_eligible: false
 assumption_vs_reality: "The team expected shared, better-maintained tools to improve review quality and cost. Instead, the agent browsed broadly, accumulated context, and performed worse until instructions changed."
@@ -73,8 +73,8 @@ GitHub replaced Copilot code review tools with shared Copilot CLI tools. Benchma
 
 ## Evidence
 
-**T2** — First-hand GitHub Engineering account with internal benchmark results.
+**T2** — First-hand GitHub engineering blog post by Napalys Klicius with internal benchmark results.
 
 ## Source
 
-[GitHub Engineering](https://enggist.vercel.app/post/abd90df4-0b8f-4496-b0ca-0e580105ec56) · GitHub · 2026-07-10
+[Napalys Klicius](https://github.blog/ai-and-ml/github-copilot/better-tools-made-copilot-code-review-worse-heres-how-we-actually-improved-it/) · GitHub · 2026-07-10

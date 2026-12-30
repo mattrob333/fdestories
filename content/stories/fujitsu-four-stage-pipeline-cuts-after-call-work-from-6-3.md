@@ -1,11 +1,11 @@
 ---
 id: "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3"
 title: "Fujitsu four-stage pipeline cuts after-call work from 6.3 to 3.1 minutes"
-author: "Thor Schaeff"
-organization: "Fujitsu"
+author: "Dippu Kumar Singh"
+organization: "Fujitsu via TalksIntel AI"
 date: "unknown"
 url: "https://talksintel.ai/ai-ml/conferences/aie-eu-2026/voiceops-ifying-low-latency-intelligence-extraction-from-messy-audio-streams/"
-source_type: "engineering-blog"
+source_type: "interview-podcast"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "data-quality-silos", "hallucination-reliability"]
 software_types: ["voice-ai", "customer-support-automation"]
@@ -13,8 +13,8 @@ platforms_used: []
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Fujitsu built a four-stage pipeline for contact center calls. It captures stereo audio, filters noise, masks PII, transcribes speech, and generates structured JSON for CRM fields. Average after-call work fell from 6.3 minutes to 3.1 minutes across 500 seats."
 key_takeaways: ["Stereo separation and PII masking precede reliable LLM summarization.", "Structured JSON output improves data consistency over memory-based notes.", "STT accuracy limits LLM quality on heavy accents and poor audio."]
-evidence_tier: "T3"
-evidence_note: "Attributed Fujitsu case reported by TalksIntel with named metrics and pipeline details."
+evidence_tier: "T5"
+evidence_note: "Secondary TalksIntel summary of Dippu Kumar Singh's (Fujitsu) AI Engineer Europe 2026 talk; metrics not independently verified."
 usage_rights_status: "unknown"
 training_eligible: false
 assumption_vs_reality: "The team expected operators to spend most time talking to customers. In reality, after-call work averaged 6.3 minutes, nearly equal to the 6.5 minute average call."
@@ -70,8 +70,8 @@ Fujitsu built a four-stage pipeline for contact center calls. It captures stereo
 
 ## Evidence
 
-**T3** — Attributed Fujitsu case reported by TalksIntel with named metrics and pipeline details.
+**T5** — Secondary TalksIntel summary of Dippu Kumar Singh's (Fujitsu) AI Engineer Europe 2026 talk; metrics not independently verified.
 
 ## Source
 
-[Thor Schaeff](https://talksintel.ai/ai-ml/conferences/aie-eu-2026/voiceops-ifying-low-latency-intelligence-extraction-from-messy-audio-streams/) · Fujitsu · unknown
+[Dippu Kumar Singh](https://talksintel.ai/ai-ml/conferences/aie-eu-2026/voiceops-ifying-low-latency-intelligence-extraction-from-messy-audio-streams/) · Fujitsu via TalksIntel AI · unknown

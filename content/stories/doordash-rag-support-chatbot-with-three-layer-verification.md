@@ -2,19 +2,19 @@
 id: "doordash-rag-support-chatbot-with-three-layer-verification"
 title: "DoorDash RAG Support Chatbot With Three-Layer Verification"
 author: "Paolo Perrone"
-organization: "DoorDash"
+organization: "The AI Engineer"
 date: "2026-04-24"
 url: "https://theaiengineer.substack.com/p/how-doordash-built-their-rag-system"
 source_type: "engineering-blog"
 industries: ["logistics-supply-chain"]
 problem_types: ["hallucination-reliability", "evaluation-measurement", "latency-cost", "unstructured-documents"]
-software_types: ["rag-enterprise-search", "llm-evaluation-harness"]
+software_types: ["rag-enterprise-search", "llm-evaluation-harness", "customer-support-automation"]
 platforms_used: []
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "DoorDash replaced a flow-based support system with a RAG chatbot for Dashers. RAG alone still produced invented policies and insurance products. The team added a two-tier guardrail, an offline LLM Judge, and a simulation flywheel before deployment."
 key_takeaways: ["Scale verification cost with suspicion level, not uniformly.", "Start with guardrail, then add Judge, then add simulation flywheel as volume grows.", "Treat every LLM response as untrusted until verification passes."]
-evidence_tier: "T3"
-evidence_note: "Attributed case summary of DoorDash system with named outcomes but no primary source links."
+evidence_tier: "T5"
+evidence_note: "Secondary Substack summary of DoorDash's Dasher support RAG chatbot with no primary source links."
 usage_rights_status: "unknown"
 training_eligible: false
 assumption_vs_reality: "The team expected RAG retrieval to ground answers. In practice, the LLM fell back to training data when context was ambiguous and invented procedures."
@@ -72,8 +72,8 @@ DoorDash replaced a flow-based support system with a RAG chatbot for Dashers. RA
 
 ## Evidence
 
-**T3** — Attributed case summary of DoorDash system with named outcomes but no primary source links.
+**T5** — Secondary Substack summary of DoorDash's Dasher support RAG chatbot with no primary source links.
 
 ## Source
 
-[Paolo Perrone](https://theaiengineer.substack.com/p/how-doordash-built-their-rag-system) · DoorDash · 2026-04-24
+[Paolo Perrone](https://theaiengineer.substack.com/p/how-doordash-built-their-rag-system) · The AI Engineer · 2026-04-24

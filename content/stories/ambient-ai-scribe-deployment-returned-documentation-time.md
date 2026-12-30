@@ -9,7 +9,7 @@ source_type: "case-study"
 industries: ["healthcare"]
 problem_types: ["evaluation-measurement", "user-adoption-change-mgmt", "latency-cost"]
 software_types: ["ambient-clinical-documentation"]
-platforms_used: ["epic", "abridge", "anthropic-claude"]
+platforms_used: ["epic", "abridge"]
 engagement_phases: ["discovery-scoping", "data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Jefferson Health deployed an ambient AI scribe across ambulatory practices one year after a merger. The team analyzed 283,028 encounters over six months. Documentation effort fell sharply, and patient experience showed no evidence of harm."
 key_takeaways: ["Ambient AI acted as a floor-raiser for documentation burden.", "Advanced practice clinicians gained about 2.5 times the daily reduction of physicians.", "Patient experience scored equivalent to or higher than non-ambient encounters."]

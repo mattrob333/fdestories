@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["manufacturing"]
 problem_types: ["evaluation-measurement", "user-adoption-change-mgmt", "production-monitoring-drift"]
 software_types: ["fine-tuning-mlops"]
-platforms_used: ["airflow"]
+platforms_used: []
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "The study added a Validate phase to the Process Monitoring for Quality framework. The phase adds human oversight and interpretability to machine learning decisions. The team tested the framework in a high-precision automotive component facility for engine valve defects."
 key_takeaways: ["Human validation increased trust in AI-driven quality control.", "Seat height and undercut diameter were key defect predictors.", "Interpretable ML supports Quality 4.0 adoption in manufacturing."]

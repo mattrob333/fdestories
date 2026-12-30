@@ -13,8 +13,8 @@ platforms_used: ["anthropic-claude"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "Listing all sub-agents in prompts or function-calling fails at scale. The paper tests a three-stage, training-free router. Stage one uses semantic search. Stage two uses a cross-encoder reranker. Stage three uses LLM selection with off-the-shelf models."
 key_takeaways: ["A training-free three-stage router can balance accuracy, latency, and cost.", "A smaller model can match a larger model when retrieval and reranking narrow the choice.", "Full agent listing does not scale."]
-evidence_tier: "T5"
-evidence_note: "arXiv preprint reporting an internal production dataset; not peer-reviewed."
+evidence_tier: "T2"
+evidence_note: "Named AWS Support authors report first-hand production routing dataset and results; arXiv preprint, not peer-reviewed."
 usage_rights_status: "unknown"
 training_eligible: false
 assumption_vs_reality: "The team expected listing all sub-agents to work as the agent count grew. In practice, context limits, attention degradation, latency, and cost blocked that approach."
@@ -37,9 +37,9 @@ Listing all sub-agents in prompts or function-calling fails at scale. The paper 
 
 ## Measured outcomes and stack
 
-- **Routing cost vs Opus 4.8**: Opus 4.8 cost → 10% of Opus model cost *(unverified)*
-- **Internal dataset size**: 1.2K+ sub-agents *(unverified)*
-- **Public benchmark size**: 9.7K+ sub-agents *(unverified)*
+- **Routing cost vs Opus 4.8**: Opus 4.8 cost → 10% of Opus model cost *(first-hand)*
+- **Internal dataset size**: 1.2K+ sub-agents *(first-hand)*
+- **Public benchmark size**: 9.7K+ sub-agents *(first-hand)*
 - **Stack:** models=Haiku 4.5, Opus 4.8 | orchestration/RAG=Semantic search, Cross-encoder reranker, LLM selection | enterprise=AWS Support production traffic
 
 ## Playbook steps
@@ -65,7 +65,7 @@ Listing all sub-agents in prompts or function-calling fails at scale. The paper 
 
 ## Evidence
 
-**T5** — arXiv preprint reporting an internal production dataset; not peer-reviewed.
+**T2** — Named AWS Support authors report first-hand production routing dataset and results; arXiv preprint, not peer-reviewed.
 
 ## Source
 

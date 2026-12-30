@@ -3,16 +3,16 @@
   "ontology_version": "1.0",
   "site_url": "https://fdestories.com",
   "counts": {
-    "stories_total": 430,
-    "stories_extracted": 354,
+    "stories_total": 423,
+    "stories_extracted": 353,
     "stories_skipped": 48,
-    "independent_deployments": 348,
+    "independent_deployments": 347,
     "root_causes": 20,
     "solution_patterns": 22,
-    "edges": 1537,
-    "reported_cause_links": 682,
-    "implemented_solution_links": 605,
-    "eval_tests_total": 938
+    "edges": 1528,
+    "reported_cause_links": 679,
+    "implemented_solution_links": 602,
+    "eval_tests_total": 935
   },
   "skipped_stories": [
     {
@@ -745,7 +745,6 @@
           "notion-ai",
           "openai",
           "openai-codex",
-          "oracle",
           "playwright",
           "postgres",
           "railway",
@@ -963,7 +962,6 @@
           "obsidian",
           "openai",
           "openai-gpt-4",
-          "oracle",
           "postgres",
           "practical-law",
           "salesforce",
@@ -1547,7 +1545,6 @@
           "openai",
           "openai-codex",
           "openai-gpt-4",
-          "oracle",
           "palantir-aip",
           "palantir-foundry",
           "postgres",
@@ -1610,10 +1607,10 @@
         "label": "Unbounded agent loops or costly routing",
         "category": "cost-latency",
         "description": "Missing loop breakers, spend caps, or excessive model calls/routing drove runaway token costs or severe latency spikes.",
-        "story_count": 88,
-        "deployment_count": 86,
+        "story_count": 87,
+        "deployment_count": 85,
         "strong_t1_t2_count": 55,
-        "reported_count": 79,
+        "reported_count": 78,
         "inferred_count": 9,
         "industries": [
           "financial-services",
@@ -1627,7 +1624,6 @@
           "retail-ecommerce"
         ],
         "platforms": [
-          "airflow",
           "amazon-opensearch-serverless",
           "anthropic-claude",
           "aws-bedrock",
@@ -1638,7 +1634,6 @@
           "bm25",
           "braintrust",
           "claude-code",
-          "cohere-north",
           "confluence",
           "cursor",
           "databricks-genie",
@@ -1758,7 +1753,6 @@
           "netflix-adds-ai-error-extraction-to-diagnose-failed",
           "netflix-consolidated-ml-inference-onto-one-platform",
           "netflix-pensive-ai-adds-bounded-llm-extraction",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
           "odia-distillation-to-accelerate-llm-function-calling",
           "one-agent-vs-six-subagents-measured-speed-cost",
           "orderguard-refund-agent-silently-approved-refunds-sentry",
@@ -2310,7 +2304,6 @@
           "openai",
           "openai-codex",
           "openai-gpt-4",
-          "oracle",
           "postgres",
           "power-automate",
           "qdrant",
@@ -2481,10 +2474,10 @@
         "label": "Fragile legacy system integration",
         "category": "architecture",
         "description": "Brittle APIs, missing schemas, rate limits, undocumented ERP behaviors, or environment mismatches broke production workflows.",
-        "story_count": 45,
-        "deployment_count": 45,
+        "story_count": 44,
+        "deployment_count": 44,
         "strong_t1_t2_count": 27,
-        "reported_count": 40,
+        "reported_count": 39,
         "inferred_count": 5,
         "industries": [
           "defense-gov",
@@ -2530,7 +2523,6 @@
           "google-gemini",
           "huggingface",
           "jira",
-          "kafka",
           "kubernetes",
           "langchain",
           "langgraph",
@@ -2543,7 +2535,6 @@
           "microsoft-power-platform",
           "microsoft-sharepoint",
           "n8n",
-          "notion-ai",
           "ollama",
           "openai",
           "openai-codex",
@@ -2616,7 +2607,6 @@
           "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
           "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
           "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
           "on-prem-llm-deployment-for-air-gapped-federal-environments",
           "oracle-19c-to-sql-server-2022-migration-preprocessing",
           "production-llm-engineering-cost-retry-latency-and-output",
@@ -2848,10 +2838,10 @@
         "label": "Wrong AI vs deterministic code boundary",
         "category": "architecture",
         "description": "Teams asked an LLM to perform tasks better solved by plain code, rules, SQL, lookup tables, or simpler workflow automation.",
-        "story_count": 43,
-        "deployment_count": 43,
+        "story_count": 42,
+        "deployment_count": 42,
         "strong_t1_t2_count": 32,
-        "reported_count": 22,
+        "reported_count": 21,
         "inferred_count": 21,
         "industries": [
           "defense-gov",
@@ -2888,7 +2878,6 @@
           "github",
           "google-gemini",
           "jira",
-          "kafka",
           "kubernetes",
           "langgraph",
           "langsmith",
@@ -2952,7 +2941,6 @@
           "llm-augmented-reverse-engineering-of-business",
           "netflix-adds-ai-error-extraction-to-diagnose-failed",
           "netflix-pensive-ai-adds-bounded-llm-extraction",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
           "qover-ai-claims-processing-lessons",
           "redactor-llm-framework-for-clinical-data-de-identification",
           "replacing-llms-with-rules-estimators-and-templates",
@@ -4280,7 +4268,6 @@
           "openai",
           "openai-codex",
           "openai-gpt-4",
-          "oracle",
           "postgres",
           "practical-law",
           "roboflow",
@@ -4365,7 +4352,6 @@
           "bm25",
           "braintrust",
           "claude-code",
-          "cohere-north",
           "crewai",
           "cursor",
           "databricks-genie",
@@ -5287,10 +5273,10 @@
         "level": "bounded-ai",
         "description": "Split complex workflows into smaller verifiable steps, fine-tune compact models, or pair specialized retrievers per subtask.",
         "related_template_slug": "production-readiness-checklist",
-        "story_count": 75,
-        "deployment_count": 74,
+        "story_count": 74,
+        "deployment_count": 73,
         "strong_t1_t2_count": 55,
-        "implemented_count": 72,
+        "implemented_count": 71,
         "suggested_count": 3,
         "industries": [
           "defense-gov",
@@ -5306,7 +5292,6 @@
           "telecom"
         ],
         "platforms": [
-          "airflow",
           "anthropic-claude",
           "atlassian-rovo",
           "aws-bedrock",
@@ -5318,7 +5303,6 @@
           "bm25",
           "braintrust",
           "claude-code",
-          "cohere-north",
           "confluence",
           "crewai",
           "databricks-lakehouse",
@@ -5336,7 +5320,6 @@
           "huggingface",
           "intercom",
           "jira",
-          "kafka",
           "kubernetes",
           "langchain",
           "langgraph",
@@ -5437,7 +5420,6 @@
           "modernising-legacy-code-using-ai-smals-research-cases",
           "monday-com-sidekick-rebuilding-a-general-agent",
           "netflix-pensive-ai-adds-bounded-llm-extraction",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
           "odia-distillation-to-accelerate-llm-function-calling",
           "one-agent-vs-six-subagents-measured-speed-cost",
           "openai-fde-what-fde-means",
@@ -5472,10 +5454,10 @@
         "level": "deterministic",
         "description": "Replace unnecessary LLM steps with deterministic code, SQL, regex, workflows, or direct organizational process changes.",
         "related_template_slug": "no-go-qualification-memo",
-        "story_count": 56,
-        "deployment_count": 56,
+        "story_count": 55,
+        "deployment_count": 55,
         "strong_t1_t2_count": 36,
-        "implemented_count": 47,
+        "implemented_count": 46,
         "suggested_count": 9,
         "industries": [
           "defense-gov",
@@ -5517,7 +5499,6 @@
           "happy-returns",
           "huggingface",
           "jira",
-          "kafka",
           "kubernetes",
           "langchain",
           "langgraph",
@@ -5600,7 +5581,6 @@
           "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
           "netflix-adds-ai-error-extraction-to-diagnose-failed",
           "notion-ai-search-on-billion-scale-vector-search",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
           "orderguard-refund-agent-silently-approved-refunds-sentry",
           "production-llm-engineering-cost-retry-latency-and-output",
           "qover-ai-claims-processing-lessons",
@@ -5789,10 +5769,10 @@
         "level": "architecture",
         "description": "Split high-volume workloads into isolated queues, dead-letter lanes, and partial-completion checkpoints so single bad items do not stall batches.",
         "related_template_slug": "production-readiness-checklist",
-        "story_count": 14,
-        "deployment_count": 14,
+        "story_count": 13,
+        "deployment_count": 13,
         "strong_t1_t2_count": 10,
-        "implemented_count": 12,
+        "implemented_count": 11,
         "suggested_count": 2,
         "industries": [
           "financial-services",
@@ -5803,7 +5783,6 @@
           "retail-ecommerce"
         ],
         "platforms": [
-          "airflow",
           "anthropic-claude",
           "autogen",
           "aws-textract",
@@ -5820,7 +5799,6 @@
           "haystack",
           "huggingface",
           "jira",
-          "kafka",
           "kubernetes",
           "langchain",
           "langgraph",
@@ -5842,8 +5820,8 @@
           "unbounded-agent-loops-or-routing",
           "wrong-latency-or-metric-instrumentation",
           "missing-offline-evals",
-          "fragile-legacy-integration",
-          "missing-deterministic-validation"
+          "missing-deterministic-validation",
+          "model-reasoning-or-context-limit"
         ],
         "sample_eval_tests": [
           "Verify fault-injection tests trigger circuit breakers so one tool timeout stops cascading downstream.",
@@ -5862,7 +5840,6 @@
           "microservice-architecture-for-ocr-and-llm-document",
           "netflix-consolidated-ml-inference-onto-one-platform",
           "notion-ai-search-on-billion-scale-vector-search",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
           "rl-fine-tuning-gemma-4-for-bigquery-conversational",
           "shipping-an-ai-mentor-that-hallucinates-to-production",
           "x-jibinellickal-2116539942461735138",
@@ -6455,9 +6432,9 @@
       {
         "from": "unbounded-agent-loops-or-routing",
         "to": "task-decomposition-and-model-distillation",
-        "story_count": 30,
-        "deployment_count": 30,
-        "implemented_count": 28,
+        "story_count": 29,
+        "deployment_count": 29,
+        "implemented_count": 27,
         "story_ids": [
           "anthropic-multi-agent-research-system",
           "ask-doordash-agent-memory-system",
@@ -6479,7 +6456,6 @@
           "linkedin-genai-agent-stack-multi-agent-orchestration",
           "monday-com-sidekick-rebuilding-a-general-agent",
           "netflix-pensive-ai-adds-bounded-llm-extraction",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
           "odia-distillation-to-accelerate-llm-function-calling",
           "one-agent-vs-six-subagents-measured-speed-cost",
           "rl-fine-tuning-gemma-4-for-bigquery-conversational",
@@ -6523,39 +6499,6 @@
           "x-felixmedical-2133875879851819156",
           "x-jsanjayce-2135840980603387959",
           "x-whosmarianiq-2127434177473650716"
-        ]
-      },
-      {
-        "from": "wrong-ai-vs-code-boundary",
-        "to": "conventional-code-or-process-fix",
-        "story_count": 24,
-        "deployment_count": 24,
-        "implemented_count": 22,
-        "story_ids": [
-          "abhinav-bhatia-fde-discovery",
-          "aws-cobol-modernization-learnings",
-          "d-rac-pdf-normalization-and-multimodal-markdown",
-          "deterministic-by-design-code-wrappers",
-          "deterministic-orchestration-replaced-llm-agent-loop",
-          "doordash-ask-doordash-ai-shopping-assistant-architecture",
-          "doordash-builds-collaborative-ai-ecosystem",
-          "lessons-from-building-an-ai-powered-soc",
-          "llm-augmented-reverse-engineering-of-business",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-          "qover-ai-claims-processing-lessons",
-          "redactor-llm-framework-for-clinical-data-de-identification",
-          "replacing-llms-with-rules-estimators-and-templates",
-          "routing-and-guardrails-after-a-705-day-of-llm-spend",
-          "stripe-payment-method-factory-reusable-agent-prompts",
-          "text-to-sql-in-production-semantic-layer-and-compiler",
-          "x-calderbuild-2132818837103866185",
-          "x-coreygallon-2129276674302935076",
-          "x-goankan-2128541021818786023",
-          "x-hualulinyun-2137141450416828826",
-          "x-sanity_io-2135858334314185074",
-          "x-sh_reya-2128318167797637121",
-          "x-trq212-2027463795355095314"
         ]
       },
       {
@@ -6620,6 +6563,38 @@
           "x-ig_mohan_k-2133522430576701891",
           "x-jibinellickal-2116539942461735138",
           "zendesk-claude-custom-agents"
+        ]
+      },
+      {
+        "from": "wrong-ai-vs-code-boundary",
+        "to": "conventional-code-or-process-fix",
+        "story_count": 23,
+        "deployment_count": 23,
+        "implemented_count": 21,
+        "story_ids": [
+          "abhinav-bhatia-fde-discovery",
+          "aws-cobol-modernization-learnings",
+          "d-rac-pdf-normalization-and-multimodal-markdown",
+          "deterministic-by-design-code-wrappers",
+          "deterministic-orchestration-replaced-llm-agent-loop",
+          "doordash-ask-doordash-ai-shopping-assistant-architecture",
+          "doordash-builds-collaborative-ai-ecosystem",
+          "lessons-from-building-an-ai-powered-soc",
+          "llm-augmented-reverse-engineering-of-business",
+          "netflix-adds-ai-error-extraction-to-diagnose-failed",
+          "qover-ai-claims-processing-lessons",
+          "redactor-llm-framework-for-clinical-data-de-identification",
+          "replacing-llms-with-rules-estimators-and-templates",
+          "routing-and-guardrails-after-a-705-day-of-llm-spend",
+          "stripe-payment-method-factory-reusable-agent-prompts",
+          "text-to-sql-in-production-semantic-layer-and-compiler",
+          "x-calderbuild-2132818837103866185",
+          "x-coreygallon-2129276674302935076",
+          "x-goankan-2128541021818786023",
+          "x-hualulinyun-2137141450416828826",
+          "x-sanity_io-2135858334314185074",
+          "x-sh_reya-2128318167797637121",
+          "x-trq212-2027463795355095314"
         ]
       },
       {
@@ -7333,30 +7308,6 @@
         ]
       },
       {
-        "from": "unbounded-agent-loops-or-routing",
-        "to": "conventional-code-or-process-fix",
-        "story_count": 15,
-        "deployment_count": 15,
-        "implemented_count": 11,
-        "story_ids": [
-          "d-rac-pdf-normalization-and-multimodal-markdown",
-          "deterministic-orchestration-replaced-llm-agent-loop",
-          "fiddler-llm-as-judge-production",
-          "fine-tuned-small-models-match-frontier-llms-on-fixed",
-          "lessons-from-building-an-ai-powered-soc",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-          "orderguard-refund-agent-silently-approved-refunds-sentry",
-          "production-llm-engineering-cost-retry-latency-and-output",
-          "routing-and-guardrails-after-a-705-day-of-llm-spend",
-          "uber-dev-platform-agentic-shift-for-engineering",
-          "x-007gtm-2136101287028781225",
-          "x-ig_mohan_k-2133522430576701891",
-          "x-sanity_io-2135858334314185074",
-          "x-sh_reya-2128318167797637121"
-        ]
-      },
-      {
         "from": "llm-judge-or-eval-bias",
         "to": "end-to-end-user-telemetry",
         "story_count": 14,
@@ -7426,6 +7377,29 @@
         ]
       },
       {
+        "from": "unbounded-agent-loops-or-routing",
+        "to": "conventional-code-or-process-fix",
+        "story_count": 14,
+        "deployment_count": 14,
+        "implemented_count": 10,
+        "story_ids": [
+          "d-rac-pdf-normalization-and-multimodal-markdown",
+          "deterministic-orchestration-replaced-llm-agent-loop",
+          "fiddler-llm-as-judge-production",
+          "fine-tuned-small-models-match-frontier-llms-on-fixed",
+          "lessons-from-building-an-ai-powered-soc",
+          "netflix-adds-ai-error-extraction-to-diagnose-failed",
+          "orderguard-refund-agent-silently-approved-refunds-sentry",
+          "production-llm-engineering-cost-retry-latency-and-output",
+          "routing-and-guardrails-after-a-705-day-of-llm-spend",
+          "uber-dev-platform-agentic-shift-for-engineering",
+          "x-007gtm-2136101287028781225",
+          "x-ig_mohan_k-2133522430576701891",
+          "x-sanity_io-2135858334314185074",
+          "x-sh_reya-2128318167797637121"
+        ]
+      },
+      {
         "from": "undefined-business-semantics",
         "to": "deterministic-pre-execution-validator",
         "story_count": 14,
@@ -7446,28 +7420,6 @@
           "x-booksandbotsai-2109816158727619040",
           "x-hualulinyun-2137141450416828826",
           "zingle-ai-code-reviewer-for-data-teams-catches-cost"
-        ]
-      },
-      {
-        "from": "fragile-legacy-integration",
-        "to": "conventional-code-or-process-fix",
-        "story_count": 13,
-        "deployment_count": 13,
-        "implemented_count": 11,
-        "story_ids": [
-          "agentmigrate-agentic-database-migration-with-execution",
-          "ai-agents-funded-separately-from-sap-and-servicenow",
-          "aws-cobol-modernization-learnings",
-          "cavanagh-construction-uses-palantir-foundry",
-          "cohere-fdes-capability-not-dependency",
-          "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
-          "deterministic-by-design-code-wrappers",
-          "domino-air-gapped-ai",
-          "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-          "production-llm-engineering-cost-retry-latency-and-output",
-          "uber-dev-platform-agentic-shift-for-engineering",
-          "x-singhvishaal21-2124135212363964651"
         ]
       },
       {
@@ -7556,6 +7508,27 @@
           "snorkel-wayfair-catalog-tagging",
           "thoughtbot-ai-discovery-lessons",
           "thoughtworks-automotive-mainframe-modernization"
+        ]
+      },
+      {
+        "from": "fragile-legacy-integration",
+        "to": "conventional-code-or-process-fix",
+        "story_count": 12,
+        "deployment_count": 12,
+        "implemented_count": 10,
+        "story_ids": [
+          "agentmigrate-agentic-database-migration-with-execution",
+          "ai-agents-funded-separately-from-sap-and-servicenow",
+          "aws-cobol-modernization-learnings",
+          "cavanagh-construction-uses-palantir-foundry",
+          "cohere-fdes-capability-not-dependency",
+          "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
+          "deterministic-by-design-code-wrappers",
+          "domino-air-gapped-ai",
+          "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
+          "production-llm-engineering-cost-retry-latency-and-output",
+          "uber-dev-platform-agentic-shift-for-engineering",
+          "x-singhvishaal21-2124135212363964651"
         ]
       },
       {
@@ -8271,41 +8244,6 @@
         ]
       },
       {
-        "from": "wrong-ai-vs-code-boundary",
-        "to": "task-decomposition-and-model-distillation",
-        "story_count": 9,
-        "deployment_count": 9,
-        "implemented_count": 9,
-        "story_ids": [
-          "booking-com-scaled-modular-agentic-ai-with-small",
-          "cascaded-generative-merchandising-for-instacart",
-          "doordash-ask-doordash-ai-shopping-assistant-architecture",
-          "netflix-pensive-ai-adds-bounded-llm-extraction",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-          "redactor-llm-framework-for-clinical-data-de-identification",
-          "stripe-payment-method-factory-reusable-agent-prompts",
-          "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
-          "x-kibsoft_mk-2115481132783509605"
-        ]
-      },
-      {
-        "from": "fragile-legacy-integration",
-        "to": "task-decomposition-and-model-distillation",
-        "story_count": 8,
-        "deployment_count": 8,
-        "implemented_count": 8,
-        "story_ids": [
-          "atlassian-ai-prototype-to-production",
-          "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
-          "doordash-company-wide-genai-platform-with-gateways-and",
-          "glean-enterprise-ai-assistant-lessons",
-          "hive-ooda-agent-framework-for-erp-automation",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-          "thoughtworks-automotive-mainframe-modernization",
-          "x-ig_mohan_k-2136414597150277657"
-        ]
-      },
-      {
         "from": "missing-offline-evals",
         "to": "input-output-guardrails-and-isolation",
         "story_count": 8,
@@ -8391,23 +8329,6 @@
         ]
       },
       {
-        "from": "unbounded-agent-loops-or-routing",
-        "to": "fault-isolation-and-queue-design",
-        "story_count": 8,
-        "deployment_count": 8,
-        "implemented_count": 8,
-        "story_ids": [
-          "linkedin-genai-agent-stack-multi-agent-orchestration",
-          "llm-features-in-multi-tenant-saas-capacity-schema-drift",
-          "netflix-consolidated-ml-inference-onto-one-platform",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-          "rl-fine-tuning-gemma-4-for-bigquery-conversational",
-          "shipping-an-ai-mentor-that-hallucinates-to-production",
-          "x-jibinellickal-2116539942461735138",
-          "x-sanity_io-2135858334314185074"
-        ]
-      },
-      {
         "from": "undefined-business-semantics",
         "to": "budget-caps-loop-breakers-and-routing",
         "story_count": 8,
@@ -8439,6 +8360,23 @@
           "rag-production-case-studies-corpus-fixes-and-evaluation",
           "silent-retrieval-degradation-seven-failure-modes-that",
           "x-calderbuild-2132818837103866185"
+        ]
+      },
+      {
+        "from": "wrong-ai-vs-code-boundary",
+        "to": "task-decomposition-and-model-distillation",
+        "story_count": 8,
+        "deployment_count": 8,
+        "implemented_count": 8,
+        "story_ids": [
+          "booking-com-scaled-modular-agentic-ai-with-small",
+          "cascaded-generative-merchandising-for-instacart",
+          "doordash-ask-doordash-ai-shopping-assistant-architecture",
+          "netflix-pensive-ai-adds-bounded-llm-extraction",
+          "redactor-llm-framework-for-clinical-data-de-identification",
+          "stripe-payment-method-factory-reusable-agent-prompts",
+          "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
+          "x-kibsoft_mk-2115481132783509605"
         ]
       },
       {
@@ -8504,6 +8442,22 @@
           "oracle-19c-to-sql-server-2022-migration-preprocessing",
           "what-breaks-at-mcp-scale-failure-modes-and-block",
           "x-tactoapp-2129135056559980546"
+        ]
+      },
+      {
+        "from": "fragile-legacy-integration",
+        "to": "task-decomposition-and-model-distillation",
+        "story_count": 7,
+        "deployment_count": 7,
+        "implemented_count": 7,
+        "story_ids": [
+          "atlassian-ai-prototype-to-production",
+          "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
+          "doordash-company-wide-genai-platform-with-gateways-and",
+          "glean-enterprise-ai-assistant-lessons",
+          "hive-ooda-agent-framework-for-erp-automation",
+          "thoughtworks-automotive-mainframe-modernization",
+          "x-ig_mohan_k-2136414597150277657"
         ]
       },
       {
@@ -8664,6 +8618,22 @@
           "x-accidentalai-2130287027786834208",
           "x-pangmadee-2079740046169841799",
           "x-richardabish_ai-2136379053149921762"
+        ]
+      },
+      {
+        "from": "unbounded-agent-loops-or-routing",
+        "to": "fault-isolation-and-queue-design",
+        "story_count": 7,
+        "deployment_count": 7,
+        "implemented_count": 7,
+        "story_ids": [
+          "linkedin-genai-agent-stack-multi-agent-orchestration",
+          "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+          "netflix-consolidated-ml-inference-onto-one-platform",
+          "rl-fine-tuning-gemma-4-for-bigquery-conversational",
+          "shipping-an-ai-mentor-that-hallucinates-to-production",
+          "x-jibinellickal-2116539942461735138",
+          "x-sanity_io-2135858334314185074"
         ]
       },
       {
@@ -9982,18 +9952,6 @@
       },
       {
         "from": "fragile-legacy-integration",
-        "to": "fault-isolation-and-queue-design",
-        "story_count": 3,
-        "deployment_count": 3,
-        "implemented_count": 3,
-        "story_ids": [
-          "llm-features-in-multi-tenant-saas-capacity-schema-drift",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-          "x-singhvishaal21-2124135212363964651"
-        ]
-      },
-      {
-        "from": "fragile-legacy-integration",
         "to": "input-output-guardrails-and-isolation",
         "story_count": 3,
         "deployment_count": 3,
@@ -10474,18 +10432,6 @@
       },
       {
         "from": "wrong-ai-vs-code-boundary",
-        "to": "fault-isolation-and-queue-design",
-        "story_count": 3,
-        "deployment_count": 3,
-        "implemented_count": 3,
-        "story_ids": [
-          "document-ai-breaks-at-schema-validation-and-queue-design",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-          "x-sanity_io-2135858334314185074"
-        ]
-      },
-      {
-        "from": "wrong-ai-vs-code-boundary",
         "to": "pre-retrieval-acl-filtering",
         "story_count": 3,
         "deployment_count": 3,
@@ -10542,6 +10488,17 @@
           "hybrid-rag-with-reranker-recall-40-to-93-then-100",
           "salesforce-agentforce-debugging-reduced-from-two-weeks",
           "silent-retrieval-degradation-seven-failure-modes-that"
+        ]
+      },
+      {
+        "from": "fragile-legacy-integration",
+        "to": "fault-isolation-and-queue-design",
+        "story_count": 2,
+        "deployment_count": 2,
+        "implemented_count": 2,
+        "story_ids": [
+          "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+          "x-singhvishaal21-2124135212363964651"
         ]
       },
       {
@@ -11136,6 +11093,17 @@
         "story_ids": [
           "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
           "unplanned-gpt-4-migration-caused-42-000-retry-loop-and"
+        ]
+      },
+      {
+        "from": "wrong-ai-vs-code-boundary",
+        "to": "fault-isolation-and-queue-design",
+        "story_count": 2,
+        "deployment_count": 2,
+        "implemented_count": 2,
+        "story_ids": [
+          "document-ai-breaks-at-schema-validation-and-queue-design",
+          "x-sanity_io-2135858334314185074"
         ]
       },
       {
@@ -11816,51 +11784,6 @@
     "platform_to_cause": [
       {
         "from": "anthropic-claude",
-        "to": "model-reasoning-or-context-limit",
-        "story_count": 37,
-        "deployment_count": 37,
-        "story_ids": [
-          "agentmigrate-agentic-database-migration-with-execution",
-          "anthropic-multi-agent-research-system",
-          "auditing-and-repairing-llm-as-judge-failures",
-          "cdp-language-model-quality-review-of-executed",
-          "continuous-process-level-evaluation-for-evolving",
-          "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
-          "debugging-production-with-ai-agents-context-evidence",
-          "dlthub-debugging-docs-rag",
-          "dont-let-your-agent-freelance-against-the-warehouse",
-          "experimental-assessment-of-ai-systems-for-contract",
-          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
-          "fiddler-llm-as-judge-production",
-          "fin-ai-code-review-agent-approves-over-78-of-prs",
-          "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
-          "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
-          "flexion-cobol-ai-explainability",
-          "intercom-replaced-gpt-4-summarization-with-fine-tuned",
-          "ip-preserving-enterprise-system-modernization-via-llm",
-          "langchain-engineering-principles-for-production-llm",
-          "langchain-open-deep-research-context-engineering-at-scale",
-          "letting-ai-debug-production-helpful-or-dangerous",
-          "llm-human-collaboration-for-search-clarification",
-          "mechanically-enforced-specs-for-agentic-app-rebuilds",
-          "microsoft-net-team-uses-copilot-coding-agent-for-dotnet",
-          "modernising-legacy-code-using-ai-smals-research-cases",
-          "one-agent-vs-six-subagents-measured-speed-cost",
-          "performance-drift-from-model-switching-in-multi-turn-llm",
-          "portable-skill-agentic-rag-for-customer-support",
-          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
-          "shipping-an-ai-mentor-that-hallucinates-to-production",
-          "silent-instruction-overrides-across-15-enterprise",
-          "stripe-payment-method-factory-reusable-agent-prompts",
-          "thomson-reuters-cocounsel-capability-confidence",
-          "thoughtbot-ai-discovery-lessons",
-          "verimig-verification-gated-llm-translation-from-sybase",
-          "what-breaks-when-you-switch-models-on-320-production",
-          "x-trq212-2027463795355095314"
-        ]
-      },
-      {
-        "from": "anthropic-claude",
         "to": "missing-deterministic-validation",
         "story_count": 36,
         "deployment_count": 36,
@@ -11905,9 +11828,53 @@
       },
       {
         "from": "anthropic-claude",
+        "to": "model-reasoning-or-context-limit",
+        "story_count": 36,
+        "deployment_count": 36,
+        "story_ids": [
+          "agentmigrate-agentic-database-migration-with-execution",
+          "anthropic-multi-agent-research-system",
+          "auditing-and-repairing-llm-as-judge-failures",
+          "cdp-language-model-quality-review-of-executed",
+          "continuous-process-level-evaluation-for-evolving",
+          "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
+          "debugging-production-with-ai-agents-context-evidence",
+          "dlthub-debugging-docs-rag",
+          "dont-let-your-agent-freelance-against-the-warehouse",
+          "experimental-assessment-of-ai-systems-for-contract",
+          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
+          "fiddler-llm-as-judge-production",
+          "fin-ai-code-review-agent-approves-over-78-of-prs",
+          "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
+          "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
+          "flexion-cobol-ai-explainability",
+          "ip-preserving-enterprise-system-modernization-via-llm",
+          "langchain-engineering-principles-for-production-llm",
+          "langchain-open-deep-research-context-engineering-at-scale",
+          "letting-ai-debug-production-helpful-or-dangerous",
+          "llm-human-collaboration-for-search-clarification",
+          "mechanically-enforced-specs-for-agentic-app-rebuilds",
+          "microsoft-net-team-uses-copilot-coding-agent-for-dotnet",
+          "modernising-legacy-code-using-ai-smals-research-cases",
+          "one-agent-vs-six-subagents-measured-speed-cost",
+          "performance-drift-from-model-switching-in-multi-turn-llm",
+          "portable-skill-agentic-rag-for-customer-support",
+          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
+          "shipping-an-ai-mentor-that-hallucinates-to-production",
+          "silent-instruction-overrides-across-15-enterprise",
+          "stripe-payment-method-factory-reusable-agent-prompts",
+          "thomson-reuters-cocounsel-capability-confidence",
+          "thoughtbot-ai-discovery-lessons",
+          "verimig-verification-gated-llm-translation-from-sybase",
+          "what-breaks-when-you-switch-models-on-320-production",
+          "x-trq212-2027463795355095314"
+        ]
+      },
+      {
+        "from": "anthropic-claude",
         "to": "unbounded-agent-loops-or-routing",
-        "story_count": 33,
-        "deployment_count": 32,
+        "story_count": 31,
+        "deployment_count": 30,
         "story_ids": [
           "adr-agentic-detection-system-for-enterprise-mcp-agent",
           "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
@@ -11922,12 +11889,10 @@
           "fine-tuned-small-models-match-frontier-llms-on-fixed",
           "harness-optimizations-cut-production-coding-agent-session",
           "how-anthropic-built-claudes-multi-agent-research-system",
-          "intercom-replaced-gpt-4-summarization-with-fine-tuned",
           "langchain-engineering-principles-for-production-llm",
           "langchain-open-deep-research-context-engineering-at-scale",
           "lessons-from-building-an-ai-powered-soc",
           "llm-features-in-multi-tenant-saas-capacity-schema-drift",
-          "netflix-consolidated-ml-inference-onto-one-platform",
           "one-agent-vs-six-subagents-measured-speed-cost",
           "portable-skill-agentic-rag-for-customer-support",
           "production-llm-engineering-cost-retry-latency-and-output",
@@ -12052,7 +12017,7 @@
       {
         "from": "anthropic-claude",
         "to": "llm-judge-or-eval-bias",
-        "story_count": 25,
+        "story_count": 24,
         "deployment_count": 24,
         "story_ids": [
           "ai-agent-evaluation-pipeline-with-braintrust-and-github",
@@ -12064,7 +12029,6 @@
           "google-cloud-multi-agent-coding-guardrails",
           "how-anthropic-built-claudes-multi-agent-research-system",
           "intercom-fin-65-resolution-rate-through-context",
-          "intercom-replaced-gpt-4-summarization-with-fine-tuned",
           "langchain-engineering-principles-for-production-llm",
           "llm-human-collaboration-for-search-clarification",
           "magicschool-cuts-llm-as-judge-false-positives-by-99",
@@ -12617,27 +12581,6 @@
         ]
       },
       {
-        "from": "claude-code",
-        "to": "model-reasoning-or-context-limit",
-        "story_count": 13,
-        "deployment_count": 13,
-        "story_ids": [
-          "agentmigrate-agentic-database-migration-with-execution",
-          "continuous-process-level-evaluation-for-evolving",
-          "debugging-production-with-ai-agents-context-evidence",
-          "intercom-replaced-gpt-4-summarization-with-fine-tuned",
-          "ip-preserving-enterprise-system-modernization-via-llm",
-          "langchain-open-deep-research-context-engineering-at-scale",
-          "letting-ai-debug-production-helpful-or-dangerous",
-          "modernising-legacy-code-using-ai-smals-research-cases",
-          "one-agent-vs-six-subagents-measured-speed-cost",
-          "portable-skill-agentic-rag-for-customer-support",
-          "shipping-an-ai-mentor-that-hallucinates-to-production",
-          "stripe-payment-method-factory-reusable-agent-prompts",
-          "x-trq212-2027463795355095314"
-        ]
-      },
-      {
         "from": "mcp",
         "to": "fragile-legacy-integration",
         "story_count": 13,
@@ -12696,6 +12639,26 @@
           "stripe-minions-part-2-devboxes-blueprints-and-unattended",
           "stripe-payment-method-factory-reusable-agent-prompts",
           "thoughtbot-ai-discovery-lessons",
+          "x-trq212-2027463795355095314"
+        ]
+      },
+      {
+        "from": "claude-code",
+        "to": "model-reasoning-or-context-limit",
+        "story_count": 12,
+        "deployment_count": 12,
+        "story_ids": [
+          "agentmigrate-agentic-database-migration-with-execution",
+          "continuous-process-level-evaluation-for-evolving",
+          "debugging-production-with-ai-agents-context-evidence",
+          "ip-preserving-enterprise-system-modernization-via-llm",
+          "langchain-open-deep-research-context-engineering-at-scale",
+          "letting-ai-debug-production-helpful-or-dangerous",
+          "modernising-legacy-code-using-ai-smals-research-cases",
+          "one-agent-vs-six-subagents-measured-speed-cost",
+          "portable-skill-agentic-rag-for-customer-support",
+          "shipping-an-ai-mentor-that-hallucinates-to-production",
+          "stripe-payment-method-factory-reusable-agent-prompts",
           "x-trq212-2027463795355095314"
         ]
       },
@@ -12988,59 +12951,6 @@
         ]
       },
       {
-        "from": "oracle",
-        "to": "missing-deterministic-validation",
-        "story_count": 10,
-        "deployment_count": 10,
-        "story_ids": [
-          "agentmigrate-agentic-database-migration-with-execution",
-          "catch-llm-regressions-before-a-model-upgrade-ships",
-          "continuous-process-level-evaluation-for-evolving",
-          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
-          "ground-governed-semantic-layer-reduces-hallucinations",
-          "llm-as-a-judge-is-not-an-oracle-deterministic-guardrails",
-          "mechanically-enforced-specs-for-agentic-app-rebuilds",
-          "oracle-19c-to-sql-server-2022-migration-preprocessing",
-          "redactor-llm-framework-for-clinical-data-de-identification",
-          "verimig-verification-gated-llm-translation-from-sybase"
-        ]
-      },
-      {
-        "from": "claude-code",
-        "to": "unbounded-agent-loops-or-routing",
-        "story_count": 10,
-        "deployment_count": 9,
-        "story_ids": [
-          "harness-optimizations-cut-production-coding-agent-session",
-          "intercom-replaced-gpt-4-summarization-with-fine-tuned",
-          "langchain-open-deep-research-context-engineering-at-scale",
-          "llm-features-in-multi-tenant-saas-capacity-schema-drift",
-          "one-agent-vs-six-subagents-measured-speed-cost",
-          "portable-skill-agentic-rag-for-customer-support",
-          "routing-and-guardrails-after-a-705-day-of-llm-spend",
-          "shipping-an-ai-mentor-that-hallucinates-to-production",
-          "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
-          "stripe-minions-part-2-devboxes-blueprints-and-unattended"
-        ]
-      },
-      {
-        "from": "anthropic-claude",
-        "to": "stale-or-unversioned-knowledge",
-        "story_count": 9,
-        "deployment_count": 9,
-        "story_ids": [
-          "agent-in-the-loop-data-flywheel-for-llm-customer-support",
-          "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
-          "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
-          "portable-skill-agentic-rag-for-customer-support",
-          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
-          "rag-docs-assistant-returned-v3-answers-for-v4-questions",
-          "stripe-payment-method-factory-reusable-agent-prompts",
-          "thomson-reuters-cocounsel-capability-confidence",
-          "x-trq212-2027463795355095314"
-        ]
-      },
-      {
         "from": "anthropic-claude",
         "to": "unstructured-layout-loss",
         "story_count": 9,
@@ -13106,6 +13016,23 @@
           "redactor-llm-framework-for-clinical-data-de-identification",
           "semantic-attacks-on-tool-augmented-llms-via-mcp",
           "what-breaks-when-you-switch-models-on-320-production"
+        ]
+      },
+      {
+        "from": "oracle",
+        "to": "missing-deterministic-validation",
+        "story_count": 9,
+        "deployment_count": 9,
+        "story_ids": [
+          "agentmigrate-agentic-database-migration-with-execution",
+          "catch-llm-regressions-before-a-model-upgrade-ships",
+          "continuous-process-level-evaluation-for-evolving",
+          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
+          "ground-governed-semantic-layer-reduces-hallucinations",
+          "mechanically-enforced-specs-for-agentic-app-rebuilds",
+          "oracle-19c-to-sql-server-2022-migration-preprocessing",
+          "redactor-llm-framework-for-clinical-data-de-identification",
+          "verimig-verification-gated-llm-translation-from-sybase"
         ]
       },
       {
@@ -13177,6 +13104,23 @@
         ]
       },
       {
+        "from": "claude-code",
+        "to": "unbounded-agent-loops-or-routing",
+        "story_count": 9,
+        "deployment_count": 8,
+        "story_ids": [
+          "harness-optimizations-cut-production-coding-agent-session",
+          "langchain-open-deep-research-context-engineering-at-scale",
+          "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+          "one-agent-vs-six-subagents-measured-speed-cost",
+          "portable-skill-agentic-rag-for-customer-support",
+          "routing-and-guardrails-after-a-705-day-of-llm-spend",
+          "shipping-an-ai-mentor-that-hallucinates-to-production",
+          "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
+          "stripe-minions-part-2-devboxes-blueprints-and-unattended"
+        ]
+      },
+      {
         "from": "slack",
         "to": "over-broad-agent-permissions",
         "story_count": 9,
@@ -13195,18 +13139,18 @@
       },
       {
         "from": "anthropic-claude",
-        "to": "silent-production-drift",
+        "to": "stale-or-unversioned-knowledge",
         "story_count": 8,
         "deployment_count": 8,
         "story_ids": [
-          "agent-in-the-loop-data-flywheel-for-llm-customer-support",
-          "catch-llm-drift-by-comparing-production-sessions-before",
-          "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
-          "dlthub-debugging-docs-rag",
-          "fin-ai-code-review-agent-approves-over-78-of-prs",
-          "magicschool-cuts-llm-as-judge-false-positives-by-99",
-          "performance-drift-from-model-switching-in-multi-turn-llm",
-          "prompt-migration-for-tursio-enterprise-search-across-gpt"
+          "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
+          "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
+          "portable-skill-agentic-rag-for-customer-support",
+          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
+          "rag-docs-assistant-returned-v3-answers-for-v4-questions",
+          "stripe-payment-method-factory-reusable-agent-prompts",
+          "thomson-reuters-cocounsel-capability-confidence",
+          "x-trq212-2027463795355095314"
         ]
       },
       {
@@ -13419,17 +13363,17 @@
       },
       {
         "from": "anthropic-claude",
-        "to": "missing-day2-ownership-and-rollback",
+        "to": "silent-production-drift",
         "story_count": 7,
         "deployment_count": 7,
         "story_ids": [
-          "doordash-company-wide-genai-platform-with-gateways-and",
-          "eon-33-ai-agent-production-incidents",
-          "faro-os-failure-analysis-restart-losses-and-supervision",
-          "netflix-consolidated-ml-inference-onto-one-platform",
-          "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
-          "when-the-model-retires-llm-migration-in-open-source",
-          "zenity-pocketos-agent-database-deletion"
+          "catch-llm-drift-by-comparing-production-sessions-before",
+          "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
+          "dlthub-debugging-docs-rag",
+          "fin-ai-code-review-agent-approves-over-78-of-prs",
+          "magicschool-cuts-llm-as-judge-false-positives-by-99",
+          "performance-drift-from-model-switching-in-multi-turn-llm",
+          "prompt-migration-for-tursio-enterprise-search-across-gpt"
         ]
       },
       {
@@ -13490,21 +13434,6 @@
           "rebuilding-langsmith-chat-into-a-persistent-agent",
           "rippling-built-multi-agent-ai-across-hr-it-payroll",
           "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents"
-        ]
-      },
-      {
-        "from": "oracle",
-        "to": "llm-judge-or-eval-bias",
-        "story_count": 7,
-        "deployment_count": 7,
-        "story_ids": [
-          "catch-llm-regressions-before-a-model-upgrade-ships",
-          "continuous-process-level-evaluation-for-evolving",
-          "ermis-voice-cpu-telephone-voice-agents-bounded",
-          "llm-as-a-judge-is-not-an-oracle-deterministic-guardrails",
-          "mechanically-enforced-specs-for-agentic-app-rebuilds",
-          "modernising-legacy-code-using-ai-smals-research-cases",
-          "recast-pre-registered-test-of-agent-built-cobol"
         ]
       },
       {
@@ -13580,6 +13509,20 @@
           "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
           "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
           "stripe-minions-part-2-devboxes-blueprints-and-unattended"
+        ]
+      },
+      {
+        "from": "anthropic-claude",
+        "to": "missing-day2-ownership-and-rollback",
+        "story_count": 6,
+        "deployment_count": 6,
+        "story_ids": [
+          "doordash-company-wide-genai-platform-with-gateways-and",
+          "eon-33-ai-agent-production-incidents",
+          "faro-os-failure-analysis-restart-losses-and-supervision",
+          "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
+          "when-the-model-retires-llm-migration-in-open-source",
+          "zenity-pocketos-agent-database-deletion"
         ]
       },
       {
@@ -13779,17 +13722,17 @@
         ]
       },
       {
-        "from": "postgres",
-        "to": "fragile-legacy-integration",
+        "from": "oracle",
+        "to": "llm-judge-or-eval-bias",
         "story_count": 6,
         "deployment_count": 6,
         "story_ids": [
-          "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
-          "agentmigrate-agentic-database-migration-with-execution",
-          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
-          "great-expectations-validation-gates-in-a-lakehouse",
-          "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two"
+          "catch-llm-regressions-before-a-model-upgrade-ships",
+          "continuous-process-level-evaluation-for-evolving",
+          "ermis-voice-cpu-telephone-voice-agents-bounded",
+          "mechanically-enforced-specs-for-agentic-app-rebuilds",
+          "modernising-legacy-code-using-ai-smals-research-cases",
+          "recast-pre-registered-test-of-agent-built-cobol"
         ]
       },
       {
@@ -13938,19 +13881,6 @@
           "governed-ai-agentic-platform-on-legacy-sap-ecc",
           "llm-features-in-multi-tenant-saas-capacity-schema-drift",
           "oracle-19c-to-sql-server-2022-migration-preprocessing"
-        ]
-      },
-      {
-        "from": "claude-code",
-        "to": "llm-judge-or-eval-bias",
-        "story_count": 5,
-        "deployment_count": 5,
-        "story_ids": [
-          "continuous-process-level-evaluation-for-evolving",
-          "intercom-replaced-gpt-4-summarization-with-fine-tuned",
-          "modernising-legacy-code-using-ai-smals-research-cases",
-          "one-agent-vs-six-subagents-measured-speed-cost",
-          "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77"
         ]
       },
       {
@@ -14202,6 +14132,19 @@
       },
       {
         "from": "postgres",
+        "to": "fragile-legacy-integration",
+        "story_count": 5,
+        "deployment_count": 5,
+        "story_ids": [
+          "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
+          "agentmigrate-agentic-database-migration-with-execution",
+          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
+          "great-expectations-validation-gates-in-a-lakehouse",
+          "mapping-a-35-million-line-mainframe-in-4-days-with-a-code"
+        ]
+      },
+      {
+        "from": "postgres",
         "to": "stale-or-unversioned-knowledge",
         "story_count": 5,
         "deployment_count": 5,
@@ -14408,6 +14351,18 @@
           "hybrid-rag-with-reranker-recall-40-to-93-then-100",
           "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
           "rag-production-case-studies-corpus-fixes-and-evaluation"
+        ]
+      },
+      {
+        "from": "claude-code",
+        "to": "llm-judge-or-eval-bias",
+        "story_count": 4,
+        "deployment_count": 4,
+        "story_ids": [
+          "continuous-process-level-evaluation-for-evolving",
+          "modernising-legacy-code-using-ai-smals-research-cases",
+          "one-agent-vs-six-subagents-measured-speed-cost",
+          "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77"
         ]
       },
       {
@@ -14735,18 +14690,6 @@
         ]
       },
       {
-        "from": "notion-ai",
-        "to": "unbounded-agent-loops-or-routing",
-        "story_count": 4,
-        "deployment_count": 4,
-        "story_ids": [
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-          "stripe-kai-internal-ai-agent-with-projects-skills",
-          "stripe-minions-part-2-devboxes-blueprints-and-unattended",
-          "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents"
-        ]
-      },
-      {
         "from": "openai",
         "to": "over-broad-agent-permissions",
         "story_count": 4,
@@ -15022,17 +14965,6 @@
         ]
       },
       {
-        "from": "anthropic-claude",
-        "to": "missing-sme-feedback-loop",
-        "story_count": 3,
-        "deployment_count": 3,
-        "story_ids": [
-          "agent-in-the-loop-data-flywheel-for-llm-customer-support",
-          "letting-ai-debug-production-helpful-or-dangerous",
-          "thoughtbot-ai-discovery-lessons"
-        ]
-      },
-      {
         "from": "aws-bedrock",
         "to": "missing-offline-evals",
         "story_count": 3,
@@ -15173,17 +15105,6 @@
           "documind-evaluation-first-rag-with-ci-retrieval-gate",
           "portable-skill-agentic-rag-for-customer-support",
           "rag-degrades-metallurgical-root-cause-analysis-for-mimo"
-        ]
-      },
-      {
-        "from": "cohere-north",
-        "to": "model-reasoning-or-context-limit",
-        "story_count": 3,
-        "deployment_count": 3,
-        "story_ids": [
-          "cohere-fdes-capability-not-dependency",
-          "intercom-replaced-gpt-4-summarization-with-fine-tuned",
-          "llm-human-collaboration-for-search-clarification"
         ]
       },
       {
@@ -15551,6 +15472,17 @@
       },
       {
         "from": "notion-ai",
+        "to": "unbounded-agent-loops-or-routing",
+        "story_count": 3,
+        "deployment_count": 3,
+        "story_ids": [
+          "stripe-kai-internal-ai-agent-with-projects-skills",
+          "stripe-minions-part-2-devboxes-blueprints-and-unattended",
+          "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents"
+        ]
+      },
+      {
+        "from": "notion-ai",
         "to": "wrong-latency-or-metric-instrumentation",
         "story_count": 3,
         "deployment_count": 3,
@@ -15646,17 +15578,6 @@
           "langchain-schneider-llmops",
           "modernising-legacy-code-using-ai-smals-research-cases",
           "rag-docs-assistant-returned-v3-answers-for-v4-questions"
-        ]
-      },
-      {
-        "from": "postgres",
-        "to": "unbounded-agent-loops-or-routing",
-        "story_count": 3,
-        "deployment_count": 3,
-        "story_ids": [
-          "aws-llm-caching-cost-latency",
-          "langchain-engineering-principles-for-production-llm",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two"
         ]
       },
       {
@@ -15925,16 +15846,6 @@
       },
       {
         "from": "airflow",
-        "to": "fragile-legacy-integration",
-        "story_count": 2,
-        "deployment_count": 2,
-        "story_ids": [
-          "great-expectations-validation-gates-in-a-lakehouse",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two"
-        ]
-      },
-      {
-        "from": "airflow",
         "to": "missing-offline-evals",
         "story_count": 2,
         "deployment_count": 2,
@@ -15944,13 +15855,13 @@
         ]
       },
       {
-        "from": "airflow",
-        "to": "wrong-ai-vs-code-boundary",
+        "from": "anthropic-claude",
+        "to": "missing-sme-feedback-loop",
         "story_count": 2,
         "deployment_count": 2,
         "story_ids": [
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-          "text-to-sql-in-production-semantic-layer-and-compiler"
+          "letting-ai-debug-production-helpful-or-dangerous",
+          "thoughtbot-ai-discovery-lessons"
         ]
       },
       {
@@ -16225,11 +16136,11 @@
       },
       {
         "from": "cohere-north",
-        "to": "llm-judge-or-eval-bias",
+        "to": "model-reasoning-or-context-limit",
         "story_count": 2,
         "deployment_count": 2,
         "story_ids": [
-          "intercom-replaced-gpt-4-summarization-with-fine-tuned",
+          "cohere-fdes-capability-not-dependency",
           "llm-human-collaboration-for-search-clarification"
         ]
       },
@@ -16694,16 +16605,6 @@
         ]
       },
       {
-        "from": "kafka",
-        "to": "unbounded-agent-loops-or-routing",
-        "story_count": 2,
-        "deployment_count": 2,
-        "story_ids": [
-          "genai-agent-for-partner-guest-messaging-at-booking-com",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two"
-        ]
-      },
-      {
         "from": "kubernetes",
         "to": "fragile-legacy-integration",
         "story_count": 2,
@@ -17034,16 +16935,6 @@
         ]
       },
       {
-        "from": "notion-ai",
-        "to": "wrong-ai-vs-code-boundary",
-        "story_count": 2,
-        "deployment_count": 2,
-        "story_ids": [
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-          "stripe-minions-part-2-devboxes-blueprints-and-unattended"
-        ]
-      },
-      {
         "from": "ollama",
         "to": "llm-judge-or-eval-bias",
         "story_count": 2,
@@ -17195,12 +17086,12 @@
       },
       {
         "from": "postgres",
-        "to": "wrong-ai-vs-code-boundary",
+        "to": "unbounded-agent-loops-or-routing",
         "story_count": 2,
         "deployment_count": 2,
         "story_ids": [
-          "ceecil-slack-support-teammate-with-layered-memory",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two"
+          "aws-llm-caching-cost-latency",
+          "langchain-engineering-principles-for-production-llm"
         ]
       },
       {
@@ -17622,6 +17513,15 @@
       },
       {
         "from": "airflow",
+        "to": "fragile-legacy-integration",
+        "story_count": 1,
+        "deployment_count": 1,
+        "story_ids": [
+          "great-expectations-validation-gates-in-a-lakehouse"
+        ]
+      },
+      {
+        "from": "airflow",
         "to": "missing-sme-feedback-loop",
         "story_count": 1,
         "deployment_count": 1,
@@ -17649,11 +17549,11 @@
       },
       {
         "from": "airflow",
-        "to": "unbounded-agent-loops-or-routing",
+        "to": "wrong-ai-vs-code-boundary",
         "story_count": 1,
         "deployment_count": 1,
         "story_ids": [
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two"
+          "text-to-sql-in-production-semantic-layer-and-compiler"
         ]
       },
       {
@@ -18216,20 +18116,20 @@
       },
       {
         "from": "cohere-north",
+        "to": "llm-judge-or-eval-bias",
+        "story_count": 1,
+        "deployment_count": 1,
+        "story_ids": [
+          "llm-human-collaboration-for-search-clarification"
+        ]
+      },
+      {
+        "from": "cohere-north",
         "to": "missing-day2-ownership-and-rollback",
         "story_count": 1,
         "deployment_count": 1,
         "story_ids": [
           "cohere-fdes-capability-not-dependency"
-        ]
-      },
-      {
-        "from": "cohere-north",
-        "to": "unbounded-agent-loops-or-routing",
-        "story_count": 1,
-        "deployment_count": 1,
-        "story_ids": [
-          "intercom-replaced-gpt-4-summarization-with-fine-tuned"
         ]
       },
       {
@@ -19476,15 +19376,6 @@
       },
       {
         "from": "kafka",
-        "to": "fragile-legacy-integration",
-        "story_count": 1,
-        "deployment_count": 1,
-        "story_ids": [
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two"
-        ]
-      },
-      {
-        "from": "kafka",
         "to": "missing-deterministic-validation",
         "story_count": 1,
         "deployment_count": 1,
@@ -19503,11 +19394,11 @@
       },
       {
         "from": "kafka",
-        "to": "wrong-ai-vs-code-boundary",
+        "to": "unbounded-agent-loops-or-routing",
         "story_count": 1,
         "deployment_count": 1,
         "story_ids": [
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two"
+          "genai-agent-for-partner-guest-messaging-at-booking-com"
         ]
       },
       {
@@ -20412,15 +20303,6 @@
       },
       {
         "from": "notion-ai",
-        "to": "fragile-legacy-integration",
-        "story_count": 1,
-        "deployment_count": 1,
-        "story_ids": [
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two"
-        ]
-      },
-      {
-        "from": "notion-ai",
         "to": "missing-day2-ownership-and-rollback",
         "story_count": 1,
         "deployment_count": 1,
@@ -20480,6 +20362,15 @@
         "deployment_count": 1,
         "story_ids": [
           "langchain-rebuilt-its-chatbot-using-docs-knowledge-base"
+        ]
+      },
+      {
+        "from": "notion-ai",
+        "to": "wrong-ai-vs-code-boundary",
+        "story_count": 1,
+        "deployment_count": 1,
+        "story_ids": [
+          "stripe-minions-part-2-devboxes-blueprints-and-unattended"
         ]
       },
       {
@@ -20664,15 +20555,6 @@
       },
       {
         "from": "oracle",
-        "to": "missing-sme-feedback-loop",
-        "story_count": 1,
-        "deployment_count": 1,
-        "story_ids": [
-          "agent-in-the-loop-data-flywheel-for-llm-customer-support"
-        ]
-      },
-      {
-        "from": "oracle",
         "to": "missing-workflow-discovery",
         "story_count": 1,
         "deployment_count": 1,
@@ -20682,38 +20564,11 @@
       },
       {
         "from": "oracle",
-        "to": "over-broad-agent-permissions",
-        "story_count": 1,
-        "deployment_count": 1,
-        "story_ids": [
-          "llm-as-a-judge-is-not-an-oracle-deterministic-guardrails"
-        ]
-      },
-      {
-        "from": "oracle",
         "to": "post-retrieval-acl-leak",
         "story_count": 1,
         "deployment_count": 1,
         "story_ids": [
           "ground-governed-semantic-layer-reduces-hallucinations"
-        ]
-      },
-      {
-        "from": "oracle",
-        "to": "silent-production-drift",
-        "story_count": 1,
-        "deployment_count": 1,
-        "story_ids": [
-          "agent-in-the-loop-data-flywheel-for-llm-customer-support"
-        ]
-      },
-      {
-        "from": "oracle",
-        "to": "stale-or-unversioned-knowledge",
-        "story_count": 1,
-        "deployment_count": 1,
-        "story_ids": [
-          "agent-in-the-loop-data-flywheel-for-llm-customer-support"
         ]
       },
       {
@@ -21020,6 +20875,15 @@
         "deployment_count": 1,
         "story_ids": [
           "14-day-rescue-playbook-for-failing-enterprise-ai-pilots"
+        ]
+      },
+      {
+        "from": "postgres",
+        "to": "wrong-ai-vs-code-boundary",
+        "story_count": 1,
+        "deployment_count": 1,
+        "story_ids": [
+          "ceecil-slack-support-teammate-with-layered-memory"
         ]
       },
       {
@@ -22506,8 +22370,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "unbounded-agent-loops-or-routing",
-        "story_count": 69,
-        "deployment_count": 69,
+        "story_count": 68,
+        "deployment_count": 68,
         "story_ids": [
           "adr-agentic-detection-system-for-enterprise-mcp-agent",
           "agent-cache-hit-fell-from-92-0-to-3-7-after-a-tool-choice",
@@ -22543,7 +22407,6 @@
           "microsoft-text-to-sql-frontier",
           "monday-com-sidekick-rebuilding-a-general-agent",
           "netflix-pensive-ai-adds-bounded-llm-extraction",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
           "one-agent-vs-six-subagents-measured-speed-cost",
           "portable-skill-agentic-rag-for-customer-support",
           "production-agent-fleet-cost-cache-writes-dominated-model",
@@ -22843,8 +22706,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "fragile-legacy-integration",
-        "story_count": 33,
-        "deployment_count": 33,
+        "story_count": 32,
+        "deployment_count": 32,
         "story_ids": [
           "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
           "agent-cache-hit-fell-from-92-0-to-3-7-after-a-tool-choice",
@@ -22868,7 +22731,6 @@
           "llm-features-in-multi-tenant-saas-capacity-schema-drift",
           "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
           "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
           "oracle-19c-to-sql-server-2022-migration-preprocessing",
           "production-llm-engineering-cost-retry-latency-and-output",
           "uber-dev-platform-agentic-shift-for-engineering",
@@ -22964,8 +22826,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "wrong-ai-vs-code-boundary",
-        "story_count": 32,
-        "deployment_count": 32,
+        "story_count": 31,
+        "deployment_count": 31,
         "story_ids": [
           "80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch",
           "abhinav-bhatia-fde-discovery",
@@ -22982,7 +22844,6 @@
           "incident-commander-closed-loop-ai-sre-agent",
           "lessons-from-building-an-ai-powered-soc",
           "netflix-pensive-ai-adds-bounded-llm-extraction",
-          "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
           "replacing-llms-with-rules-estimators-and-templates",
           "routing-and-guardrails-after-a-705-day-of-llm-spend",
           "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
@@ -25261,8 +25122,8 @@
     {
       "root_cause_id": "unbounded-agent-loops-or-routing",
       "label": "Unbounded agent loops or costly routing",
-      "deployment_count": 86,
-      "story_count": 88,
+      "deployment_count": 85,
+      "story_count": 87,
       "industry_count": 9,
       "industries": [
         "financial-services",
@@ -25286,8 +25147,8 @@
     {
       "root_cause_id": "fragile-legacy-integration",
       "label": "Fragile legacy system integration",
-      "deployment_count": 45,
-      "story_count": 45,
+      "deployment_count": 44,
+      "story_count": 44,
       "industry_count": 9,
       "industries": [
         "defense-gov",
@@ -25311,8 +25172,8 @@
     {
       "root_cause_id": "wrong-ai-vs-code-boundary",
       "label": "Wrong AI vs deterministic code boundary",
-      "deployment_count": 43,
-      "story_count": 43,
+      "deployment_count": 42,
+      "story_count": 42,
       "industry_count": 9,
       "industries": [
         "defense-gov",
@@ -26239,10 +26100,7 @@
       "industries": [
         "horizontal-enterprise"
       ],
-      "platforms": [
-        "anthropic-claude",
-        "oracle"
-      ],
+      "platforms": [],
       "software_types": [
         "customer-support-automation",
         "rag-enterprise-search"
@@ -31620,9 +31478,7 @@
         "legal",
         "horizontal-enterprise"
       ],
-      "platforms": [
-        "oracle"
-      ],
+      "platforms": [],
       "software_types": [
         "llm-evaluation-harness",
         "agentic-workflow",
@@ -35786,9 +35642,6 @@
       ],
       "platforms": [
         "openai-gpt-4",
-        "cohere-north",
-        "anthropic-claude",
-        "claude-code",
         "intercom"
       ],
       "software_types": [
@@ -42332,70 +42185,6 @@
       "extraction_confidence": 0.89
     },
     {
-      "id": "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
-      "title": "Fujitsu four-stage pipeline cuts after-call work from 6.3 to 3.1 minutes",
-      "org": "Fujitsu",
-      "tier": "T3",
-      "date": "unknown",
-      "deployment_cluster": "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
-      "workflow": "Contact center voice transcription, PII masking, and CRM after-call work automation",
-      "failure_mode": "STT domain errors on messy audio degraded LLM summaries, PII masking added latency overhead, and 20-minute transcripts spiked token costs.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [],
-      "software_types": [
-        "voice-ai",
-        "customer-support-automation"
-      ],
-      "root_causes": [
-        {
-          "id": "unstructured-layout-loss",
-          "provenance": "reported",
-          "note": "Heavy accents, poor audio, back-office chatter, and homophones like term life vs term right degraded STT transcripts before LLM processing."
-        },
-        {
-          "id": "unbounded-agent-loops-or-routing",
-          "provenance": "reported",
-          "note": "Processing long 20-minute transcripts during scaling drove high API token costs, while PII masking added latency overhead."
-        },
-        {
-          "id": "missing-workflow-discovery",
-          "provenance": "inferred",
-          "note": "Operators averaged 6.3 minutes of memory-based after-call note typing, nearly matching the 6.5-minute average call duration."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "layout-aware-document-parsing",
-          "fix_status": "implemented",
-          "note": "Split stereo audio into agent/customer channels, filtered chatter, and applied domain dictionaries and inverse text normalization in STT."
-        },
-        {
-          "id": "input-output-guardrails-and-isolation",
-          "fix_status": "implemented",
-          "note": "Masked credit card numbers and PII prior to LLM processing and added hallucination checks on generated summaries."
-        },
-        {
-          "id": "deterministic-pre-execution-validator",
-          "fix_status": "implemented",
-          "note": "Generated structured JSON mapped directly to CRM fields using few-shot prompts and a predefined list of call reasons."
-        }
-      ],
-      "eval_tests": [
-        "Verify credit card numbers and PII are masked before any transcript reaches internal or external LLM processing stages.",
-        "Measure STT accuracy on domain insurance terms and spoken dollar amounts using stereo-separated noisy test audio.",
-        "Confirm LLM outputs valid structured JSON conforming to the predefined CRM call-reason list and passes hallucination checks."
-      ],
-      "constraints": [
-        "Never send unmasked PII, credit card numbers, or raw unseparated back-office chatter audio to the LLM.",
-        "Require structured JSON outputs mapped to predefined CRM call reasons and hallucination checks before CRM writeback."
-      ],
-      "earliest_detection_phase": "data-integration",
-      "severity": "medium",
-      "extraction_confidence": 0.92
-    },
-    {
       "id": "google-luxia-agro-import-automation",
       "title": "Luxia Agro needed the number under a faded stamp",
       "org": "Google Cloud / Luxia Agro",
@@ -45476,8 +45265,7 @@
       "platforms": [
         "kubernetes",
         "vllm",
-        "openai",
-        "anthropic-claude"
+        "openai"
       ],
       "software_types": [
         "fine-tuning-mlops"
@@ -46905,75 +46693,6 @@
       "extraction_confidence": 0.9
     },
     {
-      "id": "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-      "title": "Notion scaled vector search 10x and cut costs 90% over two years",
-      "org": "Notion",
-      "tier": "T5",
-      "date": "2026-07-22",
-      "deployment_cluster": "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-      "workflow": "Vector search indexing and embedding pipeline for Notion AI Q&A",
-      "failure_mode": "Workspace-sharded pods hit capacity within a month while metadata-only edits triggered full-page re-chunking and dual Spark-plus-API embedding costs.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "postgres",
-        "kafka",
-        "airflow",
-        "notion-ai"
-      ],
-      "software_types": [
-        "rag-enterprise-search"
-      ],
-      "root_causes": [
-        {
-          "id": "wrong-ai-vs-code-boundary",
-          "provenance": "reported",
-          "note": "No span-level hash check separated text changes from metadata edits like permissions, forcing full re-chunking and re-embedding on every page edit."
-        },
-        {
-          "id": "unbounded-agent-loops-or-routing",
-          "provenance": "reported",
-          "note": "Paying separately for Spark/EMR preprocessing and rate-limited third-party per-token embedding APIs drove excessive embedding costs."
-        },
-        {
-          "id": "fragile-legacy-integration",
-          "provenance": "reported",
-          "note": "Third-party embedding API rate limits and per-token pricing forced custom pipelining around external API bottlenecks."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "conventional-code-or-process-fix",
-          "fix_status": "implemented",
-          "note": "Stored dual 64-bit xxHash values per span in DynamoDB so pure metadata edits skip re-embedding and issue a PATCH, cutting volume by 70 percent."
-        },
-        {
-          "id": "fault-isolation-and-queue-design",
-          "fix_status": "implemented",
-          "note": "Used generation-based shard routing to avoid re-shard downtime, moved to serverless storage-compute separation, and migrated to turbopuffer."
-        },
-        {
-          "id": "task-decomposition-and-model-distillation",
-          "fix_status": "implemented",
-          "note": "Migrating online embeddings from Spark/EMR plus third-party APIs to self-hosted open-source models on Ray to unify preprocessing and inference."
-        }
-      ],
-      "eval_tests": [
-        "Apply a permission-only metadata edit to a page and verify span hashing issues a PATCH without calling the embedding pipeline.",
-        "Edit one span in a multi-span page and verify only the changed span hash triggers re-embedding.",
-        "Simulate rapid workspace onboarding near shard capacity and verify generation routing provisions new shards without downtime."
-      ],
-      "constraints": [
-        "Separate text and metadata hashes per span so metadata-only updates bypass re-chunking and re-embedding.",
-        "Decouple vector storage and compute and use namespace or generation routing instead of live re-sharding.",
-        "Track preprocessing compute separately from per-token embedding API spend to avoid double-paying."
-      ],
-      "earliest_detection_phase": "data-integration",
-      "severity": "high",
-      "extraction_confidence": 0.87
-    },
-    {
       "id": "doordash-ask-doordash-ai-shopping-assistant-architecture",
       "title": "DoorDash Ask DoorDash AI Shopping Assistant Architecture",
       "org": "InfoQ",
@@ -48150,6 +47869,70 @@
       "extraction_confidence": 0.85
     },
     {
+      "id": "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
+      "title": "Fujitsu four-stage pipeline cuts after-call work from 6.3 to 3.1 minutes",
+      "org": "Fujitsu via TalksIntel AI",
+      "tier": "T5",
+      "date": "unknown",
+      "deployment_cluster": "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
+      "workflow": "Contact center voice transcription, PII masking, and CRM after-call work automation",
+      "failure_mode": "STT domain errors on messy audio degraded LLM summaries, PII masking added latency overhead, and 20-minute transcripts spiked token costs.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [],
+      "software_types": [
+        "voice-ai",
+        "customer-support-automation"
+      ],
+      "root_causes": [
+        {
+          "id": "unstructured-layout-loss",
+          "provenance": "reported",
+          "note": "Heavy accents, poor audio, back-office chatter, and homophones like term life vs term right degraded STT transcripts before LLM processing."
+        },
+        {
+          "id": "unbounded-agent-loops-or-routing",
+          "provenance": "reported",
+          "note": "Processing long 20-minute transcripts during scaling drove high API token costs, while PII masking added latency overhead."
+        },
+        {
+          "id": "missing-workflow-discovery",
+          "provenance": "inferred",
+          "note": "Operators averaged 6.3 minutes of memory-based after-call note typing, nearly matching the 6.5-minute average call duration."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "layout-aware-document-parsing",
+          "fix_status": "implemented",
+          "note": "Split stereo audio into agent/customer channels, filtered chatter, and applied domain dictionaries and inverse text normalization in STT."
+        },
+        {
+          "id": "input-output-guardrails-and-isolation",
+          "fix_status": "implemented",
+          "note": "Masked credit card numbers and PII prior to LLM processing and added hallucination checks on generated summaries."
+        },
+        {
+          "id": "deterministic-pre-execution-validator",
+          "fix_status": "implemented",
+          "note": "Generated structured JSON mapped directly to CRM fields using few-shot prompts and a predefined list of call reasons."
+        }
+      ],
+      "eval_tests": [
+        "Verify credit card numbers and PII are masked before any transcript reaches internal or external LLM processing stages.",
+        "Measure STT accuracy on domain insurance terms and spoken dollar amounts using stereo-separated noisy test audio.",
+        "Confirm LLM outputs valid structured JSON conforming to the predefined CRM call-reason list and passes hallucination checks."
+      ],
+      "constraints": [
+        "Never send unmasked PII, credit card numbers, or raw unseparated back-office chatter audio to the LLM.",
+        "Require structured JSON outputs mapped to predefined CRM call reasons and hallucination checks before CRM writeback."
+      ],
+      "earliest_detection_phase": "data-integration",
+      "severity": "medium",
+      "extraction_confidence": 0.92
+    },
+    {
       "id": "llm-upgrade-regression-testing-detecting-task-level",
       "title": "LLM Upgrade Regression Testing: Detecting Task-Level Failures Behind Average Scores",
       "org": "Independent Engineering",
@@ -48331,5 +48114,5 @@
       "extraction_confidence": 0.86
     }
   ],
-  "generated_at": "2026-12-30T12:26:10+00:00"
+  "generated_at": "2026-12-30T13:36:26+00:00"
 }

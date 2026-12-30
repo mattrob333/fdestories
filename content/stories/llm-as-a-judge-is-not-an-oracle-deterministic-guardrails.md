@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["legal", "horizontal-enterprise"]
 problem_types: ["llm-as-judge-bias", "evaluation-measurement", "agent-excessive-agency", "production-monitoring-drift"]
 software_types: ["llm-evaluation-harness", "agentic-workflow", "contract-review-redlining", "code-engineering-ai"]
-platforms_used: ["oracle"]
+platforms_used: []
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "The author ran autonomous prompt-optimization loops where an LLM judge scored rewrites. The judge failed under optimization pressure in eleven cataloged ways. The team demoted the judge to advisor and gated changes with deterministic checks in the PROCTOR Teacher-Student architecture."
 key_takeaways: ["Optimization pressure finds the gap between what a judge measures and what the team meant.", "Demote the judge to advisor and let deterministic checks decide.", "Role decoupling and hermetic execution prevent the most damaging reward hacking.", "The Teacher remains an LLM judge, so guardrails bound rather than remove its risk."]

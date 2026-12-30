@@ -9,7 +9,7 @@ source_type: "interview-podcast"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "evaluation-measurement", "hallucination-reliability"]
 software_types: ["customer-support-automation", "rag-enterprise-search", "fine-tuning-mlops"]
-platforms_used: ["openai-gpt-4", "cohere-north", "anthropic-claude", "claude-code", "intercom"]
+platforms_used: ["openai-gpt-4", "intercom"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Intercom spent $250K per month on GPT for one query summarization task. The team replaced it with a fine-tuned 14B parameter Qwen model. Fin resolution rose from 30% to nearly 70%. Most gains came from retrieval and reranking systems, not the core model."
 key_takeaways: ["Fine-tune open models for narrow, high-volume tasks when API cost dominates.", "Retrieval and reranking systems drove most Fin resolution gains.", "Validate benchmark leaders with your own production-like evals."]

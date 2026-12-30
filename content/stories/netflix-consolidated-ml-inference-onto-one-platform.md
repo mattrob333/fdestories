@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["media-entertainment"]
 problem_types: ["legacy-integration", "latency-cost", "production-monitoring-drift", "handoff-maintainability", "dependency-lock-in"]
 software_types: ["fine-tuning-mlops"]
-platforms_used: ["kubernetes", "vllm", "openai", "anthropic-claude"]
+platforms_used: ["kubernetes", "vllm", "openai"]
 engagement_phases: ["discovery-scoping", "data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Netflix consolidated ML inference over five years onto one platform. The platform serves about one million requests per second across more than 300 models. Netflix defines a model as a workflow that fetches facts, computes features, runs inference, and post-processes results."
 key_takeaways: ["Consolidation lets one optimization land on all models at once.", "Keep the hot path thin.", "Placement is config, not a model rewrite.", "Add backends, not platforms."]

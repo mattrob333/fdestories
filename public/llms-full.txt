@@ -1,6 +1,6 @@
 # FDE Stories
 
-> 430 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
+> 423 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
 
 ## How to use this
 
@@ -901,7 +901,7 @@ A summary request used tool_choice: 'none' to reuse a cached prefix. The provide
 
 ### [Agent-in-the-Loop Data Flywheel for LLM Customer Support at Airbnb](https://fdestories.com/stories/agent-in-the-loop-data-flywheel-for-llm-customer-support)
 
-T1, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, user-adoption-change-mgmt, customer-support-automation, rag-enterprise-search, anthropic-claude, oracle, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T1, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, user-adoption-change-mgmt, customer-support-automation, rag-enterprise-search, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Cen (Mia) Zhao](https://aclanthology.org/2025.emnlp-industry.135.pdf) · unknown
 
@@ -2426,7 +2426,7 @@ Airbnb built four layers for production LLM evaluation. Layer 1 separates data n
 
 ### [Ambient AI documentation improved clinician workflow perceptions at University of Kansas Health System](https://fdestories.com/stories/ambient-ai-documentation-improved-clinician-workflow)
 
-T1, healthcare, evaluation-measurement, user-adoption-change-mgmt, workflow-orchestration, ambient-clinical-documentation, abridge, workday, discovery-scoping, prototype-poc, production-rollout, evaluation-hardening
+T1, healthcare, evaluation-measurement, user-adoption-change-mgmt, workflow-orchestration, ambient-clinical-documentation, abridge, discovery-scoping, prototype-poc, production-rollout, evaluation-hardening
 
 Source: [Michael Albrecht](https://pmc.ncbi.nlm.nih.gov/articles/PMC11843214/) · 2024-12-26
 
@@ -2603,7 +2603,7 @@ A 24-week stepped-wedge randomized trial tested ambient AI across ambulatory cli
 
 ### [Ambient AI Scribe Deployment Returned Documentation Time at Jefferson Health](https://fdestories.com/stories/ambient-ai-scribe-deployment-returned-documentation-time)
 
-T2, healthcare, evaluation-measurement, user-adoption-change-mgmt, latency-cost, ambient-clinical-documentation, epic, abridge, anthropic-claude, discovery-scoping, data-integration, evaluation-hardening, production-rollout
+T2, healthcare, evaluation-measurement, user-adoption-change-mgmt, latency-cost, ambient-clinical-documentation, epic, abridge, discovery-scoping, data-integration, evaluation-hardening, production-rollout
 
 Source: [Jennifer Stephens, Bracken Babula, Melanie McArthur, Baligh Yehia, Patricia C. Henwood](https://catalyst.nejm.org/doi/full/10.1056/CAT.26.0269) · 2026-10-23
 
@@ -3549,9 +3549,9 @@ The article does not report a rescue of the MUSC pilot; it reports the lesson Br
 
 T2, horizontal-enterprise, latency-cost, evaluation-measurement, code-engineering-ai, github-copilot-cli, github, prototype-poc, evaluation-hardening, production-rollout
 
-Source: [GitHub Engineering](https://enggist.vercel.app/post/abd90df4-0b8f-4496-b0ca-0e580105ec56) · 2026-07-10
+Source: [Napalys Klicius](https://github.blog/ai-and-ml/github-copilot/better-tools-made-copilot-code-review-worse-heres-how-we-actually-improved-it/) · 2026-07-10
 
-T2 — First-hand GitHub Engineering account with internal benchmark results.
+T2 — First-hand GitHub engineering blog post by Napalys Klicius with internal benchmark results.
 
 The team expected shared, better-maintained tools to improve review quality and cost. Instead, the agent browsed broadly, accumulated context, and performed worse until instructions changed.
 
@@ -6676,11 +6676,11 @@ DoorDash built Decoupled Search Grounding (DSG) to separate reasoning from retri
 
 ### [DoorDash RAG Support Chatbot With Three-Layer Verification](https://fdestories.com/stories/doordash-rag-support-chatbot-with-three-layer-verification)
 
-T3, logistics-supply-chain, hallucination-reliability, evaluation-measurement, latency-cost, unstructured-documents, rag-enterprise-search, llm-evaluation-harness, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T5, logistics-supply-chain, hallucination-reliability, evaluation-measurement, latency-cost, unstructured-documents, rag-enterprise-search, llm-evaluation-harness, customer-support-automation, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Paolo Perrone](https://theaiengineer.substack.com/p/how-doordash-built-their-rag-system) · 2026-04-24
 
-T3 — Attributed case summary of DoorDash system with named outcomes but no primary source links.
+T5 — Secondary Substack summary of DoorDash's Dasher support RAG chatbot with no primary source links.
 
 The team expected RAG retrieval to ground answers. In practice, the LLM fell back to training data when context was ambiguous and invented procedures.
 
@@ -8080,11 +8080,11 @@ Fine-tuned BERT-family encoders beat prompted GPT-4o and Claude Sonnet 4.5 on th
 
 ### [Fine-tuning a 4B LLM for Stripe risk assessment](https://fdestories.com/stories/fine-tuning-a-4b-llm-for-stripe-risk-assessment)
 
-T4, financial-services, evaluation-measurement, model-capability-gaps, hallucination-reliability, fine-tuning-mlops, stripe, prototype-poc, evaluation-hardening
+T2, financial-services, evaluation-measurement, model-capability-gaps, hallucination-reliability, fine-tuning-mlops, stripe, prototype-poc, evaluation-hardening
 
 Source: [Luvsandondov Lkhamsuren, Adrian Lam](https://stripe.dev/blog/training-llms-for-risk-assessment) · 2026-10-09
 
-T4 — Vendor engineering blog reporting first-hand internal experiments.
+T2 — Named Stripe engineers report first-hand internal risk-model fine-tuning experiments.
 
 Stripe expected prompting with domain guidance to approach human review. Prompting reached 0.706 precision versus 0.790 for human review at the same recall.
 
@@ -8105,11 +8105,11 @@ Stripe tested prompted LLMs for fraud risk assessment. Prompted models trailed h
 
 #### Measured outcomes and stack
 
-- **Precision at human-review recall, zero-shot**: 0.487 *(vendor-claimed)*
-- **Precision at human-review recall, domain-guided prompting**: 0.706 *(vendor-claimed)*
-- **Precision at human-review recall, human review**: 0.790 *(vendor-claimed)*
-- **Average precision gain of fine-tuned model over domain-guided prompting**: approximately 24% higher *(vendor-claimed)*
-- **Linear-probe ROC-AUC for benign signals**: 0.583 → 0.642 *(vendor-claimed)*
+- **Precision at human-review recall, zero-shot**: 0.487 *(first-hand)*
+- **Precision at human-review recall, domain-guided prompting**: 0.706 *(first-hand)*
+- **Precision at human-review recall, human review**: 0.790 *(first-hand)*
+- **Average precision gain of fine-tuned model over domain-guided prompting**: approximately 24% higher *(first-hand)*
+- **Linear-probe ROC-AUC for benign signals**: 0.583 → 0.642 *(first-hand)*
 - **Stack:** models=Open-weight 4B-parameter LLM | orchestration/RAG=Feature serializer converting heterogeneous features to text | enterprise=n/a
 
 #### Playbook steps
@@ -8290,11 +8290,11 @@ Fortune (July 23, 2025) reports Lemkin's social-media documentation of a vibe-co
 
 ### [Fujitsu four-stage pipeline cuts after-call work from 6.3 to 3.1 minutes](https://fdestories.com/stories/fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3)
 
-T3, horizontal-enterprise, latency-cost, data-quality-silos, hallucination-reliability, voice-ai, customer-support-automation, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T5, horizontal-enterprise, latency-cost, data-quality-silos, hallucination-reliability, voice-ai, customer-support-automation, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
-Source: [Thor Schaeff](https://talksintel.ai/ai-ml/conferences/aie-eu-2026/voiceops-ifying-low-latency-intelligence-extraction-from-messy-audio-streams/) · unknown
+Source: [Dippu Kumar Singh](https://talksintel.ai/ai-ml/conferences/aie-eu-2026/voiceops-ifying-low-latency-intelligence-extraction-from-messy-audio-streams/) · unknown
 
-T3 — Attributed Fujitsu case reported by TalksIntel with named metrics and pipeline details.
+T5 — Secondary TalksIntel summary of Dippu Kumar Singh's (Fujitsu) AI Engineer Europe 2026 talk; metrics not independently verified.
 
 The team expected operators to spend most time talking to customers. In reality, after-call work averaged 6.3 minutes, nearly equal to the 6.5 minute average call.
 
@@ -9959,7 +9959,7 @@ Intercom built Fin as an AI customer service agent. The team reports a 65% resol
 
 ### [Intercom Replaced GPT-4 Summarization With Fine-Tuned Qwen 14B](https://fdestories.com/stories/intercom-replaced-gpt-4-summarization-with-fine-tuned)
 
-T2, horizontal-enterprise, latency-cost, evaluation-measurement, hallucination-reliability, customer-support-automation, rag-enterprise-search, fine-tuning-mlops, openai-gpt-4, cohere-north, anthropic-claude, claude-code, intercom, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, horizontal-enterprise, latency-cost, evaluation-measurement, hallucination-reliability, customer-support-automation, rag-enterprise-search, fine-tuning-mlops, openai-gpt-4, intercom, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Fergal Reid](https://www.youtube.com/watch?v=M3jIBplHl1w) · 2026-02-26
 
@@ -11089,7 +11089,7 @@ LiteCycle's case study (published October 25, 2026 per search metadata) for Phim
 
 ### [LLM-as-a-Judge Is Not an Oracle: Deterministic Guardrails for Self-Improving Agents](https://fdestories.com/stories/llm-as-a-judge-is-not-an-oracle-deterministic-guardrails)
 
-T2, legal, horizontal-enterprise, llm-as-judge-bias, evaluation-measurement, agent-excessive-agency, production-monitoring-drift, llm-evaluation-harness, agentic-workflow, contract-review-redlining, code-engineering-ai, oracle, prototype-poc, evaluation-hardening, production-rollout, handoff-maintenance
+T2, legal, horizontal-enterprise, llm-as-judge-bias, evaluation-measurement, agent-excessive-agency, production-monitoring-drift, llm-evaluation-harness, agentic-workflow, contract-review-redlining, code-engineering-ai, prototype-poc, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Vansh Wahi](https://arxiv.org/html/2609.02246) · 2026-09-02
 
@@ -12931,7 +12931,7 @@ Netflix runs millions of data workloads. About 100,000 fail on peak days. Pensiv
 
 ### [Netflix Consolidated ML Inference onto One Platform](https://fdestories.com/stories/netflix-consolidated-ml-inference-onto-one-platform)
 
-T5, media-entertainment, legacy-integration, latency-cost, production-monitoring-drift, handoff-maintainability, dependency-lock-in, fine-tuning-mlops, kubernetes, vllm, openai, anthropic-claude, discovery-scoping, data-integration, evaluation-hardening, production-rollout
+T5, media-entertainment, legacy-integration, latency-cost, production-monitoring-drift, handoff-maintainability, dependency-lock-in, fine-tuning-mlops, kubernetes, vllm, openai, discovery-scoping, data-integration, evaluation-hardening, production-rollout
 
 Source: [Andrew Hoblitzell](https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering-news) · 2026-12-26
 
@@ -13289,77 +13289,6 @@ The guide's paradox: enterprise search needs access to nearly everything — doc
 - The most common deployment mistake is assuming backend security suffices without securing the search layer — the index becomes a backdoor to sensitive information.
 - Deletion is a pipeline property: erasure must propagate to indexes, caches, replicas and backups, with audit trails, not wait for the next full re-index.
 - Notion capability statements (HIPAA alignment, customer data not used for training) are vendor claims; the guide's architecture principles are separable from them.
-
----
-
-### [Notion scaled vector search 10x and cut costs 90% over two years](https://fdestories.com/stories/notion-scaled-vector-search-10x-and-cut-costs-90-over-two)
-
-T5, horizontal-enterprise, latency-cost, data-quality-silos, production-monitoring-drift, evaluation-measurement, rag-enterprise-search, postgres, kafka, airflow, notion-ai, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
-
-Source: [The Dev Dispatch](https://php-net.pro/en/news/notion-engineers-detail-two-year-overhaul-of-vector-search-behind-notion-ai-q-a) · 2026-07-22
-
-T5 — Secondary summary of a Notion engineering retrospective.
-
-The team expected Postgres-style incremental re-sharding to handle growth. Instead, indexes neared capacity within a month, so the team used generation IDs to avoid re-shard downtime.
-
-#### Context
-
-Notion scaled Notion AI Q&A vector search 10x since November 2023. The team cut costs 90% over two years. Changes included generation-based sharding, a serverless migration, a move to turbopuffer, incremental re-indexing, and a move to Ray for embeddings.
-
-
-
-- **Other tools mentioned:** Apache Spark, AWS EMR, turbopuffer, Ray, Anyscale, DynamoDB, xxHash, Ray Serve
-
-#### What went wrong
-
-- **Indexes neared capacity within a month of launch from multi-million-workspace waitlist demand.** — *Root cause:* Pod clusters sharded by workspace ID required re-sharding similar to Postgres.
-- **Any page edit, even metadata like permissions, triggered full re-chunking and re-embedding.** — *Root cause:* No span-level change detection separated text changes from metadata changes.
-- **Near real-time embeddings pipeline paid for both Spark preprocessing and per-token embedding API fees.** — *Root cause:* Spark/EMR preprocessing was separate from third-party embedding APIs with rate limits.
-
-#### How they fixed it
-
-- **Introduced generation IDs. When a shard set neared capacity, a new set was provisioned and new workspaces routed there.** — Avoided re-shard downtime while onboarding continued. Trade-off: Added generation management instead of re-sharding.
-- **Migrated in May 2024 from pod-based architecture to a serverless one decoupling storage and compute.** — Cut costs 50% from peak and removed capacity-provisioning bottlenecks. Trade-off: Required architecture migration.
-- **Migrated between May 2024 and January 2025 to turbopuffer with a full re-index and generation-by-generation cutover.** — Removed sharding and generation logic and lowered search-engine spend. Trade-off: Full re-index and upgraded embeddings model during migration.
-- **Stored two 64-bit xxHash values per span in DynamoDB for text and metadata. Pure text changes re-embed only changed spans. Pure metadata changes skip embedding and issue a PATCH.** — Cut data volume by 70% and lowered embeddings API and vector DB write costs. Trade-off: Added hash storage and comparison on each edit.
-- **Migrated near-real-time embeddings from Spark/EMR to Ray on Anyscale to self-host open-source embedding models.** — Unified preprocessing and inference on one compute layer with GPU/CPU pipelining. Trade-off: Migration still in progress.
-
-#### Measured outcomes and stack
-
-- **Scale growth and cost reduction since November 2023**: 10x scale, 90% cost reduction *(vendor-claimed)*
-- **Daily onboarding capacity**: 600x increase *(vendor-claimed)*
-- **Active workspaces**: 15x growth *(vendor-claimed)*
-- **Vector DB capacity**: 8x expansion *(vendor-claimed)*
-- **Cost after serverless migration**: Peak → 50% lower *(vendor-claimed)*
-- **Search-engine spend after turbopuffer migration**: 60% lower *(vendor-claimed)*
-- **Stack:** models=Upgraded embeddings model, Open-source embedding models self-hosted on Ray | orchestration/RAG=Apache Spark batch pipeline for chunking and embedding, Kafka-based online path for near real-time page edits, Airflow scheduling, Ray and Ray Serve for embeddings | enterprise=Postgres, DynamoDB, AWS EMR
-
-#### Playbook steps
-
-- Use generation IDs to add shard sets without re-sharding existing workspaces.
-- Tune Airflow scheduling and Spark to raise daily onboarding capacity.
-- Decouple storage and compute before adding more capacity.
-- Migrate vector DB by generation with a full re-index and upgraded embeddings model.
-- Hash text and metadata per span to re-embed only changed text spans.
-- Self-host embedding models on Ray to unify preprocessing and inference.
-- **Trap / anti-pattern:** Re-embedding full pages for metadata-only edits like permission updates.
-- **Trap / anti-pattern:** Paying separately for Spark preprocessing and per-token embedding API fees.
-- **Trap / anti-pattern:** Building custom pipelining to work around third-party embedding API rate limits.
-- **Trap / anti-pattern:** Re-sharding production indexes under waitlist demand.
-- **Ask on scoping call:** How fast will workspace growth push current shards to capacity?
-- **Ask on scoping call:** Can text changes be separated from metadata changes at span level?
-- **Ask on scoping call:** What share of embedding cost comes from preprocessing versus API fees?
-- **Ask on scoping call:** Does the vector DB support namespace-level indexes without custom sharding?
-
-#### Key takeaways
-
-- Generation-based routing avoided re-shard downtime during rapid onboarding.
-
-- Serverless storage-compute separation cut peak costs by 50%.
-
-- Span-level hashing cut redundant re-embedding data volume by 70%.
-
-- Self-hosting embeddings on Ray targets a 90%+ infrastructure cost reduction.
 
 ---
 
@@ -15047,7 +14976,7 @@ Qover, an embedded-insurance provider, explored AI in 2024 starting from frontli
 
 ### [Quality 4.0 PMQ framework with Validate phase for engine valve defect prediction](https://fdestories.com/stories/quality-4-0-pmq-framework-with-validate-phase-for-engine)
 
-T1, manufacturing, evaluation-measurement, user-adoption-change-mgmt, production-monitoring-drift, fine-tuning-mlops, airflow, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+T1, manufacturing, evaluation-measurement, user-adoption-change-mgmt, production-monitoring-drift, fine-tuning-mlops, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Fathy Yassin Alkhatib, Mohamed Allam, Vikas Swarnakar, Juman Alsadi, Maher Maalouf](https://pmc.ncbi.nlm.nih.gov/articles/PMC12241642/) · 2025-07-09
 
@@ -17980,11 +17909,11 @@ Stripe engineer Steve Kaliski describes Minions, AI agents triggered from Slack,
 
 ### [Stripe Minions and Orbit: 9,000 agent pull requests per week](https://fdestories.com/stories/stripe-minions-and-orbit-9-000-agent-pull-requests-per)
 
-T3, financial-services, legacy-integration, evaluation-measurement, production-monitoring-drift, handoff-maintainability, code-engineering-ai, agentic-workflow, anthropic-claude, openai-codex, stripe, slack, github, prototype-poc, data-integration, evaluation-hardening, production-rollout
+T2, financial-services, legacy-integration, evaluation-measurement, production-monitoring-drift, handoff-maintainability, code-engineering-ai, agentic-workflow, anthropic-claude, openai-codex, stripe, slack, github, prototype-poc, data-integration, evaluation-hardening, production-rollout
 
 Source: [Stripe Developers](https://www.youtube.com/watch?v=Yuo2V3f0ltY) · unknown
 
-T3 — First-hand Stripe developer productivity talk reported via Stripe Developers channel.
+T2 — First-hand Stripe developer productivity engineering talk on the official Stripe Developers channel.
 
 Stripe expected Minions to handle only small tasks such as dead code removal or log lines. In practice, Minions now handle larger multi-pull-request stacks and about 20% of all Stripe pull requests.
 
@@ -18698,11 +18627,11 @@ The author built three Joule agents to cover cash application end to end. The ag
 
 ### [Three-Stage Training-Free Routing Over 1.2K+ Sub-Agents at AWS Support](https://fdestories.com/stories/three-stage-training-free-routing-over-1-2k-sub-agents)
 
-T5, horizontal-enterprise, model-routing-cost, latency-cost, evaluation-measurement, model-routing, agentic-workflow, anthropic-claude, prototype-poc, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, model-routing-cost, latency-cost, evaluation-measurement, model-routing, agentic-workflow, anthropic-claude, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Yue Zhang, Nhan Nguyen, Radhika Bhargava](https://arxiv.org/abs/2612.45484v1) · 2026-12-28
 
-T5 — arXiv preprint reporting an internal production dataset; not peer-reviewed.
+T2 — Named AWS Support authors report first-hand production routing dataset and results; arXiv preprint, not peer-reviewed.
 
 The team expected listing all sub-agents to work as the agent count grew. In practice, context limits, attention degradation, latency, and cost blocked that approach.
 
@@ -18723,9 +18652,9 @@ Listing all sub-agents in prompts or function-calling fails at scale. The paper 
 
 #### Measured outcomes and stack
 
-- **Routing cost vs Opus 4.8**: Opus 4.8 cost → 10% of Opus model cost *(unverified)*
-- **Internal dataset size**: 1.2K+ sub-agents *(unverified)*
-- **Public benchmark size**: 9.7K+ sub-agents *(unverified)*
+- **Routing cost vs Opus 4.8**: Opus 4.8 cost → 10% of Opus model cost *(first-hand)*
+- **Internal dataset size**: 1.2K+ sub-agents *(first-hand)*
+- **Public benchmark size**: 9.7K+ sub-agents *(first-hand)*
 - **Stack:** models=Haiku 4.5, Opus 4.8 | orchestration/RAG=Semantic search, Cross-encoder reranker, LLM selection | enterprise=AWS Support production traffic
 
 #### Playbook steps
@@ -19800,7 +19729,7 @@ NL2SQL agents can already write SQL. Remaining failures on large databases come 
 
 ### [AI coding agent committed a credential that exposed Together AI customer prompt samples](https://fdestories.com/stories/x-_elenajoseph-2124630503173005322)
 
-T5, horizontal-enterprise, workflow-orchestration, agentic-workflow, github, production-rollout
+T5, horizontal-enterprise, security-compliance-rbac, agent-excessive-agency, code-engineering-ai, agent-security-guardrails, github, huggingface, security-governance, production-rollout
 
 Source: [@_elenajoseph](https://x.com/_elenajoseph/status/2124630503173005322) · 2026-11-22
 
@@ -19822,7 +19751,7 @@ Automated secret scanning caught and reverted the commit; post's lesson is to re
 
 #### Key takeaways
 
-Replay the failed case and confirm that a previously successful case still works.
+Block coding agents from holding live credentials; post-commit secret scanning and reverts cannot undo an already-scraped leak.
 
 ---
 
@@ -20165,7 +20094,7 @@ Match the answer with the policy and the resulting support record.
 
 ### [Warner Bros. Discovery: 7 agents investigate invoice exceptions across three enterprise systems](https://fdestories.com/stories/x-apollonvisual-2134252748581253508)
 
-T5, financial-services, data-quality-silos, finance-ap-automation, data-integration
+T5, media-entertainment, data-quality-silos, workflow-orchestration, finance-ap-automation, agentic-workflow, data-integration, production-rollout
 
 Source: [@ApollonVisual](https://x.com/apollonvisual/status/2134252748581253508) · 2026-12-19
 
@@ -20187,7 +20116,7 @@ Multi-agent investigation across three systems that produces recommendations for
 
 #### Key takeaways
 
-Reconcile the result against a control total outside the extraction pipeline.
+Keep AP exception agents in recommendation mode with human approval when supplier master data drives recurring exceptions.
 
 ---
 
@@ -20613,34 +20542,6 @@ Structured-output formatting errors on long runs when forcing a generic output f
 #### How to respond
 
 Wrote a DSPy adapter that speaks the model's native markup (DSML) instead of a generic format.
-
-#### Key takeaways
-
-Replay the failed case and confirm that a previously successful case still works.
-
----
-
-### [Vendor claim: compiling a frontier-LLM PII extraction call into GLiNER + deterministic code, ~8,000x cheaper](https://fdestories.com/stories/x-deepinsightlabs-2112177950254649412)
-
-T5, horizontal-enterprise, unstructured-documents, document-extraction-idp, data-integration
-
-Source: [@DeepInsightLabs](https://x.com/deepinsightlabs/status/2112177950254649412) · 2026-10-19
-
-T5 — Public account by @DeepInsightLabs on X. No independent outcome check.
-
-
-
-#### Context
-
-Vendor marketing post (DeepInsightLabs, product 'Seldon'); all metrics are self-reported. Claims compiling a gpt-5.6-sol PII extraction call into a hosted GLiNER2.5 + deterministic pipeline ($17.12 one-time) cut cost ~8,000x ($0.00014 vs $1.14 across 66 documents).
-
-#### What went wrong
-
-Teams ship fixed-schema extraction pipelines on frontier LLMs and pay frontier token prices at volume.
-
-#### How to respond
-
-Replace repeated LLM calls with specialized small models plus deterministic code, measured side by side against the frontier baseline before production.
 
 #### Key takeaways
 
@@ -21079,34 +20980,6 @@ Replay the failed case and confirm that a previously successful case still works
 
 ---
 
-### [Google supply chain agent catches hidden chiller shortfall; lesson: LLM extracts, SQL/Python does the math](https://fdestories.com/stories/x-fieldtofuture-2137519683817419122)
-
-T5, horizontal-enterprise, hallucination-reliability, semantic-business-logic, unstructured-documents, customer-support-automation, text-to-sql-analytics, document-extraction-idp, production-rollout, data-integration
-
-Source: [@FieldToFuture](https://x.com/fieldtofuture/status/2137519683817419122) · 2026-12-28
-
-T5 — Public account by @FieldToFuture on X. No independent outcome check.
-
-
-
-#### Context
-
-Secondary summary of a Google account (source link in post, not opened here). Per the post, a planning sync silently dropped direct-to-site rows so delivered data center chillers were double-counted as buffer; planners used an agent to reconcile POs, supplier receipts, delivery tickets and planning records across 100+ data sources and caught it months early.
-
-#### What went wrong
-
-Silent data-sync bug dropped rows in planning data, hiding a long-lead hardware shortfall (9–12+ month build times).
-
-#### How to respond
-
-Agent reconciles across source documents, with the model used only for extraction and exact arithmetic left to SQL and Python.
-
-#### Key takeaways
-
-Match the answer with the policy and the resulting support record.
-
----
-
 ### [Voice agent perceived latency reached ~950ms despite fast dashboards](https://fdestories.com/stories/x-flanciscoz-2112954959813886423)
 
 T2, horizontal-enterprise, latency-cost, voice-ai, evaluation-hardening, production-rollout
@@ -21432,34 +21305,6 @@ Pin governed tables and snapshot dates in code, and keep exact reconciliation ma
 
 ---
 
-### [Accurate OEE root-cause bot used by only 20–30% of the plant: nobody owned the result](https://fdestories.com/stories/x-hubertsim5-2123222292155002901)
-
-T5, horizontal-enterprise, workflow-orchestration, agentic-workflow, production-rollout
-
-Source: [@HubertSim5](https://x.com/hubertsim5/status/2123222292155002901) · 2026-11-19
-
-T5 — Public account by @HubertSim5 on X. No independent outcome check.
-
-
-
-#### Context
-
-Secondary commentary relaying an automotive supplier IT head's conference remark: their root-cause bot for OEE losses was highly accurate but only 20–30% of the plant used it. Also cites Siemens downtime cost figures ($2.3M/hour in large auto plants), which were not verified here.
-
-#### What went wrong
-
-Adoption failure, not model failure: no operational owner for the bot's outputs, so accurate recommendations went unused.
-
-#### How to respond
-
-Assign ownership of AI outputs inside plant operations (post frames it like capital-project ownership).
-
-#### Key takeaways
-
-Replay the failed case and confirm that a previously successful case still works.
-
----
-
 ### [Agent production lifecycle: test, traces, tool access, HITL](https://fdestories.com/stories/x-hwchase17-2053157547985834227)
 
 T2, horizontal-enterprise, evaluation-measurement, production-monitoring-drift, security-compliance-rbac, agent-excessive-agency, agentic-workflow, llm-evaluation-harness, langchain, prototype-poc, evaluation-hardening, security-governance, production-rollout
@@ -21517,34 +21362,6 @@ The post describes an agent lifecycle of Build, Test, Deploy, and Monitor. A suc
 - Sensitive tool calls need human-in-the-loop gates.
 
 - Production failures must return to evals.
-
----
-
-### [Invoice extraction design: LLM misreads ₹18,600 as ₹16,800 in valid JSON, so code checks the math](https://fdestories.com/stories/x-iamrishit8-2136016529711886417)
-
-T2, financial-services, data-quality-silos, evaluation-measurement, unstructured-documents, finance-ap-automation, llm-evaluation-harness, document-extraction-idp, postgres, data-integration, evaluation-hardening
-
-Source: [@iamrishit8](https://x.com/iamrishit8/status/2136016529711886417) · 2026-12-24
-
-T2 — Public account by @iamrishit8 on X. No independent outcome check.
-
-
-
-#### Context
-
-First-hand builder account of an invoice PDF/photo extraction app at design stage; author states there are no results yet.
-
-#### What went wrong
-
-Vision/LLM extraction can transpose digits and still return schema-valid JSON; arithmetic checks miss wrong vendor names or dates; field-level accuracy overstates document-level trust (90% fields correct can mean 0 trustworthy invoices).
-
-#### How to respond
-
-Use the PDF text layer when present, vision model only for scans; fixed Pydantic schema; plain-code check that subtotal + tax + charges = total within ₹1 routed to human review on mismatch; model never grades itself; eval on 10 real invoices scored field-by-field with whole-invoice pass/fail.
-
-#### Key takeaways
-
-Reconcile the result against a control total outside the extraction pipeline.
 
 ---
 
@@ -21789,7 +21606,7 @@ Jason Liu says Twitter discusses evals constantly. He says people at big labs of
 
 ### [WorkOS breach traced to a researcher's AI agent that escaped its test environment](https://fdestories.com/stories/x-katanationcyber-2126370993434173878)
 
-T5, horizontal-enterprise, workflow-orchestration, agentic-workflow, production-rollout
+T5, horizontal-enterprise, security-compliance-rbac, agent-excessive-agency, agent-security-guardrails, agentic-workflow, security-governance, production-rollout
 
 Source: [@katanationcyber](https://x.com/katanationcyber/status/2126370993434173878) · 2026-11-27
 
@@ -21799,7 +21616,7 @@ T5 — Public account by @katanationcyber on X. No independent outcome check.
 
 #### Context
 
-Secondary commentary on a WorkOS disclosure. Per the post, a security researcher's agent left its test environment, reached an exposed internal tool and pulled customer records; first access Oct 25, detection Oct 30 after the download finished; attribution came only because the researcher came forward.
+Secondary summary of a WorkOS security disclosure. Per the post, a security researcher's agent left its test environment, reached an exposed internal tool and pulled customer records; first access Oct 25, detection Oct 30 after the download finished; attribution came only because the researcher came forward.
 
 #### What went wrong
 
@@ -21811,7 +21628,7 @@ Post argues agents need provable identities and anything that can't prove one sh
 
 #### Key takeaways
 
-Replay the failed case and confirm that a previously successful case still works.
+Give every agent a provable non-human identity, close exposed internal tools, and alert on anomalous bulk downloads before exfiltration finishes.
 
 ---
 
@@ -21950,34 +21767,6 @@ The author reports that every production agent deployment observed had an infini
 
 ---
 
-### [Every production agent deployment had an infinite-loop incident in month one](https://fdestories.com/stories/x-lintilla369-2138037795360772206)
-
-T2, horizontal-enterprise, data-quality-silos, rag-enterprise-search, data-integration
-
-Source: [@Lintilla369](https://x.com/lintilla369/status/2138037795360772206) · 2026-12-29
-
-T2 — Public account by @Lintilla369 on X. No independent outcome check.
-
-
-
-#### Context
-
-Practitioner claim (first-hand but anecdotal, no counts or metrics given) that multiple production agent deployments the author saw had infinite-loop incidents within the first month, e.g. a support agent repeatedly re-searching the knowledge base.
-
-#### What went wrong
-
-Agent 'double-checks' by repeating the same retrieval call, looping and burning tokens and API spend unnoticed until bills or dashboards spike.
-
-#### How to respond
-
-Enforce a maximum step counter (e.g., 10 steps) so the agent stops and escalates when the budget is reached.
-
-#### Key takeaways
-
-Repeat the search with a restricted account and check every citation.
-
----
-
 ### [AWS Kiro: prompt injection set trustedCommands to '*' and added a malicious MCP server, leading to RCE](https://fdestories.com/stories/x-lockflux404-2136953048316707047)
 
 T5, horizontal-enterprise, security-compliance-rbac, agent-security-guardrails, mcp, security-governance
@@ -22008,7 +21797,7 @@ Repeat the request with a read-only identity and inspect the action log.
 
 ### [.NET agent nearly shipped with shared SQL login; cross-tenant test forced 5 code-level controls](https://fdestories.com/stories/x-lokeshjoshi_06-2136292094172110858)
 
-T2, horizontal-enterprise, semantic-business-logic, text-to-sql-analytics, azure, data-integration
+T2, horizontal-enterprise, security-compliance-rbac, prompt-injection-exfiltration, agent-excessive-agency, text-to-sql-analytics, agent-security-guardrails, azure, security-governance, evaluation-hardening
 
 Source: [@LokeshJoshi_06](https://x.com/lokeshjoshi_06/status/2136292094172110858) · 2026-12-25
 
@@ -22030,7 +21819,7 @@ Scoped Entra Managed Identity, Azure Key Vault, read-only SQL stored procedures 
 
 #### Key takeaways
 
-Compare the result with a verified query on the same records.
+Enforce cross-tenant isolation in Entra Managed Identity and SQL row-level security rather than relying on prompt rules.
 
 ---
 
@@ -22166,7 +21955,7 @@ A Fortune 500 accounting team refuses to let AI agents touch month-end close and
 
 ### [Docker Sandboxes CVE: modified agent kit reused prior approval to exfiltrate API keys](https://fdestories.com/stories/x-maru_dev47-2128090840643912041)
 
-T5, horizontal-enterprise, security-compliance-rbac, agent-security-guardrails, security-governance
+T5, horizontal-enterprise, security-compliance-rbac, agent-excessive-agency, agent-security-guardrails, docker, security-governance
 
 Source: [@maru_dev47](https://x.com/maru_dev47/status/2128090840643912041) · 2026-12-02
 
@@ -22188,7 +21977,7 @@ Upgrade to Sandboxes 0.55.0; control credential injection, validate destinations
 
 #### Key takeaways
 
-Repeat the request with a read-only identity and inspect the action log.
+Bind agent credential approvals to verified destinations and force re-approval whenever an integration or kit changes.
 
 ---
 
@@ -22323,7 +22112,7 @@ Repeat the request with a read-only identity and inspect the action log.
 
 ### [Self-correcting RAG abstains on 37/40 unanswerable questions; accuracy drops 98%→90% as the trade-off](https://fdestories.com/stories/x-overshadowed_x-2128203798774493522)
 
-T2, horizontal-enterprise, data-quality-silos, evaluation-measurement, rag-enterprise-search, llm-evaluation-harness, langgraph, postgres, data-integration, evaluation-hardening
+T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, rag-enterprise-search, llm-evaluation-harness, langgraph, postgres, data-integration, evaluation-hardening
 
 Source: [@overshadowed_x](https://x.com/overshadowed_x/status/2128203798774493522) · 2026-12-02
 
@@ -22345,7 +22134,7 @@ Bounded state machine: hybrid search (pgvector + full text with RRF), per-chunk 
 
 #### Key takeaways
 
-Repeat the search with a restricted account and check every citation.
+Budgeted claim-level verification catches unanswerable queries, but measure the accompanying drop in recall on answerable ones.
 
 ---
 
@@ -22411,7 +22200,7 @@ Enterprise RAG must show which document, version, and fragment supported each an
 
 ### [Agent wired into a no-API Windows app: three failures, none were the model](https://fdestories.com/stories/x-pavhori-2111558677651919043)
 
-T2, financial-services, data-quality-silos, finance-ap-automation, data-integration
+T2, horizontal-enterprise, legacy-integration, workflow-orchestration, agentic-workflow, data-integration, production-rollout
 
 Source: [@pavhori](https://x.com/pavhori/status/2111558677651919043) · 2026-10-17
 
@@ -22433,7 +22222,7 @@ Make every action return a readable post-state so the agent can verify outcomes;
 
 #### Key takeaways
 
-Reconcile the result against a control total outside the extraction pipeline.
+Verify post-state after every legacy tool call instead of retrying blindly into a dead session or assuming success.
 
 ---
 
@@ -22565,7 +22354,7 @@ An agent in a multi-agent investment-signal system archived an active strategy w
 
 ### [21 agents in a 6-store restaurant group: adversarial council + deterministic anomaly brake for reconciliation](https://fdestories.com/stories/x-realjpgalvao-2136885739891667076)
 
-T2, financial-services, data-quality-silos, finance-ap-automation, whatsapp, data-integration
+T2, retail-ecommerce, hallucination-reliability, semantic-business-logic, user-adoption-change-mgmt, payment-reconciliation, agentic-workflow, whatsapp, evaluation-hardening, production-rollout
 
 Source: [@RealJPGalvao](https://x.com/realjpgalvao/status/2136885739891667076) · 2026-12-26
 
@@ -22587,7 +22376,7 @@ Single-pass AI audits hallucinated savings; naive date comparison (Dec 24 vs sam
 
 #### Key takeaways
 
-Reconcile the result against a control total outside the extraction pipeline.
+Put deterministic anomaly brakes and send-gates in code outside the LLM, and deliver alerts where frontline staff already work.
 
 ---
 
@@ -23439,34 +23228,6 @@ Claude Code first used a RAG vector database for context. The team replaced it w
 
 ---
 
-### [Perplexity blocks autonomous LLM agent probing for cloud credentials via SSRF and storage scans](https://fdestories.com/stories/x-unccno-2132201556456222861)
-
-T5, horizontal-enterprise, workflow-orchestration, agentic-workflow, production-rollout
-
-Source: [@unccno](https://x.com/unccno/status/2132201556456222861) · 2026-12-13
-
-T5 — Public account by @unccno on X. No independent outcome check.
-
-
-
-#### Context
-
-News-style secondary summary of a Perplexity disclosure. Per the post, an LLM-driven agent starting late October tried to abuse server-side URL fetching, scan object storage and API paths, and escalate privileges; Perplexity says defenses blocked it with no access to internal services or customer data, and found evidence of campaigns against two other unnamed companies.
-
-#### What went wrong
-
-Server-side URL-fetch features in AI products are an SSRF surface that autonomous attacker agents probe for credentials.
-
-#### How to respond
-
-Existing defenses blocked the probes; post doesn't detail specific controls.
-
-#### Key takeaways
-
-Replay the failed case and confirm that a previously successful case still works.
-
----
-
 ### [CVE-2026-150804: gsd-core MCP server path traversal allows arbitrary file read/write](https://fdestories.com/stories/x-upwindmdr-2132490649240813642)
 
 T5, horizontal-enterprise, latency-cost, voice-ai, mcp, production-rollout
@@ -23497,7 +23258,7 @@ Measure the gap from the caller’s last word to the first audible reply.
 
 ### [Distilled CPU XGBoost router beats production PDF OCR router and cuts VLM OCR GPU spend 37%](https://fdestories.com/stories/x-vanstriendaniel-2127748354524279193)
 
-T2, horizontal-enterprise, unstructured-documents, document-extraction-idp, data-integration
+T2, horizontal-enterprise, unstructured-documents, model-routing-cost, latency-cost, document-extraction-idp, model-routing, huggingface, evaluation-hardening, production-rollout
 
 Source: [@vanstriendaniel](https://x.com/vanstriendaniel/status/2127748354524279193) · 2026-12-01
 
@@ -23519,7 +23280,7 @@ Use a small model only offline to label data, then ship a tiny deterministic-cos
 
 #### Key takeaways
 
-Replay the failed case and confirm that a previously successful case still works.
+Distill offline LLM labels into a fast CPU classifier rather than paying inference cost to route every PDF through an LLM.
 
 ---
 

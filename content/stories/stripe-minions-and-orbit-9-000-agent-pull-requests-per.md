@@ -5,7 +5,7 @@ author: "Stripe Developers"
 organization: "Stripe"
 date: "unknown"
 url: "https://www.youtube.com/watch?v=Yuo2V3f0ltY"
-source_type: "engineering-blog"
+source_type: "interview-podcast"
 industries: ["financial-services"]
 problem_types: ["legacy-integration", "evaluation-measurement", "production-monitoring-drift", "handoff-maintainability"]
 software_types: ["code-engineering-ai", "agentic-workflow"]
@@ -13,8 +13,8 @@ platforms_used: ["anthropic-claude", "openai-codex", "stripe", "slack", "github"
 engagement_phases: ["prototype-poc", "data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Stripe built Minions, a one-prompt to pull request coding agent, and Orbit, a web interface for agent sessions. Minions handle testing setup and realistic fake data so engineers focus on the code change. Stripe added Gru, an on-box adversarial review agent, to check changes before expensive CI runs."
 key_takeaways: ["Minions move from prompt to pull request without conversation.", "Orbit provides a central web interface for agent work on devboxes.", "Gru reviews agent changes adversarially before CI.", "Human review, not code creation, is now the main bottleneck."]
-evidence_tier: "T3"
-evidence_note: "First-hand Stripe developer productivity talk reported via Stripe Developers channel."
+evidence_tier: "T2"
+evidence_note: "First-hand Stripe developer productivity engineering talk on the official Stripe Developers channel."
 usage_rights_status: "unknown"
 training_eligible: false
 assumption_vs_reality: "Stripe expected Minions to handle only small tasks such as dead code removal or log lines. In practice, Minions now handle larger multi-pull-request stacks and about 20% of all Stripe pull requests."
@@ -81,7 +81,7 @@ Stripe built Minions, a one-prompt to pull request coding agent, and Orbit, a we
 
 ## Evidence
 
-**T3** — First-hand Stripe developer productivity talk reported via Stripe Developers channel.
+**T2** — First-hand Stripe developer productivity engineering talk on the official Stripe Developers channel.
 
 ## Source
 

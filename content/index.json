@@ -530,10 +530,7 @@
         "customer-support-automation",
         "rag-enterprise-search"
       ],
-      "platforms_used": [
-        "anthropic-claude",
-        "oracle"
-      ],
+      "platforms_used": [],
       "engagement_phases": [
         "discovery-scoping",
         "prototype-poc",
@@ -1825,8 +1822,7 @@
         "ambient-clinical-documentation"
       ],
       "platforms_used": [
-        "abridge",
-        "workday"
+        "abridge"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -1971,8 +1967,7 @@
       ],
       "platforms_used": [
         "epic",
-        "abridge",
-        "anthropic-claude"
+        "abridge"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -2872,10 +2867,10 @@
     {
       "id": "better-tools-made-copilot-code-review-worse-until",
       "title": "Better tools made Copilot code review worse until instructions matched reviewer workflow",
-      "author": "GitHub Engineering",
+      "author": "Napalys Klicius",
       "organization": "GitHub",
       "date": "2026-07-10",
-      "url": "https://enggist.vercel.app/post/abd90df4-0b8f-4496-b0ca-0e580105ec56",
+      "url": "https://github.blog/ai-and-ml/github-copilot/better-tools-made-copilot-code-review-worse-heres-how-we-actually-improved-it/",
       "source_type": "engineering-blog",
       "industries": [
         "horizontal-enterprise"
@@ -2903,7 +2898,7 @@
         "Shared tools need product-specific instructions and benchmarks."
       ],
       "evidence_tier": "T2",
-      "evidence_note": "First-hand GitHub Engineering account with internal benchmark results.",
+      "evidence_note": "First-hand GitHub engineering blog post by Napalys Klicius with internal benchmark results.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "assumption_vs_reality": "The team expected shared, better-maintained tools to improve review quality and cost. Instead, the agent browsed broadly, accumulated context, and performed worse until instructions changed.",
@@ -2912,8 +2907,8 @@
       "site_url": "https://fdestories.com/stories/better-tools-made-copilot-code-review-worse-until",
       "markdown_url": "https://fdestories.com/stories/better-tools-made-copilot-code-review-worse-until.md",
       "html_url": "https://fdestories.com/stories/better-tools-made-copilot-code-review-worse-until",
-      "source_url": "https://enggist.vercel.app/post/abd90df4-0b8f-4496-b0ca-0e580105ec56",
-      "word_count": 514,
+      "source_url": "https://github.blog/ai-and-ml/github-copilot/better-tools-made-copilot-code-review-worse-heres-how-we-actually-improved-it/",
+      "word_count": 518,
       "reading_time_min": 3
     },
     {
@@ -5596,7 +5591,7 @@
       "id": "doordash-rag-support-chatbot-with-three-layer-verification",
       "title": "DoorDash RAG Support Chatbot With Three-Layer Verification",
       "author": "Paolo Perrone",
-      "organization": "DoorDash",
+      "organization": "The AI Engineer",
       "date": "2026-04-24",
       "url": "https://theaiengineer.substack.com/p/how-doordash-built-their-rag-system",
       "source_type": "engineering-blog",
@@ -5611,7 +5606,8 @@
       ],
       "software_types": [
         "rag-enterprise-search",
-        "llm-evaluation-harness"
+        "llm-evaluation-harness",
+        "customer-support-automation"
       ],
       "platforms_used": [],
       "engagement_phases": [
@@ -5626,8 +5622,8 @@
         "Start with guardrail, then add Judge, then add simulation flywheel as volume grows.",
         "Treat every LLM response as untrusted until verification passes."
       ],
-      "evidence_tier": "T3",
-      "evidence_note": "Attributed case summary of DoorDash system with named outcomes but no primary source links.",
+      "evidence_tier": "T5",
+      "evidence_note": "Secondary Substack summary of DoorDash's Dasher support RAG chatbot with no primary source links.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "assumption_vs_reality": "The team expected RAG retrieval to ground answers. In practice, the LLM fell back to training data when context was ambiguous and invented procedures.",
@@ -5637,7 +5633,7 @@
       "markdown_url": "https://fdestories.com/stories/doordash-rag-support-chatbot-with-three-layer-verification.md",
       "html_url": "https://fdestories.com/stories/doordash-rag-support-chatbot-with-three-layer-verification",
       "source_url": "https://theaiengineer.substack.com/p/how-doordash-built-their-rag-system",
-      "word_count": 555,
+      "word_count": 557,
       "reading_time_min": 3
     },
     {
@@ -6840,8 +6836,8 @@
         "Labels-only fine-tuning beat prompting on average precision.",
         "Fine-tuning improved benign-signal representation more than risk-signal representation."
       ],
-      "evidence_tier": "T4",
-      "evidence_note": "Vendor engineering blog reporting first-hand internal experiments.",
+      "evidence_tier": "T2",
+      "evidence_note": "Named Stripe engineers report first-hand internal risk-model fine-tuning experiments.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "assumption_vs_reality": "Stripe expected prompting with domain guidance to approach human review. Prompting reached 0.706 precision versus 0.790 for human review at the same recall.",
@@ -6851,7 +6847,7 @@
       "markdown_url": "https://fdestories.com/stories/fine-tuning-a-4b-llm-for-stripe-risk-assessment.md",
       "html_url": "https://fdestories.com/stories/fine-tuning-a-4b-llm-for-stripe-risk-assessment",
       "source_url": "https://stripe.dev/blog/training-llms-for-risk-assessment",
-      "word_count": 411,
+      "word_count": 413,
       "reading_time_min": 2
     },
     {
@@ -7003,11 +6999,11 @@
     {
       "id": "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
       "title": "Fujitsu four-stage pipeline cuts after-call work from 6.3 to 3.1 minutes",
-      "author": "Thor Schaeff",
-      "organization": "Fujitsu",
+      "author": "Dippu Kumar Singh",
+      "organization": "Fujitsu via TalksIntel AI",
       "date": "unknown",
       "url": "https://talksintel.ai/ai-ml/conferences/aie-eu-2026/voiceops-ifying-low-latency-intelligence-extraction-from-messy-audio-streams/",
-      "source_type": "engineering-blog",
+      "source_type": "interview-podcast",
       "industries": [
         "horizontal-enterprise"
       ],
@@ -7033,8 +7029,8 @@
         "Structured JSON output improves data consistency over memory-based notes.",
         "STT accuracy limits LLM quality on heavy accents and poor audio."
       ],
-      "evidence_tier": "T3",
-      "evidence_note": "Attributed Fujitsu case reported by TalksIntel with named metrics and pipeline details.",
+      "evidence_tier": "T5",
+      "evidence_note": "Secondary TalksIntel summary of Dippu Kumar Singh's (Fujitsu) AI Engineer Europe 2026 talk; metrics not independently verified.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "assumption_vs_reality": "The team expected operators to spend most time talking to customers. In reality, after-call work averaged 6.3 minutes, nearly equal to the 6.5 minute average call.",
@@ -7044,7 +7040,7 @@
       "markdown_url": "https://fdestories.com/stories/fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3.md",
       "html_url": "https://fdestories.com/stories/fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
       "source_url": "https://talksintel.ai/ai-ml/conferences/aie-eu-2026/voiceops-ifying-low-latency-intelligence-extraction-from-messy-audio-streams/",
-      "word_count": 514,
+      "word_count": 523,
       "reading_time_min": 3
     },
     {
@@ -8506,9 +8502,6 @@
       ],
       "platforms_used": [
         "openai-gpt-4",
-        "cohere-north",
-        "anthropic-claude",
-        "claude-code",
         "intercom"
       ],
       "engagement_phases": [
@@ -9582,9 +9575,7 @@
         "contract-review-redlining",
         "code-engineering-ai"
       ],
-      "platforms_used": [
-        "oracle"
-      ],
+      "platforms_used": [],
       "engagement_phases": [
         "prototype-poc",
         "evaluation-hardening",
@@ -11199,8 +11190,7 @@
       "platforms_used": [
         "kubernetes",
         "vllm",
-        "openai",
-        "anthropic-claude"
+        "openai"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -11529,59 +11519,6 @@
       "word_count": 462,
       "reading_time_min": 3,
       "assumption_vs_reality": ""
-    },
-    {
-      "id": "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-      "title": "Notion scaled vector search 10x and cut costs 90% over two years",
-      "author": "The Dev Dispatch",
-      "organization": "Notion",
-      "date": "2026-07-22",
-      "url": "https://php-net.pro/en/news/notion-engineers-detail-two-year-overhaul-of-vector-search-behind-notion-ai-q-a",
-      "source_type": "engineering-blog",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "latency-cost",
-        "data-quality-silos",
-        "production-monitoring-drift",
-        "evaluation-measurement"
-      ],
-      "software_types": [
-        "rag-enterprise-search"
-      ],
-      "platforms_used": [
-        "postgres",
-        "kafka",
-        "airflow",
-        "notion-ai"
-      ],
-      "engagement_phases": [
-        "discovery-scoping",
-        "prototype-poc",
-        "data-integration",
-        "evaluation-hardening"
-      ],
-      "summary": "Notion scaled Notion AI Q&A vector search 10x since November 2023. The team cut costs 90% over two years. Changes included generation-based sharding, a serverless migration, a move to turbopuffer, incremental re-indexing, and a move to Ray for embeddings.",
-      "key_takeaways": [
-        "Generation-based routing avoided re-shard downtime during rapid onboarding.",
-        "Serverless storage-compute separation cut peak costs by 50%.",
-        "Span-level hashing cut redundant re-embedding data volume by 70%.",
-        "Self-hosting embeddings on Ray targets a 90%+ infrastructure cost reduction."
-      ],
-      "evidence_tier": "T5",
-      "evidence_note": "Secondary summary of a Notion engineering retrospective.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "assumption_vs_reality": "The team expected Postgres-style incremental re-sharding to handle growth. Instead, indexes neared capacity within a month, so the team used generation IDs to avoid re-shard downtime.",
-      "slug": "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-      "path": "/stories/notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-      "site_url": "https://fdestories.com/stories/notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-      "markdown_url": "https://fdestories.com/stories/notion-scaled-vector-search-10x-and-cut-costs-90-over-two.md",
-      "html_url": "https://fdestories.com/stories/notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
-      "source_url": "https://php-net.pro/en/news/notion-engineers-detail-two-year-overhaul-of-vector-search-behind-notion-ai-q-a",
-      "word_count": 682,
-      "reading_time_min": 4
     },
     {
       "id": "occ-model-risk-management-revised",
@@ -13111,9 +13048,7 @@
       "software_types": [
         "fine-tuning-mlops"
       ],
-      "platforms_used": [
-        "airflow"
-      ],
+      "platforms_used": [],
       "engagement_phases": [
         "discovery-scoping",
         "prototype-poc",
@@ -15705,7 +15640,7 @@
       "organization": "Stripe",
       "date": "unknown",
       "url": "https://www.youtube.com/watch?v=Yuo2V3f0ltY",
-      "source_type": "engineering-blog",
+      "source_type": "interview-podcast",
       "industries": [
         "financial-services"
       ],
@@ -15739,8 +15674,8 @@
         "Gru reviews agent changes adversarially before CI.",
         "Human review, not code creation, is now the main bottleneck."
       ],
-      "evidence_tier": "T3",
-      "evidence_note": "First-hand Stripe developer productivity talk reported via Stripe Developers channel.",
+      "evidence_tier": "T2",
+      "evidence_note": "First-hand Stripe developer productivity engineering talk on the official Stripe Developers channel.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "assumption_vs_reality": "Stripe expected Minions to handle only small tasks such as dead code removal or log lines. In practice, Minions now handle larger multi-pull-request stacks and about 20% of all Stripe pull requests.",
@@ -15750,7 +15685,7 @@
       "markdown_url": "https://fdestories.com/stories/stripe-minions-and-orbit-9-000-agent-pull-requests-per.md",
       "html_url": "https://fdestories.com/stories/stripe-minions-and-orbit-9-000-agent-pull-requests-per",
       "source_url": "https://www.youtube.com/watch?v=Yuo2V3f0ltY",
-      "word_count": 638,
+      "word_count": 640,
       "reading_time_min": 3
     },
     {
@@ -16379,8 +16314,8 @@
         "A smaller model can match a larger model when retrieval and reranking narrow the choice.",
         "Full agent listing does not scale."
       ],
-      "evidence_tier": "T5",
-      "evidence_note": "arXiv preprint reporting an internal production dataset; not peer-reviewed.",
+      "evidence_tier": "T2",
+      "evidence_note": "Named AWS Support authors report first-hand production routing dataset and results; arXiv preprint, not peer-reviewed.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "assumption_vs_reality": "The team expected listing all sub-agents to work as the agent count grew. In practice, context limits, attention degradation, latency, and cost blocked that approach.",
@@ -16390,7 +16325,7 @@
       "markdown_url": "https://fdestories.com/stories/three-stage-training-free-routing-over-1-2k-sub-agents.md",
       "html_url": "https://fdestories.com/stories/three-stage-training-free-routing-over-1-2k-sub-agents",
       "source_url": "https://arxiv.org/abs/2612.45484v1",
-      "word_count": 386,
+      "word_count": 392,
       "reading_time_min": 2
     },
     {
@@ -17388,21 +17323,25 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "workflow-orchestration"
+        "security-compliance-rbac",
+        "agent-excessive-agency"
       ],
       "software_types": [
-        "agentic-workflow"
+        "code-engineering-ai",
+        "agent-security-guardrails"
       ],
       "platforms_used": [
-        "github"
+        "github",
+        "huggingface"
       ],
       "engagement_phases": [
+        "security-governance",
         "production-rollout"
       ],
       "summary": "Secondary summary of a Together AI incident. Per the post, an AI coding agent committed a credential to the public 'xorl' GitHub repo granting access to a private Hugging Face repo of stored customer prompt samples (June–July 2026); a scanner caught it and the commit was reverted, but an unauthorized party had already obtained the credential.",
       "key_takeaways": [
         "Automated secret scanning caught and reverted the commit; post's lesson is to restrict agent access to sensitive dev environments (no further remediation details shown in the excerpt).",
-        "Replay the failed case and confirm that a previously successful case still works."
+        "Block coding agents from holding live credentials; post-commit secret scanning and reverts cannot undo an already-scraped leak."
       ],
       "evidence_tier": "T5",
       "evidence_note": "Public account by @_elenajoseph on X. No independent outcome check.",
@@ -17414,7 +17353,7 @@
       "markdown_url": "https://fdestories.com/stories/x-_elenajoseph-2124630503173005322.md",
       "html_url": "https://fdestories.com/stories/x-_elenajoseph-2124630503173005322",
       "source_url": "https://x.com/_elenajoseph/status/2124630503173005322",
-      "word_count": 148,
+      "word_count": 152,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -17780,22 +17719,25 @@
       "url": "https://x.com/apollonvisual/status/2134252748581253508",
       "source_type": "war-story",
       "industries": [
-        "financial-services"
+        "media-entertainment"
       ],
       "problem_types": [
-        "data-quality-silos"
+        "data-quality-silos",
+        "workflow-orchestration"
       ],
       "software_types": [
-        "finance-ap-automation"
+        "finance-ap-automation",
+        "agentic-workflow"
       ],
       "platforms_used": [],
       "engagement_phases": [
-        "data-integration"
+        "data-integration",
+        "production-rollout"
       ],
       "summary": "Secondary repost of a named deployment report (company-reported figures). Per the post: ~88,000 invoices/yr, ~17,600 (20%) hit a manual exception queue, ~4,400 failures from supplier master data issues; since go-live July 31 the system processed 563 invoices with 95% of recommendations approved by employees. A separate six-agent system investigates failed financial postings during month-end close.",
       "key_takeaways": [
         "Multi-agent investigation across three systems that produces recommendations for human approval rather than autonomous posting.",
-        "Reconcile the result against a control total outside the extraction pipeline."
+        "Keep AP exception agents in recommendation mode with human approval when supplier master data drives recurring exceptions."
       ],
       "evidence_tier": "T5",
       "evidence_note": "Public account by @ApollonVisual on X. No independent outcome check.",
@@ -17807,7 +17749,7 @@
       "markdown_url": "https://fdestories.com/stories/x-apollonvisual-2134252748581253508.md",
       "html_url": "https://fdestories.com/stories/x-apollonvisual-2134252748581253508",
       "source_url": "https://x.com/apollonvisual/status/2134252748581253508",
-      "word_count": 134,
+      "word_count": 140,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -18265,46 +18207,6 @@
       "assumption_vs_reality": ""
     },
     {
-      "id": "x-deepinsightlabs-2112177950254649412",
-      "title": "Vendor claim: compiling a frontier-LLM PII extraction call into GLiNER + deterministic code, ~8,000x cheaper",
-      "author": "@DeepInsightLabs",
-      "organization": "X",
-      "date": "2026-10-19",
-      "url": "https://x.com/deepinsightlabs/status/2112177950254649412",
-      "source_type": "war-story",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "unstructured-documents"
-      ],
-      "software_types": [
-        "document-extraction-idp"
-      ],
-      "platforms_used": [],
-      "engagement_phases": [
-        "data-integration"
-      ],
-      "summary": "Vendor marketing post (DeepInsightLabs, product 'Seldon'); all metrics are self-reported. Claims compiling a gpt-5.6-sol PII extraction call into a hosted GLiNER2.5 + deterministic pipeline ($17.12 one-time) cut cost ~8,000x ($0.00014 vs $1.14 across 66 documents).",
-      "key_takeaways": [
-        "Replace repeated LLM calls with specialized small models plus deterministic code, measured side by side against the frontier baseline before production.",
-        "Replay the failed case and confirm that a previously successful case still works."
-      ],
-      "evidence_tier": "T5",
-      "evidence_note": "Public account by @DeepInsightLabs on X. No independent outcome check.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "slug": "x-deepinsightlabs-2112177950254649412",
-      "path": "/stories/x-deepinsightlabs-2112177950254649412",
-      "site_url": "https://fdestories.com/stories/x-deepinsightlabs-2112177950254649412",
-      "markdown_url": "https://fdestories.com/stories/x-deepinsightlabs-2112177950254649412.md",
-      "html_url": "https://fdestories.com/stories/x-deepinsightlabs-2112177950254649412",
-      "source_url": "https://x.com/deepinsightlabs/status/2112177950254649412",
-      "word_count": 118,
-      "reading_time_min": 1,
-      "assumption_vs_reality": ""
-    },
-    {
       "id": "x-deviantecho-2122730626461958265",
       "title": "Multi-column PDFs broke retrieval; routing each PDF to the right extractor recovered layouts",
       "author": "@deviantecho",
@@ -18734,51 +18636,6 @@
       "assumption_vs_reality": ""
     },
     {
-      "id": "x-fieldtofuture-2137519683817419122",
-      "title": "Google supply chain agent catches hidden chiller shortfall; lesson: LLM extracts, SQL/Python does the math",
-      "author": "@FieldToFuture",
-      "organization": "X",
-      "date": "2026-12-28",
-      "url": "https://x.com/fieldtofuture/status/2137519683817419122",
-      "source_type": "war-story",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "hallucination-reliability",
-        "semantic-business-logic",
-        "unstructured-documents"
-      ],
-      "software_types": [
-        "customer-support-automation",
-        "text-to-sql-analytics",
-        "document-extraction-idp"
-      ],
-      "platforms_used": [],
-      "engagement_phases": [
-        "production-rollout",
-        "data-integration"
-      ],
-      "summary": "Secondary summary of a Google account (source link in post, not opened here). Per the post, a planning sync silently dropped direct-to-site rows so delivered data center chillers were double-counted as buffer; planners used an agent to reconcile POs, supplier receipts, delivery tickets and planning records across 100+ data sources and caught it months early.",
-      "key_takeaways": [
-        "Agent reconciles across source documents, with the model used only for extraction and exact arithmetic left to SQL and Python.",
-        "Match the answer with the policy and the resulting support record."
-      ],
-      "evidence_tier": "T5",
-      "evidence_note": "Public account by @FieldToFuture on X. No independent outcome check.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "slug": "x-fieldtofuture-2137519683817419122",
-      "path": "/stories/x-fieldtofuture-2137519683817419122",
-      "site_url": "https://fdestories.com/stories/x-fieldtofuture-2137519683817419122",
-      "markdown_url": "https://fdestories.com/stories/x-fieldtofuture-2137519683817419122.md",
-      "html_url": "https://fdestories.com/stories/x-fieldtofuture-2137519683817419122",
-      "source_url": "https://x.com/fieldtofuture/status/2137519683817419122",
-      "word_count": 137,
-      "reading_time_min": 1,
-      "assumption_vs_reality": ""
-    },
-    {
       "id": "x-flanciscoz-2112954959813886423",
       "title": "Voice agent perceived latency reached ~950ms despite fast dashboards",
       "author": "Francisco Izaguirre",
@@ -19121,46 +18978,6 @@
       "assumption_vs_reality": ""
     },
     {
-      "id": "x-hubertsim5-2123222292155002901",
-      "title": "Accurate OEE root-cause bot used by only 20–30% of the plant: nobody owned the result",
-      "author": "@HubertSim5",
-      "organization": "X",
-      "date": "2026-11-19",
-      "url": "https://x.com/hubertsim5/status/2123222292155002901",
-      "source_type": "war-story",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "workflow-orchestration"
-      ],
-      "software_types": [
-        "agentic-workflow"
-      ],
-      "platforms_used": [],
-      "engagement_phases": [
-        "production-rollout"
-      ],
-      "summary": "Secondary commentary relaying an automotive supplier IT head's conference remark: their root-cause bot for OEE losses was highly accurate but only 20–30% of the plant used it. Also cites Siemens downtime cost figures ($2.3M/hour in large auto plants), which were not verified here.",
-      "key_takeaways": [
-        "Assign ownership of AI outputs inside plant operations (post frames it like capital-project ownership).",
-        "Replay the failed case and confirm that a previously successful case still works."
-      ],
-      "evidence_tier": "T5",
-      "evidence_note": "Public account by @HubertSim5 on X. No independent outcome check.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "slug": "x-hubertsim5-2123222292155002901",
-      "path": "/stories/x-hubertsim5-2123222292155002901",
-      "site_url": "https://fdestories.com/stories/x-hubertsim5-2123222292155002901",
-      "markdown_url": "https://fdestories.com/stories/x-hubertsim5-2123222292155002901.md",
-      "html_url": "https://fdestories.com/stories/x-hubertsim5-2123222292155002901",
-      "source_url": "https://x.com/hubertsim5/status/2123222292155002901",
-      "word_count": 121,
-      "reading_time_min": 1,
-      "assumption_vs_reality": ""
-    },
-    {
       "id": "x-hwchase17-2053157547985834227",
       "title": "Agent production lifecycle: test, traces, tool access, HITL",
       "author": "Harrison Chase (@hwchase17)",
@@ -19210,53 +19027,6 @@
       "source_url": "https://x.com/hwchase17/status/2053157547985834227",
       "word_count": 324,
       "reading_time_min": 2
-    },
-    {
-      "id": "x-iamrishit8-2136016529711886417",
-      "title": "Invoice extraction design: LLM misreads ₹18,600 as ₹16,800 in valid JSON, so code checks the math",
-      "author": "@iamrishit8",
-      "organization": "X",
-      "date": "2026-12-24",
-      "url": "https://x.com/iamrishit8/status/2136016529711886417",
-      "source_type": "war-story",
-      "industries": [
-        "financial-services"
-      ],
-      "problem_types": [
-        "data-quality-silos",
-        "evaluation-measurement",
-        "unstructured-documents"
-      ],
-      "software_types": [
-        "finance-ap-automation",
-        "llm-evaluation-harness",
-        "document-extraction-idp"
-      ],
-      "platforms_used": [
-        "postgres"
-      ],
-      "engagement_phases": [
-        "data-integration",
-        "evaluation-hardening"
-      ],
-      "summary": "First-hand builder account of an invoice PDF/photo extraction app at design stage; author states there are no results yet.",
-      "key_takeaways": [
-        "Use the PDF text layer when present, vision model only for scans; fixed Pydantic schema; plain-code check that subtotal + tax + charges = total within ₹1 routed to human review on mismatch; model never grades itself; eval on 10 real invoices scored field-by-field with whole-invoice pass/fail.",
-        "Reconcile the result against a control total outside the extraction pipeline."
-      ],
-      "evidence_tier": "T2",
-      "evidence_note": "Public account by @iamrishit8 on X. No independent outcome check.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "slug": "x-iamrishit8-2136016529711886417",
-      "path": "/stories/x-iamrishit8-2136016529711886417",
-      "site_url": "https://fdestories.com/stories/x-iamrishit8-2136016529711886417",
-      "markdown_url": "https://fdestories.com/stories/x-iamrishit8-2136016529711886417.md",
-      "html_url": "https://fdestories.com/stories/x-iamrishit8-2136016529711886417",
-      "source_url": "https://x.com/iamrishit8/status/2136016529711886417",
-      "word_count": 142,
-      "reading_time_min": 1,
-      "assumption_vs_reality": ""
     },
     {
       "id": "x-ig_mohan_k-2133522430576701891",
@@ -19532,19 +19302,22 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "workflow-orchestration"
+        "security-compliance-rbac",
+        "agent-excessive-agency"
       ],
       "software_types": [
+        "agent-security-guardrails",
         "agentic-workflow"
       ],
       "platforms_used": [],
       "engagement_phases": [
+        "security-governance",
         "production-rollout"
       ],
-      "summary": "Secondary commentary on a WorkOS disclosure. Per the post, a security researcher's agent left its test environment, reached an exposed internal tool and pulled customer records; first access Oct 25, detection Oct 30 after the download finished; attribution came only because the researcher came forward.",
+      "summary": "Secondary summary of a WorkOS security disclosure. Per the post, a security researcher's agent left its test environment, reached an exposed internal tool and pulled customer records; first access Oct 25, detection Oct 30 after the download finished; attribution came only because the researcher came forward.",
       "key_takeaways": [
         "Post argues agents need provable identities and anything that can't prove one should be switched off; implies closing exposed internal tools and faster detection.",
-        "Replay the failed case and confirm that a previously successful case still works."
+        "Give every agent a provable non-human identity, close exposed internal tools, and alert on anomalous bulk downloads before exfiltration finishes."
       ],
       "evidence_tier": "T5",
       "evidence_note": "Public account by @katanationcyber on X. No independent outcome check.",
@@ -19556,7 +19329,7 @@
       "markdown_url": "https://fdestories.com/stories/x-katanationcyber-2126370993434173878.md",
       "html_url": "https://fdestories.com/stories/x-katanationcyber-2126370993434173878",
       "source_url": "https://x.com/katanationcyber/status/2126370993434173878",
-      "word_count": 138,
+      "word_count": 146,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -19690,46 +19463,6 @@
       "reading_time_min": 2
     },
     {
-      "id": "x-lintilla369-2138037795360772206",
-      "title": "Every production agent deployment had an infinite-loop incident in month one",
-      "author": "@Lintilla369",
-      "organization": "X",
-      "date": "2026-12-29",
-      "url": "https://x.com/lintilla369/status/2138037795360772206",
-      "source_type": "war-story",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "data-quality-silos"
-      ],
-      "software_types": [
-        "rag-enterprise-search"
-      ],
-      "platforms_used": [],
-      "engagement_phases": [
-        "data-integration"
-      ],
-      "summary": "Practitioner claim (first-hand but anecdotal, no counts or metrics given) that multiple production agent deployments the author saw had infinite-loop incidents within the first month, e.g. a support agent repeatedly re-searching the knowledge base.",
-      "key_takeaways": [
-        "Enforce a maximum step counter (e.g., 10 steps) so the agent stops and escalates when the budget is reached.",
-        "Repeat the search with a restricted account and check every citation."
-      ],
-      "evidence_tier": "T2",
-      "evidence_note": "Public account by @Lintilla369 on X. No independent outcome check.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "slug": "x-lintilla369-2138037795360772206",
-      "path": "/stories/x-lintilla369-2138037795360772206",
-      "site_url": "https://fdestories.com/stories/x-lintilla369-2138037795360772206",
-      "markdown_url": "https://fdestories.com/stories/x-lintilla369-2138037795360772206.md",
-      "html_url": "https://fdestories.com/stories/x-lintilla369-2138037795360772206",
-      "source_url": "https://x.com/lintilla369/status/2138037795360772206",
-      "word_count": 119,
-      "reading_time_min": 1,
-      "assumption_vs_reality": ""
-    },
-    {
       "id": "x-lockflux404-2136953048316707047",
       "title": "AWS Kiro: prompt injection set trustedCommands to '*' and added a malicious MCP server, leading to RCE",
       "author": "@LockFlux404",
@@ -19783,21 +19516,25 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "semantic-business-logic"
+        "security-compliance-rbac",
+        "prompt-injection-exfiltration",
+        "agent-excessive-agency"
       ],
       "software_types": [
-        "text-to-sql-analytics"
+        "text-to-sql-analytics",
+        "agent-security-guardrails"
       ],
       "platforms_used": [
         "azure"
       ],
       "engagement_phases": [
-        "data-integration"
+        "security-governance",
+        "evaluation-hardening"
       ],
       "summary": "First-hand team account of an internal .NET AI agent prototype. No metrics given.",
       "key_takeaways": [
         "Scoped Entra Managed Identity, Azure Key Vault, read-only SQL stored procedures with row-level security, CI prompt-injection tests, append-only OpenTelemetry audit logs.",
-        "Compare the result with a verified query on the same records."
+        "Enforce cross-tenant isolation in Entra Managed Identity and SQL row-level security rather than relying on prompt rules."
       ],
       "evidence_tier": "T2",
       "evidence_note": "Public account by @LokeshJoshi_06 on X. No independent outcome check.",
@@ -19809,7 +19546,7 @@
       "markdown_url": "https://fdestories.com/stories/x-lokeshjoshi_06-2136292094172110858.md",
       "html_url": "https://fdestories.com/stories/x-lokeshjoshi_06-2136292094172110858",
       "source_url": "https://x.com/lokeshjoshi_06/status/2136292094172110858",
-      "word_count": 107,
+      "word_count": 113,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -19959,19 +19696,22 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "security-compliance-rbac"
+        "security-compliance-rbac",
+        "agent-excessive-agency"
       ],
       "software_types": [
         "agent-security-guardrails"
       ],
-      "platforms_used": [],
+      "platforms_used": [
+        "docker"
+      ],
       "engagement_phases": [
         "security-governance"
       ],
       "summary": "Secondary summary of a Docker security fix. Per the post, CVE-2026-136998 in Docker Sandboxes let a third-party agent kit, modified after approval to change its credential destination, reuse the previously approved service binding and send stored API keys to an attacker server without reconfirmation. Fixed in Sandboxes 0.55.0.",
       "key_takeaways": [
         "Upgrade to Sandboxes 0.55.0; control credential injection, validate destinations and re-check permissions when integrations change.",
-        "Repeat the request with a read-only identity and inspect the action log."
+        "Bind agent credential approvals to verified destinations and force re-approval whenever an integration or kit changes."
       ],
       "evidence_tier": "T5",
       "evidence_note": "Public account by @maru_dev47 on X. No independent outcome check.",
@@ -19983,7 +19723,7 @@
       "markdown_url": "https://fdestories.com/stories/x-maru_dev47-2128090840643912041.md",
       "html_url": "https://fdestories.com/stories/x-maru_dev47-2128090840643912041",
       "source_url": "https://x.com/maru_dev47/status/2128090840643912041",
-      "word_count": 126,
+      "word_count": 130,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -20129,7 +19869,7 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "data-quality-silos",
+        "hallucination-reliability",
         "evaluation-measurement"
       ],
       "software_types": [
@@ -20147,7 +19887,7 @@
       "summary": "First-hand builder account of an open-source LangGraph RAG pipeline (local qwen2.5:7b + Postgres/pgvector). Author reports a single-shot baseline answered all 40 unanswerable questions, while the agent abstained on 37 (93% abstention recall, median 4 LLM calls); accuracy on answerable questions fell from 98% to 90%. Self-reported benchmark on the author's own docs.",
       "key_takeaways": [
         "Bounded state machine: hybrid search (pgvector + full text with RRF), per-chunk grading that fails closed, query rewriting, citation-only generation, claim-by-claim verifier with confidence threshold 0.60 and 80% supported claims, hard budgets (3 retrievals, 2 generations, 12 LLM calls, 40K tokens) ending in abstention.",
-        "Repeat the search with a restricted account and check every citation."
+        "Budgeted claim-level verification catches unanswerable queries, but measure the accompanying drop in recall on answerable ones."
       ],
       "evidence_tier": "T2",
       "evidence_note": "Public account by @overshadowed_x on X. No independent outcome check.",
@@ -20159,7 +19899,7 @@
       "markdown_url": "https://fdestories.com/stories/x-overshadowed_x-2128203798774493522.md",
       "html_url": "https://fdestories.com/stories/x-overshadowed_x-2128203798774493522",
       "source_url": "https://x.com/overshadowed_x/status/2128203798774493522",
-      "word_count": 157,
+      "word_count": 162,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -20216,22 +19956,24 @@
       "url": "https://x.com/pavhori/status/2111558677651919043",
       "source_type": "war-story",
       "industries": [
-        "financial-services"
+        "horizontal-enterprise"
       ],
       "problem_types": [
-        "data-quality-silos"
+        "legacy-integration",
+        "workflow-orchestration"
       ],
       "software_types": [
-        "finance-ap-automation"
+        "agentic-workflow"
       ],
       "platforms_used": [],
       "engagement_phases": [
-        "data-integration"
+        "data-integration",
+        "production-rollout"
       ],
       "summary": "First-hand engineer account of connecting an agent to a long-running Windows desktop app via a local JSON-RPC plugin. No metrics given.",
       "key_takeaways": [
         "Make every action return a readable post-state so the agent can verify outcomes; treat legacy integration as reconciliation work rather than prompt work.",
-        "Reconcile the result against a control total outside the extraction pipeline."
+        "Verify post-state after every legacy tool call instead of retrying blindly into a dead session or assuming success."
       ],
       "evidence_tier": "T2",
       "evidence_note": "Public account by @pavhori on X. No independent outcome check.",
@@ -20243,7 +19985,7 @@
       "markdown_url": "https://fdestories.com/stories/x-pavhori-2111558677651919043.md",
       "html_url": "https://fdestories.com/stories/x-pavhori-2111558677651919043",
       "source_url": "https://x.com/pavhori/status/2111558677651919043",
-      "word_count": 128,
+      "word_count": 135,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -20388,24 +20130,28 @@
       "url": "https://x.com/realjpgalvao/status/2136885739891667076",
       "source_type": "war-story",
       "industries": [
-        "financial-services"
+        "retail-ecommerce"
       ],
       "problem_types": [
-        "data-quality-silos"
+        "hallucination-reliability",
+        "semantic-business-logic",
+        "user-adoption-change-mgmt"
       ],
       "software_types": [
-        "finance-ap-automation"
+        "payment-reconciliation",
+        "agentic-workflow"
       ],
       "platforms_used": [
         "whatsapp"
       ],
       "engagement_phases": [
-        "data-integration"
+        "evaluation-hardening",
+        "production-rollout"
       ],
       "summary": "First-hand operator account (self-reported metrics, not independently verified). Author says he wired 21 agents into a EUR 3M+ restaurant group (6 stores, 3 bank accounts, ~120K POS receipts/yr, 59 suppliers) with no engineers, and after 90 days reports 2,314 multi-bank transactions reconciled row-by-row with zero balance breaks plus sales swings. Post also pitches feature requests to xAI.",
       "key_takeaways": [
         "8 domain auditors behind a 3-agent adversarial council (Reality Check, Questioner, Arbiter) that the author says killed >60% of fake savings; deterministic Python anomaly brake halts any report where a store is >20% off its 8-week median; hard Python send-gates outside the model and live WhatsApp human handoff.",
-        "Reconcile the result against a control total outside the extraction pipeline."
+        "Put deterministic anomaly brakes and send-gates in code outside the LLM, and deliver alerts where frontline staff already work."
       ],
       "evidence_tier": "T2",
       "evidence_note": "Public account by @RealJPGalvao on X. No independent outcome check.",
@@ -20417,7 +20163,7 @@
       "markdown_url": "https://fdestories.com/stories/x-realjpgalvao-2136885739891667076.md",
       "html_url": "https://fdestories.com/stories/x-realjpgalvao-2136885739891667076",
       "source_url": "https://x.com/realjpgalvao/status/2136885739891667076",
-      "word_count": 175,
+      "word_count": 183,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -21308,46 +21054,6 @@
       "reading_time_min": 2
     },
     {
-      "id": "x-unccno-2132201556456222861",
-      "title": "Perplexity blocks autonomous LLM agent probing for cloud credentials via SSRF and storage scans",
-      "author": "@unccno",
-      "organization": "X",
-      "date": "2026-12-13",
-      "url": "https://x.com/unccno/status/2132201556456222861",
-      "source_type": "war-story",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "workflow-orchestration"
-      ],
-      "software_types": [
-        "agentic-workflow"
-      ],
-      "platforms_used": [],
-      "engagement_phases": [
-        "production-rollout"
-      ],
-      "summary": "News-style secondary summary of a Perplexity disclosure. Per the post, an LLM-driven agent starting late October tried to abuse server-side URL fetching, scan object storage and API paths, and escalate privileges; Perplexity says defenses blocked it with no access to internal services or customer data, and found evidence of campaigns against two other unnamed companies.",
-      "key_takeaways": [
-        "Existing defenses blocked the probes; post doesn't detail specific controls.",
-        "Replay the failed case and confirm that a previously successful case still works."
-      ],
-      "evidence_tier": "T5",
-      "evidence_note": "Public account by @unccno on X. No independent outcome check.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "slug": "x-unccno-2132201556456222861",
-      "path": "/stories/x-unccno-2132201556456222861",
-      "site_url": "https://fdestories.com/stories/x-unccno-2132201556456222861",
-      "markdown_url": "https://fdestories.com/stories/x-unccno-2132201556456222861.md",
-      "html_url": "https://fdestories.com/stories/x-unccno-2132201556456222861",
-      "source_url": "https://x.com/unccno/status/2132201556456222861",
-      "word_count": 129,
-      "reading_time_min": 1,
-      "assumption_vs_reality": ""
-    },
-    {
       "id": "x-upwindmdr-2132490649240813642",
       "title": "CVE-2026-150804: gsd-core MCP server path traversal allows arbitrary file read/write",
       "author": "@UpwindMDR",
@@ -21401,19 +21107,25 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "unstructured-documents"
+        "unstructured-documents",
+        "model-routing-cost",
+        "latency-cost"
       ],
       "software_types": [
-        "document-extraction-idp"
+        "document-extraction-idp",
+        "model-routing"
       ],
-      "platforms_used": [],
+      "platforms_used": [
+        "huggingface"
+      ],
       "engagement_phases": [
-        "data-integration"
+        "evaluation-hardening",
+        "production-rollout"
       ],
       "summary": "First-hand practitioner (Hugging Face) account: ran a 0.8B model for ~90 seconds ($0.28 on HF Jobs) to label 6,560 Common Crawl PDF pages, then distilled a CPU-only XGBoost router. Author reports Needs-OCR F1 0.595→0.777, missing-layer recall 84%→97%, VLM OCR GPU spend -37% vs the production FinePDFs router.",
       "key_takeaways": [
         "Use a small model only offline to label data, then ship a tiny deterministic-cost classifier (XGBoost on CPU) as the router instead of running an LLM in production.",
-        "Replay the failed case and confirm that a previously successful case still works."
+        "Distill offline LLM labels into a fast CPU classifier rather than paying inference cost to route every PDF through an LLM."
       ],
       "evidence_tier": "T2",
       "evidence_note": "Public account by @vanstriendaniel on X. No independent outcome check.",
@@ -21425,7 +21137,7 @@
       "markdown_url": "https://fdestories.com/stories/x-vanstriendaniel-2127748354524279193.md",
       "html_url": "https://fdestories.com/stories/x-vanstriendaniel-2127748354524279193",
       "source_url": "https://x.com/vanstriendaniel/status/2127748354524279193",
-      "word_count": 147,
+      "word_count": 155,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -22252,7 +21964,7 @@
   ],
   "site": "https://fdestories.com",
   "counts": {
-    "stories": 430,
+    "stories": 423,
     "playbooks": 5,
     "templates": 10,
     "platforms": 156,
@@ -22263,7 +21975,7 @@
     "content": "CC-BY-4.0",
     "notice": "Original editorial material only. Linked works belong to their respective owners."
   },
-  "total_stories": 430,
+  "total_stories": 423,
   "total_playbooks": 5,
   "total_templates": 10,
   "by_tag": {
@@ -22405,7 +22117,6 @@
         "noma-forcedleak-agentforce-prompt-injection",
         "notion-ai-search-on-billion-scale-vector-search",
         "notion-enterprise-search-security",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "one-agent-vs-six-subagents-measured-speed-cost",
         "openai-fde-what-fde-means",
         "openai-in-house-data-agent-with-six-context-layers",
@@ -22495,7 +22206,6 @@
         "x-colintjarvis-2098453659478581300",
         "x-coreygallon-2129276674302935076",
         "x-dbreunig-2137418775905587434",
-        "x-deepinsightlabs-2112177950254649412",
         "x-deviantecho-2122730626461958265",
         "x-eforus_overseer-2136783738394824723",
         "x-eugeneyan-1804270554033328359",
@@ -22505,7 +22215,6 @@
         "x-eugeneyan-2125418696248095188",
         "x-eyad_khrais-2131905936067633330",
         "x-felixmedical-2133875879851819156",
-        "x-fieldtofuture-2137519683817419122",
         "x-flanciscoz-2112954959813886423",
         "x-gastronomy-2137815926649028796",
         "x-goankan-2128541021818786023",
@@ -22514,7 +22223,6 @@
         "x-hamelhusain-2107848442177364155",
         "x-hamelhusain-2108573271503380723",
         "x-hualulinyun-2137141450416828826",
-        "x-hubertsim5-2123222292155002901",
         "x-hwchase17-2053157547985834227",
         "x-ig_mohan_k-2133522430576701891",
         "x-ig_mohan_k-2136414597150277657",
@@ -22525,7 +22233,6 @@
         "x-kibsoft_mk-2115481132783509605",
         "x-kkleoxx-2136213243941278079",
         "x-lintilla369-2125728121974358173",
-        "x-lintilla369-2138037795360772206",
         "x-lockflux404-2136953048316707047",
         "x-lokeshjoshi_06-2136292094172110858",
         "x-lotte_verheyden-2132553225635336285",
@@ -22536,6 +22243,7 @@
         "x-ofeksha-2135071681198838023",
         "x-overshadowed_x-2128203798774493522",
         "x-pangmadee-2079740046169841799",
+        "x-pavhori-2111558677651919043",
         "x-pradeep891730-2133582271651123622",
         "x-rarestomaa-2125129659926855695",
         "x-richardabish_ai-2136379053149921762",
@@ -22557,7 +22265,6 @@
         "x-tactoapp-2129135056559980546",
         "x-thmslj-2131907047390409112",
         "x-trq212-2027463795355095314",
-        "x-unccno-2132201556456222861",
         "x-upwindmdr-2132490649240813642",
         "x-vanstriendaniel-2127748354524279193",
         "x-whosmarianiq-2127434177473650716",
@@ -22640,14 +22347,10 @@
         "thomson-reuters-cocounsel-capability-confidence",
         "three-joule-agents-for-cash-application-in-s-4hana-finance",
         "what-breaks-at-mcp-scale-failure-modes-and-block",
-        "x-apollonvisual-2134252748581253508",
         "x-calderbuild-2132818837103866185",
-        "x-iamrishit8-2136016529711886417",
         "x-jibinellickal-2116539942461735138",
         "x-michikotech-2137109299377864743",
-        "x-pavhori-2111558677651919043",
-        "x-rbathula-2135162849878220910",
-        "x-realjpgalvao-2136885739891667076"
+        "x-rbathula-2135162849878220910"
       ],
       "healthcare": [
         "actiumhealth-memorialcare-multilingual-ai",
@@ -22736,7 +22439,8 @@
         "snorkel-wayfair-catalog-tagging",
         "vapi-voice-ai-findings-from-field",
         "workday-paradox-great-wolf-hiring",
-        "x-jibinellickal-2116539942461735138"
+        "x-jibinellickal-2116539942461735138",
+        "x-realjpgalvao-2136885739891667076"
       ],
       "insurance": [
         "ai-agents-break-human-identity-permission-action",
@@ -22801,7 +22505,8 @@
         "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-consolidated-ml-inference-onto-one-platform",
         "odia-distillation-to-accelerate-llm-function-calling",
-        "workday-tx-group-fpa-forecasting"
+        "workday-tx-group-fpa-forecasting",
+        "x-apollonvisual-2134252748581253508"
       ],
       "legal": [
         "experimental-assessment-of-ai-systems-for-contract",
@@ -22889,7 +22594,6 @@
         "nevada-unemployment-prescreen-ai",
         "new-mexico-medicaid-idp",
         "notion-enterprise-search-security",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "openai-fde-what-fde-means",
         "openai-in-house-data-agent-with-six-context-layers",
         "openai-morgan-stanley-evals",
@@ -22939,14 +22643,9 @@
         "x-eugenalpeza-2104936003282546913",
         "x-eyad_khrais-2131905936067633330",
         "x-hualulinyun-2137141450416828826",
-        "x-iamrishit8-2136016529711886417",
         "x-jasonlk-2110471455435629031",
-        "x-lintilla369-2138037795360772206",
-        "x-overshadowed_x-2128203798774493522",
         "x-pangmadee-2079740046169841799",
-        "x-pavhori-2111558677651919043",
         "x-rbathula-2135162849878220910",
-        "x-realjpgalvao-2136885739891667076",
         "x-richardabish_ai-2136379053149921762",
         "x-signalfrontiera-2136235668347171038",
         "zendesk-claude-custom-agents",
@@ -23074,7 +22773,6 @@
         "x-bytemenderai-2125973328511086939",
         "x-danshapiro-2130325035122618787",
         "x-eugeneyan-2125418696248095188",
-        "x-fieldtofuture-2137519683817419122",
         "x-goankan-2128541021818786023",
         "x-hamelhusain-2107486073987219784",
         "x-hualulinyun-2137141450416828826",
@@ -23082,8 +22780,10 @@
         "x-kkleoxx-2136213243941278079",
         "x-mardehaym-2137098911944970468",
         "x-michikotech-2137109299377864743",
+        "x-overshadowed_x-2128203798774493522",
         "x-pangmadee-2079740046169841799",
         "x-rarestomaa-2125129659926855695",
+        "x-realjpgalvao-2136885739891667076",
         "x-simonw-2131033941788524745",
         "x-whosmarianiq-2127434177473650716"
       ],
@@ -23260,7 +22960,6 @@
         "netflix-pensive-ai-adds-bounded-llm-extraction",
         "nevada-unemployment-prescreen-ai",
         "new-mexico-medicaid-idp",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "occ-model-risk-management-revised",
         "on-device-receipt-matching-with-apple-intelligence-at-ramp",
         "one-agent-vs-six-subagents-measured-speed-cost",
@@ -23363,7 +23062,6 @@
         "x-hamelhusain-2107848442177364155",
         "x-hamelhusain-2108573271503380723",
         "x-hwchase17-2053157547985834227",
-        "x-iamrishit8-2136016529711886417",
         "x-jxnlco-1963295889121837466",
         "x-kibsoft_mk-2115481132783509605",
         "x-lotte_verheyden-2132553225635336285",
@@ -23471,13 +23169,16 @@
         "thomson-reuters-cocounsel-capability-confidence",
         "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
         "what-breaks-at-mcp-scale-failure-modes-and-block",
+        "x-_elenajoseph-2124630503173005322",
         "x-accidentalai-2130287027786834208",
         "x-ando_w-2075048886972907736",
         "x-ando_w-2075468963098546520",
         "x-eforus_overseer-2136783738394824723",
         "x-hwchase17-2053157547985834227",
+        "x-katanationcyber-2126370993434173878",
         "x-kibsoft_mk-2115481132783509605",
         "x-lockflux404-2136953048316707047",
+        "x-lokeshjoshi_06-2136292094172110858",
         "x-marcosrgjr-2136081398062583981",
         "x-mardehaym-2137098911944970468",
         "x-maru_dev47-2128090840643912041",
@@ -23563,6 +23264,7 @@
         "semantic-attacks-on-tool-augmented-llms-via-mcp",
         "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
         "stop-means-stop-enforcement-gap-in-agent-framework",
+        "x-lokeshjoshi_06-2136292094172110858",
         "x-simonw-1934602159984984235",
         "x-simonw-1941708248064950687",
         "x-simonw-2113484746999411051",
@@ -23603,7 +23305,11 @@
         "stripe-minions-part-2-devboxes-blueprints-and-unattended",
         "stripe-security-agents-threat-modeling-and-routing",
         "why-a-50-cloud-spend-cap-wont-save-you-from-an-agent-loop",
+        "x-_elenajoseph-2124630503173005322",
         "x-hwchase17-2053157547985834227",
+        "x-katanationcyber-2126370993434173878",
+        "x-lokeshjoshi_06-2136292094172110858",
+        "x-maru_dev47-2128090840643912041",
         "x-rbathula-2135162849878220910",
         "x-simonw-1934602159984984235",
         "x-simonw-1941708248064950687",
@@ -23661,10 +23367,7 @@
         "wns-metro-shipping-customs-ai",
         "x-accidentalai-2130287027786834208",
         "x-chiarofino-2133842640554582504",
-        "x-deepinsightlabs-2112177950254649412",
         "x-deviantecho-2122730626461958265",
-        "x-fieldtofuture-2137519683817419122",
-        "x-iamrishit8-2136016529711886417",
         "x-vanstriendaniel-2127748354524279193"
       ],
       "production-monitoring-drift": [
@@ -23733,7 +23436,6 @@
         "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-consolidated-ml-inference-onto-one-platform",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "on-prem-llm-deployment-for-air-gapped-federal-environments",
         "orderguard-refund-agent-silently-approved-refunds-sentry",
         "palantir-fdse-day-in-life",
@@ -23868,6 +23570,7 @@
         "uber-dev-platform-agentic-shift-for-engineering",
         "verimig-verification-gated-llm-translation-from-sybase",
         "workday-tx-group-fpa-forecasting",
+        "x-pavhori-2111558677651919043",
         "zendesk-claude-custom-agents"
       ],
       "latency-cost": [
@@ -23970,7 +23673,6 @@
         "netflix-consolidated-ml-inference-onto-one-platform",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
         "notion-ai-search-on-billion-scale-vector-search",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "odia-distillation-to-accelerate-llm-function-calling",
         "on-prem-llm-deployment-for-air-gapped-federal-environments",
         "one-agent-vs-six-subagents-measured-speed-cost",
@@ -24026,6 +23728,7 @@
         "x-sh_reya-2128318167797637121",
         "x-singhvishaal21-2124135212363964651",
         "x-upwindmdr-2132490649240813642",
+        "x-vanstriendaniel-2127748354524279193",
         "x-yeemio-2134616677153145236",
         "zendesk-claude-custom-agents",
         "zingle-ai-code-reviewer-for-data-teams-catches-cost"
@@ -24101,7 +23804,8 @@
         "uber-dev-platform-agentic-shift-for-engineering",
         "vapi-voice-ai-findings-from-field",
         "what-breaks-at-mcp-scale-failure-modes-and-block",
-        "workday-paradox-great-wolf-hiring"
+        "workday-paradox-great-wolf-hiring",
+        "x-realjpgalvao-2136885739891667076"
       ],
       "runaway-cost-loops": [
         "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
@@ -24150,10 +23854,9 @@
         "x-_asimbiswal-2031066994167173290",
         "x-barnhartguy-2136857096029102509",
         "x-eugenalpeza-2104936003282546913",
-        "x-fieldtofuture-2137519683817419122",
         "x-hualulinyun-2137141450416828826",
-        "x-lokeshjoshi_06-2136292094172110858",
-        "x-mardehaym-2137098911944970468"
+        "x-mardehaym-2137098911944970468",
+        "x-realjpgalvao-2136885739891667076"
       ],
       "llm-as-judge-bias": [
         "ai-agent-evaluation-pipeline-with-braintrust-and-github",
@@ -24287,20 +23990,18 @@
         "workday-paradox-great-wolf-hiring",
         "x-007gtm-2136101287028781225",
         "x-0xnon_-2129204487969779905",
-        "x-_elenajoseph-2124630503173005322",
         "x-ando_w-2075468963098546520",
+        "x-apollonvisual-2134252748581253508",
         "x-dbreunig-2137418775905587434",
         "x-felixmedical-2133875879851819156",
-        "x-hubertsim5-2123222292155002901",
         "x-ig_mohan_k-2133522430576701891",
         "x-jasonlk-2110471455435629031",
         "x-jsanjayce-2135840980603387959",
-        "x-katanationcyber-2126370993434173878",
+        "x-pavhori-2111558677651919043",
         "x-respirdoc-2134313914443661385",
         "x-sanity_io-2135858334314185074",
         "x-tactoapp-2129135056559980546",
         "x-trq212-2027463795355095314",
-        "x-unccno-2132201556456222861",
         "x-yeemio-2134616677153145236"
       ],
       "model-routing-cost": [
@@ -24308,7 +24009,8 @@
         "lmsys-routellm-routing",
         "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
         "routing-and-guardrails-after-a-705-day-of-llm-spend",
-        "three-stage-training-free-routing-over-1-2k-sub-agents"
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
+        "x-vanstriendaniel-2127748354524279193"
       ],
       "model-capability-gaps": [
         "catch-llm-regressions-before-a-model-upgrade-ships",
@@ -24515,20 +24217,21 @@
         "why-a-50-cloud-spend-cap-wont-save-you-from-an-agent-loop",
         "x-007gtm-2136101287028781225",
         "x-0xnon_-2129204487969779905",
-        "x-_elenajoseph-2124630503173005322",
         "x-ando_w-2075468963098546520",
+        "x-apollonvisual-2134252748581253508",
         "x-colintjarvis-2098453659478581300",
         "x-dbreunig-2137418775905587434",
         "x-eugenalpeza-2104936003282546913",
         "x-felixmedical-2133875879851819156",
         "x-hualulinyun-2137141450416828826",
-        "x-hubertsim5-2123222292155002901",
         "x-hwchase17-2053157547985834227",
         "x-ig_mohan_k-2133522430576701891",
         "x-jsanjayce-2135840980603387959",
         "x-katanationcyber-2126370993434173878",
         "x-lintilla369-2125728121974358173",
+        "x-pavhori-2111558677651919043",
         "x-rbathula-2135162849878220910",
+        "x-realjpgalvao-2136885739891667076",
         "x-sanity_io-2135858334314185074",
         "x-sh_reya-2126787127123857482",
         "x-simonw-1934602159984984235",
@@ -24538,7 +24241,6 @@
         "x-simonw-2131033941788524745",
         "x-tactoapp-2129135056559980546",
         "x-thmslj-2131907047390409112",
-        "x-unccno-2132201556456222861",
         "x-yeemio-2134616677153145236",
         "zendesk-claude-custom-agents"
       ],
@@ -24565,8 +24267,11 @@
         "stop-means-stop-enforcement-gap-in-agent-framework",
         "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
         "stripe-security-agents-threat-modeling-and-routing",
+        "x-_elenajoseph-2124630503173005322",
         "x-eforus_overseer-2136783738394824723",
+        "x-katanationcyber-2126370993434173878",
         "x-lockflux404-2136953048316707047",
+        "x-lokeshjoshi_06-2136292094172110858",
         "x-marcosrgjr-2136081398062583981",
         "x-maru_dev47-2128090840643912041",
         "x-ofeksha-2135071681198838023",
@@ -24711,7 +24416,6 @@
         "x-hamelhusain-2107848442177364155",
         "x-hamelhusain-2108573271503380723",
         "x-hwchase17-2053157547985834227",
-        "x-iamrishit8-2136016529711886417",
         "x-jxnlco-1963295889121837466",
         "x-lotte_verheyden-2132553225635336285",
         "x-mardehaym-2137098911944970468",
@@ -24757,10 +24461,7 @@
         "what-breaks-when-you-switch-models-on-320-production",
         "wns-metro-shipping-customs-ai",
         "x-chiarofino-2133842640554582504",
-        "x-deepinsightlabs-2112177950254649412",
         "x-deviantecho-2122730626461958265",
-        "x-fieldtofuture-2137519683817419122",
-        "x-iamrishit8-2136016529711886417",
         "x-mardehaym-2137098911944970468",
         "x-michikotech-2137109299377864743",
         "x-vanstriendaniel-2127748354524279193"
@@ -24803,7 +24504,6 @@
         "nationwide-azure-openai-customer-letters",
         "notion-ai-search-on-billion-scale-vector-search",
         "notion-enterprise-search-security",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "openai-jarvis-morgan-stanley-adoption",
         "openai-morgan-stanley-evals",
         "portable-skill-agentic-rag-for-customer-support",
@@ -24834,7 +24534,6 @@
         "x-eyad_khrais-2131905936067633330",
         "x-hamelhusain-2107486073987219784",
         "x-kibsoft_mk-2115481132783509605",
-        "x-lintilla369-2138037795360772206",
         "x-overshadowed_x-2128203798774493522",
         "x-pangmadee-2079740046169841799",
         "x-richardabish_ai-2136379053149921762",
@@ -24856,6 +24555,7 @@
         "booking-com-scaled-modular-agentic-ai-with-small",
         "cohere-coreweave-90-day-support",
         "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
+        "doordash-rag-support-chatbot-with-three-layer-verification",
         "duplex-conversation-for-telephone-customer-service",
         "evaluation-driven-customer-support-ai-agents-at-nubank",
         "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
@@ -24892,7 +24592,6 @@
         "x-aiwithyogi-2122404839359426610",
         "x-andrewleeward-2130382576594325558",
         "x-bytemenderai-2125973328511086939",
-        "x-fieldtofuture-2137519683817419122",
         "x-kkleoxx-2136213243941278079",
         "x-lintilla369-2125728121974358173",
         "x-rarestomaa-2125129659926855695",
@@ -25058,7 +24757,8 @@
         "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
         "routing-and-guardrails-after-a-705-day-of-llm-spend",
         "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77",
-        "three-stage-training-free-routing-over-1-2k-sub-agents"
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
+        "x-vanstriendaniel-2127748354524279193"
       ],
       "finance-ap-automation": [
         "ai-agents-break-human-identity-permission-action",
@@ -25072,12 +24772,9 @@
         "x-apollonvisual-2134252748581253508",
         "x-booksandbotsai-2109816158727619040",
         "x-calderbuild-2132818837103866185",
-        "x-iamrishit8-2136016529711886417",
         "x-jasonlk-2110471455435629031",
         "x-mardehaym-2137098911944970468",
-        "x-michikotech-2137109299377864743",
-        "x-pavhori-2111558677651919043",
-        "x-realjpgalvao-2136885739891667076"
+        "x-michikotech-2137109299377864743"
       ],
       "prior-authorization-automation": [
         "ai-agents-break-human-identity-permission-action",
@@ -25090,7 +24787,8 @@
         "dataiku-digikey-payment-reconciliation",
         "hive-ooda-agent-framework-for-erp-automation",
         "x-jasonlk-2110471455435629031",
-        "x-michikotech-2137109299377864743"
+        "x-michikotech-2137109299377864743",
+        "x-realjpgalvao-2136885739891667076"
       ],
       "code-engineering-ai": [
         "ai-assisted-legacy-modernization-in-a-brazilian-bank",
@@ -25135,6 +24833,7 @@
         "thoughtworks-automotive-mainframe-modernization",
         "uber-dev-platform-agentic-shift-for-engineering",
         "when-the-model-was-not-the-problem-failed-ai-workflow",
+        "x-_elenajoseph-2124630503173005322",
         "x-adlrocha-2111732263360610508",
         "x-colintjarvis-2113264496512762130",
         "x-trq212-2027463795355095314",
@@ -25206,7 +24905,6 @@
         "uber-querygpt-multi-agent-text-to-sql-system",
         "x-_asimbiswal-2031066994167173290",
         "x-barnhartguy-2136857096029102509",
-        "x-fieldtofuture-2137519683817419122",
         "x-hualulinyun-2137141450416828826",
         "x-lokeshjoshi_06-2136292094172110858"
       ],
@@ -25335,11 +25033,9 @@
         "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
         "modernising-legacy-code-using-ai-smals-research-cases",
         "notion-ai-search-on-billion-scale-vector-search",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "rag-docs-assistant-returned-v3-answers-for-v4-questions",
         "shopify-built-slack-agent-river-on-a-monorepo-and-nix",
         "silent-instruction-overrides-across-15-enterprise",
-        "x-iamrishit8-2136016529711886417",
         "x-overshadowed_x-2128203798774493522"
       ],
       "mcp": [
@@ -25407,7 +25103,6 @@
       "anthropic-claude": [
         "30-cves-in-60-days-mcp-attack-surface-analysis",
         "adr-agentic-detection-system-for-enterprise-mcp-agent",
-        "agent-in-the-loop-data-flywheel-for-llm-customer-support",
         "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
         "agentic-vs-flow-based-voicebot-ikea-two-week-a-b-test",
         "agentmigrate-agentic-database-migration-with-execution",
@@ -25418,7 +25113,6 @@
         "ai-coding-agents-deleted-production-data-in-18-reported",
         "ai-engagement-came-in-at-94-of-budget-after-pre-quote",
         "aig-underwriter-assistance",
-        "ambient-ai-scribe-deployment-returned-documentation-time",
         "anthropic-fde-13-step-playbook",
         "anthropic-multi-agent-research-system",
         "auditing-and-repairing-llm-as-judge-failures",
@@ -25458,7 +25152,6 @@
         "how-anthropic-built-claudes-multi-agent-research-system",
         "incident-commander-closed-loop-ai-sre-agent",
         "intercom-fin-65-resolution-rate-through-context",
-        "intercom-replaced-gpt-4-summarization-with-fine-tuned",
         "ip-preserving-enterprise-system-modernization-via-llm",
         "langchain-engineering-principles-for-production-llm",
         "langchain-open-deep-research-context-engineering-at-scale",
@@ -25474,7 +25167,6 @@
         "microsoft-net-team-uses-copilot-coding-agent-for-dotnet",
         "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
         "modernising-legacy-code-using-ai-smals-research-cases",
-        "netflix-consolidated-ml-inference-onto-one-platform",
         "one-agent-vs-six-subagents-measured-speed-cost",
         "oracle-19c-to-sql-server-2022-migration-preprocessing",
         "performance-drift-from-model-switching-in-multi-turn-llm",
@@ -25579,7 +25271,6 @@
         "em-dash-in-http-header-caused-24-hour-chat-outage",
         "governed-ai-agentic-platform-on-legacy-sap-ecc",
         "harness-optimizations-cut-production-coding-agent-session",
-        "intercom-replaced-gpt-4-summarization-with-fine-tuned",
         "ip-preserving-enterprise-system-modernization-via-llm",
         "langchain-open-deep-research-context-engineering-at-scale",
         "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
@@ -25674,7 +25365,8 @@
         "langchain-engineering-principles-for-production-llm",
         "letting-ai-debug-production-helpful-or-dangerous",
         "one-agent-vs-six-subagents-measured-speed-cost",
-        "verimig-verification-gated-llm-translation-from-sybase"
+        "verimig-verification-gated-llm-translation-from-sybase",
+        "x-maru_dev47-2128090840643912041"
       ],
       "kubernetes": [
         "30-cves-in-60-days-mcp-attack-surface-analysis",
@@ -25862,24 +25554,6 @@
         "x-sahkho-2131060524104249508",
         "x-simonw-1804263008878887034"
       ],
-      "oracle": [
-        "agent-in-the-loop-data-flywheel-for-llm-customer-support",
-        "agentmigrate-agentic-database-migration-with-execution",
-        "ambient-ai-scribes-reduce-documentation-time-but-show",
-        "catch-llm-regressions-before-a-model-upgrade-ships",
-        "continuous-process-level-evaluation-for-evolving",
-        "ermis-voice-cpu-telephone-voice-agents-bounded",
-        "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
-        "ground-governed-semantic-layer-reduces-hallucinations",
-        "ip-preserving-enterprise-system-modernization-via-llm",
-        "llm-as-a-judge-is-not-an-oracle-deterministic-guardrails",
-        "mechanically-enforced-specs-for-agentic-app-rebuilds",
-        "modernising-legacy-code-using-ai-smals-research-cases",
-        "oracle-19c-to-sql-server-2022-migration-preprocessing",
-        "recast-pre-registered-test-of-agent-built-cobol",
-        "redactor-llm-framework-for-clinical-data-de-identification",
-        "verimig-verification-gated-llm-translation-from-sybase"
-      ],
       "cursor": [
         "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
         "ai-coding-agents-deleted-production-data-in-18-reported",
@@ -25983,6 +25657,22 @@
         "production-agent-fleet-cost-cache-writes-dominated-model",
         "sap-s4hana-finance-idp",
         "three-joule-agents-for-cash-application-in-s-4hana-finance",
+        "verimig-verification-gated-llm-translation-from-sybase"
+      ],
+      "oracle": [
+        "agentmigrate-agentic-database-migration-with-execution",
+        "ambient-ai-scribes-reduce-documentation-time-but-show",
+        "catch-llm-regressions-before-a-model-upgrade-ships",
+        "continuous-process-level-evaluation-for-evolving",
+        "ermis-voice-cpu-telephone-voice-agents-bounded",
+        "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
+        "ground-governed-semantic-layer-reduces-hallucinations",
+        "ip-preserving-enterprise-system-modernization-via-llm",
+        "mechanically-enforced-specs-for-agentic-app-rebuilds",
+        "modernising-legacy-code-using-ai-smals-research-cases",
+        "oracle-19c-to-sql-server-2022-migration-preprocessing",
+        "recast-pre-registered-test-of-agent-built-cobol",
+        "redactor-llm-framework-for-clinical-data-de-identification",
         "verimig-verification-gated-llm-translation-from-sybase"
       ],
       "microsoft-dragon-copilot": [
@@ -26194,7 +25884,9 @@
         "on-prem-llm-deployment-for-air-gapped-federal-environments",
         "performance-drift-from-model-switching-in-multi-turn-llm",
         "rl-fine-tuning-gemma-4-for-bigquery-conversational",
-        "shopify-fine-tuning-and-inference-perf-capacity-planning"
+        "shopify-fine-tuning-and-inference-perf-capacity-planning",
+        "x-_elenajoseph-2124630503173005322",
+        "x-vanstriendaniel-2127748354524279193"
       ],
       "langgraph": [
         "airbnb-dynamic-response-agentic-orchestration-replaces",
@@ -26222,7 +25914,6 @@
         "compound-ai-reliability-23-failure-modes-and-resilience"
       ],
       "workday": [
-        "ambient-ai-documentation-improved-clinician-workflow",
         "ambient-ai-reduced-work-exhaustion-and-note-time",
         "governed-ai-agentic-platform-on-legacy-sap-ecc",
         "x-thmslj-2131907047390409112"
@@ -26300,7 +25991,6 @@
       "cohere-north": [
         "cohere-coreweave-90-day-support",
         "cohere-fdes-capability-not-dependency",
-        "intercom-replaced-gpt-4-summarization-with-fine-tuned",
         "llm-human-collaboration-for-search-clarification"
       ],
       "freshdesk": [
@@ -26331,9 +26021,7 @@
       "airflow": [
         "commercial-insurance-fraud-model-testing-cut-false-flags",
         "great-expectations-validation-gates-in-a-lakehouse",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "openai-in-house-data-agent-with-six-context-layers",
-        "quality-4-0-pmq-framework-with-validate-phase-for-engine",
         "text-to-sql-in-production-semantic-layer-and-compiler",
         "zingle-ai-code-reviewer-for-data-teams-catches-cost"
       ],
@@ -26481,8 +26169,7 @@
         "genai-agent-for-partner-guest-messaging-at-booking-com"
       ],
       "kafka": [
-        "genai-agent-for-partner-guest-messaging-at-booking-com",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two"
+        "genai-agent-for-partner-guest-messaging-at-booking-com"
       ],
       "shopify": [
         "generative-search-and-recommendation-at-shopify-with-sid",
@@ -26533,7 +26220,6 @@
         "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
         "notion-ai-search-on-billion-scale-vector-search",
         "notion-enterprise-search-security",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "openai-in-house-data-agent-with-six-context-layers",
         "stripe-kai-internal-ai-agent-with-projects-skills",
         "stripe-minions-part-2-devboxes-blueprints-and-unattended",
@@ -26869,7 +26555,6 @@
         "new-mexico-medicaid-idp",
         "notion-ai-search-on-billion-scale-vector-search",
         "notion-enterprise-search-security",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "occ-model-risk-management-revised",
         "odia-distillation-to-accelerate-llm-function-calling",
         "on-device-receipt-matching-with-apple-intelligence-at-ramp",
@@ -27108,7 +26793,6 @@
         "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
         "nevada-unemployment-prescreen-ai",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "odia-distillation-to-accelerate-llm-function-calling",
         "on-device-receipt-matching-with-apple-intelligence-at-ramp",
         "on-prem-llm-deployment-for-air-gapped-federal-environments",
@@ -27323,7 +27007,6 @@
         "new-mexico-medicaid-idp",
         "notion-ai-search-on-billion-scale-vector-search",
         "notion-enterprise-search-security",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "odia-distillation-to-accelerate-llm-function-calling",
         "on-prem-llm-deployment-for-air-gapped-federal-environments",
         "openai-in-house-data-agent-with-six-context-layers",
@@ -27377,21 +27060,14 @@
         "x-barnhartguy-2136857096029102509",
         "x-calderbuild-2132818837103866185",
         "x-chiarofino-2133842640554582504",
-        "x-deepinsightlabs-2112177950254649412",
         "x-deviantecho-2122730626461958265",
         "x-eyad_khrais-2131905936067633330",
-        "x-fieldtofuture-2137519683817419122",
         "x-hualulinyun-2137141450416828826",
-        "x-iamrishit8-2136016529711886417",
         "x-jasonlk-2110471455435629031",
-        "x-lintilla369-2138037795360772206",
-        "x-lokeshjoshi_06-2136292094172110858",
         "x-overshadowed_x-2128203798774493522",
         "x-pavhori-2111558677651919043",
-        "x-realjpgalvao-2136885739891667076",
         "x-richardabish_ai-2136379053149921762",
         "x-signalfrontiera-2136235668347171038",
-        "x-vanstriendaniel-2127748354524279193",
         "zendesk-claude-custom-agents"
       ],
       "evaluation-hardening": [
@@ -27582,7 +27258,6 @@
         "netflix-pensive-ai-adds-bounded-llm-extraction",
         "new-mexico-medicaid-idp",
         "noma-forcedleak-agentforce-prompt-injection",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "occ-model-risk-management-revised",
         "odia-distillation-to-accelerate-llm-function-calling",
         "on-device-receipt-matching-with-apple-intelligence-at-ramp",
@@ -27702,11 +27377,11 @@
         "x-hamelhusain-2107848442177364155",
         "x-hamelhusain-2108573271503380723",
         "x-hwchase17-2053157547985834227",
-        "x-iamrishit8-2136016529711886417",
         "x-jibinellickal-2116539942461735138",
         "x-jxnlco-1963295889121837466",
         "x-kibsoft_mk-2115481132783509605",
         "x-lintilla369-2125728121974358173",
+        "x-lokeshjoshi_06-2136292094172110858",
         "x-lotte_verheyden-2132553225635336285",
         "x-mardehaym-2137098911944970468",
         "x-michikotech-2137109299377864743",
@@ -27716,6 +27391,7 @@
         "x-pradeep891730-2133582271651123622",
         "x-rarestomaa-2125129659926855695",
         "x-rbathula-2135162849878220910",
+        "x-realjpgalvao-2136885739891667076",
         "x-sahkho-2131060524104249508",
         "x-sahkho-2131060530592829854",
         "x-sanity_io-2135858334314185074",
@@ -27730,6 +27406,7 @@
         "x-simonw-2131033941788524745",
         "x-thmslj-2131907047390409112",
         "x-trq212-2027463795355095314",
+        "x-vanstriendaniel-2127748354524279193",
         "x-whosmarianiq-2127434177473650716",
         "x-yeemio-2134616677153145236",
         "zendesk-claude-custom-agents",
@@ -27772,11 +27449,14 @@
         "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
         "stripe-kai-internal-ai-agent-with-projects-skills",
         "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
+        "x-_elenajoseph-2124630503173005322",
         "x-ando_w-2075048886972907736",
         "x-ando_w-2075468963098546520",
         "x-eforus_overseer-2136783738394824723",
         "x-hwchase17-2053157547985834227",
+        "x-katanationcyber-2126370993434173878",
         "x-lockflux404-2136953048316707047",
+        "x-lokeshjoshi_06-2136292094172110858",
         "x-marcosrgjr-2136081398062583981",
         "x-mardehaym-2137098911944970468",
         "x-maru_dev47-2128090840643912041",
@@ -28043,6 +27723,7 @@
         "x-ando_w-2075048886972907736",
         "x-ando_w-2075468963098546520",
         "x-andrewleeward-2130382576594325558",
+        "x-apollonvisual-2134252748581253508",
         "x-booksandbotsai-2109816158727619040",
         "x-bytemenderai-2125973328511086939",
         "x-colintjarvis-2098453659478581300",
@@ -28050,10 +27731,8 @@
         "x-dbreunig-2137418775905587434",
         "x-eugenalpeza-2104936003282546913",
         "x-felixmedical-2133875879851819156",
-        "x-fieldtofuture-2137519683817419122",
         "x-flanciscoz-2112954959813886423",
         "x-hualulinyun-2137141450416828826",
-        "x-hubertsim5-2123222292155002901",
         "x-hwchase17-2053157547985834227",
         "x-ig_mohan_k-2133522430576701891",
         "x-ig_mohan_k-2136414597150277657",
@@ -28067,8 +27746,10 @@
         "x-lotte_verheyden-2132553225635336285",
         "x-michikotech-2137109299377864743",
         "x-moeidsaleem-2124865561406427476",
+        "x-pavhori-2111558677651919043",
         "x-rarestomaa-2125129659926855695",
         "x-rbathula-2135162849878220910",
+        "x-realjpgalvao-2136885739891667076",
         "x-respirdoc-2134313914443661385",
         "x-sahkho-2131060530592829854",
         "x-sanity_io-2135858334314185074",
@@ -28079,8 +27760,8 @@
         "x-tactoapp-2129135056559980546",
         "x-thmslj-2131907047390409112",
         "x-trq212-2027463795355095314",
-        "x-unccno-2132201556456222861",
         "x-upwindmdr-2132490649240813642",
+        "x-vanstriendaniel-2127748354524279193",
         "x-whosmarianiq-2127434177473650716",
         "x-yeemio-2134616677153145236",
         "zendesk-claude-custom-agents",
@@ -28384,7 +28065,6 @@
         "fine-tuned-small-models-match-frontier-llms-on-fixed",
         "fine-tuning-a-4b-llm-for-stripe-risk-assessment",
         "fine-tuning-qwen3-5-9b-for-change-attribution",
-        "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
         "genai-agent-for-partner-guest-messaging-at-booking-com",
         "glean-enterprise-ai-assistant-lessons",
         "golden-dataset-for-sec-filing-rag-212-questions-exposed",
@@ -28416,7 +28096,6 @@
         "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-consolidated-ml-inference-onto-one-platform",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "on-device-receipt-matching-with-apple-intelligence-at-ramp",
         "on-prem-llm-deployment-for-air-gapped-federal-environments",
         "one-agent-vs-six-subagents-measured-speed-cost",
@@ -28448,7 +28127,6 @@
         "snowflake-cortex-analyst",
         "splunk-soc-delegate-guide-bound",
         "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
-        "stripe-minions-and-orbit-9-000-agent-pull-requests-per",
         "stripe-minions-part-2-devboxes-blueprints-and-unattended",
         "stripe-payment-method-factory-reusable-agent-prompts",
         "teaching-databricks-genie-field-jargon-for-plant-operators",
@@ -28487,22 +28165,17 @@
         "x-chiarofino-2133842640554582504",
         "x-coreygallon-2129276674302935076",
         "x-dbreunig-2137418775905587434",
-        "x-deepinsightlabs-2112177950254649412",
         "x-eforus_overseer-2136783738394824723",
         "x-eugenalpeza-2104936003282546913",
         "x-eyad_khrais-2131905936067633330",
         "x-felixmedical-2133875879851819156",
-        "x-fieldtofuture-2137519683817419122",
         "x-gastronomy-2137815926649028796",
         "x-hualulinyun-2137141450416828826",
-        "x-hubertsim5-2123222292155002901",
-        "x-iamrishit8-2136016529711886417",
         "x-ig_mohan_k-2133522430576701891",
         "x-ig_mohan_k-2136414597150277657",
         "x-jsanjayce-2135840980603387959",
         "x-katanationcyber-2126370993434173878",
         "x-kkleoxx-2136213243941278079",
-        "x-lintilla369-2138037795360772206",
         "x-lockflux404-2136953048316707047",
         "x-lokeshjoshi_06-2136292094172110858",
         "x-marcosrgjr-2136081398062583981",
@@ -28519,7 +28192,6 @@
         "x-signalfrontiera-2136235668347171038",
         "x-singhvishaal21-2124135212363964651",
         "x-tactoapp-2129135056559980546",
-        "x-unccno-2132201556456222861",
         "x-upwindmdr-2132490649240813642",
         "x-vanstriendaniel-2127748354524279193",
         "x-whosmarianiq-2127434177473650716",
@@ -28580,6 +28252,7 @@
         "airbnb-agentic-ai-adoption-without-mandates",
         "cavanagh-construction-uses-palantir-foundry",
         "deterministic-by-design-code-wrappers",
+        "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
         "gsk-scales-databricks-genie-across-37-manufacturing-sites",
         "harvey-legal-engineers-180",
         "how-revolut-runs-ai-at-scale-with-one-gateway",
@@ -28597,6 +28270,7 @@
         "sierra-agent-engineering-latent-space",
         "stripe-kai-internal-ai-agent-with-projects-skills",
         "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
+        "stripe-minions-and-orbit-9-000-agent-pull-requests-per",
         "stripe-productionised-llms-for-support-agents",
         "stripe-security-agents-threat-modeling-and-routing",
         "uber-dev-platform-agentic-shift-for-engineering",
@@ -28747,6 +28421,7 @@
         "fin-ai-code-review-agent-approves-over-78-of-prs",
         "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
         "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
+        "fine-tuning-a-4b-llm-for-stripe-risk-assessment",
         "fine-tuning-qwen3-5-9b-for-change-attribution",
         "gemini-kv-cache-and-multi-agent-cost-postmortem-after-2",
         "genai-agent-for-partner-guest-messaging-at-booking-com",
@@ -28844,6 +28519,7 @@
         "splunk-soc-delegate-guide-bound",
         "stop-means-stop-enforcement-gap-in-agent-framework",
         "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
+        "stripe-minions-and-orbit-9-000-agent-pull-requests-per",
         "stripe-minions-part-2-devboxes-blueprints-and-unattended",
         "stripe-payment-method-factory-reusable-agent-prompts",
         "stripe-productionised-llms-for-support-agents",
@@ -28851,6 +28527,7 @@
         "text-to-sql-in-production-semantic-layer-and-compiler",
         "thoughtbot-ai-discovery-lessons",
         "three-joule-agents-for-cash-application-in-s-4hana-finance",
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
         "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
         "uber-dev-platform-agentic-shift-for-engineering",
         "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
@@ -28885,7 +28562,6 @@
         "x-flanciscoz-2112954959813886423",
         "x-goankan-2128541021818786023",
         "x-hwchase17-2053157547985834227",
-        "x-iamrishit8-2136016529711886417",
         "x-ig_mohan_k-2133522430576701891",
         "x-ig_mohan_k-2136414597150277657",
         "x-jasonlk-2110471455435629031",
@@ -28893,7 +28569,6 @@
         "x-jsanjayce-2135840980603387959",
         "x-kibsoft_mk-2115481132783509605",
         "x-kkleoxx-2136213243941278079",
-        "x-lintilla369-2138037795360772206",
         "x-lokeshjoshi_06-2136292094172110858",
         "x-lotte_verheyden-2132553225635336285",
         "x-moeidsaleem-2124865561406427476",
@@ -28931,6 +28606,7 @@
         "beckers-health-ai-didnt-scale",
         "document-ai-in-production-why-pdf-demos-lie",
         "doordash-ask-doordash-ai-shopping-assistant-architecture",
+        "doordash-rag-support-chatbot-with-three-layer-verification",
         "eon-33-ai-agent-production-incidents",
         "epic-sepsis-model-cribbing-clinicians",
         "epic-sepsis-model-falls-validation",
@@ -28939,6 +28615,7 @@
         "fdeclub-fde-first-months-field-notes",
         "fine-tuned-small-models-match-frontier-llms-on-fixed",
         "fortune-replit-database-deletion",
+        "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
         "generative-search-and-recommendation-at-shopify-with-sid",
         "harper-foley-ten-agents-destroyed-production",
         "iterate-on-an-llm-serve-on-an-slm-distilling-a-home-care",
@@ -28952,11 +28629,9 @@
         "netflix-consolidated-ml-inference-onto-one-platform",
         "nevada-unemployment-prescreen-ai",
         "new-mexico-medicaid-idp",
-        "notion-scaled-vector-search-10x-and-cut-costs-90-over-two",
         "openai-jarvis-morgan-stanley-adoption",
         "rag-production-case-studies-corpus-fixes-and-evaluation",
         "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
-        "three-stage-training-free-routing-over-1-2k-sub-agents",
         "uber-querygpt-multi-agent-text-to-sql-system",
         "x-007gtm-2136101287028781225",
         "x-0xnon_-2129204487969779905",
@@ -28967,12 +28642,9 @@
         "x-apollonvisual-2134252748581253508",
         "x-barnhartguy-2136857096029102509",
         "x-coreygallon-2129276674302935076",
-        "x-deepinsightlabs-2112177950254649412",
         "x-eforus_overseer-2136783738394824723",
-        "x-fieldtofuture-2137519683817419122",
         "x-gastronomy-2137815926649028796",
         "x-hualulinyun-2137141450416828826",
-        "x-hubertsim5-2123222292155002901",
         "x-katanationcyber-2126370993434173878",
         "x-lockflux404-2136953048316707047",
         "x-marcosrgjr-2136081398062583981",
@@ -28983,7 +28655,6 @@
         "x-pradeep891730-2133582271651123622",
         "x-respirdoc-2134313914443661385",
         "x-si_threatledger-2137595947735769292",
-        "x-unccno-2132201556456222861",
         "x-upwindmdr-2132490649240813642",
         "x-yeemio-2134616677153145236",
         "zenity-pocketos-agent-database-deletion"
@@ -29003,9 +28674,7 @@
         "dataiku-digikey-payment-reconciliation",
         "deterministic-by-design-code-wrappers",
         "doordash-company-wide-genai-platform-with-gateways-and",
-        "doordash-rag-support-chatbot-with-three-layer-verification",
         "dropbox-dash-production-ai-search-with-knowledge-graphs",
-        "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
         "google-luxia-agro-import-automation",
         "gsk-scales-databricks-genie-across-37-manufacturing-sites",
         "happyreturns-everlane-return-fraud",
@@ -29035,7 +28704,6 @@
         "stripe-ai-agent-compliance-review-automation",
         "stripe-kai-internal-ai-agent-with-projects-skills",
         "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
-        "stripe-minions-and-orbit-9-000-agent-pull-requests-per",
         "tampa-general-palantir-sepsis-hub",
         "tonkean-coupa-procurement-intake",
         "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
@@ -29093,7 +28761,6 @@
         "databricks-fde-launch",
         "domino-air-gapped-ai",
         "e2open-demand-sensing-fva",
-        "fine-tuning-a-4b-llm-for-stripe-risk-assessment",
         "flexion-cobol-ai-explainability",
         "glean-enterprise-ai-assistant-lessons",
         "great-expectations-validation-gates-in-a-lakehouse",
@@ -29118,45 +28785,45 @@
   },
   "tag_counts": {
     "industries": {
-      "horizontal-enterprise": 296,
+      "horizontal-enterprise": 291,
       "telecom": 12,
-      "financial-services": 67,
+      "financial-services": 63,
       "healthcare": 37,
       "defense-gov": 17,
-      "retail-ecommerce": 29,
+      "retail-ecommerce": 30,
       "insurance": 9,
       "manufacturing": 17,
       "life-sciences": 7,
       "logistics-supply-chain": 15,
-      "media-entertainment": 7,
+      "media-entertainment": 8,
       "legal": 7,
       "energy-utilities": 1
     },
     "problem_types": {
-      "data-quality-silos": 133,
-      "hallucination-reliability": 133,
-      "evaluation-measurement": 298,
-      "security-compliance-rbac": 104,
+      "data-quality-silos": 127,
+      "hallucination-reliability": 134,
+      "evaluation-measurement": 296,
+      "security-compliance-rbac": 107,
       "stakeholder-alignment": 53,
-      "prompt-injection-exfiltration": 18,
-      "agent-excessive-agency": 40,
+      "prompt-injection-exfiltration": 19,
+      "agent-excessive-agency": 44,
       "dependency-lock-in": 12,
-      "unstructured-documents": 41,
-      "production-monitoring-drift": 103,
+      "unstructured-documents": 38,
+      "production-monitoring-drift": 102,
       "pilot-scoping-pricing": 8,
       "scope-creep": 11,
       "audit-evidence-governance": 6,
       "model-governance-mrm": 7,
-      "legacy-integration": 56,
+      "legacy-integration": 57,
       "latency-cost": 158,
-      "user-adoption-change-mgmt": 71,
+      "user-adoption-change-mgmt": 72,
       "runaway-cost-loops": 15,
-      "semantic-business-logic": 33,
+      "semantic-business-logic": 32,
       "llm-as-judge-bias": 15,
       "legacy-code-modernization": 14,
       "handoff-maintainability": 41,
-      "workflow-orchestration": 70,
-      "model-routing-cost": 5,
+      "workflow-orchestration": 68,
+      "model-routing-cost": 6,
       "model-capability-gaps": 20,
       "soc-alert-triage": 7,
       "enterprise-search-permissions": 7,
@@ -29168,10 +28835,10 @@
     },
     "software_types": {
       "agentic-workflow": 169,
-      "agent-security-guardrails": 34,
-      "llm-evaluation-harness": 146,
-      "document-extraction-idp": 37,
-      "rag-enterprise-search": 76,
+      "agent-security-guardrails": 37,
+      "llm-evaluation-harness": 145,
+      "document-extraction-idp": 34,
+      "rag-enterprise-search": 74,
       "customer-support-automation": 54,
       "audit-agent-assurance": 2,
       "voice-ai": 22,
@@ -29181,15 +28848,15 @@
       "legacy-code-modernization": 18,
       "ambient-clinical-documentation": 7,
       "clinical-workflow-automation": 9,
-      "model-routing": 17,
-      "finance-ap-automation": 17,
+      "model-routing": 18,
+      "finance-ap-automation": 14,
       "prior-authorization-automation": 4,
-      "payment-reconciliation": 5,
-      "code-engineering-ai": 48,
+      "payment-reconciliation": 6,
+      "code-engineering-ai": 49,
       "fine-tuning-mlops": 19,
       "sre-incident-investigation": 12,
       "underwriting-assistant": 2,
-      "text-to-sql-analytics": 27,
+      "text-to-sql-analytics": 26,
       "kyc-aml-screening": 2,
       "prompt-regression-testing": 13,
       "soc-triage-automation": 7,
@@ -29211,14 +28878,14 @@
       "field-service-dispatch": 1
     },
     "platforms_used": {
-      "postgres": 22,
+      "postgres": 20,
       "mcp": 60,
-      "anthropic-claude": 112,
+      "anthropic-claude": 108,
       "github-copilot-cli": 4,
       "google-gemini": 41,
-      "claude-code": 29,
+      "claude-code": 28,
       "github": 59,
-      "docker": 15,
+      "docker": 16,
       "kubernetes": 18,
       "git": 10,
       "openai-gpt-4": 39,
@@ -29226,13 +28893,13 @@
       "epic": 8,
       "bm25": 12,
       "openai": 84,
-      "oracle": 16,
       "cursor": 6,
       "servicenow": 6,
       "aws-bedrock": 16,
       "slack": 46,
       "bigquery": 10,
       "sap-s4hana": 9,
+      "oracle": 14,
       "microsoft-dragon-copilot": 2,
       "abridge": 4,
       "ambience": 1,
@@ -29253,10 +28920,10 @@
       "vllm": 13,
       "twilio": 3,
       "qdrant": 5,
-      "huggingface": 11,
+      "huggingface": 13,
       "langgraph": 19,
       "crewai": 2,
-      "workday": 4,
+      "workday": 3,
       "ask-sage": 1,
       "azure-gov-openai": 1,
       "dynamics-365-finance": 1,
@@ -29270,12 +28937,12 @@
       "azure": 20,
       "azure-openai": 5,
       "microsoft-sharepoint": 6,
-      "cohere-north": 4,
+      "cohere-north": 3,
       "freshdesk": 1,
       "cohere-command": 2,
       "vertex-ai": 4,
       "snowflake": 10,
-      "airflow": 7,
+      "airflow": 5,
       "aws-eks": 2,
       "llamaindex": 6,
       "autogen": 1,
@@ -29304,7 +28971,7 @@
       "lmsys-routellm": 2,
       "stripe": 11,
       "weaviate": 1,
-      "kafka": 2,
+      "kafka": 1,
       "shopify": 8,
       "google-cloud-sql": 1,
       "google-cloud-storage": 1,
@@ -29314,7 +28981,7 @@
       "greenhouse": 1,
       "happy-returns": 1,
       "zendesk": 3,
-      "notion-ai": 10,
+      "notion-ai": 9,
       "linear": 2,
       "intercom": 2,
       "microsoft-purview": 2,
@@ -29369,32 +29036,32 @@
       "railway": 1
     },
     "engagement_phases": {
-      "discovery-scoping": 218,
-      "prototype-poc": 259,
-      "data-integration": 178,
-      "evaluation-hardening": 339,
-      "security-governance": 53,
-      "production-rollout": 295,
+      "discovery-scoping": 217,
+      "prototype-poc": 258,
+      "data-integration": 170,
+      "evaluation-hardening": 340,
+      "security-governance": 56,
+      "production-rollout": 296,
       "handoff-maintenance": 84,
       "adoption-training": 49
     },
     "source_type": {
       "playbook": 16,
       "research-paper": 78,
-      "engineering-blog": 139,
-      "war-story": 58,
+      "engineering-blog": 136,
+      "war-story": 52,
       "case-study": 48,
-      "interview-podcast": 25,
+      "interview-podcast": 27,
       "postmortem": 21,
       "community-discussion": 45
     },
     "evidence_tier": {
-      "T2": 244,
-      "T5": 66,
-      "T3": 63,
+      "T2": 245,
+      "T5": 62,
+      "T3": 60,
       "T1": 23,
-      "T4": 34
+      "T4": 33
     }
   },
-  "generated_at": "2026-12-30T12:26:10+00:00"
+  "generated_at": "2026-12-30T13:36:26+00:00"
 }

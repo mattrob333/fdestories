@@ -13,8 +13,8 @@ platforms_used: ["stripe"]
 engagement_phases: ["prototype-poc", "evaluation-hardening"]
 summary: "Stripe tested prompted LLMs for fraud risk assessment. Prompted models trailed human reviewers on precision at the same recall. Supervised fine-tuning on serialized account records improved average precision over prompting."
 key_takeaways: ["Domain-guided prompting improved over zero-shot but trailed humans.", "Labels-only fine-tuning beat prompting on average precision.", "Fine-tuning improved benign-signal representation more than risk-signal representation."]
-evidence_tier: "T4"
-evidence_note: "Vendor engineering blog reporting first-hand internal experiments."
+evidence_tier: "T2"
+evidence_note: "Named Stripe engineers report first-hand internal risk-model fine-tuning experiments."
 usage_rights_status: "unknown"
 training_eligible: false
 assumption_vs_reality: "Stripe expected prompting with domain guidance to approach human review. Prompting reached 0.706 precision versus 0.790 for human review at the same recall."
@@ -37,11 +37,11 @@ Stripe tested prompted LLMs for fraud risk assessment. Prompted models trailed h
 
 ## Measured outcomes and stack
 
-- **Precision at human-review recall, zero-shot**: 0.487 *(vendor-claimed)*
-- **Precision at human-review recall, domain-guided prompting**: 0.706 *(vendor-claimed)*
-- **Precision at human-review recall, human review**: 0.790 *(vendor-claimed)*
-- **Average precision gain of fine-tuned model over domain-guided prompting**: approximately 24% higher *(vendor-claimed)*
-- **Linear-probe ROC-AUC for benign signals**: 0.583 → 0.642 *(vendor-claimed)*
+- **Precision at human-review recall, zero-shot**: 0.487 *(first-hand)*
+- **Precision at human-review recall, domain-guided prompting**: 0.706 *(first-hand)*
+- **Precision at human-review recall, human review**: 0.790 *(first-hand)*
+- **Average precision gain of fine-tuned model over domain-guided prompting**: approximately 24% higher *(first-hand)*
+- **Linear-probe ROC-AUC for benign signals**: 0.583 → 0.642 *(first-hand)*
 - **Stack:** models=Open-weight 4B-parameter LLM | orchestration/RAG=Feature serializer converting heterogeneous features to text | enterprise=n/a
 
 ## Playbook steps
@@ -67,7 +67,7 @@ Stripe tested prompted LLMs for fraud risk assessment. Prompted models trailed h
 
 ## Evidence
 
-**T4** — Vendor engineering blog reporting first-hand internal experiments.
+**T2** — Named Stripe engineers report first-hand internal risk-model fine-tuning experiments.
 
 ## Source
 

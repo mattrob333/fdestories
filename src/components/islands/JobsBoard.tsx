@@ -1,5 +1,5 @@
 import { Check, ExternalLink, Link2, Search, SlidersHorizontal, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState, type FormEvent } from 'react';
 import type { FdeJob, JobsFeed } from '../../lib/jobs';
 import { formatDate } from '../../lib/text';
 
@@ -104,6 +104,10 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [copied, setCopied] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [alertEmail, setAlertEmail] = useState('');
+  const [alertWebsite, setAlertWebsite] = useState('');
+  const [alertStatus, setAlertStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle');
+  const [alertMessage, setAlertMessage] = useState('');
 
   // Hydrate filters from URL once on client mount.
   useEffect(() => {
@@ -204,6 +208,49 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
     setDirectOnly(false);
     setSort('newest');
     setVisible(PAGE_SIZE);
+  }
+
+  const activeFilterParts = [
+    mode,
+    country ? (COUNTRY_NAMES[country] ?? country) : '',
+    payOnly ? 'Pay listed' : '',
+    directOnly ? 'Direct ATS' : '',
+    query.trim() ? `"${query.trim()}"` : '',
+  ].filter(Boolean);
+  const jobFilterLabel = activeFilterParts.join(' · ');
+
+  async function onAlertSubmit(e: FormEvent) {
+    e.preventDefault();
+    const cleaned = alertEmail.trim();
+    if (!cleaned || alertStatus === 'submitting') return;
+    setAlertStatus('submitting');
+    setAlertMessage('Saving alert…');
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          email: cleaned,
+          website: alertWebsite,
+          offer: 'job-alerts',
+          lists: ['fde-jobs', 'starter-kit'],
+          source: 'fdestories:jobs-inline',
+          payload: jobFilterLabel ? { jobFilterLabel } : undefined,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; message?: string } | null;
+      if (!res.ok) {
+        setAlertStatus('error');
+        setAlertMessage(data?.message || 'Could not save alert right now. Please try again.');
+        return;
+      }
+      setAlertStatus('done');
+      setAlertEmail('');
+      setAlertMessage(data?.message || 'Alert active! Check your inbox for confirmation.');
+    } catch {
+      setAlertStatus('error');
+      setAlertMessage('Network error. Please try again shortly.');
+    }
   }
 
   async function copyLink() {
@@ -330,60 +377,107 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
         </div>
       ) : (
         <ul className="job-list">
-          {shown.map((job) => (
-            <li key={job.id} className="job-row">
-              <div className="job-row-top">
-                <span className="job-avatar" aria-hidden="true">{companyInitials(job.company)}</span>
-                <span className="job-company">{job.company}</span>
-                {job.posted_at && <span className="job-age small muted nums">{daysAgo(job.posted_at)}</span>}
-              </div>
-
-              <div className="job-row-body">
-                <h3 className="job-row-title">
-                  <a href={job.apply_url} target="_blank" rel="noopener noreferrer">{job.title}</a>
-                </h3>
-
-                {(job.location || job.work_mode !== 'Unspecified' || job.salary_display || (job.employment_type && job.employment_type !== 'Unspecified')) && (
-                  <div className="job-meta-pills">
-                    {job.location && <span className="job-location small muted">{job.location}</span>}
-                    {job.work_mode !== 'Unspecified' && (
-                      <span className="tag job-mode-tag">
-                        {job.work_mode === 'Remote' && <span className="job-mode-dot" aria-hidden="true" />}
-                        {job.work_mode}
-                      </span>
-                    )}
-                    {job.salary_display && (
-                      <span className="job-pay-pill nums">{compactSalary(job.salary_display)}</span>
-                    )}
-                    {job.employment_type && job.employment_type !== 'Unspecified' && (
-                      <span className="small muted">{job.employment_type}</span>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              <div className="job-row-foot">
-                <div className="job-foot-tags">
-                  <span className={job.direct_ats ? 'tag job-source-direct' : 'tag job-source-tag'}>
-                    {job.direct_ats && <span className="job-mode-dot" aria-hidden="true" />}
-                    {sourceBadge(job)}
-                  </span>
-                  {job.skills.slice(0, 3).map((skill) => (
-                    <span key={skill} className="tag job-skill-tag">{skill}</span>
-                  ))}
+          {shown.map((job, idx) => (
+            <Fragment key={job.id}>
+              <li className="job-row">
+                <div className="job-row-top">
+                  <span className="job-avatar" aria-hidden="true">{companyInitials(job.company)}</span>
+                  <span className="job-company">{job.company}</span>
+                  {job.posted_at && <span className="job-age small muted nums">{daysAgo(job.posted_at)}</span>}
                 </div>
 
-                <a
-                  className="btn btn-sm job-apply-btn"
-                  href={job.apply_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Apply for ${job.title} at ${job.company}`}
-                >
-                  Apply <ExternalLink aria-hidden="true" />
-                </a>
-              </div>
-            </li>
+                <div className="job-row-body">
+                  <h3 className="job-row-title">
+                    <a href={job.apply_url} target="_blank" rel="noopener noreferrer">{job.title}</a>
+                  </h3>
+
+                  {(job.location || job.work_mode !== 'Unspecified' || job.salary_display || (job.employment_type && job.employment_type !== 'Unspecified')) && (
+                    <div className="job-meta-pills">
+                      {job.location && <span className="job-location small muted">{job.location}</span>}
+                      {job.work_mode !== 'Unspecified' && (
+                        <span className="tag job-mode-tag">
+                          {job.work_mode === 'Remote' && <span className="job-mode-dot" aria-hidden="true" />}
+                          {job.work_mode}
+                        </span>
+                      )}
+                      {job.salary_display && (
+                        <span className="job-pay-pill nums">{compactSalary(job.salary_display)}</span>
+                      )}
+                      {job.employment_type && job.employment_type !== 'Unspecified' && (
+                        <span className="small muted">{job.employment_type}</span>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <div className="job-row-foot">
+                  <div className="job-foot-tags">
+                    <span className={job.direct_ats ? 'tag job-source-direct' : 'tag job-source-tag'}>
+                      {job.direct_ats && <span className="job-mode-dot" aria-hidden="true" />}
+                      {sourceBadge(job)}
+                    </span>
+                    {job.skills.slice(0, 3).map((skill) => (
+                      <span key={skill} className="tag job-skill-tag">{skill}</span>
+                    ))}
+                  </div>
+
+                  <a
+                    className="btn btn-sm job-apply-btn"
+                    href={job.apply_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Apply for ${job.title} at ${job.company}`}
+                  >
+                    Apply <ExternalLink aria-hidden="true" />
+                  </a>
+                </div>
+              </li>
+
+              {idx === 2 && shown.length >= 3 && (
+                <li key="job-alert-inline" className="job-alert-card">
+                  <div className="job-alert-copy">
+                    <p className="small strong">
+                      {jobFilterLabel ? `Get fresh ${jobFilterLabel} FDE roles weekly` : 'Get fresh FDE roles weekly'}
+                    </p>
+                    <p className="small muted">Direct employer career links only—zero recruiting agencies.</p>
+                  </div>
+                  {alertStatus === 'done' ? (
+                    <p className="small" role="status" aria-live="polite">{alertMessage}</p>
+                  ) : (
+                    <form className="job-alert-form" onSubmit={onAlertSubmit}>
+                      <label className="sr-only" htmlFor="jobs-inline-email">Email address for weekly FDE job alerts</label>
+                      <input
+                        id="jobs-inline-email"
+                        name="email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        className="input"
+                        value={alertEmail}
+                        onChange={(e) => setAlertEmail(e.target.value)}
+                        placeholder="you@company.com"
+                      />
+                      <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        className="sr-only"
+                        aria-hidden="true"
+                        value={alertWebsite}
+                        onChange={(e) => setAlertWebsite(e.target.value)}
+                      />
+                      <button type="submit" className="btn btn-solid btn-sm" disabled={alertStatus === 'submitting'}>
+                        {alertStatus === 'submitting' ? 'Saving…' : 'Alert me'}
+                      </button>
+                      {alertStatus === 'error' && alertMessage && (
+                        <p className="small muted job-alert-msg" role="status" aria-live="polite">{alertMessage}</p>
+                      )}
+                    </form>
+                  )}
+                </li>
+              )}
+            </Fragment>
           ))}
         </ul>
       )}

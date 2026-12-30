@@ -4,6 +4,7 @@ import { FileText } from 'lucide-react';
 import AiPanel from '../../components/AiPanel.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import CitedStories from '../../components/CitedStories.astro';
+import CommunitySubscribe from '../../components/CommunitySubscribe.astro';
 import MaintainerCard from '../../components/MaintainerCard.astro';
 import Toc from '../../components/Toc.astro';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
@@ -66,6 +67,9 @@ const jsonLd = [
 
   <div class="prose" style="margin-top: 32px" set:html={html} />
 
+  <div style="margin-top: 32px">
+    <CommunitySubscribe context="playbook" compact />
+  </div>
   <MaintainerCard group="delivery" campaign="playbook_card" content={playbook.slug} />
 
   <Fragment slot="rail">

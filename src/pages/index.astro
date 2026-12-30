@@ -111,16 +111,15 @@ const pendingScript = `(function(){try{var p=new URLSearchParams(location.search
           </div>
 
           <div class="prompt-input-row">
-            <label for="home-situation" class="small prompt-input-label">Your project or situation <span class="muted">(optional)</span></label>
-            <input
+            <label for="home-situation" class="small prompt-input-label">Your project, call notes, or transcript <span class="muted">(optional — one box)</span></label>
+            <textarea
               id="home-situation"
-              type="text"
-              class="input"
+              rows="2"
+              class="input prompt-textarea"
               data-prompt-input
-              placeholder="e.g., NetSuite month-end close agent, healthcare RAG over clinical notes, or voice bot for claims"
-              autocomplete="off"
-            />
-            <p class="small muted">Fills into the highlighted slot in the prompts below before you copy.</p>
+              placeholder="Paste scoping notes, a Slack thread, a call transcript, or a 1-sentence pitch (e.g., NetSuite month-end close agent, healthcare RAG over clinical notes)..."
+            ></textarea>
+            <p class="small muted">Paste anything into one box—it fills every prompt below and attaches cleanly to the scoping debrief prompts before you copy.</p>
           </div>
 
           <div class="ai-prompt-grid">
@@ -132,6 +131,7 @@ const pendingScript = `(function(){try{var p=new URLSearchParams(location.search
                   data-prompt-card
                   data-template={prompt.text}
                   data-placeholder={prompt.placeholder ?? ''}
+                  data-append-notes={!prompt.placeholder && prompt.wide ? 'true' : 'false'}
                 >
                   <div class="ai-prompt-head">
                     <span class="tag">{prompt.tool}</span>

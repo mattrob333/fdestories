@@ -1,6 +1,7 @@
 ---
 import Breadcrumb from '../components/Breadcrumb.astro';
 import CommunitySubscribe from '../components/CommunitySubscribe.astro';
+import RiskBriefBox from '../components/islands/RiskBriefBox';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { breadcrumbJsonLd, collectionJsonLd } from '../lib/jsonld';
 import { getStories, type Story } from '../lib/stories';
@@ -153,6 +154,10 @@ const cards = [
         <span class="matrix-kpi-note">platforms across {index.industries.length} industries</span>
       </div>
     </section>
+
+    <div style="margin-top: 28px">
+      <RiskBriefBox client:idle />
+    </div>
 
     <div class="matrix-toolbar">
       <span class="small muted">Every bar compares total stories with strong independent or first-hand accounts (T1–T2).</span>

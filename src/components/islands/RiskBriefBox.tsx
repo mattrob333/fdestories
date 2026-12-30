@@ -1,0 +1,204 @@
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import type { ExplorerData, ExplorerStory } from '../../lib/filter';
+import { PASTE_EXAMPLES, parsePastedContext } from '../../lib/paste-matcher';
+
+export default function RiskBriefBox() {
+  const [text, setText] = useState('');
+  const [stories, setStories] = useState<ExplorerStory[]>([]);
+  const [email, setEmail] = useState('');
+  const [website, setWebsite] = useState('');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle');
+  const [message, setMessage] = useState('');
+  const [unlocked, setUnlocked] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/data/explorer.json')
+      .then((res) => (res.ok ? (res.json() as Promise<ExplorerData>) : null))
+      .then((data) => {
+        if (active && data?.stories) setStories(data.stories);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
+  const hasText = text.trim().length >= 6;
+  const parsed = useMemo(() => parsePastedContext(text, stories), [text, stories]);
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    const cleaned = email.trim();
+    if (!cleaned || status === 'submitting') return;
+    setStatus('submitting');
+    setMessage('Generating & sending your brief…');
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          email: cleaned,
+          website,
+          offer: 'risk-brief',
+          lists: ['weekly-brief', 'starter-kit'],
+          source: 'fdestories:matrix',
+          payload: {
+            pastedSummary: text.trim().slice(0, 1200),
+            detectedIndustry: parsed.industryLabel,
+            detectedPattern: parsed.patternLabel,
+            detectedPlatforms: parsed.platforms.map((p) => p.label),
+            matchedStories: parsed.matchedStories.slice(0, 6).map((s) => ({
+              id: s.id,
+              title: s.title,
+              org: s.org,
+              tier: s.tier || undefined,
+            })),
+            recommendedTemplates: parsed.recommendedTemplates.slice(0, 3),
+          },
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; message?: string } | null;
+      if (!res.ok) {
+        setStatus('error');
+        setMessage(data?.message || 'Could not send your brief right now. Please try again.');
+        return;
+      }
+      setStatus('done');
+      setUnlocked(true);
+      setMessage(data?.message || 'Brief sent! Check your inbox—and your full matched list is unlocked below.');
+    } catch {
+      setStatus('error');
+      setMessage('Network error. Please try again shortly.');
+    }
+  }
+
+  const visibleStories = unlocked ? parsed.matchedStories.slice(0, 6) : parsed.matchedStories.slice(0, 2);
+
+  return (
+    <section className="risk-brief-panel stack-16" aria-labelledby="risk-brief-title">
+      <div className="stack-8">
+        <p className="eyebrow eyebrow-accent">Custom Call #1 Risk Brief</p>
+        <h2 id="risk-brief-title" className="h2">Paste your client’s stack—get the closest war stories</h2>
+        <p className="small muted measure">
+          Drop in a Slack thread, scoping notes, SOW snippet, or a one-sentence pitch. One box—we auto-detect the industry, pattern, and tools.
+        </p>
+      </div>
+
+      <div className="paste-box stack-12">
+        <label htmlFor="rb-paste" className="sr-only">Paste client stack, scoping notes, or SOW</label>
+        <textarea
+          id="rb-paste"
+          rows={3}
+          className="input paste-box-input"
+          value={text}
+          onChange={(e) => { setText(e.target.value); if (status === 'error') setStatus('idle'); }}
+          placeholder="Paste your client's stack, scoping notes, SOW, or a 1-line description…"
+        />
+        <div className="paste-examples">
+          <span className="small muted">Try:</span>
+          {PASTE_EXAMPLES.map((ex) => (
+            <button
+              key={ex.label}
+              type="button"
+              className="jobs-pill"
+              onClick={() => { setText(ex.text); setStatus('idle'); setMessage(''); }}
+            >
+              {ex.label}
+            </button>
+          ))}
+          {text && (
+            <button
+              type="button"
+              className="btn-text small"
+              onClick={() => { setText(''); setUnlocked(false); setStatus('idle'); setMessage(''); }}
+            >
+              Clear
+            </button>
+          )}
+        </div>
+      </div>
+
+      {hasText && (
+        <div className="risk-brief-results stack-16" aria-live="polite">
+          <div className="paste-detected">
+            <span className="small muted strong">Detected:</span>
+            <span className="tag">{parsed.industryLabel}</span>
+            <span className="tag">{parsed.patternLabel}</span>
+            {parsed.platforms.map((p) => (
+              <span key={p.slug} className="tag">{p.label}</span>
+            ))}
+            <span className="small muted nums">
+              {parsed.totalMatches} matching {parsed.totalMatches === 1 ? 'postmortem' : 'postmortems'}
+            </span>
+          </div>
+
+          {visibleStories.length > 0 && (
+            <div className="stack-8">
+              <p className="rail-title">
+                {unlocked ? 'Top matched war stories' : 'Preview: top 2 matched war stories'}
+              </p>
+              <ul className="risk-brief-list">
+                {visibleStories.map((s) => (
+                  <li key={s.id} className="risk-brief-item">
+                    <a className="link small strong" href={`/stories/${s.id}`}>{s.title}</a>
+                    <span className="small muted">
+                      {s.org}{s.tier ? ` · T${s.tier}` : ''}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {unlocked && parsed.recommendedTemplates.length > 0 && (
+            <div className="stack-8">
+              <p className="rail-title">Templates to pull before Call #1</p>
+              <div className="tag-list">
+                {parsed.recommendedTemplates.map((t) => (
+                  <a key={t.slug} className="tag" href={`/templates/${t.slug}`}>{t.title}</a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {!unlocked ? (
+            <form className="inline-gate-box stack-8" onSubmit={onSubmit}>
+              <p className="small strong">Send my full Call #1 Risk Brief (top 6 cases, hidden traps &amp; templates)</p>
+              <div className="subscribe-row">
+                <label className="sr-only" htmlFor="rb-email">Email address</label>
+                <input
+                  id="rb-email"
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  className="input"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@company.com"
+                />
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="sr-only"
+                  aria-hidden="true"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+                <button type="submit" className="btn btn-solid btn-sm" disabled={status === 'submitting'}>
+                  {status === 'submitting' ? 'Sending…' : 'Email Risk Brief'}
+                </button>
+              </div>
+              {message && (
+                <p className="small muted" role="status" aria-live="polite">{message}</p>
+              )}
+            </form>
+          ) : (
+            <p className="small" role="status" aria-live="polite">{message}</p>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

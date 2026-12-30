@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { Download } from 'lucide-react';
+import CommunitySubscribe from '../components/CommunitySubscribe.astro';
 import { PROMPTS } from '../data/prompts';
 import { SITE } from '../data/maintainer';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -142,16 +143,15 @@ const description =
         <h2 id="prompts-title">Copy a prompt</h2>
         <p class="muted">Describe your project or situation once below, read the full prompt, then copy it into your AI tool.</p>
         <div class="prompt-input-row">
-          <label for="ai-situation" class="small prompt-input-label">Your project or situation <span class="muted">(optional)</span></label>
-          <input
+          <label for="ai-situation" class="small prompt-input-label">Your project, call notes, or transcript <span class="muted">(optional — one box)</span></label>
+          <textarea
             id="ai-situation"
-            type="text"
-            class="input"
+            rows="2"
+            class="input prompt-textarea"
             data-prompt-input
-            placeholder="e.g., NetSuite month-end close agent, healthcare RAG over clinical notes, or voice bot for claims"
-            autocomplete="off"
-          />
-          <p class="small muted">Fills into the highlighted slot in prompts that accept a project description.</p>
+            placeholder="Paste scoping notes, a Slack thread, a call transcript, or a 1-sentence pitch (e.g., NetSuite month-end close agent, healthcare RAG over clinical notes)..."
+          ></textarea>
+          <p class="small muted">Paste anything into one box—it fills every prompt below and attaches cleanly to the scoping debrief prompts before you copy.</p>
         </div>
         <div class="prompt-grid">
           {PROMPTS.map((prompt) => {
@@ -162,6 +162,7 @@ const description =
                 data-prompt-card
                 data-template={prompt.text}
                 data-placeholder={prompt.placeholder ?? ''}
+                data-append-notes={!prompt.placeholder && prompt.wide ? 'true' : 'false'}
               >
                 <div class="ai-prompt-head">
                   <span class="tag">{prompt.tool}</span>
@@ -220,6 +221,9 @@ const description =
               <pre class="code-block kit-preview" tabindex="0"><code>{cursorRulesText}</code></pre>
             </details>
           </div>
+        </div>
+        <div style="margin-top: 32px">
+          <CommunitySubscribe context="ai" />
         </div>
       </section>
 

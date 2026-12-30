@@ -3,18 +3,29 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-subscribe-f
   if (!endpoint) continue;
   const status = form.querySelector<HTMLElement>('[data-subscribe-status]');
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const originalLabel = button?.textContent?.trim() || 'Subscribe';
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = new FormData(form);
-    if (String(data.get('website') ?? '').trim()) return;
+    const website = String(data.get('website') ?? '').trim();
     const email = String(data.get('email') ?? '').trim();
     if (!email) return;
-    const lists = data.getAll('lists').map(String);
-    if (lists.length === 0) lists.push('weekly-brief');
 
-    if (button) button.disabled = true;
-    if (status) status.textContent = 'Subscribing…';
+    const offer = form.dataset.offer || 'starter-kit';
+    const rawLists = (form.dataset.lists || 'weekly-brief,starter-kit')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Sending…';
+    }
+    if (status) {
+      status.hidden = false;
+      status.textContent = 'Sending…';
+    }
 
     try {
       const res = await fetch(endpoint, {
@@ -22,17 +33,35 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-subscribe-f
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           email,
-          lists,
+          website,
+          offer,
+          lists: rawLists,
           source: `fdestories:${form.dataset.context ?? 'site'}`,
         }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const json = (await res.json().catch(() => null)) as { ok?: boolean; message?: string } | null;
+      if (!res.ok) {
+        if (status) {
+          status.hidden = false;
+          status.textContent = json?.message || 'Could not subscribe right now. Please try again or use /feed.xml.';
+        }
+        return;
+      }
       form.reset();
-      if (status) status.textContent = 'You are subscribed. Watch your inbox for the next issue.';
+      if (status) {
+        status.hidden = false;
+        status.textContent = json?.message || 'Sent! Check your inbox for the FDE Starter Kit.';
+      }
     } catch {
-      if (status) status.textContent = 'Subscription failed right now. Please try again or use /feed.xml.';
+      if (status) {
+        status.hidden = false;
+        status.textContent = 'Subscription failed right now. Please try again or use /feed.xml.';
+      }
     } finally {
-      if (button) button.disabled = false;
+      if (button) {
+        button.disabled = false;
+        button.textContent = originalLabel;
+      }
     }
   });
 }

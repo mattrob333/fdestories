@@ -25,7 +25,7 @@ for (const t of index.platforms) patternCounts[t.slug] = t.count;
 
 const title = '2-minute pilot pre-mortem scorer';
 const description =
-  'Check eight safeguards drawn from 311 real enterprise AI stories. Get an instant readiness score, matched war stories, and a downloadable Markdown pre-mortem.';
+  `Paste scoping notes or check eight safeguards drawn from ${stories.length} real enterprise AI stories. Get an instant readiness score, matched war stories, and an Executive Pre-Mortem Report.`;
 const jsonLd = breadcrumbJsonLd([
   { name: 'Home', path: '/' },
   { name: 'Pilot pre-mortem', path: '/readiness' },
@@ -38,7 +38,7 @@ const jsonLd = breadcrumbJsonLd([
     <header class="measure stack-16" style="margin-top: 16px; margin-bottom: 32px">
       <h1 class="h-page">{title}</h1>
       <p class="lede muted">
-        Score any enterprise AI pilot against the eight safeguards most often missing in real deployment failures. Everything runs in your browser—nothing leaves your machine.
+        Paste your scoping notes, call transcript, or a 1-sentence pitch—or score manually against the eight safeguards most often missing in real deployment failures.
       </p>
     </header>
 

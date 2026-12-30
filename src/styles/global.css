@@ -1614,6 +1614,170 @@
     }
   }
 
+  /* --- One-box paste inputs, inline email gates & Risk Brief --- */
+  .paste-box { gap: 12px; }
+  .paste-box-input,
+  .prompt-textarea {
+    width: 100%;
+    min-height: 84px;
+    max-height: 240px;
+    padding: 10px 12px;
+    resize: vertical;
+    line-height: 1.45;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    background: var(--background);
+  }
+  .prompt-textarea {
+    min-height: 58px;
+    max-height: 180px;
+  }
+  .paste-examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+  .paste-detected {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .prompt-attached-chip {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 8px;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--background);
+    color: var(--studied);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 550;
+  }
+
+  .readiness-manual {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .readiness-manual-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 16px;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .readiness-manual-summary:hover { background: var(--hover); border-radius: 8px; }
+  .readiness-manual[open] > .readiness-manual-summary {
+    border-bottom: 1px solid var(--border);
+    border-radius: 8px 8px 0 0;
+  }
+  .readiness-manual-body { padding: 16px; }
+
+  .inline-gate-box {
+    display: grid;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+  }
+  .inline-gate-box .input { background: var(--surface); }
+
+  .risk-brief-panel {
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .risk-brief-results {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .risk-brief-list {
+    display: grid;
+    gap: 10px;
+  }
+  .risk-brief-item {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--background);
+  }
+  @media (min-width: 720px) {
+    .risk-brief-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .subscribe-panel.is-compact {
+    padding: 16px 18px;
+    gap: 12px;
+  }
+  .subscribe-heading { margin: 0; }
+  .subscribe-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+  .subscribe-meta .btn-text {
+    min-height: 0;
+    padding: 0;
+    font-weight: 500;
+  }
+  @media (max-width: 767px) {
+    .risk-brief-panel { padding: 16px; }
+    .subscribe-form { min-width: 0; }
+    .subscribe-row .btn { flex: 1 1 auto; justify-content: center; }
+  }
+
+  .job-alert-card {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--control);
+    border-radius: 10px;
+    background: var(--surface);
+    min-width: 0;
+  }
+  .job-alert-copy { display: grid; gap: 4px; }
+  .job-alert-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .job-alert-form .input {
+    flex: 1 1 200px;
+    min-width: 0;
+    background: var(--background);
+    font-size: 1rem;
+  }
+  .job-alert-form .btn { flex: none; min-height: 40px; padding-inline: 14px; }
+  .job-alert-msg { width: 100%; }
+  @media (min-width: 720px) {
+    .job-alert-card {
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+      align-items: center;
+      margin-block: 14px;
+      padding: 16px 20px;
+    }
+    .job-alert-form { flex-wrap: nowrap; }
+  }
+
   .theme-toggle .when-dark { display: none; }
   .dark .theme-toggle .when-dark { display: block; }
   .dark .theme-toggle .when-light { display: none; }

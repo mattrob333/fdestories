@@ -1,82 +1,148 @@
 ---
-import { Download, Rss, ArrowRight } from 'lucide-react';
 import { SITE } from '../data/maintainer';
+
+type Context =
+  | 'home'
+  | 'templates'
+  | 'template'
+  | 'story'
+  | 'playbook'
+  | 'readiness'
+  | 'training'
+  | 'matrix'
+  | 'jobs'
+  | 'ai';
 
 interface Props {
   heading?: string;
-  context?: 'home' | 'templates' | 'readiness' | 'training' | 'matrix' | 'jobs';
+  subtext?: string;
+  context?: Context;
+  compact?: boolean;
 }
 
+const CONFIG: Record<Context, {
+  offer: 'starter-kit' | 'weekly-brief' | 'job-alerts';
+  lists: string;
+  heading: string;
+  subtext: string;
+  cta: string;
+}> = {
+  home: {
+    offer: 'starter-kit',
+    lists: 'weekly-brief,starter-kit',
+    heading: 'Get the Complete FDE Starter Kit in one email',
+    subtext: 'All 10 field templates (.md), CLAUDE.md skill, .cursorrules, and 30-case golden eval CSV—plus weekly verified postmortems.',
+    cta: 'Send me the Starter Kit',
+  },
+  templates: {
+    offer: 'starter-kit',
+    lists: 'weekly-brief,starter-kit',
+    heading: 'Get the Complete FDE Starter Kit in one email',
+    subtext: 'Every template stays free to browse above. Enter your email to get all 10 templates plus the Claude Code, Cursor, and eval starter kits bundled in your inbox.',
+    cta: 'Send me the Starter Kit',
+  },
+  template: {
+    offer: 'starter-kit',
+    lists: 'weekly-brief,starter-kit',
+    heading: 'Want all 10 FDE templates in one email?',
+    subtext: 'Get the bundled Starter Kit (.md + CLAUDE.md + .cursorrules + 30-case eval CSV). Zero fluff.',
+    cta: 'Send me the Starter Kit',
+  },
+  ai: {
+    offer: 'starter-kit',
+    lists: 'weekly-brief,starter-kit',
+    heading: 'Get the Complete FDE Starter Kit in one email',
+    subtext: 'All 10 engagement templates, CLAUDE.md skill, .cursorrules, and golden eval starter files bundled straight to your inbox.',
+    cta: 'Send me the Starter Kit',
+  },
+  story: {
+    offer: 'weekly-brief',
+    lists: 'weekly-brief,starter-kit',
+    heading: 'Get 5 newly verified FDE postmortems every week',
+    subtext: 'Real failures, fixes, and source links—zero vendor fluff. Includes the FDE Starter Kit right away.',
+    cta: 'Get the weekly brief',
+  },
+  playbook: {
+    offer: 'weekly-brief',
+    lists: 'weekly-brief,starter-kit',
+    heading: 'Get 5 newly verified FDE postmortems every week',
+    subtext: 'Real failures, fixes, and source links—zero vendor fluff. Includes the FDE Starter Kit right away.',
+    cta: 'Get the weekly brief',
+  },
+  jobs: {
+    offer: 'job-alerts',
+    lists: 'fde-jobs,starter-kit',
+    heading: 'Get fresh FDE roles in your inbox weekly',
+    subtext: 'Direct employer career links only—zero recruiting agencies. Includes the FDE Starter Kit.',
+    cta: 'Get weekly FDE roles',
+  },
+  readiness: {
+    offer: 'starter-kit',
+    lists: 'weekly-brief,starter-kit,7-day-course',
+    heading: 'Get the FDE Starter Kit & weekly postmortem brief',
+    subtext: 'All 10 templates, coding-agent guardrail kits, golden eval CSV, and weekly verified war stories.',
+    cta: 'Send me the Starter Kit',
+  },
+  training: {
+    offer: 'starter-kit',
+    lists: 'weekly-brief,starter-kit,7-day-course',
+    heading: 'Get the FDE Starter Kit & weekly postmortem brief',
+    subtext: 'All 10 templates, coding-agent guardrail kits, golden eval CSV, and weekly verified war stories.',
+    cta: 'Send me the Starter Kit',
+  },
+  matrix: {
+    offer: 'starter-kit',
+    lists: 'weekly-brief,starter-kit,7-day-course',
+    heading: 'Get the FDE Starter Kit & weekly postmortem brief',
+    subtext: 'All 10 templates, coding-agent guardrail kits, golden eval CSV, and weekly verified war stories.',
+    cta: 'Send me the Starter Kit',
+  },
+};
+
 const {
-  heading = 'Get new postmortems & the FDE Field Kit',
   context = 'home',
+  compact = false,
+  heading,
+  subtext,
 } = Astro.props;
 
-const endpoint = (import.meta.env.PUBLIC_SUBSCRIBE_ENDPOINT ?? '').trim();
-
-const secondaryCta = {
-  home: { href: '/readiness', label: 'Run 2-min pre-mortem' },
-  templates: { href: '/readiness', label: 'Run 2-min pre-mortem' },
-  readiness: { href: '/training#drills', label: 'Try 10 failure drills' },
-  training: { href: '/templates', label: 'Browse 10 templates' },
-  matrix: { href: '/readiness', label: 'Score your pilot' },
-  jobs: { href: '/training#drills', label: 'Try 10 failure drills' },
-}[context];
+const cfg = CONFIG[context];
+const endpoint = (import.meta.env.PUBLIC_SUBSCRIBE_ENDPOINT ?? '/api/subscribe').trim();
+const titleText = heading ?? cfg.heading;
+const bodyText = subtext ?? cfg.subtext;
 ---
-<section class="subscribe-panel" aria-labelledby={`sub-${context}`}>
+<section class:list={['subscribe-panel', compact && 'is-compact']} aria-labelledby={`sub-${context}`}>
   <div class="subscribe-copy">
-    <h2 id={`sub-${context}`} class="h3">{heading}</h2>
-    {endpoint ? (
-      <p class="small muted">
-        Free weekly digest of newly verified enterprise AI postmortems, plus optional 7-day FDE crash course emails. Unsubscribe anytime.
-      </p>
-    ) : (
-      <p class="small muted">
-        Every story, template, and starter kit stays free and ungated. Subscribe in any RSS reader or grab the complete 10-template Field Kit in one Markdown file.
-      </p>
-    )}
+    <h2 id={`sub-${context}`} class:list={[compact ? 'rail-title' : 'h3', 'subscribe-heading']}>{titleText}</h2>
+    <p class="small muted">{bodyText}</p>
   </div>
 
-  {endpoint ? (
-    <form class="subscribe-form" data-subscribe-form data-endpoint={endpoint} data-context={context}>
-      <div class="subscribe-row">
-        <label class="sr-only" for={`sub-email-${context}`}>Email address</label>
-        <input
-          id={`sub-email-${context}`}
-          name="email"
-          type="email"
-          required
-          autocomplete="email"
-          class="input"
-          placeholder="you@company.com"
-        />
-        <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
-        <button type="submit" class="btn btn-solid">Subscribe</button>
-      </div>
-      <div class="subscribe-checks">
-        <label class="small subscribe-check">
-          <input type="checkbox" class="check" name="lists" value="weekly-brief" checked />
-          <span>Weekly Postmortem Brief</span>
-        </label>
-        <label class="small subscribe-check">
-          <input type="checkbox" class="check" name="lists" value="7-day-course" />
-          <span>7-Day FDE Crash Course</span>
-        </label>
-      </div>
-      <p class="small muted" data-subscribe-status role="status" aria-live="polite"></p>
-    </form>
-  ) : (
-    <div class="subscribe-actions">
-      <a class="btn btn-solid" href="/kits/fde-field-kit.md" download="fde-field-kit.md">
-        <Download aria-hidden="true" />Download Field Kit (.md)
-      </a>
-      <button type="button" class="btn" data-copy={`${SITE.url}/feed.xml`}>
-        <Rss aria-hidden="true" /><span data-copy-label>Copy RSS feed</span>
-      </button>
-      <a class="btn" href={secondaryCta.href}>
-        {secondaryCta.label}<ArrowRight aria-hidden="true" />
-      </a>
+  <form
+    class="subscribe-form"
+    data-subscribe-form
+    data-endpoint={endpoint}
+    data-context={context}
+    data-offer={cfg.offer}
+    data-lists={cfg.lists}
+  >
+    <div class="subscribe-row">
+      <label class="sr-only" for={`sub-email-${context}`}>Email address</label>
+      <input
+        id={`sub-email-${context}`}
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        class="input"
+        placeholder="you@company.com"
+      />
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+      <button type="submit" class:list={['btn btn-solid', compact && 'btn-sm']}>{cfg.cta}</button>
     </div>
-  )}
+    <p class="small muted subscribe-meta">
+      Free, unsubscribe anytime · or <button type="button" class="btn-text small" data-copy={`${SITE.url}/feed.xml`}><span data-copy-label>copy RSS feed</span></button>
+    </p>
+    <p class="small muted" data-subscribe-status role="status" aria-live="polite" hidden></p>
+  </form>
 </section>
-{endpoint && <script>import '../scripts/subscribe';</script>}
+<script>import '../scripts/subscribe';</script>

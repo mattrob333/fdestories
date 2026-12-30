@@ -3,6 +3,7 @@ import type { MarkdownHeading } from 'astro';
 import { ExternalLink, FileText } from 'lucide-react';
 import AiPanel from '../../components/AiPanel.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import CommunitySubscribe from '../../components/CommunitySubscribe.astro';
 import EvidencePanel from '../../components/EvidencePanel.astro';
 import MaintainerCard from '../../components/MaintainerCard.astro';
 import RelatedStories from '../../components/RelatedStories.astro';
@@ -97,6 +98,9 @@ const description = cut(d.summary, 155);
   </div>
 
   {brief && <RelatedStories stories={related} />}
+  <div style="margin-top: 32px">
+    <CommunitySubscribe context="story" compact />
+  </div>
   <MaintainerCard group={maintainerGroup(d.problem_types)} campaign="story_card" content={story.id} />
   {!brief && <RelatedStories stories={related} />}
 

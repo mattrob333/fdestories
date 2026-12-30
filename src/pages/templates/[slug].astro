@@ -3,6 +3,7 @@ import type { MarkdownHeading } from 'astro';
 import { ArrowLeft, ArrowRight, Download, FileText } from 'lucide-react';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import CitedStories from '../../components/CitedStories.astro';
+import CommunitySubscribe from '../../components/CommunitySubscribe.astro';
 import MaintainerCard from '../../components/MaintainerCard.astro';
 import Toc from '../../components/Toc.astro';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
@@ -141,6 +142,9 @@ const jsonLd = [
     )}
   </nav>
 
+  <div style="margin-top: 32px">
+    <CommunitySubscribe context="template" compact />
+  </div>
   <MaintainerCard
     group={template.phase === 'pre-build' || template.phase === 'rollout-handoff' ? 'ownership' : 'delivery'}
     campaign="template_card"

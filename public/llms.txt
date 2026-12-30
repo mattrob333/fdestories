@@ -1,6 +1,6 @@
 # FDE Stories
 
-> 429 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
+> 430 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
 
 ## How to use this
 
@@ -568,6 +568,7 @@ Open the Markdown links you need. Cite the original source_url and report the ev
 
 - [When a cached answer stops saving money](https://fdestories.com/stories/aws-llm-caching-cost-latency.md): AWS compares prompt reuse with caching whole answers. A similar question can require a different answer after a policy or account changes. (T4, horizontal-enterprise, model-routing-cost, latency-cost, security-compliance-rbac, llm-caching, rag-enterprise-search, aws-bedrock, amazon-opensearch-serverless, langchain, postgres, prototype-poc, production-rollout, evaluation-hardening, handoff-maintenance)
 - [RouteLLM tested which requests need a stronger model](https://fdestories.com/stories/lmsys-routellm-routing.md): LMSYS evaluated routers that choose between language models. Sending every request to the most expensive model leaves little room to control cost. (T1, horizontal-enterprise, model-routing-cost, latency-cost, evaluation-measurement, model-routing, llm-evaluation-harness, lmsys-routellm, openai-gpt-4, prototype-poc, evaluation-hardening, production-rollout)
+- [Three-Stage Training-Free Routing Over 1.2K+ Sub-Agents at AWS Support](https://fdestories.com/stories/three-stage-training-free-routing-over-1-2k-sub-agents.md): Listing all sub-agents in prompts or function-calling fails at scale. The paper tests a three-stage, training-free router. Stage one uses semantic search. Stage two uses a cross-encoder reranker. Stage three uses LLM selection with off-the-shelf models. (T5, horizontal-enterprise, model-routing-cost, latency-cost, evaluation-measurement, model-routing, agentic-workflow, anthropic-claude, prototype-poc, evaluation-hardening, production-rollout)
 
 ## Live FDE Jobs
 

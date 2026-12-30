@@ -16346,6 +16346,54 @@
       "reading_time_min": 3
     },
     {
+      "id": "three-stage-training-free-routing-over-1-2k-sub-agents",
+      "title": "Three-Stage Training-Free Routing Over 1.2K+ Sub-Agents at AWS Support",
+      "author": "Yue Zhang, Nhan Nguyen, Radhika Bhargava",
+      "organization": "AWS Support",
+      "date": "2026-12-28",
+      "url": "https://arxiv.org/abs/2612.45484v1",
+      "source_type": "research-paper",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "model-routing-cost",
+        "latency-cost",
+        "evaluation-measurement"
+      ],
+      "software_types": [
+        "model-routing",
+        "agentic-workflow"
+      ],
+      "platforms_used": [
+        "anthropic-claude"
+      ],
+      "engagement_phases": [
+        "prototype-poc",
+        "evaluation-hardening",
+        "production-rollout"
+      ],
+      "summary": "Listing all sub-agents in prompts or function-calling fails at scale. The paper tests a three-stage, training-free router. Stage one uses semantic search. Stage two uses a cross-encoder reranker. Stage three uses LLM selection with off-the-shelf models.",
+      "key_takeaways": [
+        "A training-free three-stage router can balance accuracy, latency, and cost.",
+        "A smaller model can match a larger model when retrieval and reranking narrow the choice.",
+        "Full agent listing does not scale."
+      ],
+      "evidence_tier": "T5",
+      "evidence_note": "arXiv preprint reporting an internal production dataset; not peer-reviewed.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "assumption_vs_reality": "The team expected listing all sub-agents to work as the agent count grew. In practice, context limits, attention degradation, latency, and cost blocked that approach.",
+      "slug": "three-stage-training-free-routing-over-1-2k-sub-agents",
+      "path": "/stories/three-stage-training-free-routing-over-1-2k-sub-agents",
+      "site_url": "https://fdestories.com/stories/three-stage-training-free-routing-over-1-2k-sub-agents",
+      "markdown_url": "https://fdestories.com/stories/three-stage-training-free-routing-over-1-2k-sub-agents.md",
+      "html_url": "https://fdestories.com/stories/three-stage-training-free-routing-over-1-2k-sub-agents",
+      "source_url": "https://arxiv.org/abs/2612.45484v1",
+      "word_count": 386,
+      "reading_time_min": 2
+    },
+    {
       "id": "tonkean-coupa-procurement-intake",
       "title": "Why procurement requests started in Slack and Teams",
       "author": "Tonkean (reporting Michael van Keulen, Sagi Eliyahu and Alejandro Fernandez)",
@@ -22204,7 +22252,7 @@
   ],
   "site": "https://fdestories.com",
   "counts": {
-    "stories": 429,
+    "stories": 430,
     "playbooks": 5,
     "templates": 10,
     "platforms": 156,
@@ -22215,7 +22263,7 @@
     "content": "CC-BY-4.0",
     "notice": "Original editorial material only. Linked works belong to their respective owners."
   },
-  "total_stories": 429,
+  "total_stories": 430,
   "total_playbooks": 5,
   "total_templates": 10,
   "by_tag": {
@@ -22413,6 +22461,7 @@
         "text-to-sql-in-production-semantic-layer-and-compiler",
         "thoughtbot-ai-discovery-lessons",
         "three-joule-agents-for-cash-application-in-s-4hana-finance",
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
         "tonkean-coupa-procurement-intake",
         "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
         "uber-dev-platform-agentic-shift-for-engineering",
@@ -23277,6 +23326,7 @@
         "thomson-reuters-cocounsel-capability-confidence",
         "thoughtbot-ai-discovery-lessons",
         "thoughtworks-automotive-mainframe-modernization",
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
         "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
         "uber-dev-platform-agentic-shift-for-engineering",
         "uber-querygpt-multi-agent-text-to-sql-system",
@@ -23954,6 +24004,7 @@
         "stripe-security-agents-threat-modeling-and-routing",
         "text-to-sql-in-production-semantic-layer-and-compiler",
         "three-joule-agents-for-cash-application-in-s-4hana-finance",
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
         "uber-dev-platform-agentic-shift-for-engineering",
         "uber-querygpt-multi-agent-text-to-sql-system",
         "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
@@ -24256,7 +24307,8 @@
         "aws-llm-caching-cost-latency",
         "lmsys-routellm-routing",
         "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
-        "routing-and-guardrails-after-a-705-day-of-llm-spend"
+        "routing-and-guardrails-after-a-705-day-of-llm-spend",
+        "three-stage-training-free-routing-over-1-2k-sub-agents"
       ],
       "model-capability-gaps": [
         "catch-llm-regressions-before-a-model-upgrade-ships",
@@ -24454,6 +24506,7 @@
         "thomson-reuters-cocounsel-capability-confidence",
         "thoughtbot-ai-discovery-lessons",
         "three-joule-agents-for-cash-application-in-s-4hana-finance",
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
         "tonkean-coupa-procurement-intake",
         "uber-dev-platform-agentic-shift-for-engineering",
         "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
@@ -25004,7 +25057,8 @@
         "production-rag-cost-cut-60-with-cache-routing",
         "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
         "routing-and-guardrails-after-a-705-day-of-llm-spend",
-        "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77"
+        "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77",
+        "three-stage-training-free-routing-over-1-2k-sub-agents"
       ],
       "finance-ap-automation": [
         "ai-agents-break-human-identity-permission-action",
@@ -25449,6 +25503,7 @@
         "stripe-payment-method-factory-reusable-agent-prompts",
         "thomson-reuters-cocounsel-capability-confidence",
         "thoughtbot-ai-discovery-lessons",
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
         "uber-dev-platform-agentic-shift-for-engineering",
         "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
         "verimig-verification-gated-llm-translation-from-sybase",
@@ -27121,6 +27176,7 @@
         "thoughtbot-ai-discovery-lessons",
         "thoughtworks-automotive-mainframe-modernization",
         "three-joule-agents-for-cash-application-in-s-4hana-finance",
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
         "tonkean-coupa-procurement-intake",
         "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
         "uber-dev-platform-agentic-shift-for-engineering",
@@ -27602,6 +27658,7 @@
         "thomson-reuters-cocounsel-capability-confidence",
         "thoughtworks-automotive-mainframe-modernization",
         "three-joule-agents-for-cash-application-in-s-4hana-finance",
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
         "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
         "uber-dev-platform-agentic-shift-for-engineering",
         "uber-querygpt-multi-agent-text-to-sql-system",
@@ -27963,6 +28020,7 @@
         "tampa-general-palantir-sepsis-hub",
         "thomson-reuters-cocounsel-capability-confidence",
         "thoughtworks-automotive-mainframe-modernization",
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
         "tonkean-coupa-procurement-intake",
         "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
         "uber-querygpt-multi-agent-text-to-sql-system",
@@ -28260,6 +28318,7 @@
         "silent-retrieval-degradation-seven-failure-modes-that",
         "simulation-screening-for-nubank-card-management-cx-agent",
         "stop-means-stop-enforcement-gap-in-agent-framework",
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
         "verimig-verification-gated-llm-translation-from-sybase",
         "what-breaks-when-you-switch-models-on-320-production",
         "when-the-model-retires-llm-migration-in-open-source",
@@ -28897,6 +28956,7 @@
         "openai-jarvis-morgan-stanley-adoption",
         "rag-production-case-studies-corpus-fixes-and-evaluation",
         "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
+        "three-stage-training-free-routing-over-1-2k-sub-agents",
         "uber-querygpt-multi-agent-text-to-sql-system",
         "x-007gtm-2136101287028781225",
         "x-0xnon_-2129204487969779905",
@@ -29058,7 +29118,7 @@
   },
   "tag_counts": {
     "industries": {
-      "horizontal-enterprise": 295,
+      "horizontal-enterprise": 296,
       "telecom": 12,
       "financial-services": 67,
       "healthcare": 37,
@@ -29075,7 +29135,7 @@
     "problem_types": {
       "data-quality-silos": 133,
       "hallucination-reliability": 133,
-      "evaluation-measurement": 297,
+      "evaluation-measurement": 298,
       "security-compliance-rbac": 104,
       "stakeholder-alignment": 53,
       "prompt-injection-exfiltration": 18,
@@ -29088,7 +29148,7 @@
       "audit-evidence-governance": 6,
       "model-governance-mrm": 7,
       "legacy-integration": 56,
-      "latency-cost": 157,
+      "latency-cost": 158,
       "user-adoption-change-mgmt": 71,
       "runaway-cost-loops": 15,
       "semantic-business-logic": 33,
@@ -29096,7 +29156,7 @@
       "legacy-code-modernization": 14,
       "handoff-maintainability": 41,
       "workflow-orchestration": 70,
-      "model-routing-cost": 4,
+      "model-routing-cost": 5,
       "model-capability-gaps": 20,
       "soc-alert-triage": 7,
       "enterprise-search-permissions": 7,
@@ -29107,7 +29167,7 @@
       "crm-data-hygiene": 1
     },
     "software_types": {
-      "agentic-workflow": 168,
+      "agentic-workflow": 169,
       "agent-security-guardrails": 34,
       "llm-evaluation-harness": 146,
       "document-extraction-idp": 37,
@@ -29121,7 +29181,7 @@
       "legacy-code-modernization": 18,
       "ambient-clinical-documentation": 7,
       "clinical-workflow-automation": 9,
-      "model-routing": 16,
+      "model-routing": 17,
       "finance-ap-automation": 17,
       "prior-authorization-automation": 4,
       "payment-reconciliation": 5,
@@ -29153,7 +29213,7 @@
     "platforms_used": {
       "postgres": 22,
       "mcp": 60,
-      "anthropic-claude": 111,
+      "anthropic-claude": 112,
       "github-copilot-cli": 4,
       "google-gemini": 41,
       "claude-code": 29,
@@ -29310,17 +29370,17 @@
     },
     "engagement_phases": {
       "discovery-scoping": 218,
-      "prototype-poc": 258,
+      "prototype-poc": 259,
       "data-integration": 178,
-      "evaluation-hardening": 338,
+      "evaluation-hardening": 339,
       "security-governance": 53,
-      "production-rollout": 294,
+      "production-rollout": 295,
       "handoff-maintenance": 84,
       "adoption-training": 49
     },
     "source_type": {
       "playbook": 16,
-      "research-paper": 77,
+      "research-paper": 78,
       "engineering-blog": 139,
       "war-story": 58,
       "case-study": 48,
@@ -29330,11 +29390,11 @@
     },
     "evidence_tier": {
       "T2": 244,
-      "T5": 65,
+      "T5": 66,
       "T3": 63,
       "T1": 23,
       "T4": 34
     }
   },
-  "generated_at": "2026-12-30T06:26:12+00:00"
+  "generated_at": "2026-12-30T12:26:10+00:00"
 }

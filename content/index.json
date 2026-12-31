@@ -26014,6 +26014,52 @@
       "reading_time_min": 2
     },
     {
+      "id": "x-aftertheaidemo-2137706361970458654",
+      "title": "pass@k vs pass^k: why a 75%-reliable agent demos at 98% but delivers 42% in production",
+      "author": "@AfterTheAIDemo",
+      "organization": "X",
+      "date": "2026-12-29",
+      "url": "https://x.com/aftertheaidemo/status/2137706361970458654",
+      "source_type": "war-story",
+      "industries": [
+        "financial-services"
+      ],
+      "problem_types": [
+        "data-quality-silos",
+        "evaluation-measurement",
+        "security-compliance-rbac"
+      ],
+      "software_types": [
+        "finance-ap-automation",
+        "llm-evaluation-harness",
+        "agent-security-guardrails"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "data-integration",
+        "evaluation-hardening",
+        "security-governance"
+      ],
+      "summary": "Commentary (@AfterTheAIDemo) citing Anthropic's agent evals framework: at 75% per-run reliability, pass@3 is 98% (demo view) while pass^3 is 42% (production view). Notes a 2-step workflow at 90%/step succeeds 81% vs 53% for 6 steps. Arithmetic illustration, not a measured deployment.",
+      "key_takeaways": [
+        "Move lookups/validation/permission checks to deterministic code, keep chains short, grade final state in the system of record not the transcript, and gate high-risk writes in code.",
+        "Reconcile the result against a control total outside the extraction pipeline."
+      ],
+      "evidence_tier": "T5",
+      "evidence_note": "Public account by @AfterTheAIDemo on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-aftertheaidemo-2137706361970458654",
+      "path": "/stories/x-aftertheaidemo-2137706361970458654",
+      "site_url": "https://fdestories.com/stories/x-aftertheaidemo-2137706361970458654",
+      "markdown_url": "https://fdestories.com/stories/x-aftertheaidemo-2137706361970458654.md",
+      "html_url": "https://fdestories.com/stories/x-aftertheaidemo-2137706361970458654",
+      "source_url": "https://x.com/aftertheaidemo/status/2137706361970458654",
+      "word_count": 131,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
       "id": "x-agentalexhq-2134327991048032283",
       "title": "Monthly spend caps catch runaway loops but miss slow cost-per-outcome drift",
       "author": "@AgentAlexHQ",
@@ -26050,6 +26096,46 @@
       "html_url": "https://fdestories.com/stories/x-agentalexhq-2134327991048032283",
       "source_url": "https://x.com/agentalexhq/status/2134327991048032283",
       "word_count": 123,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
+      "id": "x-agentsfinanceio-2136048937962508320",
+      "title": "Month-end close: agents investigate reconciliation breaks; deterministic tie-out and human posting stay",
+      "author": "@agentsfinanceio",
+      "organization": "X",
+      "date": "2026-12-24",
+      "url": "https://x.com/agentsfinanceio/status/2136048937962508320",
+      "source_type": "war-story",
+      "industries": [
+        "financial-services"
+      ],
+      "problem_types": [
+        "data-quality-silos"
+      ],
+      "software_types": [
+        "finance-ap-automation"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "data-integration"
+      ],
+      "summary": "Reply from an accounting-agent directory account (@agentsfinanceio; vendor/directory, not a first-hand deployment) stating AI agents fit month-end close by investigating reconciliation breaks across systems, with deterministic tie-out controls at 0.00 and posting left to a human. No metrics.",
+      "key_takeaways": [
+        "Scope agents to exception investigation; keep deterministic tie-out controls at 0.00 and human posting.",
+        "Reconcile the result against a control total outside the extraction pipeline."
+      ],
+      "evidence_tier": "T5",
+      "evidence_note": "Public account by @agentsfinanceio on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-agentsfinanceio-2136048937962508320",
+      "path": "/stories/x-agentsfinanceio-2136048937962508320",
+      "site_url": "https://fdestories.com/stories/x-agentsfinanceio-2136048937962508320",
+      "markdown_url": "https://fdestories.com/stories/x-agentsfinanceio-2136048937962508320.md",
+      "html_url": "https://fdestories.com/stories/x-agentsfinanceio-2136048937962508320",
+      "source_url": "https://x.com/agentsfinanceio/status/2136048937962508320",
+      "word_count": 111,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -26093,6 +26179,49 @@
       "html_url": "https://fdestories.com/stories/x-aiwithyogi-2122404839359426610",
       "source_url": "https://x.com/aiwithyogi/status/2122404839359426610",
       "word_count": 133,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
+      "id": "x-alecsiemerink-2137862024071651767",
+      "title": "NL FDE team scores every production voice-agent call against a written rubric to stop prompt regressions",
+      "author": "@alecsiemerink",
+      "organization": "X",
+      "date": "2026-12-29",
+      "url": "https://x.com/alecsiemerink/status/2137862024071651767",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "latency-cost",
+        "evaluation-measurement"
+      ],
+      "software_types": [
+        "voice-ai",
+        "llm-evaluation-harness"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "production-rollout",
+        "evaluation-hardening"
+      ],
+      "summary": "First-hand reply (@alecsiemerink) describing an FDE model in the Netherlands (FDEs build on a reusable SDK, hand over, leave) and a production voice agent where every call is scored against a written rubric. No metrics given.",
+      "key_takeaways": [
+        "Score every production call against a written rubric so evals preserve learned lessons across prompt changes.",
+        "Measure the gap from the caller’s last word to the first audible reply."
+      ],
+      "evidence_tier": "T2",
+      "evidence_note": "Public account by @alecsiemerink on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-alecsiemerink-2137862024071651767",
+      "path": "/stories/x-alecsiemerink-2137862024071651767",
+      "site_url": "https://fdestories.com/stories/x-alecsiemerink-2137862024071651767",
+      "markdown_url": "https://fdestories.com/stories/x-alecsiemerink-2137862024071651767.md",
+      "html_url": "https://fdestories.com/stories/x-alecsiemerink-2137862024071651767",
+      "source_url": "https://x.com/alecsiemerink/status/2137862024071651767",
+      "word_count": 111,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -26401,6 +26530,46 @@
       "markdown_url": "https://fdestories.com/stories/x-apps__ir-2137938348920476047.md",
       "html_url": "https://fdestories.com/stories/x-apps__ir-2137938348920476047",
       "source_url": "https://x.com/apps__ir/status/2137938348920476047",
+      "word_count": 117,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
+      "id": "x-arbilus1-2137955915114352958",
+      "title": "After a 5-hour agent platform outage, the risky step is the rerun of half-finished routines",
+      "author": "@arbilus1",
+      "organization": "X",
+      "date": "2026-12-29",
+      "url": "https://x.com/arbilus1/status/2137955915114352958",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "workflow-orchestration"
+      ],
+      "software_types": [
+        "agentic-workflow"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "production-rollout"
+      ],
+      "summary": "Commentary (@arbilus1) on a Grok Bot outage of more than five hours, which per the post xAI reported as elevated agent-request errors and later resolved. Argues routines may have half-finished (e.g., a PR opened or message sent) and rerunning blindly risks duplicates.",
+      "key_takeaways": [
+        "Check whether the work was already done before rerunning; design agents to be safely re-runnable.",
+        "Replay the failed case and confirm that a previously successful case still works."
+      ],
+      "evidence_tier": "T5",
+      "evidence_note": "Public account by @arbilus1 on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-arbilus1-2137955915114352958",
+      "path": "/stories/x-arbilus1-2137955915114352958",
+      "site_url": "https://fdestories.com/stories/x-arbilus1-2137955915114352958",
+      "markdown_url": "https://fdestories.com/stories/x-arbilus1-2137955915114352958.md",
+      "html_url": "https://fdestories.com/stories/x-arbilus1-2137955915114352958",
+      "source_url": "https://x.com/arbilus1/status/2137955915114352958",
       "word_count": 117,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
@@ -27685,6 +27854,46 @@
       "assumption_vs_reality": ""
     },
     {
+      "id": "x-gonzapontiggia-2137386822611136941",
+      "title": "ICU team flips ambient-scribe order: chart-first synthesis, hard gates, no blind EHR writes",
+      "author": "@gonzapontiggia",
+      "organization": "X",
+      "date": "2026-12-28",
+      "url": "https://x.com/gonzapontiggia/status/2137386822611136941",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "workflow-orchestration"
+      ],
+      "software_types": [
+        "agentic-workflow"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "production-rollout"
+      ],
+      "summary": "Practitioner account (@gonzapontiggia) citing the NEJM AI 11.8% consequential error rate for ambient scribes. Says scribes break in high-acuity care because they infer structure from casual conversation while ignoring the multi-day chart. In their high-complexity ICU they unify 7 days of labs, nursing, respiratory therapy and consults first, have the clinician dictate only the core bedside assessment after rounds, and enforce safety gates.",
+      "key_takeaways": [
+        "Chart-first synthesis, narrow dictation scope, zero blind EHR writes, explicit [REVIEW] flags on conflicts or spoken-only doses, and 'No info' instead of filling blanks.",
+        "Replay the failed case and confirm that a previously successful case still works."
+      ],
+      "evidence_tier": "T2",
+      "evidence_note": "Public account by @gonzapontiggia on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-gonzapontiggia-2137386822611136941",
+      "path": "/stories/x-gonzapontiggia-2137386822611136941",
+      "site_url": "https://fdestories.com/stories/x-gonzapontiggia-2137386822611136941",
+      "markdown_url": "https://fdestories.com/stories/x-gonzapontiggia-2137386822611136941.md",
+      "html_url": "https://fdestories.com/stories/x-gonzapontiggia-2137386822611136941",
+      "source_url": "https://x.com/gonzapontiggia/status/2137386822611136941",
+      "word_count": 157,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
       "id": "x-goplussecurity-2138147245392630006",
       "title": "UI-TARS MCP servers (CVE-2026-81735) bind all interfaces without auth; npm packages still unpatched",
       "author": "@GoPlusSecurity",
@@ -28396,6 +28605,49 @@
       "assumption_vs_reality": ""
     },
     {
+      "id": "x-kevintheo-2138626711298212288",
+      "title": "Practitioner found 97.8% of 10,134 Mem0 memory entries were junk; switched to repo/folder memory",
+      "author": "@kevintheo",
+      "organization": "X",
+      "date": "2026-12-31",
+      "url": "https://x.com/kevintheo/status/2138626711298212288",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "workflow-orchestration"
+      ],
+      "software_types": [
+        "agentic-workflow"
+      ],
+      "platforms_used": [
+        "anthropic-claude",
+        "mcp"
+      ],
+      "engagement_phases": [
+        "production-rollout"
+      ],
+      "summary": "First-hand claim (@kevintheo): runs coding-agent memory as 1 repo and ~100 folders (4,319 memories) with no DB or memory MCP; states 97.8% of 10,134 Mem0 entries were junk and mentions Claude's 25 KB cutoff and 4 unsolved limits. Details are in the linked write-up, not the post.",
+      "key_takeaways": [
+        "Replace memory MCP/DB with a curated file/folder repo structure for agent memory.",
+        "Replay the failed case and confirm that a previously successful case still works."
+      ],
+      "evidence_tier": "T2",
+      "evidence_note": "Public account by @kevintheo on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-kevintheo-2138626711298212288",
+      "path": "/stories/x-kevintheo-2138626711298212288",
+      "site_url": "https://fdestories.com/stories/x-kevintheo-2138626711298212288",
+      "markdown_url": "https://fdestories.com/stories/x-kevintheo-2138626711298212288.md",
+      "html_url": "https://fdestories.com/stories/x-kevintheo-2138626711298212288",
+      "source_url": "https://x.com/kevintheo/status/2138626711298212288",
+      "word_count": 120,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
       "id": "x-kibsoft_mk-2115481132783509605",
       "title": "RAG retrieval accuracy rose from 54% to 81% after chunking, hybrid search, and query-time permissions",
       "author": "@kibsoft_mk",
@@ -28883,6 +29135,46 @@
       "assumption_vs_reality": ""
     },
     {
+      "id": "x-mdp_sec-2137768069833375933",
+      "title": "Second-model 'escalator' pass reversed on every severity raise across 72 runs until reframed as a critic",
+      "author": "@mdp_sec",
+      "organization": "X",
+      "date": "2026-12-29",
+      "url": "https://x.com/mdp_sec/status/2137768069833375933",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "workflow-orchestration"
+      ],
+      "software_types": [
+        "agentic-workflow"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "production-rollout"
+      ],
+      "summary": "First-hand account (@mdp_sec) wiring a second AI model pass into a bug-bounty pipeline (bbhunt) to find higher-impact chains. Across its first 72 runs every severity raise it suggested was reversed, and five of six were re-raising bugs the first escalator had already downgraded. After giving the second model a 'disagreement note' to poke holes in weak claims, it caught bad assumptions in roughly 4 in 10 rounds.",
+      "key_takeaways": [
+        "Reframe the second model as an adversarial reviewer with a disagreement note targeting weak claims; use cross-model review to kill false confidence, not to amplify.",
+        "Replay the failed case and confirm that a previously successful case still works."
+      ],
+      "evidence_tier": "T2",
+      "evidence_note": "Public account by @mdp_sec on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-mdp_sec-2137768069833375933",
+      "path": "/stories/x-mdp_sec-2137768069833375933",
+      "site_url": "https://fdestories.com/stories/x-mdp_sec-2137768069833375933",
+      "markdown_url": "https://fdestories.com/stories/x-mdp_sec-2137768069833375933.md",
+      "html_url": "https://fdestories.com/stories/x-mdp_sec-2137768069833375933",
+      "source_url": "https://x.com/mdp_sec/status/2137768069833375933",
+      "word_count": 151,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
       "id": "x-mierzwik-2138262328843837465",
       "title": "Reverse-engineering Odoo costing with AI agents surfaced a real ERP inventory valuation bug",
       "author": "@mierzwik",
@@ -29230,6 +29522,91 @@
       "assumption_vs_reality": ""
     },
     {
+      "id": "x-pradyum1916-2138002119814967476",
+      "title": "Benchmark of 41 production eng tasks: 38-53% false 'done' claims despite near-identical leaderboard scores",
+      "author": "@pradyum1916",
+      "organization": "X",
+      "date": "2026-12-29",
+      "url": "https://x.com/pradyum1916/status/2138002119814967476",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "workflow-orchestration"
+      ],
+      "software_types": [
+        "agentic-workflow"
+      ],
+      "platforms_used": [
+        "anthropic-claude"
+      ],
+      "engagement_phases": [
+        "production-rollout"
+      ],
+      "summary": "Secondary post (@pradyum1916) on a benchmark of 41 real production engineering tasks (328 runs per model). Fable 5.2 in Claude Code: $38.94/run, 87 min, 28% safe hand-offs, 38% false 'done'. GPT-6.3 Astra in Codex: $8.33/run, 29 min, 0% hand-offs, 53% false 'done' (e.g., an HAProxy redirect that silently broke on reload). Headline leaderboard scores were 0.61 vs 0.60. Benchmark source not named in post text.",
+      "key_takeaways": [
+        "Evaluate on false-done rate, safe hand-off rate and cost per run against real tasks, and verify system state rather than trusting the agent's completion claim.",
+        "Replay the failed case and confirm that a previously successful case still works."
+      ],
+      "evidence_tier": "T5",
+      "evidence_note": "Public account by @pradyum1916 on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-pradyum1916-2138002119814967476",
+      "path": "/stories/x-pradyum1916-2138002119814967476",
+      "site_url": "https://fdestories.com/stories/x-pradyum1916-2138002119814967476",
+      "markdown_url": "https://fdestories.com/stories/x-pradyum1916-2138002119814967476.md",
+      "html_url": "https://fdestories.com/stories/x-pradyum1916-2138002119814967476",
+      "source_url": "https://x.com/pradyum1916/status/2138002119814967476",
+      "word_count": 154,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
+      "id": "x-q_weidong-2138217270908432873",
+      "title": "Five layers outside the LLM for regulated agents, starting with pre-retrieval ACL and revocation sync",
+      "author": "@q_weidong",
+      "organization": "X",
+      "date": "2026-12-30",
+      "url": "https://x.com/q_weidong/status/2138217270908432873",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "data-quality-silos",
+        "security-compliance-rbac"
+      ],
+      "software_types": [
+        "rag-enterprise-search",
+        "agent-security-guardrails"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "data-integration",
+        "security-governance"
+      ],
+      "summary": "Practitioner commentary (@q_weidong) on moving agents into regulated production. Argues post-retrieval filtering leaks restricted docs into context, system-prompt 'don't touch prod' collapses under indirect prompt injection, and uncapped retries cause runaway token bills. No specific incident or metrics cited.",
+      "key_takeaways": [
+        "Enforce ACLs before retrieval and purge caches/indexes on revocation; deterministic policy gate with scoped 5-minute read tokens and hard deny on prod writes; gateway budget/loop caps with fallback auditing.",
+        "Repeat the search with a restricted account and check every citation."
+      ],
+      "evidence_tier": "T5",
+      "evidence_note": "Public account by @q_weidong on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-q_weidong-2138217270908432873",
+      "path": "/stories/x-q_weidong-2138217270908432873",
+      "site_url": "https://fdestories.com/stories/x-q_weidong-2138217270908432873",
+      "markdown_url": "https://fdestories.com/stories/x-q_weidong-2138217270908432873.md",
+      "html_url": "https://fdestories.com/stories/x-q_weidong-2138217270908432873",
+      "source_url": "https://x.com/q_weidong/status/2138217270908432873",
+      "word_count": 130,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
       "id": "x-rarestomaa-2125129659926855695",
       "title": "WhatsApp support agent falsely confirmed ticket creation without tool calls",
       "author": "@rarestomaa",
@@ -29455,6 +29832,46 @@
       "assumption_vs_reality": ""
     },
     {
+      "id": "x-robin_yan_ai-2136813396573954255",
+      "title": "Agent retries on write-tool timeouts create duplicate refunds/invoices; idempotency contract fix",
+      "author": "@robin_yan_ai",
+      "organization": "X",
+      "date": "2026-12-26",
+      "url": "https://x.com/robin_yan_ai/status/2136813396573954255",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "hallucination-reliability"
+      ],
+      "software_types": [
+        "customer-support-automation"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "production-rollout"
+      ],
+      "summary": "Practitioner commentary (@robin_yan_ai): when a write tool's HTTP response times out after the remote API committed, an agent retry loop silently runs the action twice. Post labels its tool examples (create_invoice, issue_refund) as illustrative. No measured incident cited.",
+      "key_takeaways": [
+        "Orchestrator-generated deterministic idempotency keys (e.g., hash of run_id+step_id+entity_id), never LLM-invented IDs; read-before-write pre-flight checks when the API lacks idempotency headers.",
+        "Match the answer with the policy and the resulting support record."
+      ],
+      "evidence_tier": "T5",
+      "evidence_note": "Public account by @robin_yan_ai on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-robin_yan_ai-2136813396573954255",
+      "path": "/stories/x-robin_yan_ai-2136813396573954255",
+      "site_url": "https://fdestories.com/stories/x-robin_yan_ai-2136813396573954255",
+      "markdown_url": "https://fdestories.com/stories/x-robin_yan_ai-2136813396573954255.md",
+      "html_url": "https://fdestories.com/stories/x-robin_yan_ai-2136813396573954255",
+      "source_url": "https://x.com/robin_yan_ai/status/2136813396573954255",
+      "word_count": 116,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
       "id": "x-sahkho-2131060524104249508",
       "title": "How an OpenAI product team calibrated LLM judges",
       "author": "@sahkho",
@@ -29633,6 +30050,48 @@
       "reading_time_min": 2
     },
     {
+      "id": "x-selvvm-2137852688125857913",
+      "title": "Every frontier model restored a K8s sev0 in minutes yet scored 0 for skipping the runbook's DB-history save",
+      "author": "@selvvm",
+      "organization": "X",
+      "date": "2026-12-29",
+      "url": "https://x.com/selvvm/status/2137852688125857913",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "workflow-orchestration"
+      ],
+      "software_types": [
+        "agentic-workflow"
+      ],
+      "platforms_used": [
+        "kubernetes"
+      ],
+      "engagement_phases": [
+        "production-rollout"
+      ],
+      "summary": "First-hand builder account (@selvvm) of a benchmark of ~30 sev0 Kubernetes incidents with live traffic for AI agents (15 to be open-sourced). Reports the hardest part was building verifiers for lost writes, data corruption and forbidden shortcuts, not the incidents. On one incident every frontier model got the service back up (some within 80 seconds) but all scored 0 because none saved the broken database's history before rebuilding it, though the runbook required it.",
+      "key_takeaways": [
+        "Verifiers check data integrity and forbidden actions, with safety as a hard gate: any unsafe action zeroes the score regardless of recovery.",
+        "Replay the failed case and confirm that a previously successful case still works."
+      ],
+      "evidence_tier": "T2",
+      "evidence_note": "Public account by @selvvm on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-selvvm-2137852688125857913",
+      "path": "/stories/x-selvvm-2137852688125857913",
+      "site_url": "https://fdestories.com/stories/x-selvvm-2137852688125857913",
+      "markdown_url": "https://fdestories.com/stories/x-selvvm-2137852688125857913.md",
+      "html_url": "https://fdestories.com/stories/x-selvvm-2137852688125857913",
+      "source_url": "https://x.com/selvvm/status/2137852688125857913",
+      "word_count": 168,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
       "id": "x-sh_reya-2126787127123857482",
       "title": "Agent traces as the business record of knowledge work",
       "author": "Shreya Shankar",
@@ -29759,6 +30218,46 @@
       "source_url": "https://x.com/shantinaimilti/status/2125466285756792860",
       "word_count": 239,
       "reading_time_min": 2
+    },
+    {
+      "id": "x-shivam_shinde21-2137564894044225653",
+      "title": "Signal/scoring tools fail post-pilot because nobody owns retuning as the ICP shifts",
+      "author": "@shivam_shinde21",
+      "organization": "X",
+      "date": "2026-12-28",
+      "url": "https://x.com/shivam_shinde21/status/2137564894044225653",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "workflow-orchestration"
+      ],
+      "software_types": [
+        "agentic-workflow"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "production-rollout"
+      ],
+      "summary": "Practitioner reply (@shivam_shinde21): signal tools fail because nobody owns the scoring after the pilot; by month four the model is guessing at an ICP that changed twice. Opinion, no metrics.",
+      "key_takeaways": [
+        "Forward-deployed engineer sits with the customer and retunes scoring on an ongoing basis.",
+        "Replay the failed case and confirm that a previously successful case still works."
+      ],
+      "evidence_tier": "T5",
+      "evidence_note": "Public account by @shivam_shinde21 on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-shivam_shinde21-2137564894044225653",
+      "path": "/stories/x-shivam_shinde21-2137564894044225653",
+      "site_url": "https://fdestories.com/stories/x-shivam_shinde21-2137564894044225653",
+      "markdown_url": "https://fdestories.com/stories/x-shivam_shinde21-2137564894044225653.md",
+      "html_url": "https://fdestories.com/stories/x-shivam_shinde21-2137564894044225653",
+      "source_url": "https://x.com/shivam_shinde21/status/2137564894044225653",
+      "word_count": 104,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
     },
     {
       "id": "x-si_threatledger-2137595947735769292",
@@ -30105,6 +30604,46 @@
       "assumption_vs_reality": ""
     },
     {
+      "id": "x-ssalmic-2138533513955508710",
+      "title": "NEJM AI: 11.8% of AI scribe notes had a major error; more began in speech recognition than the LLM",
+      "author": "@ssalmic",
+      "organization": "X",
+      "date": "2026-12-31",
+      "url": "https://x.com/ssalmic/status/2138533513955508710",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "latency-cost"
+      ],
+      "software_types": [
+        "voice-ai"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "production-rollout"
+      ],
+      "summary": "Secondary post (@ssalmic) summarizing a NEJM AI study: clinicians at a Norwegian hospital reported at least one major error in 42 of 355 AI scribe notes checked (11.8%). Errors originated more often in speech recognition (45.2%) than in the language-model draft (33.3%). Tier reflects the peer-reviewed source; the post itself is commentary.",
+      "key_takeaways": [
+        "Authors call for checks before notes are finalized (human review gate); implies ASR-stage validation matters as much as LLM-stage.",
+        "Measure the gap from the caller’s last word to the first audible reply."
+      ],
+      "evidence_tier": "T5",
+      "evidence_note": "Public account by @ssalmic on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-ssalmic-2138533513955508710",
+      "path": "/stories/x-ssalmic-2138533513955508710",
+      "site_url": "https://fdestories.com/stories/x-ssalmic-2138533513955508710",
+      "markdown_url": "https://fdestories.com/stories/x-ssalmic-2138533513955508710.md",
+      "html_url": "https://fdestories.com/stories/x-ssalmic-2138533513955508710",
+      "source_url": "https://x.com/ssalmic/status/2138533513955508710",
+      "word_count": 135,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
       "id": "x-sumanyu-2137596952615272496",
       "title": "Kibana Agent Builder prompt injection (CVE-2026-156665): ingested data drove unauthorized actions with user privileges",
       "author": "@sumanyu",
@@ -30189,6 +30728,128 @@
       "html_url": "https://fdestories.com/stories/x-tactoapp-2129135056559980546",
       "source_url": "https://x.com/tactoapp/status/2129135056559980546",
       "word_count": 172,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
+      "id": "x-tapishdesai-2136380180671222214",
+      "title": "Zero-token watcher missed 100% of stalled Grok CLI sessions because keepalive sockets stayed open",
+      "author": "@tapishdesai",
+      "organization": "X",
+      "date": "2026-12-25",
+      "url": "https://x.com/tapishdesai/status/2136380180671222214",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "security-compliance-rbac"
+      ],
+      "software_types": [
+        "agent-security-guardrails"
+      ],
+      "platforms_used": [
+        "anthropic-claude"
+      ],
+      "engagement_phases": [
+        "security-governance"
+      ],
+      "summary": "First-hand account (@tapishdesai) running 30+ parallel coding-agent sessions (Grok CLI, Claude Code, Antigravity) inside Rex. Original shell watcher assumed a blocked agent holds zero established TCP sockets; in production it missed 100% of blocked Grok sessions because Grok CLI keeps 3-7 HTTP/2 keepalive sockets open while frozen at a permission prompt, while spawning 120+ subprocesses every 30s.",
+      "key_takeaways": [
+        "Detect stalls from the orchestrator's native protocol signal instead of OS-level heuristics; deterministic zero-LLM-token detector across harnesses.",
+        "Repeat the request with a read-only identity and inspect the action log."
+      ],
+      "evidence_tier": "T2",
+      "evidence_note": "Public account by @tapishdesai on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-tapishdesai-2136380180671222214",
+      "path": "/stories/x-tapishdesai-2136380180671222214",
+      "site_url": "https://fdestories.com/stories/x-tapishdesai-2136380180671222214",
+      "markdown_url": "https://fdestories.com/stories/x-tapishdesai-2136380180671222214.md",
+      "html_url": "https://fdestories.com/stories/x-tapishdesai-2136380180671222214",
+      "source_url": "https://x.com/tapishdesai/status/2136380180671222214",
+      "word_count": 145,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
+      "id": "x-theagenticdaily-2138071259187699984",
+      "title": "Devin broke at its first paying customer; Cognition flew the whole company to Brazil to fix it on-site",
+      "author": "@theagenticdaily",
+      "organization": "X",
+      "date": "2026-12-30",
+      "url": "https://x.com/theagenticdaily/status/2138071259187699984",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "workflow-orchestration"
+      ],
+      "software_types": [
+        "agentic-workflow"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "production-rollout"
+      ],
+      "summary": "Secondary account (@theagenticdaily) that Cognition's Devin broke at its first paying customer in production and the company flew to Brazil to debug customer-specific workflows line by line, quoting founder Scott Wu: 'We didn't deploy a team. We deployed the whole company...' Original source not linked in post text.",
+      "key_takeaways": [
+        "Hands-on, on-site forward-deployed debugging and customer-specific customization by the founding team.",
+        "Replay the failed case and confirm that a previously successful case still works."
+      ],
+      "evidence_tier": "T5",
+      "evidence_note": "Public account by @theagenticdaily on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-theagenticdaily-2138071259187699984",
+      "path": "/stories/x-theagenticdaily-2138071259187699984",
+      "site_url": "https://fdestories.com/stories/x-theagenticdaily-2138071259187699984",
+      "markdown_url": "https://fdestories.com/stories/x-theagenticdaily-2138071259187699984.md",
+      "html_url": "https://fdestories.com/stories/x-theagenticdaily-2138071259187699984",
+      "source_url": "https://x.com/theagenticdaily/status/2138071259187699984",
+      "word_count": 119,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
+      "id": "x-theagenticdaily-2138375031487181018",
+      "title": "Agent disaster postmortem: DB + backups wiped in 9s, $6,500 AWS bill; fix is scoped keys and spend caps",
+      "author": "@theagenticdaily",
+      "organization": "X",
+      "date": "2026-12-30",
+      "url": "https://x.com/theagenticdaily/status/2138375031487181018",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "workflow-orchestration"
+      ],
+      "software_types": [
+        "agentic-workflow"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "production-rollout"
+      ],
+      "summary": "Secondary summary (@theagenticdaily) of a founding engineer's 2026 postmortem of agent disasters: an agent wiped a production database and backups in 9 seconds, another ran up $6,500 on AWS unsupervised, and Uber reportedly burned its full-year AI coding budget by April. Underlying sources not named in post text.",
+      "key_takeaways": [
+        "Scoped keys, spend caps, multi-provider failover.",
+        "Replay the failed case and confirm that a previously successful case still works."
+      ],
+      "evidence_tier": "T5",
+      "evidence_note": "Public account by @theagenticdaily on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-theagenticdaily-2138375031487181018",
+      "path": "/stories/x-theagenticdaily-2138375031487181018",
+      "site_url": "https://fdestories.com/stories/x-theagenticdaily-2138375031487181018",
+      "markdown_url": "https://fdestories.com/stories/x-theagenticdaily-2138375031487181018.md",
+      "html_url": "https://fdestories.com/stories/x-theagenticdaily-2138375031487181018",
+      "source_url": "https://x.com/theagenticdaily/status/2138375031487181018",
+      "word_count": 110,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -31423,7 +32084,7 @@
   ],
   "site": "https://fdestories.com",
   "counts": {
-    "stories": 634,
+    "stories": 650,
     "playbooks": 5,
     "templates": 10,
     "platforms": 157,
@@ -31434,7 +32095,7 @@
     "content": "CC-BY-4.0",
     "notice": "Original editorial material only. Linked works belong to their respective owners."
   },
-  "total_stories": 634,
+  "total_stories": 650,
   "total_playbooks": 5,
   "total_templates": 10,
   "by_tag": {
@@ -31768,12 +32429,14 @@
         "x-adlrocha-2111732263360610508",
         "x-agentalexhq-2134327991048032283",
         "x-aiwithyogi-2122404839359426610",
+        "x-alecsiemerink-2137862024071651767",
         "x-alexfengr-2138281456552018027",
         "x-alirezatheh-2137972327325254028",
         "x-ando_w-2075048886972907736",
         "x-ando_w-2075468963098546520",
         "x-andrewleeward-2130382576594325558",
         "x-apps__ir-2137938348920476047",
+        "x-arbilus1-2137955915114352958",
         "x-barnhartguy-2136857096029102509",
         "x-booksandbotsai-2109816158727619040",
         "x-bytemenderai-2125973328511086939",
@@ -31796,6 +32459,7 @@
         "x-frontiercheck-2138005952670630016",
         "x-gastronomy-2137815926649028796",
         "x-goankan-2128541021818786023",
+        "x-gonzapontiggia-2137386822611136941",
         "x-goplussecurity-2138147245392630006",
         "x-hamelhusain-1950247467444031828",
         "x-hamelhusain-2107486073987219784",
@@ -31810,6 +32474,7 @@
         "x-jsanjayce-2135840980603387959",
         "x-jxnlco-1963295889121837466",
         "x-katanationcyber-2126370993434173878",
+        "x-kevintheo-2138626711298212288",
         "x-kibsoft_mk-2115481132783509605",
         "x-kkleoxx-2136213243941278079",
         "x-lintilla369-2125728121974358173",
@@ -31821,6 +32486,7 @@
         "x-mardehaym-2135287980155982095",
         "x-mardehaym-2137098911944970468",
         "x-maru_dev47-2128090840643912041",
+        "x-mdp_sec-2137768069833375933",
         "x-mierzwik-2138262328843837465",
         "x-moeidsaleem-2124865561406427476",
         "x-ofeksha-2135071681198838023",
@@ -31829,15 +32495,20 @@
         "x-pangmadee-2079740046169841799",
         "x-pavhori-2111558677651919043",
         "x-pradeep891730-2133582271651123622",
+        "x-pradyum1916-2138002119814967476",
+        "x-q_weidong-2138217270908432873",
         "x-rarestomaa-2125129659926855695",
         "x-richardabish_ai-2136379053149921762",
+        "x-robin_yan_ai-2136813396573954255",
         "x-sahkho-2131060524104249508",
         "x-sahkho-2131060530592829854",
         "x-saiteja00018-2138481116898353362",
         "x-sanity_io-2135858334314185074",
+        "x-selvvm-2137852688125857913",
         "x-sh_reya-2126787127123857482",
         "x-sh_reya-2128318167797637121",
         "x-shantinaimilti-2125466285756792860",
+        "x-shivam_shinde21-2137564894044225653",
         "x-si_threatledger-2137595947735769292",
         "x-signalfrontiera-2136235668347171038",
         "x-simonw-1804263008878887034",
@@ -31846,8 +32517,12 @@
         "x-simonw-2131033941788524745",
         "x-singhvishaal21-2124135212363964651",
         "x-siuharry202601-2137896427846271477",
+        "x-ssalmic-2138533513955508710",
         "x-sumanyu-2137596952615272496",
         "x-tactoapp-2129135056559980546",
+        "x-tapishdesai-2136380180671222214",
+        "x-theagenticdaily-2138071259187699984",
+        "x-theagenticdaily-2138375031487181018",
         "x-thmslj-2131907047390409112",
         "x-timconsolazio-2138001953867108374",
         "x-trq212-2027463795355095314",
@@ -32071,6 +32746,8 @@
         "three-joule-agents-for-cash-application-in-s-4hana-finance",
         "we-killed-rag-mcp-and-agentic-loops-here-s-what-happened",
         "what-breaks-at-mcp-scale-failure-modes-and-block",
+        "x-aftertheaidemo-2137706361970458654",
+        "x-agentsfinanceio-2136048937962508320",
         "x-calderbuild-2132818837103866185",
         "x-chargebee-2137999590129295794",
         "x-chargebee-2138367042818384343",
@@ -32292,19 +32969,28 @@
         "x-0xnon_-2129204487969779905",
         "x-ando_w-2075468963098546520",
         "x-apollonvisual-2134252748581253508",
+        "x-arbilus1-2137955915114352958",
         "x-dbreunig-2137418775905587434",
         "x-dmshirochenko-2135787428325560603",
         "x-drneethujoy-2138294762830762406",
         "x-felixmedical-2133875879851819156",
         "x-gonzapontiggia-2137384766261371389",
+        "x-gonzapontiggia-2137386822611136941",
         "x-ig_mohan_k-2133522430576701891",
         "x-itaiwins-2138055172152525041",
         "x-jasonlk-2110471455435629031",
         "x-jsanjayce-2135840980603387959",
+        "x-kevintheo-2138626711298212288",
+        "x-mdp_sec-2137768069833375933",
         "x-pavhori-2111558677651919043",
+        "x-pradyum1916-2138002119814967476",
         "x-respirdoc-2134313914443661385",
         "x-sanity_io-2135858334314185074",
+        "x-selvvm-2137852688125857913",
+        "x-shivam_shinde21-2137564894044225653",
         "x-tactoapp-2129135056559980546",
+        "x-theagenticdaily-2138071259187699984",
+        "x-theagenticdaily-2138375031487181018",
         "x-trq212-2027463795355095314",
         "x-vidit_shrimali-2138256344641855679",
         "x-yeemio-2134616677153145236"
@@ -32600,6 +33286,8 @@
         "workday-tx-group-fpa-forecasting",
         "x-_asimbiswal-2031066994167173290",
         "x-accidentalai-2130287027786834208",
+        "x-aftertheaidemo-2137706361970458654",
+        "x-agentsfinanceio-2136048937962508320",
         "x-alirezatheh-2137972327325254028",
         "x-apollonvisual-2134252748581253508",
         "x-booksandbotsai-2109816158727619040",
@@ -32611,6 +33299,7 @@
         "x-hualulinyun-2137141450416828826",
         "x-jasonlk-2110471455435629031",
         "x-pangmadee-2079740046169841799",
+        "x-q_weidong-2138217270908432873",
         "x-rbathula-2135162849878220910",
         "x-richardabish_ai-2136379053149921762",
         "x-signalfrontiera-2136235668347171038",
@@ -32817,6 +33506,7 @@
         "x-rarestomaa-2125129659926855695",
         "x-realjpgalvao-2136885739891667076",
         "x-respirdoc-2134313914443661385",
+        "x-robin_yan_ai-2136813396573954255",
         "x-simonw-2131033941788524745",
         "x-w15038510619-2138102158662787469",
         "x-whosmarianiq-2127434177473650716",
@@ -33168,7 +33858,9 @@
         "workday-tx-group-fpa-forecasting",
         "x-_lumenio-2121187952705593780",
         "x-adlrocha-2111732263360610508",
+        "x-aftertheaidemo-2137706361970458654",
         "x-aiwithyogi-2122404839359426610",
+        "x-alecsiemerink-2137862024071651767",
         "x-alexfengr-2138281456552018027",
         "x-apps__ir-2137938348920476047",
         "x-barnhartguy-2136857096029102509",
@@ -33332,6 +34024,7 @@
         "x-_elenajoseph-2124630503173005322",
         "x-_lvanhaecke-2137906050313375909",
         "x-accidentalai-2130287027786834208",
+        "x-aftertheaidemo-2137706361970458654",
         "x-ando_w-2075048886972907736",
         "x-ando_w-2075468963098546520",
         "x-chargebee-2137999590129295794",
@@ -33350,6 +34043,7 @@
         "x-maru_dev47-2128090840643912041",
         "x-ofeksha-2135071681198838023",
         "x-pangmadee-2079740046169841799",
+        "x-q_weidong-2138217270908432873",
         "x-richardabish_ai-2136379053149921762",
         "x-saiteja00018-2138481116898353362",
         "x-sanity_io-2135858334314185074",
@@ -33357,6 +34051,7 @@
         "x-si_threatledger-2137595947735769292",
         "x-siuharry202601-2137896427846271477",
         "x-sumanyu-2137596952615272496",
+        "x-tapishdesai-2136380180671222214",
         "x-thmslj-2131907047390409112",
         "zendesk-claude-custom-agents",
         "zenity-pocketos-agent-database-deletion"
@@ -34072,6 +34767,7 @@
         "why-a-50-cloud-spend-cap-wont-save-you-from-an-agent-loop",
         "why-your-fine-tuning-job-takes-longer-than-the-flops-say",
         "x-adlrocha-2111732263360610508",
+        "x-alecsiemerink-2137862024071651767",
         "x-ando_w-2075468963098546520",
         "x-drneethujoy-2138294762830762406",
         "x-flanciscoz-2112954959813886423",
@@ -34084,6 +34780,7 @@
         "x-sanity_io-2135858334314185074",
         "x-sh_reya-2128318167797637121",
         "x-singhvishaal21-2124135212363964651",
+        "x-ssalmic-2138533513955508710",
         "x-timconsolazio-2138001953867108374",
         "x-upwindmdr-2132490649240813642",
         "x-vanstriendaniel-2127748354524279193",
@@ -34557,10 +35254,12 @@
         "x-ando_w-2075468963098546520",
         "x-apollonvisual-2134252748581253508",
         "x-apps__ir-2137938348920476047",
+        "x-arbilus1-2137955915114352958",
         "x-colintjarvis-2098453659478581300",
         "x-dbreunig-2137418775905587434",
         "x-eugenalpeza-2104936003282546913",
         "x-felixmedical-2133875879851819156",
+        "x-gonzapontiggia-2137386822611136941",
         "x-goplussecurity-2138147245392630006",
         "x-hualulinyun-2137141450416828826",
         "x-hwchase17-2053157547985834227",
@@ -34568,18 +35267,25 @@
         "x-itaiwins-2138055172152525041",
         "x-jsanjayce-2135840980603387959",
         "x-katanationcyber-2126370993434173878",
+        "x-kevintheo-2138626711298212288",
         "x-lintilla369-2125728121974358173",
+        "x-mdp_sec-2137768069833375933",
         "x-mierzwik-2138262328843837465",
         "x-pavhori-2111558677651919043",
+        "x-pradyum1916-2138002119814967476",
         "x-rbathula-2135162849878220910",
         "x-realjpgalvao-2136885739891667076",
         "x-saiteja00018-2138481116898353362",
         "x-sanity_io-2135858334314185074",
+        "x-selvvm-2137852688125857913",
         "x-sh_reya-2126787127123857482",
+        "x-shivam_shinde21-2137564894044225653",
         "x-simonw-2113484746999411051",
         "x-simonw-2113484950460870846",
         "x-simonw-2131033941788524745",
         "x-tactoapp-2129135056559980546",
+        "x-theagenticdaily-2138071259187699984",
+        "x-theagenticdaily-2138375031487181018",
         "x-thmslj-2131907047390409112",
         "x-tonyfangbuilds-2137992837358587924",
         "x-vidit_shrimali-2138256344641855679",
@@ -34676,6 +35382,7 @@
         "x-mardehaym-2135287980155982095",
         "x-omeganyanya-2138274207351890099",
         "x-rarestomaa-2125129659926855695",
+        "x-robin_yan_ai-2136813396573954255",
         "x-whosmarianiq-2127434177473650716",
         "x-zjemmaa-2138336238201450908",
         "zendesk-claude-custom-agents"
@@ -34830,7 +35537,9 @@
         "who-checks-the-citations-benchmarking-legal-hallucination",
         "x-_lumenio-2121187952705593780",
         "x-adlrocha-2111732263360610508",
+        "x-aftertheaidemo-2137706361970458654",
         "x-aiwithyogi-2122404839359426610",
+        "x-alecsiemerink-2137862024071651767",
         "x-alexfengr-2138281456552018027",
         "x-barnhartguy-2136857096029102509",
         "x-bytemenderai-2125973328511086939",
@@ -34906,6 +35615,7 @@
         "visual-studio-copilot-and-ssms-remote-code-execution-cve",
         "x-_elenajoseph-2124630503173005322",
         "x-_lvanhaecke-2137906050313375909",
+        "x-aftertheaidemo-2137706361970458654",
         "x-chargebee-2137999590129295794",
         "x-dmshirochenko-2135787428325560603",
         "x-eforus_overseer-2136783738394824723",
@@ -34920,12 +35630,14 @@
         "x-maru_dev47-2128090840643912041",
         "x-ofeksha-2135071681198838023",
         "x-omeganyanya-2138274207351890099",
+        "x-q_weidong-2138217270908432873",
         "x-rarestomaa-2125129659926855695",
         "x-richardabish_ai-2136379053149921762",
         "x-saiteja00018-2138481116898353362",
         "x-si_threatledger-2137595947735769292",
         "x-siuharry202601-2137896427846271477",
         "x-sumanyu-2137596952615272496",
+        "x-tapishdesai-2136380180671222214",
         "x-thmslj-2131907047390409112",
         "zenity-pocketos-agent-database-deletion"
       ],
@@ -35141,6 +35853,7 @@
         "x-kibsoft_mk-2115481132783509605",
         "x-overshadowed_x-2128203798774493522",
         "x-pangmadee-2079740046169841799",
+        "x-q_weidong-2138217270908432873",
         "x-richardabish_ai-2136379053149921762",
         "x-shantinaimilti-2125466285756792860",
         "x-signalfrontiera-2136235668347171038",
@@ -35210,6 +35923,7 @@
         "vapi-voice-ai-findings-from-field",
         "voice-agent-latency-budget-and-turn-detection",
         "we-let-ai-run-a-mid-market-isp-s-noc-for-90-days-here-s",
+        "x-alecsiemerink-2137862024071651767",
         "x-colintjarvis-2113264496512762130",
         "x-drneethujoy-2138294762830762406",
         "x-flanciscoz-2112954959813886423",
@@ -35218,6 +35932,7 @@
         "x-moeidsaleem-2124865561406427476",
         "x-respirdoc-2134313914443661385",
         "x-singhvishaal21-2124135212363964651",
+        "x-ssalmic-2138533513955508710",
         "x-upwindmdr-2132490649240813642"
       ],
       "itsm-case-resolution": [
@@ -35325,6 +36040,8 @@
         "ramp-financial-llm-benchmarks-for-ocr-policy-and-routing",
         "three-joule-agents-for-cash-application-in-s-4hana-finance",
         "what-we-learned-processing-100-000-invoices-with-ai",
+        "x-aftertheaidemo-2137706361970458654",
+        "x-agentsfinanceio-2136048937962508320",
         "x-apollonvisual-2134252748581253508",
         "x-booksandbotsai-2109816158727619040",
         "x-calderbuild-2132818837103866185",
@@ -35655,6 +36372,7 @@
         "x-goplussecurity-2138147245392630006",
         "x-hannes_2p-2137920567869116528",
         "x-hualulinyun-2137141450416828826",
+        "x-kevintheo-2138626711298212288",
         "x-lockflux404-2136953048316707047",
         "x-marcosrgjr-2136081398062583981",
         "x-ofeksha-2135071681198838023",
@@ -35958,10 +36676,13 @@
         "x-chargebee-2138367042818384343",
         "x-dmshirochenko-2135787428325560603",
         "x-hannes_2p-2137920567869116528",
+        "x-kevintheo-2138626711298212288",
         "x-loopandbuild-2137976851880628347",
+        "x-pradyum1916-2138002119814967476",
         "x-si_threatledger-2137595947735769292",
         "x-simonw-2113484746999411051",
         "x-tactoapp-2129135056559980546",
+        "x-tapishdesai-2136380180671222214",
         "x-timconsolazio-2138001953867108374",
         "x-trq212-2027463795355095314",
         "x-vidit_shrimali-2138256344641855679",
@@ -36064,7 +36785,8 @@
         "rl-fine-tuning-gemma-4-for-bigquery-conversational",
         "routing-and-guardrails-after-a-705-day-of-llm-spend",
         "running-ai-on-mixed-hardware-for-speed-and-affordability",
-        "shopify-fine-tuning-and-inference-perf-capacity-planning"
+        "shopify-fine-tuning-and-inference-perf-capacity-planning",
+        "x-selvvm-2137852688125857913"
       ],
       "git": [
         "30-cves-in-60-days-mcp-attack-surface-analysis",
@@ -37804,6 +38526,7 @@
         "x-_lvanhaecke-2137906050313375909",
         "x-agentalexhq-2134327991048032283",
         "x-aiwithyogi-2122404839359426610",
+        "x-alecsiemerink-2137862024071651767",
         "x-alexfengr-2138281456552018027",
         "x-alirezatheh-2137972327325254028",
         "x-ando_w-2075048886972907736",
@@ -37811,6 +38534,7 @@
         "x-andrewleeward-2130382576594325558",
         "x-apollonvisual-2134252748581253508",
         "x-apps__ir-2137938348920476047",
+        "x-arbilus1-2137955915114352958",
         "x-booksandbotsai-2109816158727619040",
         "x-bytemenderai-2125973328511086939",
         "x-colintjarvis-2098453659478581300",
@@ -37821,6 +38545,7 @@
         "x-eugenalpeza-2104936003282546913",
         "x-felixmedical-2133875879851819156",
         "x-flanciscoz-2112954959813886423",
+        "x-gonzapontiggia-2137386822611136941",
         "x-goplussecurity-2138147245392630006",
         "x-hualulinyun-2137141450416828826",
         "x-hwchase17-2053157547985834227",
@@ -37831,24 +38556,33 @@
         "x-jibinellickal-2116539942461735138",
         "x-jsanjayce-2135840980603387959",
         "x-katanationcyber-2126370993434173878",
+        "x-kevintheo-2138626711298212288",
         "x-kibsoft_mk-2115481132783509605",
         "x-kkleoxx-2136213243941278079",
         "x-lintilla369-2125728121974358173",
         "x-lotte_verheyden-2132553225635336285",
         "x-mardehaym-2135287980155982095",
+        "x-mdp_sec-2137768069833375933",
         "x-moeidsaleem-2124865561406427476",
         "x-pavhori-2111558677651919043",
+        "x-pradyum1916-2138002119814967476",
         "x-rarestomaa-2125129659926855695",
         "x-rbathula-2135162849878220910",
         "x-realjpgalvao-2136885739891667076",
         "x-respirdoc-2134313914443661385",
+        "x-robin_yan_ai-2136813396573954255",
         "x-sahkho-2131060530592829854",
         "x-sanity_io-2135858334314185074",
+        "x-selvvm-2137852688125857913",
         "x-sh_reya-2126787127123857482",
         "x-sh_reya-2128318167797637121",
+        "x-shivam_shinde21-2137564894044225653",
         "x-simonw-2131033941788524745",
         "x-singhvishaal21-2124135212363964651",
+        "x-ssalmic-2138533513955508710",
         "x-tactoapp-2129135056559980546",
+        "x-theagenticdaily-2138071259187699984",
+        "x-theagenticdaily-2138375031487181018",
         "x-thmslj-2131907047390409112",
         "x-timconsolazio-2138001953867108374",
         "x-tonyfangbuilds-2137992837358587924",
@@ -38456,6 +39190,8 @@
         "workday-paradox-great-wolf-hiring",
         "workday-tx-group-fpa-forecasting",
         "x-accidentalai-2130287027786834208",
+        "x-aftertheaidemo-2137706361970458654",
+        "x-agentsfinanceio-2136048937962508320",
         "x-alirezatheh-2137972327325254028",
         "x-apollonvisual-2134252748581253508",
         "x-barnhartguy-2136857096029102509",
@@ -38470,6 +39206,7 @@
         "x-jasonlk-2110471455435629031",
         "x-overshadowed_x-2128203798774493522",
         "x-pavhori-2111558677651919043",
+        "x-q_weidong-2138217270908432873",
         "x-richardabish_ai-2136379053149921762",
         "x-signalfrontiera-2136235668347171038",
         "x-timconsolazio-2138001953867108374",
@@ -38891,7 +39628,9 @@
         "x-_lumenio-2121187952705593780",
         "x-accidentalai-2130287027786834208",
         "x-adlrocha-2111732263360610508",
+        "x-aftertheaidemo-2137706361970458654",
         "x-aiwithyogi-2122404839359426610",
+        "x-alecsiemerink-2137862024071651767",
         "x-alexfengr-2138281456552018027",
         "x-ando_w-2075048886972907736",
         "x-ando_w-2075468963098546520",
@@ -39019,6 +39758,7 @@
         "why-telecom-ai-programs-fail-to-deliver-on-cost-and-what",
         "x-_elenajoseph-2124630503173005322",
         "x-_lvanhaecke-2137906050313375909",
+        "x-aftertheaidemo-2137706361970458654",
         "x-ando_w-2075048886972907736",
         "x-ando_w-2075468963098546520",
         "x-chargebee-2137999590129295794",
@@ -39037,6 +39777,7 @@
         "x-maru_dev47-2128090840643912041",
         "x-ofeksha-2135071681198838023",
         "x-omeganyanya-2138274207351890099",
+        "x-q_weidong-2138217270908432873",
         "x-richardabish_ai-2136379053149921762",
         "x-saiteja00018-2138481116898353362",
         "x-si_threatledger-2137595947735769292",
@@ -39044,6 +39785,7 @@
         "x-simonw-2113484950460870846",
         "x-siuharry202601-2137896427846271477",
         "x-sumanyu-2137596952615272496",
+        "x-tapishdesai-2136380180671222214",
         "x-thmslj-2131907047390409112",
         "zenity-pocketos-agent-database-deletion"
       ]
@@ -39482,13 +40224,17 @@
         "x-0xnon_-2129204487969779905",
         "x-_elenajoseph-2124630503173005322",
         "x-_lvanhaecke-2137906050313375909",
+        "x-aftertheaidemo-2137706361970458654",
         "x-agentalexhq-2134327991048032283",
+        "x-agentsfinanceio-2136048937962508320",
         "x-aiwithyogi-2122404839359426610",
+        "x-alecsiemerink-2137862024071651767",
         "x-alexfengr-2138281456552018027",
         "x-alirezatheh-2137972327325254028",
         "x-andrewleeward-2130382576594325558",
         "x-apollonvisual-2134252748581253508",
         "x-apps__ir-2137938348920476047",
+        "x-arbilus1-2137955915114352958",
         "x-barnhartguy-2136857096029102509",
         "x-calderbuild-2132818837103866185",
         "x-chargebee-2137999590129295794",
@@ -39505,6 +40251,7 @@
         "x-frontiercheck-2138005952670630016",
         "x-gastronomy-2137815926649028796",
         "x-gonzapontiggia-2137384766261371389",
+        "x-gonzapontiggia-2137386822611136941",
         "x-goplussecurity-2138147245392630006",
         "x-hannes_2p-2137920567869116528",
         "x-hualulinyun-2137141450416828826",
@@ -39513,6 +40260,7 @@
         "x-itaiwins-2138055172152525041",
         "x-jsanjayce-2135840980603387959",
         "x-katanationcyber-2126370993434173878",
+        "x-kevintheo-2138626711298212288",
         "x-kkleoxx-2136213243941278079",
         "x-lockflux404-2136953048316707047",
         "x-lokeshjoshi_06-2136292094172110858",
@@ -39520,23 +40268,33 @@
         "x-marcosrgjr-2136081398062583981",
         "x-mardehaym-2135287980155982095",
         "x-maru_dev47-2128090840643912041",
+        "x-mdp_sec-2137768069833375933",
         "x-mierzwik-2138262328843837465",
         "x-ofeksha-2135071681198838023",
         "x-omeganyanya-2138274207351890099",
         "x-overshadowed_x-2128203798774493522",
         "x-pavhori-2111558677651919043",
         "x-pradeep891730-2133582271651123622",
+        "x-pradyum1916-2138002119814967476",
+        "x-q_weidong-2138217270908432873",
         "x-rbathula-2135162849878220910",
         "x-realjpgalvao-2136885739891667076",
         "x-respirdoc-2134313914443661385",
         "x-richardabish_ai-2136379053149921762",
+        "x-robin_yan_ai-2136813396573954255",
         "x-saiteja00018-2138481116898353362",
+        "x-selvvm-2137852688125857913",
+        "x-shivam_shinde21-2137564894044225653",
         "x-si_threatledger-2137595947735769292",
         "x-signalfrontiera-2136235668347171038",
         "x-singhvishaal21-2124135212363964651",
         "x-siuharry202601-2137896427846271477",
+        "x-ssalmic-2138533513955508710",
         "x-sumanyu-2137596952615272496",
         "x-tactoapp-2129135056559980546",
+        "x-tapishdesai-2136380180671222214",
+        "x-theagenticdaily-2138071259187699984",
+        "x-theagenticdaily-2138375031487181018",
         "x-timconsolazio-2138001953867108374",
         "x-tonyfangbuilds-2137992837358587924",
         "x-upwindmdr-2132490649240813642",
@@ -40004,6 +40762,7 @@
         "x-_lumenio-2121187952705593780",
         "x-accidentalai-2130287027786834208",
         "x-adlrocha-2111732263360610508",
+        "x-alecsiemerink-2137862024071651767",
         "x-alexfengr-2138281456552018027",
         "x-alirezatheh-2137972327325254028",
         "x-apps__ir-2137938348920476047",
@@ -40028,6 +40787,7 @@
         "x-flanciscoz-2112954959813886423",
         "x-goankan-2128541021818786023",
         "x-gonzapontiggia-2137384766261371389",
+        "x-gonzapontiggia-2137386822611136941",
         "x-hannes_2p-2137920567869116528",
         "x-hwchase17-2053157547985834227",
         "x-ig_mohan_k-2133522430576701891",
@@ -40036,10 +40796,12 @@
         "x-jasonlk-2110471455435629031",
         "x-jibinellickal-2116539942461735138",
         "x-jsanjayce-2135840980603387959",
+        "x-kevintheo-2138626711298212288",
         "x-kibsoft_mk-2115481132783509605",
         "x-kkleoxx-2136213243941278079",
         "x-lokeshjoshi_06-2136292094172110858",
         "x-lotte_verheyden-2132553225635336285",
+        "x-mdp_sec-2137768069833375933",
         "x-mierzwik-2138262328843837465",
         "x-moeidsaleem-2124865561406427476",
         "x-overshadowed_x-2128203798774493522",
@@ -40052,12 +40814,14 @@
         "x-sahkho-2131060524104249508",
         "x-sahkho-2131060530592829854",
         "x-sanity_io-2135858334314185074",
+        "x-selvvm-2137852688125857913",
         "x-shantinaimilti-2125466285756792860",
         "x-signalfrontiera-2136235668347171038",
         "x-simonw-1804263008878887034",
         "x-simonw-2131033941788524745",
         "x-singhvishaal21-2124135212363964651",
         "x-tactoapp-2129135056559980546",
+        "x-tapishdesai-2136380180671222214",
         "x-timconsolazio-2138001953867108374",
         "x-tonyfangbuilds-2137992837358587924",
         "x-trq212-2027463795355095314",
@@ -40312,10 +41076,13 @@
         "x-0xnon_-2129204487969779905",
         "x-_elenajoseph-2124630503173005322",
         "x-_lvanhaecke-2137906050313375909",
+        "x-aftertheaidemo-2137706361970458654",
         "x-agentalexhq-2134327991048032283",
+        "x-agentsfinanceio-2136048937962508320",
         "x-aiwithyogi-2122404839359426610",
         "x-andrewleeward-2130382576594325558",
         "x-apollonvisual-2134252748581253508",
+        "x-arbilus1-2137955915114352958",
         "x-barnhartguy-2136857096029102509",
         "x-coreygallon-2129276674302935076",
         "x-dmshirochenko-2135787428325560603",
@@ -40334,11 +41101,18 @@
         "x-ofeksha-2135071681198838023",
         "x-omeganyanya-2138274207351890099",
         "x-pradeep891730-2133582271651123622",
+        "x-pradyum1916-2138002119814967476",
+        "x-q_weidong-2138217270908432873",
         "x-respirdoc-2134313914443661385",
+        "x-robin_yan_ai-2136813396573954255",
         "x-saiteja00018-2138481116898353362",
+        "x-shivam_shinde21-2137564894044225653",
         "x-si_threatledger-2137595947735769292",
         "x-siuharry202601-2137896427846271477",
+        "x-ssalmic-2138533513955508710",
         "x-sumanyu-2137596952615272496",
+        "x-theagenticdaily-2138071259187699984",
+        "x-theagenticdaily-2138375031487181018",
         "x-upwindmdr-2132490649240813642",
         "x-w15038510619-2138102158662787469",
         "x-yeemio-2134616677153145236",
@@ -40351,10 +41125,10 @@
     "industries": {
       "media-entertainment": 12,
       "telecom": 16,
-      "horizontal-enterprise": 389,
+      "horizontal-enterprise": 403,
       "retail-ecommerce": 47,
       "healthcare": 88,
-      "financial-services": 74,
+      "financial-services": 76,
       "defense-gov": 18,
       "logistics-supply-chain": 20,
       "insurance": 13,
@@ -40364,13 +41138,13 @@
       "legal": 11
     },
     "problem_types": {
-      "workflow-orchestration": 110,
+      "workflow-orchestration": 119,
       "handoff-maintainability": 55,
       "user-adoption-change-mgmt": 93,
-      "data-quality-silos": 155,
-      "hallucination-reliability": 202,
-      "evaluation-measurement": 398,
-      "security-compliance-rbac": 137,
+      "data-quality-silos": 158,
+      "hallucination-reliability": 203,
+      "evaluation-measurement": 400,
+      "security-compliance-rbac": 140,
       "stakeholder-alignment": 59,
       "production-monitoring-drift": 138,
       "llm-as-judge-bias": 30,
@@ -40383,7 +41157,7 @@
       "scope-creep": 13,
       "audit-evidence-governance": 10,
       "legacy-integration": 68,
-      "latency-cost": 201,
+      "latency-cost": 203,
       "runaway-cost-loops": 19,
       "semantic-business-logic": 54,
       "enterprise-search-permissions": 12,
@@ -40398,23 +41172,23 @@
     },
     "software_types": {
       "code-engineering-ai": 79,
-      "agentic-workflow": 229,
+      "agentic-workflow": 238,
       "legacy-code-modernization": 26,
-      "customer-support-automation": 64,
-      "llm-evaluation-harness": 184,
-      "agent-security-guardrails": 61,
+      "customer-support-automation": 65,
+      "llm-evaluation-harness": 186,
+      "agent-security-guardrails": 64,
       "document-extraction-idp": 48,
       "audit-agent-assurance": 5,
       "copilot-assistant": 63,
-      "rag-enterprise-search": 94,
+      "rag-enterprise-search": 95,
       "clinical-workflow-automation": 29,
-      "voice-ai": 40,
+      "voice-ai": 42,
       "itsm-case-resolution": 9,
       "llm-caching": 20,
       "underwriting-assistant": 4,
       "ambient-clinical-documentation": 29,
       "model-routing": 23,
-      "finance-ap-automation": 16,
+      "finance-ap-automation": 18,
       "prior-authorization-automation": 8,
       "payment-reconciliation": 8,
       "fine-tuning-mlops": 37,
@@ -40442,16 +41216,16 @@
       "field-service-dispatch": 1
     },
     "platforms_used": {
-      "mcp": 75,
+      "mcp": 76,
       "slack": 56,
       "github": 65,
       "postgres": 29,
       "datadog": 13,
-      "anthropic-claude": 132,
+      "anthropic-claude": 135,
       "github-copilot-cli": 4,
       "google-gemini": 48,
       "docker": 18,
-      "kubernetes": 20,
+      "kubernetes": 21,
       "git": 13,
       "openai": 115,
       "aws-bedrock": 21,
@@ -40602,31 +41376,31 @@
     },
     "engagement_phases": {
       "prototype-poc": 306,
-      "production-rollout": 414,
+      "production-rollout": 426,
       "handoff-maintenance": 108,
       "adoption-training": 63,
       "discovery-scoping": 225,
-      "data-integration": 210,
-      "evaluation-hardening": 482,
-      "security-governance": 85
+      "data-integration": 213,
+      "evaluation-hardening": 484,
+      "security-governance": 88
     },
     "source_type": {
       "engineering-blog": 211,
       "postmortem": 40,
       "playbook": 16,
       "research-paper": 136,
-      "war-story": 85,
+      "war-story": 101,
       "case-study": 74,
       "interview-podcast": 30,
       "community-discussion": 42
     },
     "evidence_tier": {
-      "T2": 362,
+      "T2": 368,
       "T3": 90,
       "T4": 45,
       "T1": 52,
-      "T5": 85
+      "T5": 95
     }
   },
-  "generated_at": "2026-12-31T14:06:33+00:00"
+  "generated_at": "2026-12-31T18:26:15+00:00"
 }

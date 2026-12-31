@@ -201,8 +201,7 @@ function Facets(p: FacetsProps) {
         <input
           id={`${idp}-software-q`}
           type="search"
-          className="input"
-          style={{ marginTop: 8, minHeight: 36, fontSize: '0.9375rem' }}
+          className="input explorer-software-filter"
           placeholder="Filter this list"
           value={p.softwareQuery}
           onChange={(e) => p.onSoftwareQuery(e.target.value)}

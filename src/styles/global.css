@@ -22,7 +22,7 @@
 .dark {
   color-scheme: dark;
   --background: #0a0a0a; --surface: #171717; --hover: #262626; --border: #262626;
-  --control: #737373; --muted-foreground: #a3a3a3; --foreground: #fafafa;
+  --control: #8c8c8c; --muted-foreground: #a3a3a3; --foreground: #fafafa;
   --primary: #fafafa; --primary-foreground: #0a0a0a;
   --studied: #22c55e; --saved: #f59e0b; --accent: #f59e0b; --alert: #ef4444;
 }
@@ -57,6 +57,9 @@
     line-height: 1.45;
     font-weight: 450;
     overflow-wrap: break-word;
+  }
+  @media (max-width: 767px) {
+    body { font-size: 1rem; line-height: 1.5; }
   }
   body:has(dialog.sheet[open]) { overflow: hidden; }
   main { flex: 1; }
@@ -939,8 +942,8 @@
     .featured-title { font-size: 1.25rem; }
     .site-footer { padding-block: 32px calc(32px + env(safe-area-inset-bottom)); }
     .mobile-actions .btn { font-size: 0.875rem; padding: 6px 11px; }
-    .matrix-heatmap tbody th { min-width: 132px; max-width: 152px; font-size: 0.8125rem; padding: 8px; }
-    .matrix-heatmap thead th { font-size: 0.75rem; padding: 8px; }
+    .matrix-heatmap tbody th { min-width: 132px; max-width: 152px; font-size: 0.875rem; padding: 8px; }
+    .matrix-heatmap thead th { font-size: 0.875rem; padding: 8px; }
     .matrix-heatmap td { min-width: 60px; }
   }
   @media (max-width: 639px) {
@@ -958,12 +961,12 @@
     .ai-files-table tr { padding: 14px; border-bottom: 1px solid var(--border); }
     .ai-files-table tr:last-child { border-bottom: 0; }
     .ai-files-table th, .ai-files-table td { border: 0; padding: 0; min-width: 0; white-space: normal; }
-    .ai-files-table th { font-size: 0.9375rem; margin-bottom: 8px; }
+    .ai-files-table th { font-size: 1rem; margin-bottom: 8px; }
     .ai-files-table td { font-size: 0.875rem; margin-top: 8px; }
     .ai-files-table td::before {
       content: attr(data-label);
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--muted-foreground);
       margin-bottom: 2px;
@@ -1826,8 +1829,83 @@
     gap: 6px;
   }
   .causal-prov-tag { font-size: 0.7rem; padding: 1px 6px; }
+  .explorer-software-filter { margin-top: 8px; min-height: 36px; font-size: 0.9375rem; }
 
   .theme-toggle .when-dark { display: none; }
   .dark .theme-toggle .when-dark { display: block; }
   .dark .theme-toggle .when-light { display: none; }
+
+  /* --- Mobile typography floors & 375px overflow guards --- */
+  @media (max-width: 767px) {
+    /* Body-level UI copy >= 16px */
+    .btn,
+    .facet-title,
+    .rail-title,
+    .contrast-label,
+    .matrix-label,
+    .ai-bar-summary-title,
+    .drill-progress-meta,
+    .drill-option,
+    .prose table,
+    .table,
+    .doc td,
+    .doc th,
+    .doc .ai-prompt-card p,
+    .explorer-software-filter {
+      font-size: 1rem;
+    }
+    /* Tags, chips, meta, tier badges, eyebrows, and smallest labels >= 14px */
+    .small,
+    .btn-sm,
+    .kbd,
+    .eyebrow,
+    .tier,
+    .tag,
+    .chip,
+    .hero-pulse,
+    .ai-bar-summary-cta,
+    .ai-file-url,
+    .ai-prompt-text,
+    .doc .ai-prompt-card p.ai-prompt-text,
+    .facet-group,
+    .option-count,
+    .browse-count,
+    .toc-title,
+    .rail-panel dt,
+    .matrix-kpi-label,
+    .matrix-kpi-note,
+    .matrix-legend,
+    .matrix-rank,
+    .matrix-nums,
+    .matrix-sub,
+    .matrix-heatmap thead th,
+    .matrix-heatmap tbody th,
+    .field-tool-label,
+    .field-tool-meta,
+    .legal-notice,
+    .drill-badge,
+    .drill-letter,
+    .jobs-pill,
+    .job-avatar,
+    .job-age,
+    .job-pay-pill,
+    .prompt-attached-chip,
+    .causal-prov-tag {
+      font-size: 0.875rem;
+    }
+    .mono {
+      font-size: max(0.875rem, 0.875em);
+    }
+    .job-avatar { width: 32px; height: 32px; }
+    .drill-letter { width: 26px; height: 26px; }
+    .causal-prov-tag { padding: 2px 8px; }
+    /* 375px overflow guards */
+    .explorer-toolbar > div { min-width: 0; }
+    .explorer-toolbar .select { width: 100%; max-width: 100%; min-width: 0; }
+    .job-row-foot { flex-wrap: wrap; }
+    .readiness-check-top { flex-wrap: wrap; gap: 4px 12px; }
+  }
+  @media (max-width: 480px) {
+    .ai-bar-summary { flex-wrap: wrap; }
+  }
 }

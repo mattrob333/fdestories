@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FAILURE_DRILLS } from '../../data/drills';
+import { trackEvent } from '../../lib/analytics';
 
 const STORAGE_KEY = 'fde:drills:v1';
 
@@ -18,10 +19,19 @@ export default function FailureDrills() {
   }, []);
 
   const choose = (drillId: string, optionIndex: number) => {
+    const drill = FAILURE_DRILLS.find((d) => d.id === drillId);
     setAnswers((prev) => {
       if (prev[drillId] !== undefined) return prev;
       const next = { ...prev, [drillId]: optionIndex };
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      if (drill) {
+        trackEvent('drill_answered', { drill_id: drillId, correct: optionIndex === drill.correctIndex });
+      }
+      const nextAnswered = FAILURE_DRILLS.filter((d) => next[d.id] !== undefined).length;
+      if (nextAnswered === FAILURE_DRILLS.length) {
+        const nextCorrect = FAILURE_DRILLS.filter((d) => next[d.id] === d.correctIndex).length;
+        trackEvent('drills_completed', { score: nextCorrect, total: FAILURE_DRILLS.length });
+      }
       return next;
     });
   };

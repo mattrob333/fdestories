@@ -5,6 +5,9 @@ import FailureDrills from '../components/islands/FailureDrills';
 import { COURSE_MODULES } from '../data/course';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { breadcrumbJsonLd } from '../lib/jsonld';
+import { getStories } from '../lib/stories';
+
+const stories = await getStories();
 
 const title = 'FDE training: failure drills & 7-day crash course';
 const description =
@@ -44,7 +47,7 @@ const jsonLd = breadcrumbJsonLd([
       <div class="measure stack-8" style="margin-bottom: 24px">
         <h2 id="course-title" class="h2">7-day enterprise AI FDE crash course</h2>
         <p class="muted">
-          Built directly from the highest-frequency failure clusters across all 311 stories. Check off each day as you finish its 15-minute field exercise.
+          Built directly from the highest-frequency failure clusters across all {stories.length} stories. Check off each day as you finish its 15-minute field exercise.
         </p>
       </div>
 

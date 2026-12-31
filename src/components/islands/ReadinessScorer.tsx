@@ -177,6 +177,14 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
     try {
       await navigator.clipboard.writeText(text);
       setCopied(kind);
+      if (kind === 'md') {
+        trackEvent('readiness_scored', {
+          industry,
+          pattern,
+          risk_band: result.band,
+          checked_count: checked.size,
+        });
+      }
       window.setTimeout(() => setCopied('none'), 2000);
     } catch {
       setCopied('none');
@@ -241,6 +249,12 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
       setGateStatus('done');
       setReportUnlocked(true);
       trackEvent('email_signup', { offer: 'premortem-report', context: 'readiness', score: result.score });
+      trackEvent('readiness_scored', {
+        industry,
+        pattern,
+        risk_band: result.band,
+        checked_count: checked.size,
+      });
       setGateMessage(data?.message || 'Sent! Check your inbox—and your full Markdown report is unlocked below.');
     } catch {
       setGateStatus('error');
@@ -250,6 +264,19 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
 
   const hasPaste = pastedText.trim().length > 0;
   const matchCount = stories.length > 0 ? result.totalLibraryMatches : (patternCounts[pattern] ?? 0);
+
+  useEffect(() => {
+    if (!hydrated || (!hasPaste && checked.size === 0 && !manualOverride)) return;
+    const timer = window.setTimeout(() => {
+      trackEvent('readiness_scored', {
+        industry,
+        pattern,
+        risk_band: result.band,
+        checked_count: checked.size,
+      });
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [hydrated, hasPaste, manualOverride, industry, pattern, result.band, checked.size]);
   const bandClass = result.score >= 80 ? 'is-good' : result.score >= 50 ? 'is-warn' : 'is-risk';
   const shownGaps = reportUnlocked ? result.missing : result.missing.slice(0, 2);
   const shownStories = reportUnlocked ? result.matchedStories : result.matchedStories.slice(0, 2);

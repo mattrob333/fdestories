@@ -57,7 +57,7 @@ const jsonLd = [
 >
   {hasToc && <Toc slot="toc" headings={headings} variant="column" collapse />}
 
-  <header class="stack-16">
+  <header class="stack-16" data-template-slug={template.slug}>
     <Breadcrumb items={[{ name: 'Templates', href: '/templates' }, { name: template.title }]} />
     <p class="small muted">{template.phaseLabel} · Template #{String(template.order).padStart(2, '0')}</p>
     <h1 class="h-page">{template.title}</h1>
@@ -167,3 +167,23 @@ const jsonLd = [
     <CitedStories stories={template.cited} />
   </Fragment>
 </ArticleLayout>
+
+<script>
+  import { trackEvent } from '../../lib/analytics';
+
+  const slug = document.querySelector<HTMLElement>('[data-template-slug]')?.dataset.templateSlug ?? '';
+  if (slug) {
+    document.querySelectorAll<HTMLElement>('[data-copy-url]').forEach((el) => {
+      const action = el.hasAttribute('data-copy-prefix') ? 'copy_prompt_bundle' : 'copy_markdown';
+      el.addEventListener('click', () => trackEvent('template_action', { slug, action }));
+    });
+    document.querySelectorAll<HTMLElement>('[data-copy]').forEach((el) => {
+      el.addEventListener('click', () => trackEvent('template_action', { slug, action: 'copy_prompt' }));
+    });
+    document.querySelectorAll<HTMLAnchorElement>('a[download]').forEach((el) => {
+      const href = el.getAttribute('href') ?? '';
+      const action = href.endsWith('.csv') ? 'download_csv' : 'download_md';
+      el.addEventListener('click', () => trackEvent('template_action', { slug, action }));
+    });
+  }
+</script>

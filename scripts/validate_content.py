@@ -574,6 +574,17 @@ def load_graph(root=ROOT, docs=None, taxonomy=None, site=SITE):
                 clean(cs)
                 clean_constraints.append(cs)
 
+            glue_raw = rec.get("custom_glue_built", [])
+            require(isinstance(glue_raw, list) and len(glue_raw) <= 3,
+                    "custom_glue_built must be a list of at most 3 items")
+            clean_glue = []
+            for g in glue_raw:
+                require(isinstance(g, str), "custom_glue_built entries must be strings")
+                gs = g.strip()
+                require(1 <= len(gs) <= 140, "custom_glue_built entry must be 1-140 chars")
+                clean(gs)
+                clean_glue.append(gs)
+
             f = story_docs[sid]
             tier = f["evidence_tier"]
             is_strong = tier in ("T1", "T2")
@@ -599,6 +610,7 @@ def load_graph(root=ROOT, docs=None, taxonomy=None, site=SITE):
                 "solution_patterns": clean_sps,
                 "eval_tests": clean_evals,
                 "constraints": clean_constraints,
+                "custom_glue_built": clean_glue,
                 "earliest_detection_phase": phase,
                 "severity": sev,
                 "extraction_confidence": round(conf, 2),

@@ -26,6 +26,20 @@ export default function RiskBriefBox() {
   const hasText = text.trim().length >= 6;
   const parsed = useMemo(() => parsePastedContext(text, stories), [text, stories]);
 
+  useEffect(() => {
+    if (text.trim().length < 25 || stories.length === 0) return;
+    const timer = window.setTimeout(() => {
+      trackEvent('risk_brief_match', {
+        industry: parsed.industry,
+        pattern: parsed.pattern,
+        top_platform: parsed.platforms[0]?.slug ?? 'none',
+        platform_count: parsed.platforms.length,
+        match_count: parsed.totalMatches,
+      });
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [text, stories.length, parsed.industry, parsed.pattern, parsed.platforms, parsed.totalMatches]);
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     const cleaned = email.trim();

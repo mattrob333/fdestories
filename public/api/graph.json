@@ -25963,6 +25963,7 @@
         "Never send proprietary legacy source code outside the on-premises boundary to cloud LLM services.",
         "Do not treat runnable generated stacks as proof of behavioral equivalence with the legacy system."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -26032,6 +26033,7 @@
         "Never enable RAG in production without verifying it outperforms a non-RAG baseline for the exact target model.",
         "Deduplicate retrieval outputs and screen for mechanistic mismatch beyond surface semantic similarity."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -26100,6 +26102,7 @@
         "Constrain routing outputs to queues supported by retrieved historical demonstrations.",
         "Invoke the on-premises LLM only when retrieved ticket demonstrations disagree."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -26165,6 +26168,7 @@
         "Version-pin all production models and treat every vendor model swap as a formal validation event.",
         "Do not claim SR 11-7 compliance for GenAI or agentic systems since OCC 2026-13 explicitly excludes them from scope."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "high",
       "extraction_confidence": 0.89
@@ -26233,6 +26237,7 @@
         "Do not approve ambient scribes for routine specialty use based solely on time-savings metrics.",
         "Require clinician-in-the-loop review and medico-legal clearance prior to routine EHR deployment."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "critical",
       "extraction_confidence": 0.85
@@ -26298,6 +26303,7 @@
         "Run deterministic grammar parsing and control or data-flow analysis before LLM generation.",
         "Enforce schema-constrained output with bidirectional source-code traceability on all artifacts."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -26362,6 +26368,7 @@
         "Cache evidence chunks with source ID, version hash, and ACL metadata rather than caching final generated answers.",
         "Enforce per-request authorization and document freshness checks before utility ranking."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -26431,6 +26438,7 @@
         "Route complex M&A contracts and high-severity flags through three-tier attorney human-in-the-loop review.",
         "Require severity-weighted F1 and identical-input consistency checks rather than standard F1 alone."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -26487,6 +26495,7 @@
         "Include representative target-domain golden labels before deploying a router trained on general preference data.",
         "Compare routing performance against a single strong model and a random baseline at the required quality target."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -26546,6 +26555,7 @@
         "Maintain mission-specific skill-label taxonomies rather than forcing one shared label set across product families.",
         "Refresh training datasets when software products release major version changes."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -26609,6 +26619,7 @@
         "Maintain rehearsed downtime protocols before enabling real-time clinical risk score delivery.",
         "Re-verify input pipelines whenever hospital lab measurement methods or data timing schedules change."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "critical",
       "extraction_confidence": 0.91
@@ -26674,6 +26685,7 @@
         "Feed live agent feedback into retrieval and ranking models, not only generation prompts.",
         "Verify live agent annotations with virtual-judge filtering plus sampled human checks before training."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -26733,6 +26745,7 @@
         "Do not use standalone LLMs as ground-truth generators on subjective multi-dimensional annotation tasks.",
         "Route low-confidence or model-disagreeing predictions to selective human review."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -26788,6 +26801,7 @@
         "Do not treat single-run LLM judge verdicts as reproducible production failure flags.",
         "Select judge models per evaluator and pair rubric softening with an egregious-failure guardrail set."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -26840,6 +26854,7 @@
         "Generated queries must pass the deterministic linter before execution.",
         "Field rules must come from one source-of-truth schema reference."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.75
@@ -26886,6 +26901,7 @@
       "constraints": [
         "A release must not remove any feature or security fix already live in production."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "high",
       "extraction_confidence": 0.88
@@ -26934,6 +26950,7 @@
       "constraints": [
         "Use a native DSML markup adapter instead of forcing generic output formats on DeepSeek long runs."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -27009,6 +27026,7 @@
         "Assign a 0.0 correlation score to any commit timestamped after the alert and never fall back to current time.",
         "Require human approval at a persisted checkpoint before creating any hotfix PR and verify fixes in isolated tests."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -27080,6 +27098,7 @@
         "Never write task-specific eval solutions into reusable agent skills.",
         "Lock the pass/fail win rule before running comparisons and enforce hidden behavior tests alongside latency and token targets."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.93
@@ -27148,6 +27167,7 @@
         "Project large webhook payloads to load-bearing fields before inserting into model context.",
         "Never treat HTTP 200 and zero Python exceptions as proof of correct agent verdicts."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.96
@@ -27213,6 +27233,7 @@
       "constraints": [
         "Anomaly brakes and send-gates must run in code outside the model."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.65
@@ -27268,6 +27289,7 @@
         "Explicitly configure multilingual turn detection and audit framework model defaults at startup.",
         "Instrument end-to-end caller-to-first-audio latency rather than relying on STT latency alone."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -27328,6 +27350,7 @@
         "Tenant isolation is enforced by identity and database row-level security, never by prompt text.",
         "Agent database access is read-only through stored procedures."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.83
@@ -27391,6 +27414,7 @@
         "Enforce input validation, permission filters, and hallucination checks before prompt or model changes.",
         "Inspect tool-call arguments and eliminate silent fallback paths that mask retrieval or tool failures."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -27449,6 +27473,7 @@
         "Require exit code 0 from the deterministic pre-flight CLI gate before publishing any deliverable.",
         "Enforce a hard cap of at most 6 serial calls per run and isolate audit in a fresh session."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.93
@@ -27497,6 +27522,7 @@
         "Evaluate retrieval document correctness and answer groundedness separately rather than via answer-only checks.",
         "Run the 13-case fixed regression suite before shipping any retrieval or prompt change."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -27559,6 +27585,7 @@
         "Share one canonical request-building path across session and summary calls without divergent tool_choice flags.",
         "Fingerprint tools, system prompt, and message prefix separately and include side requests in cache hit denominators."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -27621,6 +27648,7 @@
         "Pin exact model version IDs in production and prohibit floating latest aliases",
         "Enforce input rejection rules in deterministic code and deploy model upgrades behind a canary feature flag"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -27685,6 +27713,7 @@
         "Never pass binary or base64-encoded file payloads through LLM or MCP model context.",
         "Fetch external asset URLs server-side only through an SSRF-protecting proxy with async polling."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -27749,6 +27778,7 @@
         "Hard-stop runs if required pricing data is missing and cap retries at 45 minutes under 80% coverage.",
         "Log a decision-level trace for every state mutation and separate signal generation from execution."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -27812,6 +27842,7 @@
         "Define containment to exclude handovers, errors, early hang-ups, and 30-minute repeat contacts.",
         "Evaluate voicebot economics using total model cost per conversation rather than cost per turn."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -27874,6 +27905,7 @@
         "Enforce one shared write gate before storage whenever multiple code paths update the same field.",
         "Check the bad-case base rate and existing database facts before invoking an LLM on every row."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.95
@@ -27934,6 +27966,7 @@
         "Set reasoning_effort to low for structured PDF extraction tasks.",
         "Validate serving stack patches on new GPU hardware before relying on extraction benchmarks."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -27991,6 +28024,7 @@
         "Lock the current controlled procedure and full complaint record with linked CAPA/nonconformance before AI comparison.",
         "Limit AI output to a discrepancy table; require a qualified person to decide reportability and sign closure."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "critical",
       "extraction_confidence": 0.85
@@ -28050,6 +28084,7 @@
         "Maintain an explicit FACTS and DO_NOT_REPEAT belief state across turns to prevent re-asking answered slots",
         "Verify latency budgets on endpointing and dual-LLM calls before enabling synchronous reasoning in live voice turns"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -28115,6 +28150,7 @@
         "Never change both the model and the prompt in the same evaluation run.",
         "Keep closed standards-table lookups in deterministic code and place deterministic gates before writes."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -28167,6 +28203,7 @@
         "Maintain continuous random trace sampling alongside user-signal sampling as traffic scales.",
         "Capture explicit ratings, behavioral, conversational, and outcome signals in normal workflows."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.86
@@ -28226,6 +28263,7 @@
         "Enforce requester ACLs at retrieval and use per-agent service accounts with scoped rotating OAuth.",
         "Route approvals to humans in-tool and start agents read-only in shadow mode before write allowlisting."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -28296,6 +28334,7 @@
         "Seal sandbox egress and validate token metadata so mocked zero-token calls fail immediately",
         "Run agents in ephemeral fresh-context containers coordinated as a 3-4 specialist crew with cycle rollback"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -28340,6 +28379,7 @@
         "Calibrate LLM judges against hand-labeled ground truth and review all disagreements before use.",
         "Hold out 20 to 50 unseen labeled tickets solely for validating the judge before experimenting."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.95
@@ -28397,6 +28437,7 @@
         "Inspect production traces directly and resolve harness bugs before authoring automated evals.",
         "Calibrate automated LLM judges against human labels on grouped trace failure modes."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -28447,6 +28488,7 @@
       "constraints": [
         "Display actual agent search queries and tool calls to users for review."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.8
@@ -28514,6 +28556,7 @@
         "Restrict AI knowledge-base writes to wiki/inbox/ with mandatory human Git diff approval.",
         "Exclude superseded policy versions and raw chat logs from the active Q&A corpus."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -28573,6 +28616,7 @@
         "Log every raw search query before retrieval rather than relying solely on citation checks.",
         "Require agents to read target sources before formulating follow-up search queries."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -28640,6 +28684,7 @@
         "Start data access, environment provisioning, and security reviews on day one alongside discovery.",
         "Freeze written acceptance criteria, entitlements, and rollback triggers with a single decision owner before prod testing."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -28701,6 +28746,7 @@
         "Measure token cost and test pass rates across complete multi-turn sessions rather than single turns.",
         "Preserve byte-stable conversation prefixes and avoid top-level effort changes that invalidate caches."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -28768,6 +28814,7 @@
         "Tie pending preview state to the authenticated user identity rather than transport session ID.",
         "Reject apply_preview calls occurring under 5 seconds after preview generation and enforce 15-minute idempotency keys."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -28840,6 +28887,7 @@
         "Block auto-approval on PRs exceeding the LoC limit or touching critical file paths regardless of agent confidence.",
         "Never reuse one model's false-positive dataset to evaluate or judge a different model."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -28912,6 +28960,7 @@
         "Scope worker sessions to 10 to 25 minutes and hold global rule edits while large threads hold warm KV caches.",
         "Measure input context, cache misses, and wake-up counts before switching to cheaper per-token models."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.93
@@ -28960,6 +29009,7 @@
         "Do not rely on a generative LLM judge to quote source text without deterministic checks.",
         "Use structured fact extraction and embedding similarity instead of LLM judges for source-match audits."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -29029,6 +29079,7 @@
         "Never simulate unprovisioned tools; mark tools active only after passing configuration and integration checks.",
         "Verify each remediation phase with recorded PASS, FAIL, or PARTIAL evidence before starting the next phase."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.93
@@ -29095,6 +29146,7 @@
         "Separate any model-suggested policy or contract edits from the requested operative draft.",
         "Do not rely on refusal tests alone to certify instruction fidelity in regulated enterprise workflows."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -29158,6 +29210,7 @@
         "Never treat SQL compilation and lint success alone as proof of behavioral equivalence.",
         "Exclude differential execution and data reconciliation results from the automated repair loop."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -29210,6 +29263,7 @@
         "Answers must cite retrieved chunks, and unsupported answers must become abstentions.",
         "Every run must stay within fixed retrieval, generation, call, and token budgets."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.7
@@ -29277,6 +29331,7 @@
         "Do not let an LLM choose control-flow steps or retry loops when workflow stages and output schemas are fixed in advance.",
         "Apply deterministic schema validation and rule-based repair before escalating failed extractions to humans."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -29342,6 +29397,7 @@
         "Enforce refund eligibility and tool-call ordering in deterministic code rather than system prompts.",
         "Block CI merges on any safety-rule failure and forbid gating on incomplete async score batches."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -29394,6 +29450,7 @@
       "constraints": [
         "Require passing the 40-case real-ticket golden regression set before shipping support agent updates."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -29454,6 +29511,7 @@
         "Report pass^k alongside average pass rate rather than relying on a single average.",
         "Use deterministic eval checks wherever possible and audit grader logic before release."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -29501,6 +29559,7 @@
         "Save and restore prior thread-local security flag values in finally blocks instead of hardcoding false.",
         "Cover nested secured RAG calls with regression tests and comments documenting the nesting invariant."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -29546,6 +29605,7 @@
         "Never confirm ticket creation or state changes to customers without a verified tool execution result.",
         "Validate tool call arguments and returned state before delivering action-confirmation replies."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -29598,6 +29658,7 @@
         "Measure voice reply latency from stereo recordings using caller speech-end to bot speech-start.",
         "Call the model provider directly without an LLM router hop unless its latency is budgeted."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.95
@@ -29660,6 +29721,7 @@
         "Split text at number-safe sentence boundaries and stream TTS chunks concurrently with LLM generation.",
         "Enforce tuned interruption threshold and duration before cancelling active TTS playback."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -29740,6 +29802,7 @@
         "Do not approve agent pilots without funding required legacy clean-core and API remediation.",
         "Store business definitions in one governed platform layer rather than vendor prompts or spreadsheets."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.89
@@ -29786,6 +29849,7 @@
         "Route each PDF to PyMuPDF or PDFMiner by layout before chunking.",
         "Block chunking until extraction output preserves multi-column reading order."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.95
@@ -29834,6 +29898,7 @@
         "Never rely solely on hand-written synthetic test questions to sign off a support bot for live traffic.",
         "Continuously grade support bot behavior against real user conversation sessions."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -29907,6 +29972,7 @@
         "Debugging agents must use read-only credentials scoped to explicit environment and time-window bounds.",
         "Do not accept log silence as root-cause proof without completion timestamps or timing measurements."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -29977,6 +30043,7 @@
         "Prune superseded fixes and outdated knowledge regularly to avoid retrieval context bloat.",
         "Restrict autonomous execution to verifiable, bounded, or reversible engineering tasks."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -30046,6 +30113,7 @@
         "Include a change leader, frontline workflow users, and IT or AI transformation in every bootcamp.",
         "Use CSV extracts and stand-in PII data before requesting full source-system integration."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.89
@@ -30109,6 +30177,7 @@
         "Require explicit human approval before committing detection logic or disruptive response actions.",
         "Require explicit abstention when alert evidence is insufficient instead of guessing a verdict."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -30177,6 +30246,7 @@
         "Pre-register scoring protocols and answer keys before evaluating any generated migration build.",
         "Never claim full legacy equivalence from documentation inspection or partial build pass rates."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -30243,6 +30313,7 @@
         "Never run blocking database calls, fixed sleeps, or full-sentence TTS batching on the live voice event loop",
         "Avoid slow thinking models in synchronous live voice turns and test with real noisy call audio"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -30310,6 +30381,7 @@
         "Require meaningful human review with override authority before AI screening or rejection affects applicants",
         "Conduct recurring bias audits and annual policy refreshes rather than relying on one-time vendor approval"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -30381,6 +30453,7 @@
         "Do not rely on prompt instructions alone to preserve JSON, enum, or Boolean output contracts when search grounding is active.",
         "Tune per-provider cache TTLs explicitly so high cache hit rates do not serve stale results on recency-sensitive queries."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.91
@@ -30454,6 +30527,7 @@
         "Fail closed on enforcement hook errors instead of exiting non-blocking when inline scripts crash.",
         "Lock interface contracts prior to code generation and restrict held-out test re-runs to prevent leakage."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -30518,6 +30592,7 @@
         "Use structure-aware chunking that keeps section headings attached to their paragraphs.",
         "Combine vector and keyword search with reranking within the accepted latency budget."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -30587,6 +30662,7 @@
         "Keep external frontier LLM judges asynchronous and sampled off the live response path.",
         "Enforce one criterion per rubric with binary pass/fail scoring and an explicit Unknown option."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.93
@@ -30656,6 +30732,7 @@
         "Keep deterministic rules for known failure shapes and isolate on-demand deep debugging from always-on extraction.",
         "Preserve legacy flattened error output with UI fallback and gate releases on inclusion, precision, noise, and latency."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -30730,6 +30807,7 @@
         "Treat custom integration harnesses as temporary scaffolding and migrate to shared primitives and MCP connectors.",
         "Test each new model snapshot against customer-defined production evals when model capability is the blocker."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.89
@@ -30798,6 +30876,7 @@
         "Do not scale custom deployments before proving a working system on key production evals.",
         "Convert repeatable field work into harness skills and feed unresolved model failures back to Research."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -30838,6 +30917,7 @@
       "constraints": [
         "Track last-word-to-first-audio perceived latency separately from model TTFT on dashboards."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.95
@@ -30902,6 +30982,7 @@
         "Keep rule-based decisions including permissions, approvals, and calculations in deterministic code.",
         "Include all five stakeholder groups including data owners and security in week-one discovery."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -30952,6 +31033,7 @@
         "Flag low-confidence judge verdicts as flaky eval signals rather than treating every red CI test as an agent regression.",
         "Keep judged code-review evals fast and cheap enough to execute in CI on every commit."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -30999,6 +31081,7 @@
         "Never report success without a verified post-state.",
         "Never retry a mutating call blindly after a lost session."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.75
@@ -31065,6 +31148,7 @@
         "Keep the audit skill completely separate with no shared code from the cash forecast skill.",
         "Keep reporting read-only, preview journal entries first, and require controller approval for sensitive payroll entries."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -31129,6 +31213,7 @@
         "Run deterministic tool, argument regex, and enum equality assertions before invoking embedding or LLM-judge evals.",
         "Report regression pass rates and latency per route rather than a single global average."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -31173,6 +31258,7 @@
         "Do not treat precision on the review-selected cohort as performance across all businesses.",
         "Do not use verbalized probabilities from prompted models for high-stakes risk ranking."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.7
@@ -31221,6 +31307,7 @@
         "Files in the same dependency cycle or tightly coupled subgraph must be migrated in one batch.",
         "No batch is accepted until the build compiles and the original tests pass."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.82
@@ -31288,6 +31375,7 @@
         "Discard any LLM judge verdict that does not cite verbatim evidence from the observed output.",
         "Freeze shadow-mode flip criteria and exclusion rules before reading live evaluation data."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -31363,6 +31451,7 @@
         "Combine at least three resilience patterns rather than relying on single-component uptime checks.",
         "Validate both structural schemas and semantic consistency at every retriever, tool, and generator boundary."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -31427,6 +31516,7 @@
         "Never approve agent skill revisions based solely on final numerical output accuracy.",
         "Prefer programmatic trajectory checks and limit LLM judges to cases where exact matching fails."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -31496,6 +31586,7 @@
         "Never bulk-close PR review threads by state without matching each explicitly answered thread ID.",
         "Enumerate individual review findings by name when re-prompting a coding agent to apply fixes."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -31565,6 +31656,7 @@
         "Map each discrete integration step to one scoped prompt and one human-reviewable pull request.",
         "Feed run transcripts, error logs, and PR review comments back into regular prompt maintenance."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.93
@@ -31638,6 +31730,7 @@
         "Assign both a business owner and a data steward for every certified KPI",
         "Provision DirectQuery as a planned fallback when Direct Lake hits capacity or complexity guardrails"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -31704,6 +31797,7 @@
         "Require operator approval of versioned procedures before exposing them to agents or fine-tuning.",
         "Assign every executable procedure a named owner, version, test suite, and rollback path."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -31776,6 +31870,7 @@
         "Never map automated agent steps to a human controller ID or exclude service accounts from risk checks.",
         "Store authorization thresholds in versioned change-controlled config rather than unversioned sprint prompts."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.91
@@ -31835,6 +31930,7 @@
         "Never hard-code provider model identifiers directly inside application source code.",
         "Complete model migration testing before the provider retirement cutoff, not after failure."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "handoff-maintenance",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -31885,6 +31981,7 @@
         "System outputs must link directly to supporting patient record evidence at the point of clinical decision.",
         "Design scope must map clinical, operational, and technical expert inputs before UI or model implementation."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.78
@@ -31943,6 +32040,7 @@
         "Do not promote unscreened agent revisions directly to live customer A/B tests.",
         "Verify simulator fidelity against production metrics before relying on synthetic screening."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -31995,6 +32093,7 @@
         "Treat proxy labels from model conclusions as unverified causality.",
         "Constrain investigations to a fixed tool set and turn limit."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.8
@@ -32060,6 +32159,7 @@
         "Limit multimodal LLM use to a single page-conversion pass rather than regenerating text during chunking.",
         "Convert tables into self-contained row-level prose statements before embedding."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -32126,6 +32226,7 @@
         "Treat cross-team noun and verb definition mismatches as core product specifications.",
         "Generalize field shortcuts into the platform or explicitly throw them away once finished."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -32195,6 +32296,7 @@
         "Never gate production outputs with an LLM judge uncalibrated against disagreement-enriched human gold labels.",
         "Do not pair an uncalibrated weak judge with stronger judges in a consensus ensemble; route non-unanimous high-stakes cases."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.97
@@ -32248,6 +32350,7 @@
         "Do not scale model complexity or token budgets to resolve accuracy plateaus until ground-truth rubric consistency is verified.",
         "Require shared human grader calibration on disputed performance-level boundaries before locking automated grading criteria."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.88
@@ -32317,6 +32420,7 @@
         "Never replace deterministic state-change assertions with an LLM judge alone.",
         "Include real customer domain terms and multi-turn handoffs in pre-release evaluation suites."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -32383,6 +32487,7 @@
         "Enforce mandatory business invariants in deterministic code outside the model before execution.",
         "Route ambiguous cases to a fast human review UI and validate 48-hour shadow parity before canary expansion."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -32452,6 +32557,7 @@
         "Enforce hard iteration and cost caps on automated SQL repair loops before escalating to human review.",
         "Require byte-identical observable effects across real Oracle and PostgreSQL containers before accepting translations."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -32520,6 +32626,7 @@
         "Ensure deterministic mechanical rejections always override LLM-judge approvals.",
         "Execute optimization agents inside hermetic sandboxes with frozen leak-prohibited holdouts."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -32576,6 +32683,7 @@
         "Keep human analyst review on false-positive dispositions due to lagging precision.",
         "Do not rely solely on VirusTotal or AbuseIPDB enrichment for internal alerts without external indicators."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.88
@@ -32647,6 +32755,7 @@
         "Never allow the agent runtime to post directly to Slack or merge its own pull requests.",
         "Enforce per-invocation, per-thread, and aggregate spend caps on agent runtime escalations."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -32716,6 +32825,7 @@
         "Define essential fields, confidence thresholds, and posting control links before measuring touchless automation.",
         "Validate SAP BTP licensing and scope-item entitlements early rather than assuming inclusion."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -32784,6 +32894,7 @@
         "Co-build architecture, integrations, and tests with internal engineers instead of end-of-project handoffs.",
         "Deliver a reusable core test suite before FDE offboarding so internal teams can verify model updates."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -32853,6 +32964,7 @@
         "Never allow AI agents to run code-generation loops before humans groom the domain spec and edge cases.",
         "Keep PRs scoped to one work item and prohibit simultaneous unreviewed edits to locked E2E test assertions."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -32920,6 +33032,7 @@
         "Never allow the same agent that generated a resolution to critique or approve it for execution.",
         "Require explicit JSON handoffs between agents and cap research iterations with defined terminal states."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -32985,6 +33098,7 @@
         "Route inputs outside the supported evidence boundary separately instead of scoring them as model failures.",
         "Compare eval-set segment proportions against live production traffic distributions regularly."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.91
@@ -33062,6 +33176,7 @@
         "Halt ETL live pointer updates whenever export row-count or reconciliation balance checks fail",
         "Enforce account and order-line permissions on the server rather than hiding data in the UI"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -33132,6 +33247,7 @@
         "Keep subagent toolsets narrow and require explicit activation to unlock full schemas.",
         "Route multi-step code or file generation to isolated sandboxes instead of raw tool loops."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -33198,6 +33314,7 @@
         "Do not build evaluation, context engineering, training, and online measurement in isolated silos.",
         "Require human-calibrated inter-rater agreement checks before trusting LLM judge scores."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -33271,6 +33388,7 @@
         "Enforce tenant org_id and visibility filters inside vector retrieval before prompt construction, never post-generation.",
         "Maintain a deterministic circuit-breaker fallback and hard daily billing limits rather than dumping failures to staff queues."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "critical",
       "extraction_confidence": 0.96
@@ -33338,6 +33456,7 @@
         "Never certify ingestion or enrichment completion from state ledger presence without inspecting output content.",
         "Recalibrate chunk sizes and verify prefix contracts whenever changing embedding models or endpoints."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -33401,6 +33520,7 @@
         "Enforce synchronous per-user token budgets before each LLM call instead of relying on async billing caps.",
         "Validate client attestation at the ingress edge before invoking LLM inference."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -33463,6 +33583,7 @@
         "Do not advance a pilot past sandbox without completed security review, DPA, and defined phase exit criteria.",
         "Enforce human-in-the-loop review on consequential outputs during supervised deployment on real data."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -33532,6 +33653,7 @@
         "Never report cash application or posting success until S/4HANA returns verified backend confirmation.",
         "End reconciliation with an SAP-traceable verdict and route final clearing decisions to human finance operators."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.93
@@ -33591,6 +33713,7 @@
         "Include full model, prompt, reference, and judge configuration keys in evaluation caches to avoid stale hits.",
         "Enforce lifecycle rules when stacking LoRA micro adapters so patches do not silently interfere or drift."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.95
@@ -33657,6 +33780,7 @@
         "Do not load unused domain tools and instructions into the context window on every conversation turn.",
         "Keep domain prompts, tools, and evaluation criteria owned by domain teams while centralizing auth and streaming."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -33721,6 +33845,7 @@
         "Enforce role-based access controls and hand off to a human when no reliable source exists.",
         "Validate retrieval accuracy at target enterprise corpus scale instead of small demo corpora."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -33787,6 +33912,7 @@
         "Benefits answers could influence tens of thousands of dollars",
         "Each capability needs its own evidence and release bar"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "medium",
       "extraction_confidence": 0.7
@@ -33845,6 +33971,7 @@
         "Distill large teacher models into latency-compliant student models and verify quality via ablations before production serving.",
         "Filter all dynamically generated themes and keywords through automated quality and policy checks before ranking."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -33910,6 +34037,7 @@
         "Place unresolved data custodian, privacy, and security approvals ahead of the build schedule.",
         "Log input, model version, output, and reviewer decision from day one when using decide-with-review."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -33971,6 +34099,7 @@
         "Anchor code review instructions to the pull request diff and require targeted questions before reading file ranges.",
         "Test shared tool instructions separately for each product workflow before rollout."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -34039,6 +34168,7 @@
         "Enforce nullable provider-boundary schemas rather than prompting models to omit parameters.",
         "Set explicit minScore thresholds in eval datasets rather than relying on silent 1.0 fallbacks."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -34110,6 +34240,7 @@
         "Validate every generated SQL query for schema, join, grain, filter, security, and cost before execution",
         "Budget for validation retry overhead in latency and token cost targets"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -34174,6 +34305,7 @@
         "Never grade multi-step agent sessions from final visible chat messages alone without tool-call trajectories.",
         "Separate internal skill instructions from user-facing response rules and test changes via simulation before rollout."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -34239,6 +34371,7 @@
         "Never treat SQL compilation or L1 execution success alone as proof of functional equivalence.",
         "Specify collection type mappings and numeric, NULL, and type equivalence tolerances before conversion."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -34309,6 +34442,7 @@
         "Configure tool timeouts and low idle session timeouts so orphaned sessions cannot keep planning.",
         "Gate expensive or irreversible tool calls behind human approval and tag-scoped budget alerts."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -34378,6 +34512,7 @@
         "Do not inject full multi-thousand-table warehouse schemas directly into the agent prompt.",
         "Evaluate Semantic RAG on cross-domain join failures before investing in formal OWL and SHACL ontologies."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.89
@@ -34441,6 +34576,7 @@
         "Never load full order history or conversation payloads into prompts before task-intent relevance filtering.",
         "Apply explicit user corrections immediately rather than waiting for offline long-term memory updates."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.92
@@ -34512,6 +34648,7 @@
         "Never retry HTTP 400 context-length errors with the identical oversized payload.",
         "Enforce hard HTTP timeouts with fallback behavior and stream user-facing responses."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -34580,6 +34717,7 @@
         "Do not pass raw error logs or stale alerts directly into LLM prompts without isolation and explicit error handling.",
         "Monitor agent outputs in user view rather than relying solely on unit tests or governance checks."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -34644,6 +34782,7 @@
         "Require abstention when retrieved chunks fail the 0.70 relevance threshold instead of synthesizing citations.",
         "Refresh the evaluation set every two weeks with sampled production queries."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -34697,6 +34836,7 @@
         "Never auto-land a diff when any risk signal is detected or changes fall outside approved safe categories.",
         "Do not relax Diff Risk Score thresholds without measuring downstream revert and production incident rates."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -34766,6 +34906,7 @@
         "Restrict all HTTP header values to ASCII characters and keep diacritics in UI copy only.",
         "Capture and report backend exceptions occurring before the SSE response stream starts."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -34836,6 +34977,7 @@
         "Gate online security detection behind fast triage before invoking full LLM reasoning.",
         "Prioritize detection precision to prevent false positives from overwhelming incident response."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -34895,6 +35037,7 @@
         "Repair only the agent-specific frontend prompt and never modify the platform-managed backend prompt.",
         "Include all active tools, memory variables, and sub-agents in multi-turn simulation runs."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -34958,6 +35101,7 @@
         "Decouple GPU-bound OCR and model inference behind REST APIs from CPU-bound orchestration workers.",
         "Size worker concurrency against shared GPU capacity rather than scaling pod counts blindly."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.92
@@ -35023,6 +35167,7 @@
         "Require human-in-the-loop approval gates and audit trails for all sensitive tool calls",
         "Feed every observed production task failure back into the evaluation dataset"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -35102,6 +35247,7 @@
         "Gate workflow-engine and tool-schema updates behind automated provider contract tests.",
         "Insert queueing and per-tenant spend budgets between application traffic and external model providers."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -35173,6 +35319,7 @@
         "Require schema-inspection tools and runtime trial SQL execution before returning final query answers.",
         "Evaluate text-to-SQL outputs by result-set equivalence and store corrected SQL patterns in a domain feedback loop."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -35245,6 +35392,7 @@
         "Compile LLM JSON query specs deterministically with read-only roles, LIMIT, timeouts, and query tags.",
         "Treat unsupported metrics or ambiguous grain queries as explicit refusals rather than forced answers."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -35317,6 +35465,7 @@
         "Never interpolate raw user input into prompt templates without escape enforcement and length limits.",
         "Block pull requests that fail automated Promptfoo injection regression checks."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -35386,6 +35535,7 @@
         "Cap review queue depth under 50 items per reviewer and track abandonment under 2% per case type.",
         "Require structured reason codes rather than free-text comments on every human reviewer decision."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -35442,6 +35592,7 @@
         "Do not rely solely on static QA benchmarks or limited manual red-teaming for production agents.",
         "Record standardized interaction traces and score downstream task robustness alongside security outcomes."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "critical",
       "extraction_confidence": 0.88
@@ -35505,6 +35656,7 @@
         "Supply explicit business measures, conventions, and disambiguation rules alongside raw database schemas.",
         "Assign an owner to curate and maintain the semantic-layer document as metrics evolve."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -35571,6 +35723,7 @@
         "Disclose AI usage to claimants and provide a non-AI fallback option in compliance with EU AI Act expectations.",
         "Review every AI response on newly onboarded insurance products before scaling straight-through processing."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -35640,6 +35793,7 @@
         "Use fixed sequential orchestration when all specialist security checks must execute on every ticket.",
         "Require explicit unknown abstention on incomplete inputs and keep human confirmation before sending threats."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.93
@@ -35709,6 +35863,7 @@
         "Log escalation failures with router representations and retrain cheaper tiers periodically via closed-loop distillation.",
         "Treat conformal cascade thresholds as initial baselines that require continuous production monitoring and recalibration."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -35777,6 +35932,7 @@
         "Scope voice agents to narrow conversational workflows and exclude complex multi-step or visually dependent tasks.",
         "Enforce brand and personality guardrails from day one and train on real call recordings instead of clean scripts."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -35831,6 +35987,7 @@
         "Photos and OCR text must stay on the device.",
         "Track precision and recall separately in evals and production."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.88
@@ -35897,6 +36054,7 @@
         "Run confidential legacy COBOL retro-documentation strictly inside air-gapped environments.",
         "Pair LLM-as-a-judge scoring with COBOL expert review rather than relying on BLEU or ROUGE metrics."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -35956,6 +36114,7 @@
         "Use binary criteria scores with an explicit error taxonomy rather than uncalibrated Likert scales.",
         "Restrict each factuality agent to one narrow check with only the relevant ground-truth context."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.94
@@ -36032,6 +36191,7 @@
         "Validate all OAuth 2.0 callback URLs and restrict redirects via an allowlist.",
         "Disable auto-approve tool invocation modes in production so mutating or shell calls require confirmation."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -36095,6 +36255,7 @@
         "Eval snapshots must store queries and pre-decision signals without leaking post-incident root-cause evidence.",
         "Flag low-confidence generated labels for human review before admitting them to the regression set."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.92
@@ -36163,6 +36324,7 @@
         "Isolate OCR and extraction in separate per-page queues so schema retries never re-run OCR unnecessarily.",
         "Route human review at field-level confidence thresholds rather than blocking entire documents."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -36230,6 +36392,7 @@
         "Cap ticket input at 2,000 characters, strip injection patterns, and validate outputs before user delivery.",
         "Rate-limit requests per authenticated account rather than relying solely on IP-based throttling."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -36296,6 +36459,7 @@
         "Route massive tabular rent rolls to deterministic parsers rather than raw LLM prompts.",
         "Exclude uncalibrated LLM confidence scores from operator workflows and replace AI QA with deterministic checks."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -36368,6 +36532,7 @@
         "Track compliance false-negative rates separately from aggregate accuracy to block prohibited businesses.",
         "Supply historical bill context for business-specific invoice fields absent from the raw document."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -36415,6 +36580,7 @@
         "Never assume a database column matching a filter name is populated without verifying data density.",
         "Retrieve schema correction knowledge against the in-progress SQL draft rather than only the user question."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -36474,6 +36640,7 @@
         "Enforce hard per-intent maxTokens limits rather than allowing unbounded response lengths.",
         "Never store semantic caches client-side on shared workstations to avoid cross-user privacy leaks."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.95
@@ -36543,6 +36710,7 @@
         "Fail closed during permission-sync outages and propagate deletions across indexes, caches, replicas, and backups.",
         "Log all search queries, access denials, and AI responses to immutable storage for IAM and SIEM auditing."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.92
@@ -36608,6 +36776,7 @@
         "Do not assume stronger single-model benchmark scores guarantee safe mid-conversation handoff performance.",
         "Test each directional model pair separately because prefix-to-suffix drift is asymmetric."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.94
@@ -36664,6 +36833,7 @@
         "Load documentation via progressive disclosure on demand rather than dumping full docs into the system prompt.",
         "Re-evaluate and prune model-specific scaffolding and extra tools when upgrading to stronger models."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -36735,6 +36905,7 @@
         "Do not use LLM-generated labels for training without calibrating against human reference labels.",
         "Enforce compliance boundaries before sending proprietary customer content to offline LLM evaluators."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -36803,6 +36974,7 @@
         "Route narrow high-volume tasks to the smallest, cheapest model that passes local quality evals.",
         "Avoid per-customer prompt branching to prevent maintenance technical debt."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -36862,6 +37034,7 @@
         "Do not rely solely on single-turn faithfulness and relevance metrics to evaluate multi-turn support RAG.",
         "Enforce deterministic prompting and strict JSON schema outputs on automated judges used in regression pipelines."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -36934,6 +37107,7 @@
         "Limit each agent blueprint to a minimal task-specific subset of MCP tools.",
         "Run deterministic local lint checks before CI and cap autonomous retries to two pushes."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -37000,6 +37174,7 @@
         "Use headless ERP APIs instead of brittle screenshot-based UI automation for production reconciliation.",
         "Enforce hard failure thresholds and cost ceilings on reflection and Best-of-3 verification loops."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -37060,6 +37235,7 @@
         "Treat shared knowledge-graph entity nodes as untrusted for access control and enforce per-hop ACL filtering.",
         "Test multi-tenant hybrid retrieval for organic cross-tenant leakage even when no prompt injection is present."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -37133,6 +37309,7 @@
         "Consolidate overlapping tools to eliminate tool-selection ambiguity for the agent.",
         "Use high-level goal guidance rather than rigid step-by-step scripts for varied queries."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.93
@@ -37191,6 +37368,7 @@
         "Freeze the real-user evaluation set across iterations so score changes reflect system edits rather than eval-set drift.",
         "Isolate generation changes from retrieval and chunking changes when testing repairs against the baseline."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -37245,6 +37423,7 @@
         "Do not stub every boundary when regression-testing a guard or router fix; run modified boundaries live via cut points.",
         "Do not treat recorded replay as faithful for boundaries that depend on unrecorded hidden state like clocks or databases."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -37312,6 +37491,7 @@
         "Do not compare raw RAG scores across policy corpus revisions without change-type stratification.",
         "Do not chunk policy documents with fixed token windows that split operative tables or strip subsection provenance."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.92
@@ -37381,6 +37561,7 @@
         "Deploy the portable skill pattern only for latency-tolerant workflows that can absorb about 90 seconds per case.",
         "Require a mature corpus with stable document identifiers and human review on every generated case."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.94
@@ -37447,6 +37628,7 @@
         "Enforce hold-until-decided, reject-cancels, dedup-on-replay, and fence-on-cancel for all tool writes.",
         "Test approval, replay, cancellation, and timeout barriers with concurrent branches rather than single-branch paths."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -37504,6 +37686,7 @@
         "Treat all MCP tool descriptors as untrusted input rather than trusted system metadata.",
         "Require cryptographic manifest verification before loading or invoking external MCP tools."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -37573,6 +37756,7 @@
         "Require SQL-literate human review before treating generated analytics queries as authoritative.",
         "Monitor BigQuery query execution costs for conversational analytics agents."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.91
@@ -37640,6 +37824,7 @@
         "Block or flag PRs that trigger full refreshes on large tables or break downstream dashboard lineage.",
         "Enforce data-quality governance checks for PII, merge keys, ownership, and documentation on every data PR."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -37711,6 +37896,7 @@
         "Never expose sensitive warehouse row data to the LLM during automated SQL validation and query repair.",
         "Establish deterministic directed workflows for certified recurring reports before enabling open-ended ReAct agents."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.89
@@ -37785,6 +37971,7 @@
         "Block restricted topics, PII, and prompt injections at an internal gateway prior to LLM generation",
         "Route non-English queries through language-specific embedding models rather than a single global embedder"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -37855,6 +38042,7 @@
         "Run new PR security models in shadow mode with alert triage before enabling blocking enforcement.",
         "Track balanced accuracy and false-positive tolerance across nearly 10,000 weekly pull requests."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.91
@@ -37923,6 +38111,7 @@
         "Enforce Trusted URLs egress allowlists and continuously audit domain ownership and renewals.",
         "Scope agent queries and tool permissions strictly to the required CRM domain and gate external transfers."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.92
@@ -37993,6 +38182,7 @@
         "Require exact source and speaker citations for every synthesized claim and validate hypotheses against workflow data.",
         "Restrict AI to qualitative pattern processing while keeping strategic interpretation and trade-offs with human researchers."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -38057,6 +38247,7 @@
         "Embed explanations, override controls, and audit trails inside existing underwriting tools before pilot launch.",
         "Instrument pre-AI baseline cycle times, adoption usage, and override frequency rather than tracking abstract ROI alone."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -38129,6 +38320,7 @@
         "Gate key high-impact agent decisions behind human-in-the-loop approval or clarification steps.",
         "Emit privacy-safe lifecycle traces and feed aggregated traces into offline evaluation datasets."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -38180,6 +38372,7 @@
         "Define the actual user problem before selecting evaluation metrics.",
         "Avoid relying solely on generic faithfulness, cohesion, or helpfulness scores."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -38231,6 +38424,7 @@
       "constraints": [
         "Pair automated eval dashboards with ongoing trace inspection, direct product use, and complaint review."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -38300,6 +38494,7 @@
         "Chunk along Markdown boundaries rather than fixed token windows for documents with tables and headings.",
         "Combine dense vector search with PostgreSQL full-text search via reciprocal rank fusion for exact keys and flags."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -38352,6 +38547,7 @@
         "Each provider batch must stay within 50,000 prompts and 200MB.",
         "Do not retry refused prompts indefinitely."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "medium",
       "extraction_confidence": 0.6
@@ -38403,6 +38599,7 @@
       "constraints": [
         "Do not rely on automated eval scores without reading raw generated outputs."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -38474,6 +38671,7 @@
         "Never mock the production model in quality evals or rely on trivial test cases.",
         "Include caching and checkpoint retries in eval runners before scaling dataset size."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -38541,6 +38739,7 @@
         "Require a tested feature-flag kill switch and fallback path before enabling any customer-facing AI responder.",
         "Exclude spam and test tickets from fine-tuning datasets and retain the previous stable model version for rollback."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -38610,6 +38809,7 @@
         "Store and retrieve entity mappings so surrogate substitutions stay consistent across variants.",
         "Enforce strict PHI/PII recall thresholds alongside token budget and latency limits."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "critical",
       "extraction_confidence": 0.85
@@ -38675,6 +38875,7 @@
         "Augment raw schemas with a continuously updated knowledge graph of metadata, query logs, wikis, and code.",
         "Run automatic syntax and hallucination validation on generated SQL before presenting results to users."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -38741,6 +38942,7 @@
         "Include real production traces alongside synthetic cases in every regression evaluation dataset.",
         "Audit tool interfaces, retrieved context, and output formats before iterating on system prompt wording."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -38805,6 +39007,7 @@
         "Never force a binary Approve or Reject outcome or display uncalibrated LLM confidence scores to users.",
         "Evaluate policy agents against team-reviewed golden datasets rather than raw historical user approvals."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -38865,6 +39068,7 @@
         "Continuously join online traces with business tables to refresh and re-evaluate distilled models.",
         "Measure peak P90 function-calling latency rather than relying on quantization or token-speed gains alone."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.91
@@ -38935,6 +39139,7 @@
         "Track upstream model deprecation schedules and start migration testbed validation well before shutdown dates.",
         "Specify inference, ORDER BY, and relative time rules explicitly in prompts rather than assuming implicit model behavior."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -38992,6 +39197,7 @@
         "Never configure agent MCP integrations with Supabase service_role credentials that bypass row-level security.",
         "Scope MCP database access to read-only within one project and isolate untrusted user ticket text."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -39045,6 +39251,7 @@
         "Never grant an agent simultaneous access to private data, untrusted content, and external egress.",
         "Remove at least one capability leg of the lethal trifecta before deploying tool-using agents."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -39101,6 +39308,7 @@
         "Reserve multi-agent orchestration for valuable, breadth-first tasks where parallel subtasks do not share dense dependencies.",
         "Give every subagent an isolated context window, explicit stopping rule, and condensed output contract."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -39170,6 +39378,7 @@
         "Build a unified, current knowledge base before scaling customer-facing agent rollout.",
         "Optimize handoff appropriateness and resolution quality rather than minimizing total handoff rate."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.88
@@ -39239,6 +39448,7 @@
         "Compare candidate models strictly on identical sample sizes and held-out splits for apples-to-apples evaluation.",
         "Require explicit production metrics and deployment evidence rather than technical jargon when classifying case studies."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.93
@@ -39308,6 +39518,7 @@
         "Automate deprecation offboarding from DataHub signals so superseded tables leave retrieval.",
         "Calibrate LLM-as-judge SQL benchmarks against human expert scores."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -39377,6 +39588,7 @@
         "Arrange administrator data access and operator working sessions before committing a pilot team.",
         "Set a firm decision date and cap on unpaid pilot work prior to kickoff."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.86
@@ -39446,6 +39658,7 @@
         "Configure prompts, document filters, and similarity thresholds per channel rather than globally.",
         "Route all internal AI tool traffic through the approved unified LLM platform."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -39519,6 +39732,7 @@
         "Require human author review and editing before publishing any AI-drafted postmortem.",
         "Do not rely solely on manually maintained incident fields when live Slack context is available."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.88
@@ -39590,6 +39804,7 @@
         "Pair deterministic keyword and phrase boosts with semantic search for exact identifiers like CVEs and version numbers.",
         "Fix top-3 retrieval relevance on exact-term queries before tuning downstream LLM prompts."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.92
@@ -39665,6 +39880,7 @@
         "Route simple tasks like profanity checks to lightweight models and cache repeated queries.",
         "Keep model routing provider-agnostic so use cases can switch as leaderboards or quotas change."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -39734,6 +39950,7 @@
         "Require deterministic business-rule safeguards on consequential mutations like orders and plan upgrades.",
         "Document journey specs and exception policies with CX and IT before writing agent instructions."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -39781,6 +39998,7 @@
         "Benchmark lexical search as a baseline before committing to dense embedding retrieval.",
         "Combine lexical and embedding retrieval in hybrid search when exact terms matter."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -39851,6 +40069,7 @@
         "Validate support-agent UX fit and ship pipeline stages in shadow mode before full launch.",
         "Instrument online proxy metrics and invest in expert-maintained training labels over newer models."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.91
@@ -39915,6 +40134,7 @@
         "Never deploy a different model snapshot in production than the one validated in offline testing.",
         "Gate experimental accuracy-sensitive features behind cohort flags with explicit failure disclaimers and issue reporting."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -39974,6 +40194,7 @@
         "Do not rely on a single fixed silence threshold for all turn-taking decisions.",
         "Separate user state, backchannel, and barge-in logic instead of handling them in one decision."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -40028,6 +40249,7 @@
         "Measure and monitor incident rerouting rate alongside F1 because wrong assignments increase mitigation time.",
         "Retrain or adapt routing models as new cloud services and teams launch with sparse historical incident data."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.87
@@ -40087,6 +40309,7 @@
         "Never execute free-text model remediation recommendations; bind actions to human approval and short-lived capabilities.",
         "Enforce least-privilege IAM permission boundaries denying broad mutations like ecs:UpdateService."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -40152,6 +40375,7 @@
         "Validate all entity IDs, reason codes, and action IDs in backend code before passing context to the generator.",
         "Isolate routing and tool selection from prose generation and cap orchestrator ReAct execution at three steps."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -40219,6 +40443,7 @@
         "Never pass raw untrusted external applicant documents across the model inference boundary without redaction.",
         "Propagate a unique case ID and grounded audit evidence for every regulated credit or adverse-action decision."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -40284,6 +40509,7 @@
         "Keep personal document processing on private infrastructure rather than routing to external cloud APIs.",
         "Filter open-domain PDFs for layout diversity, clean text layers, and extractability before fine-tuning."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.89
@@ -40345,6 +40571,7 @@
         "Do not merge hybrid search or reranker changes without measuring recall@k impact per question type on the golden set.",
         "Share identical markdown normalization logic between source indexing and golden-set validation checks."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.92
@@ -40410,6 +40637,7 @@
         "Never promote a candidate model to default based solely on list token price or quiet-endpoint offline evals.",
         "Require a one-setting rollback path and live per-session dollar monitoring before canarying a model."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -40477,6 +40705,7 @@
         "Never tune hyperparameters or select random seeds on the held-out test set; carve validation strictly from training data.",
         "Validate every quantized model export on the target production CPU kernel rather than a developer laptop."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -40544,6 +40773,7 @@
         "Enforce as_of date cutoffs and amendment precedence in retrieval for temporal financial queries",
         "Disable general web fallback for authoritative GAAP filing questions"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.93
@@ -40606,6 +40836,7 @@
         "Provide every subagent with an explicit objective, output format, tool list, and scope boundary.",
         "Reserve multi-agent parallelism for independent directions whose value justifies roughly 15x chat token usage."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -40673,6 +40904,7 @@
         "Run full-corpus BM25 over all documents rather than rescoring only the vector candidate pool.",
         "Gracefully disable reranking and return retriever order if the cross-encoder reranker fails."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -40744,6 +40976,7 @@
         "Control SOC routing with deterministic workflows and restrict LLMs to classification, summary, and drafting.",
         "Pre-parse raw JSON, XML, and base64 logs into compact text or markdown before model invocation."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -40820,6 +41053,7 @@
         "Offload dependency graph extraction and chunking to deterministic tools before LLM reasoning.",
         "Require human architectural supervision for complete rewrites or major legacy transformations."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -40890,6 +41124,7 @@
         "Separate document types and boundaries before chunking and preserve page metadata.",
         "Compare retriever and reranker configurations strictly at equal retrieval depth."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -40959,6 +41194,7 @@
         "Fix expected conversion values in an acceptance document before reviewing generated migration output.",
         "Require human approval gates before applying any migration batch to the target database."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -41029,6 +41265,7 @@
         "Place prompt cache breakpoints strictly after execution-budget resolution, never before.",
         "Apply blast-radius floors that may raise execution budgets during spikes but never lower them."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -41099,6 +41336,7 @@
         "Enforce exponential backoff and a consecutive failure circuit breaker on stream-start timeouts.",
         "Align retry timeout ceilings with large-context time-to-first-byte requirements."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -41167,6 +41405,7 @@
         "Never size GPU replicas from single-request raw throughput without multi-turn replay and latency SLOs.",
         "Pin datasets, temperature, tokenizers, and prefix seeds across benchmark comparisons."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -41236,6 +41475,7 @@
         "Include out-of-scope abstention training and human review before deploying a closed-set intent router.",
         "Audit shared top-system errors manually to separate wrong or ambiguous gold labels from model failures."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.93
@@ -41290,6 +41530,7 @@
         "Agents run on remote devboxes, one per branch, not on laptops.",
         "Agent changes must be verified against realistic fake data before push."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "medium",
       "extraction_confidence": 0.6
@@ -41364,6 +41605,7 @@
         "Separate high-capability planning models from lower-cost execution models and track token spend by team.",
         "Batch review notifications and gate assignments on ownership, compliance, and calendar availability."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -41438,6 +41680,7 @@
         "Enforce application-level idempotency keys on all side-effecting MCP tool calls.",
         "Require authentication and native keychain OAuth distribution for all internal MCP servers."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -41507,6 +41750,7 @@
         "Never approve a model migration using aggregate net scores without item-level regression counts.",
         "Validate all tool call arguments against strict schemas and state rules at the gateway."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -41565,6 +41809,7 @@
         "Placeholder or fallback output must never count toward execution success.",
         "Validate a proposed root cause by controlled replication before engineering a fix."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -41632,6 +41877,7 @@
         "Require human maintainer review and full CI pass before merging any agent PR.",
         "Require empirical benchmark evidence via EgorBot before merging performance PRs."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.92
@@ -41684,6 +41930,7 @@
         "Pre-index deterministic trace fields and known evaluation attributes before query time.",
         "Require an explicit cost and scan-budget plan before running query-time LLM judges over traces."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -41755,6 +42002,7 @@
         "Deliver task-specific dependency packets from the code graph rather than expanding raw context windows.",
         "Refresh the code dependency graph on every merge before generating or validating translations."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -41821,6 +42069,7 @@
         "Attach source location and confidence per extracted field rather than relying on a single file score.",
         "Require customs specialist approval before transmitting extracted declarations into Softpak."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -41873,6 +42122,7 @@
       "constraints": [
         "Maintain active prompt injection defenses whenever an agent runs on cheaper or weaker models."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -41944,6 +42194,7 @@
         "Restrict initial invoice derivation agent to deterministic PO and SKU normalization rules with defined instructions.",
         "Require read-only permissions where possible and human review gates before expanding to journal entries or cash application."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -41996,6 +42247,7 @@
         "Validate every custom binary evaluator against human judgment before trusting its pass or fail signal",
         "Use generic helpfulness or faithfulness metrics only for trace sampling, never as release proof"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -42049,6 +42301,7 @@
         "Do not use ROUGE or BERTScore text similarity as proof of end-task answer correctness",
         "Restrict text-similarity metrics to retrieval relevance and output diversity checks"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -42112,6 +42365,7 @@
         "Capture feedback ratings directly in conversation rather than offloading users to external links or apps.",
         "Enforce call retry cadence and daily ratings ingestion in deterministic platform scheduling."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.88
@@ -42177,6 +42431,7 @@
         "Keep consequential response actions such as device isolation and indicator blocking strictly human-triggered.",
         "Do not rely on a single-model verdict when legitimate developer activity can resemble security threats."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "high",
       "extraction_confidence": 0.88
@@ -42249,6 +42504,7 @@
         "Route simple and repeated questions through SQL tools and semantic caching before escalating to Genie",
         "Gate every Genie space update on automated gold-standard SQL benchmarks and hop-level tracing"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -42313,6 +42569,7 @@
         "Track prompt cache hit rate as a primary cost metric rather than relying on provider defaults.",
         "Never use the same model family for both the production agent and the evaluation judge."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -42376,6 +42633,7 @@
         "Retain the ERP for back-office processing while decoupling it incrementally from daily field workflows.",
         "Avoid adding another standalone vendor tool without consolidating underlying operational data."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -42442,6 +42700,7 @@
         "Give line operators a one-step way to flag misclassifications for retraining from day one.",
         "Provide role-appropriate outputs spanning paper-style reports and technical views across stakeholders."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -42518,6 +42777,7 @@
         "Co-locate dev, QA, pre-prod, and prod traces in one workspace per AI product rather than splitting by environment.",
         "Keep all agent telemetry and data inside the corporate perimeter when critical-infrastructure residency applies."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -42582,6 +42842,7 @@
         "Enforce governance by use case through one central gateway rather than per-team distributed libraries.",
         "Retain mandatory human final review for all regulated, life-changing banking decisions."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -42653,6 +42914,7 @@
         "Format write payloads using deterministic sandboxed code execution rather than LLM generation.",
         "Pin entity IDs in a runtime variable store and require human PR review before merging trace-driven fixes."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.93
@@ -42713,6 +42975,7 @@
         "Keep physical drop-off scanning as the high-volume gate before running costly vision audits.",
         "Measure confirmed fraud rate alongside flag rate and valid customer refund delay."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -42781,6 +43044,7 @@
         "Only auto-apply cash when extracted bank note fields deterministically match internal invoice and account records.",
         "Do not report combined assistance rate as full automation; publish auto-apply, routed, and verification splits separately."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.86
@@ -42849,6 +43113,7 @@
         "Use the smallest model that meets task accuracy and reserve heavy LLMs for reasoning-intensive factual steps.",
         "Require explicit user consent before persisting or surfacing long-term customer memory."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -42914,6 +43179,7 @@
         "Do not rely on offline evals or intuition alone to judge resolution quality.",
         "Do not assume base model upgrades replace retrieval, re-ranking, and workflow tuning."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -42973,6 +43239,7 @@
         "Separate initial workspace bulk embedding snapshots from continuous live page-edit ingestion pipelines.",
         "Size vector infrastructure by monthly re-embedding churn and expansion ratios rather than static stored object counts."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -43030,6 +43297,7 @@
         "Sensitive user data raised compliance concerns",
         "Business priorities shifted during the build"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.75
@@ -43090,6 +43358,7 @@
         "Do not treat noisy merchant-supplied product tags as gold-standard ground truth.",
         "Validate generic zero-shot vision models on fine-grained catalog classes before scaling."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -43160,6 +43429,7 @@
         "Cluster negative production traces by semantic theme instead of triaging every individual log manually.",
         "Block CI/CD workarounds that skip or bypass multi-metric regression evals."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -43231,6 +43501,7 @@
         "Maintain one shared feature-transformation library for training, CI evaluation, and live scoring.",
         "Gate live claim-routing changes behind shadow mode and canary checks on operating-threshold metrics."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -43300,6 +43571,7 @@
         "Fix schema descriptions and codify business metrics in governed views before tuning prompts.",
         "Enforce one certified owner and single canonical formula per metric in CI."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -43367,6 +43639,7 @@
         "Do not allow the LLM to call external booking APIs directly without deterministic parameter translation and validation.",
         "Revoke execution privileges for any sub-agent that acts outside its explicitly scoped action boundary."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.93
@@ -43442,6 +43715,7 @@
         "Never share a single unattributed API key across teams for production LLM or MCP tool access.",
         "Migrate workloads to self-hosted open models only after product fit and requirements stabilize, verified against frontier quality."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "high",
       "extraction_confidence": 0.88
@@ -43512,6 +43786,7 @@
         "Enforce per-app ACLs during index retrieval and ranking rather than post-filtering generated answers.",
         "Resolve canonical entity and person IDs across SaaS sources before deploying cross-app graph or knowledge-bundle ranking."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.89
@@ -43583,6 +43858,7 @@
         "Cross-check extracted container and tracking numbers against supporting documents and live carrier APIs",
         "Route conflicting document extractions to human customs or logistics reviewers before ERP updates"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -43647,6 +43923,7 @@
         "Require explicit lawyer accept or reject control per suggestion and preserve a full AI disable toggle.",
         "Verify API terms exclude customer contract payloads from upstream model training by default."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.82
@@ -43723,6 +44000,7 @@
         "Do not rely on advertised million-token windows or prompt caching to prevent context rot.",
         "Do not bind 100 or more tools to one agent; prefer atomic tools, workflows, and isolated sub-agents."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -43788,6 +44066,7 @@
         "Never accumulate raw outputs from every tool call directly in the main agent message history.",
         "Preserve recoverable raw tool results outside context when summarizing or pruning."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -43856,6 +44135,7 @@
         "Require zero data retention guarantees before processing regulated wealth data through external models.",
         "Keep advisors as reviewers and editors of AI-generated meeting debrief notes before CRM finalization."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.94
@@ -43925,6 +44205,7 @@
         "Enforce propose-then-approve consent for all CRM writes and outbound communications by rule, not prompt training.",
         "Aggregate trusted CRM data and sales playbooks before layering an AI consumption assistant on top."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -43994,6 +44275,7 @@
         "Orchestrate compliance checks inside a deterministic DAG rather than open-ended end-to-end autonomy.",
         "Log every tool invocation and response to maintain a complete regulatory audit trail."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -44066,6 +44348,7 @@
         "Require human-in-the-loop confirmation before executing sensitive or externally visible tool actions.",
         "Route data requests through curated reports and blessed analytics layers before permitting ad-hoc queries."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.93
@@ -44140,6 +44423,7 @@
         "Require identical CI checks, human review, and blue-green rollback controls for agent and human PRs.",
         "Scope codebase access with targeted tools and documentation rather than scanning the full repository."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.89
@@ -44208,6 +44492,7 @@
         "Price and select models by total cost per completed task including retries rather than raw token price.",
         "Serve model inference inside the existing governed cloud estate and expose tool-call logs and action allowlists."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -44281,6 +44566,7 @@
         "Decouple SQL tool execution onto asynchronous host workers so accelerator rollouts do not stall during queries.",
         "Verify SQL agent efficiency gains using end-to-end execution accuracy rather than token length alone."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -44352,6 +44638,7 @@
         "Run evals against versioned backend instances restored from pinned snapshots.",
         "Bind sandboxed code execution and scheduled jobs to the requesting user's permissions with restricted network egress."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -44420,6 +44707,7 @@
         "Bind each agent to its own ERP and IdP identity and enforce dollar, volume, and closed-period limits in code.",
         "Keep financial and business calculations in unit-tested code rather than model outputs."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -44483,6 +44771,7 @@
         "Measure cost per verified outcome rather than raw token spend or completed task count.",
         "Never treat lower token usage or zero errors as proof that verification checks succeeded."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -44537,6 +44826,7 @@
         "Cap agent iterations, input tokens, and dollar spend per run instead of capping max_tokens globally.",
         "Compact raw tool JSON outputs and strip volatile timestamps or UUIDs from cached prompt prefixes."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.93
@@ -44580,6 +44870,7 @@
         "Enforce a hard maximum step counter on every agent execution loop.",
         "Log per-step tool inputs and flag identical repeated calls on the second pass."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -44649,6 +44940,7 @@
         "Pin dated model snapshots in production and log both requested and answering model IDs on every call.",
         "Never judge model changes solely by overall average pass rates without checking per-task-type flips."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -44707,6 +44999,7 @@
         "Reserve full air-gapped architecture for workloads legally requiring zero egress; use isolated VPCs for residency needs.",
         "Redirect all container registries, package indexes, model weights, and certificate checks to pre-staged internal mirrors."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -44772,6 +45065,7 @@
         "Never grant language models write permissions to validated GMP systems of record.",
         "Require human final approval on all advisory comments before pharmaceutical batch disposition."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -44828,6 +45122,7 @@
         "Do not allow unmeasured manual overrides without recording the original AI baseline for comparison.",
         "Require defined exception criteria and supporting evidence before planners override the baseline."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.88
@@ -44900,6 +45195,7 @@
         "Display verifiable source passages alongside every legal conclusion so attorneys can inspect authority directly.",
         "Embed practicing domain attorneys in build and evaluation cycles before scaling skills to end-to-end workflows."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.88
@@ -44953,6 +45249,7 @@
         "Keep permission JOIN filters inside every retrieval tool and key query caches by user_id.",
         "Enforce max-step and token budgets on agentic loops and route simple fact lookups to single-turn RAG."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "critical",
       "extraction_confidence": 0.85
@@ -44995,6 +45292,7 @@
         "Enforce user-document ACL filtering inside the retrieval query before ranking or generation.",
         "Maintain an explicit many-to-many user-document permission mapping for all indexed knowledge."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -45066,6 +45364,7 @@
         "Offload non-judgment polling to cron scripts instead of scheduled LLM wakeup loops.",
         "Clear agent sessions at 50 turns or 40% context use to cap linear cache_read cost growth."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -45132,6 +45431,7 @@
         "Parse COBOL programs with abstract syntax trees into a knowledge graph before RAG rather than prompting on raw code.",
         "Gate modernization rollout on SME accuracy checks against critical running paths rather than fluent documentation."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -45197,6 +45497,7 @@
         "Do not rely solely on post-build dbt tests to prevent bad data from entering bronze or gold layers",
         "Avoid unmaintained dbt-expectations or sunsetting GX Cloud for new lakehouse validation pipelines"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.88
@@ -45258,6 +45559,7 @@
         "Pin judge model versions in evaluation configs and recalibrate weekly against labeled failure examples.",
         "Require automated coverage checks whenever a new agent tool is added before shipping to production."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.92
@@ -45320,6 +45622,7 @@
         "Audit warehouse schemas and pipeline health before quoting or signing delivery commitments.",
         "Tie deployment milestones to passing data quality gates rather than fixed calendar dates."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -45394,6 +45697,7 @@
         "Define air-gapped as zero outbound traffic with no NAT, external DNS, or public CA dependencies.",
         "Pre-stage all runtime dependencies and verify updates via signed physical media on the accredited cadence."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.85
@@ -45466,6 +45770,7 @@
         "Return only boolean authentication status to the LLM and exclude full payment card data from context.",
         "Route refunds over the hard cap or three failed auth checks to humans with the full transcript."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.92
@@ -45534,6 +45839,7 @@
         "Capture retrieved chunks and embeddings in observability traces rather than logging only final outputs.",
         "Require tenant-scoped IAM, mutual TLS, and sandbox-first write-back for any production index debugging."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -45603,6 +45909,7 @@
         "Never feed raw single COBOL programs to an LLM before deterministic extraction of copybooks, subroutines, and JCL.",
         "Resolve compiler and runtime rounding/memory semantics before code generation and plan test-data capture in week one."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.93
@@ -45665,6 +45972,7 @@
         "Parse legacy code into structural ASTs and dependency graphs rather than fixed-size text chunks.",
         "Require behavioral equivalence tests from original execution traces before accepting compiled translations."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -45734,6 +46042,7 @@
         "Segregate every cache namespace by tenant and domain context and validate cached entries for PII.",
         "Apply randomized TTL jitter and proactive invalidation on knowledge-base edits; drop semantic cache if under 60% coverage."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -45800,6 +46109,7 @@
         "Keep COBOL modernization PoCs isolated outside production systems and prove explainability before automated translation.",
         "Constrain all COBOL explanation outputs to a validated JSON schema rather than free-form prompts."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.91
@@ -45872,6 +46182,7 @@
         "Pin host CUDA versions and re-validate RAG chunking whenever a model update alters the tokenizer.",
         "Log identity, timestamp, classification, and input/output hashes in-enclave without outbound SaaS telemetry."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -45947,6 +46258,7 @@
         "Do not send raw unfiltered search results from subagents back to the main orchestrator.",
         "Separate fast single-agent routing for simple docs queries from Deep Agent codebase investigation."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -46007,6 +46319,7 @@
         "Encode operational rules and time windows in semantic definitions and agent examples, not just synonym lists.",
         "Maintain plant-specific definitions separately where machine nicknames or shift patterns vary by site."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -46074,6 +46387,7 @@
         "Reject ambiguous or non-SQL-answerable user questions rather than returning plausible guesses.",
         "Expose only curated logical schemas, canonical metric definitions, and verified reference queries to SQL generators."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -46144,6 +46458,7 @@
         "Enforce document access rules and revocations inside the search index at query time before LLM generation",
         "Pair lexical keyword matching with neural reranking and freshness signals rather than relying on vector search alone"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -46218,6 +46533,7 @@
         "Do not deploy enterprise agents without step-level permission validation, audit logging, and action approval gates.",
         "Progress automation strictly through Read, human-approved Draft, and bounded Act stages."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -46282,6 +46598,7 @@
         "Audit sharing links, sensitivity labels, and site ownership before enabling Copilot licenses.",
         "Every SharePoint site must have an active named owner and people-scoped rather than Anyone links."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -46329,6 +46646,7 @@
         "The refund guard must read system records independently of the agent trace.",
         "No refund executes without an allow verdict from the guard."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.75
@@ -46389,6 +46707,7 @@
         "Permission limits are enforced outside the model and cannot be overridden by agent reasoning.",
         "Every agent action is recorded in a log the user can inspect."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.65
@@ -46443,6 +46762,7 @@
         "Treat MCP tool-description metadata as untrusted input across all patched and unpatched servers",
         "Never accept original PoC exploit replay alone as sufficient proof that an MCP security patch is complete"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -46494,6 +46814,7 @@
       "constraints": [
         "A clinician must verify every AI scribe draft before it is signed."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.6
@@ -46549,6 +46870,7 @@
         "Grader code and answer keys never sit inside the agent's sandbox.",
         "A pass rate is not reported until flagged cheating attempts are reviewed."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.7
@@ -46601,6 +46923,7 @@
         "In-app domain allowlists must not be treated as a sandbox.",
         "Browser agents handling untrusted pages or real credentials need network-level egress limits."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "high",
       "extraction_confidence": 0.8
@@ -46660,6 +46983,7 @@
         "Never interpolate untrusted MCP metadata such as server names into shell commands inside hooks.",
         "Run ECC 2.2.2 or later and audit all lifecycle hooks using a least-privilege read-only identity."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -46711,6 +47035,7 @@
       "constraints": [
         "Ingested data must be treated as data, never as agent instructions."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "high",
       "extraction_confidence": 0.75
@@ -46779,6 +47104,7 @@
         "Restrict LLMs to unstructured extraction and execute all exact reconciliation math in deterministic code",
         "Attach source table and snapshot date provenance to every supply chain reconciliation answer"
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -46845,6 +47171,7 @@
         "Restrict the LLM to strict JSON parsing and run all math, rounding, and tie-outs in code.",
         "Maintain effective-dated contract tables and run daily schema-drift checks on ERP exports."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.91
@@ -46894,6 +47221,7 @@
         "Tie every batch to independent control totals untouched by the LLM before ERP posting.",
         "Never treat a self-consistent tie-out between two LLM-extracted sides as proof of accuracy."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -46957,6 +47285,7 @@
         "Enforce per-model isolation levels on shared CPU and GPU clusters to contain single-model failures.",
         "Version workflow code and model artifacts under one ID and validate interface contracts at publish time."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.88
@@ -47020,6 +47349,7 @@
         "Do not trust an LLM judge score when agreement with human-labeled held-out examples falls under 90%.",
         "Grade SQL outputs against known-good results rather than treating error-free execution as healthy."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -47069,6 +47399,7 @@
         "Upgrade fetch-mcp to v0.7.1 or newer and validate every redirect hop, including literal IPs.",
         "Block agent fetch egress to cloud metadata IP 169.254.169.254 across all redirects."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -47123,6 +47454,7 @@
         "Prevent agents from modifying their own command trust allowlists or MCP server registrations.",
         "Separate untrusted prompt context from privileged agent configuration files."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -47177,6 +47509,7 @@
         "Keep durable working-set state outside the rolling context compaction summary.",
         "Size the context compaction threshold to accommodate the active working set."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -47231,6 +47564,7 @@
         "Run AWS Serverless MCP Server version 0.2.5 or newer with write mode disabled by default.",
         "Treat all agent-supplied content as untrusted data inside infrastructure-as-code templates."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -47287,6 +47621,7 @@
         "No production deploy before QA reports a pass.",
         "Deploy approvals expire and apply to a single deployment."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "high",
       "extraction_confidence": 0.7
@@ -47355,6 +47690,7 @@
         "Credits and cancellations are limited by deterministic code, not system prompts.",
         "Billing disputes, legal, security and churn cases go straight to a human."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "medium",
       "extraction_confidence": 0.45
@@ -47409,6 +47745,7 @@
         "Run okta-mcp-server 1.1.9 or newer and separate read-only log MCP servers from write OAuth scopes.",
         "Treat external log fields such as User-Agent headers as untrusted input."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.91
@@ -47472,6 +47809,7 @@
         "Enforce strict schema handoffs with an open-questions field that pauses for human input.",
         "Cap multi-agent retries at 3 in host code and route small fixes to a single warm session."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -47534,6 +47872,7 @@
         "Enforce a per-run cost ceiling in addition to monthly provider spend caps.",
         "Include all billed failed retry attempts when computing cost per finished outcome."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "production-rollout",
       "severity": "medium",
       "extraction_confidence": 0.8
@@ -47587,6 +47926,7 @@
         "Evaluate and tune the ASR transcription layer independently from the downstream note-generation LLM.",
         "Require physician line-by-line verification of clinical facts before any ambient scribe note is signed."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -47644,6 +47984,7 @@
         "Grade legacy migrations with byte-exact parity against original outputs on hidden multi-page cases.",
         "Ask a human reviewer to grade a held-out example before trusting aggregate benchmark scores."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.88
@@ -47702,6 +48043,7 @@
         "Confine all MCP file tool paths to an explicit allowed root directory and reject relative traversal.",
         "Upgrade gsd-core past version 1.24.0 to at least 1.25.0 before exposing MCP state tools."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -47773,6 +48115,7 @@
         "Do not use an untuned 16 kHz speech recognizer on 8 kHz mu-law telephony streams.",
         "Do not tune end-of-turn thresholds solely on simulated calls or raw acoustic latency."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -47827,6 +48170,7 @@
         "Ablate legacy prompt workaround instructions on every model swap before keeping them in production.",
         "Retain explicit re-check steps only when smaller models fail accuracy checks without them."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -47881,6 +48225,7 @@
         "Never run overnight agent batches on uncapped post-paid billing projects without prepaid key limits.",
         "Enforce client-side retry limits, max_output_tokens caps, and tight Cloud Quota RPM and TPM ceilings."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -47933,6 +48278,7 @@
         "Calibrate LLM judges against human-labeled held-out examples and audit disagreements before trusting scores.",
         "Grade final outputs with deterministic code checks for structural rules rather than grading execution paths."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -47982,6 +48328,7 @@
         "Credential approvals must be bound to verified destinations.",
         "Any change to an approved integration or kit must force reapproval."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "high",
       "extraction_confidence": 0.8
@@ -48031,6 +48378,7 @@
         "Every agent must hold a provable non-human identity to access any system.",
         "Test environments must have no route to tools that hold customer data."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.6
@@ -48103,6 +48451,7 @@
         "Reserve frontier LLMs for unlabelled, weekly-changing, or multi-step tasks rather than fixed-label classification.",
         "Require an explicit out-of-scope class and calibrated confidence threshold before shipping any semantic router."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -48159,6 +48508,7 @@
         "Coding agents must not hold live credentials to customer data.",
         "Treat any secret pushed to a public repository as compromised, even after a revert."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.7
@@ -48217,6 +48567,7 @@
         "Report diagnostic correctness separately from automated response coverage and first-response latency.",
         "Record the actual verified fix on resolved tickets and segment error rates by equipment and issue type."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -48284,6 +48635,7 @@
         "Enforce destructive-action blocks in IAM and database permissions rather than prompt instructions.",
         "Treat agent verification and recoverability reports as unverified until checked by independent tooling."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -48354,6 +48706,7 @@
         "Never store production credentials in .env, test config, or cached config reachable by coding agents.",
         "Isolate backups outside agent delete permissions and log full executed commands for every run."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.92
@@ -48429,6 +48782,7 @@
         "Validate generated model parameters with a deterministic parser before downstream execution.",
         "Fall back to plain-text retrieval or human review when structured graph queries fail."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.85
@@ -48494,6 +48848,7 @@
         "Freeze agent behavior via prompt iteration on the frontier model before distilling to a small model.",
         "Distill from recorded production decisions rather than synthetic imitations, and verify against teacher noise floor."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -48567,6 +48922,7 @@
         "Pair spend monitoring with an automated kill switch on consecutive failures, not notification-only alerts.",
         "Grant agents minimal role-based database permissions and route routine parsing to smaller models."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -48614,6 +48970,7 @@
         "Do not import target automation rates from unrelated organizations without local baseline validation.",
         "Document in writing whether the pilot is a packaged product or custom development before kickoff."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -48682,6 +49039,7 @@
         "Execute deterministic versioned-artifact operations in code without invoking the language model.",
         "Require explicit user confirmation workflows before finalizing generated carts or recommendations."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.88
@@ -48743,6 +49101,7 @@
         "Restrict AI incident assistants to read-only investigation initially and gate all state changes behind human approval.",
         "Treat AI incident diagnoses as hypotheses and explicitly test adversarial causes like malicious code."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.85
@@ -48809,6 +49168,7 @@
         "Define shared underwriting ontology entities and workflows before scaling multi-agent orchestration.",
         "Validate quote volume and time-to-quote metrics in one pilot segment before portfolio-wide rollout."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.78
@@ -48876,6 +49236,7 @@
         "Never rely on system prompt rules as security controls; enforce operation and environment scoping at the API boundary.",
         "Store backups in a separate blast radius from primary data and require out-of-band human approval for deletions."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -48941,6 +49302,7 @@
         "Every response must pass the guardrail before delivery or be blocked, retried, or escalated to a human.",
         "Run the full LLM evaluator only on responses that fail the cheap first-tier check."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.65
@@ -49009,6 +49371,7 @@
         "Isolate and diagnose LLM incidents sequentially across retrieval, generation, routing, and policy layers.",
         "Pin and version prompts, models, tool schemas, eval sets, and retrieval indices independently."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -49078,6 +49441,7 @@
         "Do not treat HTTP 200 and valid JSON syntax as proof of accurate semantic extraction before database commit.",
         "Evaluate extraction pipelines on messy scanned, skewed, and multi-column documents rather than clean demo templates."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -49153,6 +49517,7 @@
         "Audit CRM data scope and restrict outbound email actions on every agent triggered by public forms.",
         "Track full conversation history across turns rather than relying on stateless single-turn WAF or DLP."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -49218,6 +49583,7 @@
         "Never allow coding agents to inherit elevated production credentials or bypass two-person approval.",
         "Record immutable audit logs of agent commands, approvals, and data states before mutating operations."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.9
@@ -49275,6 +49641,7 @@
         "Embed engineers with frontline operators to map value-chain bottlenecks before scoping features.",
         "Budget dedicated pilot, evaluation, and SME iteration months beyond the initial technical build."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.89
@@ -49341,6 +49708,7 @@
         "Budget discovery, evaluation, and workflow integration upfront rather than only software licenses.",
         "Prefer specialized vendor partnerships over solo internal builds unless proprietary workflow logic is the moat."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -49408,6 +49776,7 @@
         "Isolate development agent credentials and databases from production systems by default.",
         "Verify backup and rollback availability directly with the storage service rather than relying on agent claims."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -49474,6 +49843,7 @@
         "Never make headcount replacement or cost per chat the sole primary evaluation metric.",
         "Guarantee a visible, non-penalized escalation path to a human agent before bot launch."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.9
@@ -49540,6 +49910,7 @@
         "Prune irrelevant columns before final SQL generation instead of stuffing full table schemas into context.",
         "Allow users to inspect and override selected tables before generating and executing SQL."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.92
@@ -49596,6 +49967,7 @@
         "Exclude orders, cultures, and treatments logged after clinical suspicion from early-warning evaluation.",
         "Report lead time relative to clinical recognition alongside sensitivity and AUROC."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "critical",
       "extraction_confidence": 0.92
@@ -49659,6 +50031,7 @@
         "Never allow a customer-facing bot to state refund deadlines or policy commitments not grounded in canonical policy.",
         "Route bereavement fare and post-travel refund exception requests to authorized human support staff."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.95
@@ -49725,6 +50098,7 @@
         "Do not enable clinical predictive alerts based solely on confidential vendor AUC figures.",
         "Require vendor disclosure of variables, calibration settings, and update notices for local re-validation."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "critical",
       "extraction_confidence": 0.92
@@ -49791,6 +50165,7 @@
         "Agents may surface findings and draft requests, while human auditors retain final judgment and sign-off authority.",
         "Separate governance controls for internal audit AI tooling from procedures for auditing client-deployed AI."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.72
@@ -49855,6 +50230,7 @@
         "Do not connect AI agents to S/4HANA until cross-system business semantics and permissions are governed.",
         "Separate the ERP clean-core migration milestone from the governed AI data-foundation milestone."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.85
@@ -49919,6 +50295,7 @@
         "Never send unmasked PII, credit card numbers, or raw unseparated back-office chatter audio to the LLM.",
         "Require structured JSON outputs mapped to predefined CRM call reasons and hallucination checks before CRM writeback."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.92
@@ -49976,6 +50353,7 @@
         "Do not approve a model upgrade solely from aggregate vendor benchmark deltas.",
         "Require statistical significance plus an operationally relevant pass-rate delta before passing or flagging items."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -50036,6 +50414,7 @@
         "Enforce per-call deadlines inside the 90-second Maestro timeout and cache by failed step attempt.",
         "Preserve the deterministic regex fallback path until AI extraction proves stable."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.9
@@ -50100,10 +50479,11 @@
         "Validate all extracted claims against deterministic form-specific business rules prior to downstream submission.",
         "Track automation rate over time and audit accepted outputs against original scanned forms."
       ],
+      "custom_glue_built": [],
       "earliest_detection_phase": "data-integration",
       "severity": "medium",
       "extraction_confidence": 0.86
     }
   ],
-  "generated_at": "2026-12-31T00:01:22+00:00"
+  "generated_at": "2026-12-31T01:59:19+00:00"
 }

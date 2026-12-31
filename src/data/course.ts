@@ -42,7 +42,7 @@ export const COURSE_MODULES: CourseModule[] = [
     slug: 'golden-evals-in-48-hours',
     title: 'Build a 30-case golden eval set in 48 hours',
     painStat: '74% of stories hit evaluation & measurement failures',
-    summary: 'This is the single biggest pain point across all 311 stories. Replace five happy-path demo prompts with 30 real redacted cases across the six mandatory trap buckets.',
+    summary: 'This is the single biggest pain point across the FDE Stories library. Replace five happy-path demo prompts with 30 real redacted cases across the six mandatory trap buckets.',
     principles: [
       'Pull 30–50 real tickets/records including escalations, messy PDFs, and policy exceptions.',
       'Use binary pass/fail assertions in code where possible instead of vague 1–5 ratings.',

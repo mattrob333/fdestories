@@ -431,6 +431,20 @@ class IntakeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gate.load_graph(root, self.docs, self.tax, "https://example.org")
 
+            # Valid optional custom_glue_built passes and appears in output
+            glue_ok = {**sample_graph, "custom_glue_built": ["Pre-exec SQL column linter"]}
+            (root / "content/graph" / f"{sid}.json").write_text(json.dumps(glue_ok), "utf-8")
+            g3 = gate.load_graph(root, self.docs, self.tax, "https://example.org")
+            self.assertEqual(g3["stories"][0]["custom_glue_built"], ["Pre-exec SQL column linter"])
+
+            # Invalid custom_glue_built (>3, >140 chars, empty, or machine path) must fail
+            for bad_glue in (["a", "b", "c", "d"], ["x" * 141], ["   "], ["C:/Users/secret/glue"]):
+                with self.subTest(bad_glue=bad_glue):
+                    bad_g = {**sample_graph, "custom_glue_built": bad_glue}
+                    (root / "content/graph" / f"{sid}.json").write_text(json.dumps(bad_g), "utf-8")
+                    with self.assertRaises(ValueError):
+                        gate.load_graph(root, self.docs, self.tax, "https://example.org")
+
 
 if __name__ == "__main__":
     unittest.main()

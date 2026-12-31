@@ -108,6 +108,23 @@ const causal = getStoryGraph(story.id);
 
   <Fragment slot="rail">
     <EvidencePanel story={story} />
+    <section class="rail-panel" aria-label="Production signal">
+      <div class="stack-8">
+        <button
+          type="button"
+          class="btn btn-block"
+          data-hit-prod={story.id}
+          data-hit-problem={firstProblem ?? 'unknown'}
+          data-hit-tier={d.evidence_tier}
+          aria-pressed="false"
+        >
+          Hit this in production?
+        </button>
+        <p class="small muted">
+          Anonymous count only. <a class="link" href="/about#submit">Submit an anonymized war story</a>.
+        </p>
+      </div>
+    </section>
     <AiPanel mdHref={story.mdHref} path={story.href} />
     <StackPanel story={story} />
     {causal && (
@@ -147,6 +164,7 @@ const causal = getStoryGraph(story.id);
 </ArticleLayout>
 
 <script>
+  import { trackEvent } from '../../lib/analytics';
   import { onMarksChange, readMarks, storageAvailable, toggleMark } from '../../lib/marks';
 
   // The Save button under the byline on narrow screens. The rail panel shows the same state.
@@ -162,5 +180,38 @@ const causal = getStoryGraph(story.id);
     paint();
     btn.addEventListener('click', () => { toggleMark(id, 'saved'); });
     onMarksChange(paint);
+  }
+
+  // Anonymous "Hit this in production?" counter signal (no PII or text stored).
+  const HIT_KEY = 'fde:hit:v1';
+  const hitBtn = document.querySelector<HTMLButtonElement>('[data-hit-prod]');
+  const hitId = hitBtn?.dataset.hitProd;
+  if (hitBtn && hitId) {
+    const readHits = (): string[] => {
+      try {
+        const raw = JSON.parse(localStorage.getItem(HIT_KEY) ?? '[]');
+        return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === 'string') : [];
+      } catch {
+        return [];
+      }
+    };
+    const logged = new Set(readHits());
+    const paintHit = () => {
+      const active = logged.has(hitId);
+      hitBtn.setAttribute('aria-pressed', String(active));
+      hitBtn.textContent = active ? 'Logged — thanks' : 'Hit this in production?';
+    };
+    paintHit();
+    hitBtn.addEventListener('click', () => {
+      if (logged.has(hitId)) return;
+      logged.add(hitId);
+      try { localStorage.setItem(HIT_KEY, JSON.stringify([...logged])); } catch { /* ignore */ }
+      paintHit();
+      trackEvent('story_hit_in_prod', {
+        story_id: hitId,
+        problem: hitBtn.dataset.hitProblem ?? 'unknown',
+        tier: hitBtn.dataset.hitTier ?? 'unknown',
+      });
+    });
   }
 </script>

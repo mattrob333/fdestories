@@ -1,0 +1,131 @@
+---
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ReadinessScorer from '../../components/islands/ReadinessScorer';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { READINESS_CHECKS, type VerticalEvalItem } from '../../data/readiness';
+import { getGraphData, getOntologyLabels } from '../../lib/graph';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+import { getStories } from '../../lib/stories';
+import { getTagIndex } from '../../lib/tags';
+
+const [stories, index] = await Promise.all([getStories(), getTagIndex()]);
+const graph = getGraphData();
+const labels = getOntologyLabels();
+const byId = new Map(stories.map((s) => [s.id, s]));
+
+const fallbackStories: Record<string, { title: string; org: string; tier: number }> = {};
+for (const check of READINESS_CHECKS) {
+  for (const id of check.fallbackIds) {
+    const s = byId.get(id);
+    if (s) {
+      fallbackStories[id] = { title: s.data.title, org: s.data.organization, tier: s.tier ?? 0 };
+    }
+  }
+}
+
+const patternCounts: Record<string, number> = {};
+for (const t of index.softwareTypes) patternCounts[t.slug] = t.count;
+for (const t of index.platforms) patternCounts[t.slug] = t.count;
+
+const csGraphStories = (graph?.stories ?? []).filter((st) =>
+  st.software_types.includes('customer-support-automation'),
+);
+const csStoryTotal = csGraphStories.length;
+const csStrongTotal = csGraphStories.filter((st) => st.tier === 'T1' || st.tier === 'T2').length;
+const csCauseAndFix = csGraphStories.filter(
+  (st) => st.root_causes.length > 0 && st.solution_patterns.some((sp) => sp.fix_status === 'implemented'),
+).length;
+
+const rcCategoryMap = new Map<string, string>();
+for (const rc of graph?.ontology.root_causes ?? []) {
+  rcCategoryMap.set(rc.id, rc.category);
+}
+
+const evals: VerticalEvalItem[] = [];
+const seenTests = new Set<string>();
+let evalIdx = 1;
+for (const st of csGraphStories) {
+  const firstRc = st.root_causes[0]?.id ?? 'evaluation-measurement';
+  const rcLabel = labels.rc.get(firstRc) ?? firstRc.replace(/-/g, ' ');
+  const cat = rcCategoryMap.get(firstRc) ?? 'evaluation-measurement';
+  const tierNum = /^T([1-5])$/.test(st.tier) ? Number(st.tier.slice(1)) : 0;
+  for (const t of st.eval_tests ?? []) {
+    const clean = t.trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seenTests.has(key)) continue;
+    seenTests.add(key);
+    evals.push({
+      id: `CS-${String(evalIdx).padStart(2, '0')}`,
+      category: cat,
+      rootCauseId: firstRc,
+      rootCauseLabel: rcLabel,
+      test: clean,
+      storyId: st.id,
+      storyTitle: st.title,
+      tier: tierNum,
+    });
+    evalIdx += 1;
+  }
+}
+
+const title = 'Customer support AI deployment review';
+const description =
+  `Built from ${csStoryTotal} customer-support deployment stories (${csStrongTotal} T1/T2, ${csCauseAndFix} with cause + implemented fix, ${evals.length} suggested eval tests). Free and ungated.`;
+const jsonLd = breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Deployment review', path: '/readiness' },
+  { name: 'Customer support AI', path: '/reviews/customer-support' },
+]);
+---
+<BaseLayout title={title} description={description} path="/reviews/customer-support" jsonLd={jsonLd} current="cs-review">
+  <div class="wrap page">
+    <Breadcrumb items={[
+      { name: 'Home', href: '/' },
+      { name: 'Deployment review', href: '/readiness' },
+      { name: 'Customer support AI' },
+    ]} />
+
+    <header class="measure stack-16" style="margin-top: 16px; margin-bottom: 24px">
+      <p class="eyebrow eyebrow-accent">Deployment review · Customer support AI</p>
+      <h1 class="h-page">{title}</h1>
+      <p class="lede muted">
+        Built from {csStoryTotal} customer-support deployment stories. {csStrongTotal} are independent or first-hand (T1/T2). {csCauseAndFix} report both a cause and an implemented fix. Paste your notes to see what is confirmed, what needs discovery, and which starter eval tests to write first.
+      </p>
+
+      <dl class="jobs-telemetry-grid review-telemetry">
+        <div class="jobs-telemetry-cell">
+          <dt class="jobs-telemetry-label">stories</dt>
+          <dd class="jobs-telemetry-value nums">{csStoryTotal}</dd>
+        </div>
+        <div class="jobs-telemetry-cell">
+          <dt class="jobs-telemetry-label">T1/T2</dt>
+          <dd class="jobs-telemetry-value nums">{csStrongTotal}</dd>
+        </div>
+        <div class="jobs-telemetry-cell">
+          <dt class="jobs-telemetry-label">cause + fix</dt>
+          <dd class="jobs-telemetry-value nums">{csCauseAndFix}</dd>
+        </div>
+        <div class="jobs-telemetry-cell">
+          <dt class="jobs-telemetry-label">eval tests</dt>
+          <dd class="jobs-telemetry-value nums">{evals.length}</dd>
+        </div>
+      </dl>
+
+      <nav class="review-switch" aria-label="Review type">
+        <a class="review-switch-link" href="/readiness">General pilot</a>
+        <a class="review-switch-link" href="/reviews/customer-support" aria-current="page">Customer support AI</a>
+      </nav>
+    </header>
+
+    <ReadinessScorer
+      client:load
+      fallbackStories={fallbackStories}
+      patternCounts={patternCounts}
+      vertical="customer-support-automation"
+      defaultPattern="customer-support-automation"
+      verticalEvals={evals}
+      verticalEvalStoryCount={csStoryTotal}
+    />
+  </div>
+</BaseLayout>

@@ -22,23 +22,28 @@ const patternCounts: Record<string, number> = {};
 for (const t of index.softwareTypes) patternCounts[t.slug] = t.count;
 for (const t of index.platforms) patternCounts[t.slug] = t.count;
 
-const title = '2-minute pilot pre-mortem scorer';
+const title = 'Deployment review: what is confirmed, unverified, or flagged';
 const description =
-  `Paste scoping notes or check eight safeguards drawn from ${stories.length} real enterprise AI stories. Get an instant readiness score, matched war stories, and an Executive Pre-Mortem Report.`;
+  `Paste scoping notes or set eight safeguards drawn from ${stories.length} enterprise AI stories. Separate confirmed facts from unverified discovery gaps—ungated, free exports.`;
 const jsonLd = breadcrumbJsonLd([
   { name: 'Home', path: '/' },
-  { name: 'Pilot pre-mortem', path: '/readiness' },
+  { name: 'Deployment review', path: '/readiness' },
 ]);
 ---
 <BaseLayout title={title} description={description} path="/readiness" jsonLd={jsonLd} current="readiness">
   <div class="wrap page">
-    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'Pilot pre-mortem' }]} />
+    <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'Deployment review' }]} />
 
-    <header class="measure stack-16" style="margin-top: 16px; margin-bottom: 32px">
-      <h1 class="h-page">{title}</h1>
+    <header class="measure stack-16" style="margin-top: 16px; margin-bottom: 24px">
+      <p class="eyebrow eyebrow-accent">Field Kit · 3-state evidence ledger</p>
+      <h1 class="h-page">Pilot pre-mortem: what is confirmed, what is unverified, what is a gap</h1>
       <p class="lede muted">
-        Paste your scoping notes or tick eight safeguards. Get a readiness score, the gaps to close first, and the real deployments that hit them.
+        Paste scoping notes or set each safeguard directly. Unmentioned items stay unverified with discovery questions instead of returning a misleading 0/100 score. Every output and export stays free.
       </p>
+      <nav class="review-switch" aria-label="Review type">
+        <a class="review-switch-link" href="/readiness" aria-current="page">General pilot</a>
+        <a class="review-switch-link" href="/reviews/customer-support">Customer support AI</a>
+      </nav>
     </header>
 
     <ReadinessScorer client:load fallbackStories={fallbackStories} patternCounts={patternCounts} />

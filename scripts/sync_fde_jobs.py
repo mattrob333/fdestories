@@ -1015,6 +1015,12 @@ def enrich_and_sanitize_job(
     return cleaned, ""
 
 
+def sanitize_job(row: dict[str, Any]) -> dict[str, Any] | None:
+    """Backward-compatible wrapper around enrich_and_sanitize_job()."""
+    job, _ = enrich_and_sanitize_job(row, set(), set(), [])
+    return job
+
+
 def dedupe_jobs(raw_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     by_url: dict[str, dict[str, Any]] = {}
     by_key: dict[tuple[str, str, str], dict[str, Any]] = {}

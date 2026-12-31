@@ -10,6 +10,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ALLOWED_OFFERS = [
   'starter-kit',
   'premortem-report',
+  'cs-review',
+  'dutygraph-pilot',
   'risk-brief',
   'job-alerts',
   'weekly-brief',
@@ -56,6 +58,7 @@ export interface SubscribePayload {
   company?: string;
   roleUrl?: string;
   inquiryNote?: string;
+  unverifiedChecks?: string[];
 }
 
 interface NormalizedSubscription {
@@ -89,6 +92,8 @@ type FetchLike = typeof fetch;
 const DEFAULT_LISTS_BY_OFFER: Record<SubscribeOffer, ListId[]> = {
   'starter-kit': ['weekly-brief', 'starter-kit'],
   'premortem-report': ['weekly-brief', 'starter-kit'],
+  'cs-review': ['weekly-brief', 'starter-kit'],
+  'dutygraph-pilot': ['weekly-brief'],
   'risk-brief': ['weekly-brief', 'starter-kit'],
   'job-alerts': ['fde-jobs', 'starter-kit'],
   'weekly-brief': ['weekly-brief', 'starter-kit'],
@@ -201,6 +206,14 @@ function sanitizePayload(raw: unknown): SubscribePayload {
   const inquiryNote = cleanText(obj.inquiryNote, 1000);
   if (inquiryNote) out.inquiryNote = inquiryNote;
 
+  if (Array.isArray(obj.unverifiedChecks)) {
+    const items = obj.unverifiedChecks
+      .map((item) => cleanText(item, 120))
+      .filter(Boolean)
+      .slice(0, 8);
+    if (items.length) out.unverifiedChecks = items;
+  }
+
   return out;
 }
 
@@ -251,8 +264,11 @@ function wrapEmailHtml(heading: string, innerHtml: string): string {
 function buildDeliverableEmail(sub: NormalizedSubscription): { subject: string; text: string; html: string } {
   const { offer, payload } = sub;
 
-  if (offer === 'premortem-report') {
-    const scoreLine = typeof payload.score === 'number' ? `${payload.score}/100${payload.band ? ` — ${payload.band}` : ''}` : 'Saved';
+  if (offer === 'premortem-report' || offer === 'cs-review') {
+    const reviewHeading = offer === 'cs-review' ? 'Customer Support AI Deployment Review' : 'Deployment Review';
+    const scoreLine = typeof payload.score === 'number'
+      ? `${payload.score}/100${payload.band ? ` — ${payload.band}` : ''}`
+      : (payload.band || 'Needs discovery before scoring');
     const metaText = [
       payload.detectedIndustry ? `Industry: ${payload.detectedIndustry}` : '',
       payload.detectedPattern ? `Pattern: ${payload.detectedPattern}` : '',
@@ -260,19 +276,19 @@ function buildDeliverableEmail(sub: NormalizedSubscription): { subject: string; 
     ].filter(Boolean);
 
     const textParts: string[] = [
-      `Your FDE Stories Executive Pre-Mortem Report`,
-      `Readiness score: ${scoreLine}`,
+      `Your FDE Stories ${reviewHeading}`,
+      `Coverage: ${scoreLine}`,
       ...metaText,
       '',
     ];
-    let htmlParts = `<p><strong>Readiness score:</strong> ${escapeHtml(scoreLine)}</p>`;
+    let htmlParts = `<p><strong>Coverage:</strong> ${escapeHtml(scoreLine)}</p>`;
     if (metaText.length) {
       htmlParts += `<p style="color:#525252;font-size:14px;">${metaText.map(escapeHtml).join(' &middot; ')}</p>`;
     }
 
     if (payload.missingChecks?.length) {
-      textParts.push('Open gaps to close before launch:');
-      htmlParts += '<h2 style="font-size:16px;margin:20px 0 8px;">Open gaps to close before launch</h2><ul style="padding-left:18px;margin:0;line-height:1.6;">';
+      textParts.push('Gaps & discovery questions:');
+      htmlParts += '<h2 style="font-size:16px;margin:20px 0 8px;">Gaps &amp; discovery questions</h2><ul style="padding-left:18px;margin:0;line-height:1.6;">';
       for (const c of payload.missingChecks) {
         const pts = typeof c.weight === 'number' ? ` (-${c.weight} pts)` : '';
         const tplUrl = c.templateSlug ? `${SITE_URL}/templates/${c.templateSlug}.md` : '';
@@ -303,11 +319,32 @@ function buildDeliverableEmail(sub: NormalizedSubscription): { subject: string; 
     textParts.push(...starterKitTextLines());
     htmlParts += starterKitHtmlBlock();
 
+    const subjScore = typeof payload.score === 'number' ? ` (${payload.score}/100)` : '';
     return {
-      subject: `Your Pilot Pre-Mortem Report (${typeof payload.score === 'number' ? `${payload.score}/100` : 'FDE Stories'})`,
+      subject: `Your ${reviewHeading}${subjScore}`,
       text: textParts.join('\n'),
-      html: wrapEmailHtml('Your Executive Pre-Mortem Report', htmlParts),
+      html: wrapEmailHtml(`Your ${reviewHeading}`, htmlParts),
     };
+  }
+
+  if (offer === 'dutygraph-pilot') {
+    const gapList = payload.unverifiedChecks?.length
+      ? payload.unverifiedChecks.map((item) => `- ${item}`).join('\n')
+      : '';
+    const text = [
+      'DutyGraph advisor pilot inquiry received.',
+      payload.company ? `Company: ${payload.company}` : '',
+      gapList ? `\nUnverified discovery items noted:\n${gapList}` : '',
+      '',
+      'Matt will reply by email to confirm fit and discuss timing. DutyGraph is a v0.3.0 hosted advisor pilot—no live identity, ticketing, or ERP connectors, no automated agent runtime, and opportunities are sized in hours in scope only.',
+    ].filter(Boolean).join('\n');
+    const html = wrapEmailHtml(
+      'DutyGraph advisor pilot inquiry received',
+      `<p>Thanks for reaching out${payload.company ? ` from <strong>${escapeHtml(payload.company)}</strong>` : ''}.</p>
+<p>Matt will reply by email to confirm fit before any pilot starts. DutyGraph is a v0.3.0 hosted advisor pilot (no live identity, ticketing, or ERP connectors; no runtime agent execution; opportunities sized in hours in scope only).</p>
+${payload.unverifiedChecks?.length ? `<h2 style="font-size:16px;margin:18px 0 8px;">Unverified discovery items noted</h2><ul style="padding-left:18px;margin:0;line-height:1.6;">${payload.unverifiedChecks.map((g) => `<li>${escapeHtml(g)}</li>`).join('')}</ul>` : ''}`,
+    );
+    return { subject: 'Received: DutyGraph advisor pilot inquiry', text, html };
   }
 
   if (offer === 'risk-brief') {
@@ -441,6 +478,9 @@ function buildContextSummaryLines(sub: NormalizedSubscription): string[] {
   if (payload.missingChecks?.length) {
     lines.push(`Missing checks: ${payload.missingChecks.map((c) => c.short).join('; ')}`);
   }
+  if (payload.unverifiedChecks?.length) {
+    lines.push(`Unverified checks: ${payload.unverifiedChecks.join('; ')}`);
+  }
   if (payload.pastedSummary) {
     lines.push('', 'Pasted context excerpt:', payload.pastedSummary);
   }
@@ -449,15 +489,18 @@ function buildContextSummaryLines(sub: NormalizedSubscription): string[] {
 }
 
 function successMessage(offer: SubscribeOffer, delivered: boolean): string {
-  if (offer === 'premortem-report') {
+  if (offer === 'premortem-report' || offer === 'cs-review') {
     return delivered
-      ? 'Report sent! Check your inbox—and your full Markdown report is unlocked below.'
-      : 'Saved! Your full Markdown report is unlocked below.';
+      ? 'Review copy sent! Check your inbox.'
+      : 'Saved! All outputs stay available above.';
+  }
+  if (offer === 'dutygraph-pilot') {
+    return 'Received. A founder will follow up by email to confirm fit before any pilot starts.';
   }
   if (offer === 'risk-brief') {
     return delivered
-      ? 'Brief sent! Check your inbox—and your full matched list is unlocked below.'
-      : 'Saved! Your full matched list is unlocked below.';
+      ? 'Brief copy sent! Check your inbox.'
+      : 'Saved! All matched cases stay available above.';
   }
   if (offer === 'employer-featured' || offer === 'employer-assessment') {
     return 'Received. Matt will follow up by email with fit details and next steps.';

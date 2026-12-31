@@ -135,8 +135,8 @@ const FULL_ENV = {
   assert.ok(String((attioNote.body.data as { content?: string }).content).includes('fdestories:readiness'));
 }
 
-// 7. Risk brief, job alerts, and starter-kit email formatting
-for (const offer of ['risk-brief', 'job-alerts', 'starter-kit', 'weekly-brief'] as const) {
+// 7. Risk brief, job alerts, starter-kit, and new inquiry offers
+for (const offer of ['risk-brief', 'job-alerts', 'starter-kit', 'weekly-brief', 'cs-review', 'dutygraph-pilot', 'employer-featured', 'employer-assessment'] as const) {
   const mock = makeMockFetch();
   const r = await processSubscription(
     {
@@ -145,6 +145,10 @@ for (const offer of ['risk-brief', 'job-alerts', 'starter-kit', 'weekly-brief'] 
       payload: {
         detectedIndustry: 'Financial services',
         jobFilterLabel: 'Remote · Pay listed',
+        company: 'Acme Corp',
+        roleUrl: 'https://jobs.ashbyhq.com/acme/1234',
+        inquiryNote: 'Looking to feature a senior FDE role.',
+        unverifiedChecks: ['Golden eval set (30+ real cases)'],
         matchedStories: [{ id: 'netsuite-close', title: 'NetSuite close audit', org: 'BooksAndBotsAI', tier: 2 }],
         recommendedTemplates: [{ slug: 'pilot-charter-and-decision-brief', title: 'Pilot Charter', reason: 'Written charter' }],
       },
@@ -157,6 +161,12 @@ for (const offer of ['risk-brief', 'job-alerts', 'starter-kit', 'weekly-brief'] 
   assert.equal(mock.calls.length, 1);
   if (offer === 'job-alerts') {
     assert.ok(String(mock.calls[0]!.body.text).includes('Remote · Pay listed'));
+  }
+  if (offer === 'dutygraph-pilot') {
+    assert.ok(String(mock.calls[0]!.body.text).includes('v0.3.0'));
+  }
+  if (offer === 'employer-featured') {
+    assert.ok(String(mock.calls[0]!.body.text).includes('Acme Corp'));
   }
 }
 

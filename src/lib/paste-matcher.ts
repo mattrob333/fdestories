@@ -124,6 +124,9 @@ export interface ParsedPasteContext {
   pattern: string;
   patternLabel: string;
   platforms: MatchedPlatform[];
+  confirmedCheckIds: string[];
+  gapCheckIds: string[];
+  /** Backward-compatible alias for confirmedCheckIds. */
   presentCheckIds: string[];
   riskProblems: string[];
   matchedStories: ExplorerStory[];
@@ -163,6 +166,8 @@ export function parsePastedContext(rawText: string, stories: ExplorerStory[] = [
       pattern: 'agentic-workflow',
       patternLabel: patternLabelOf('agentic-workflow'),
       platforms: [],
+      confirmedCheckIds: [],
+      gapCheckIds: [],
       presentCheckIds: [],
       riskProblems: [],
       matchedStories: [],
@@ -225,15 +230,20 @@ export function parsePastedContext(rawText: string, stories: ExplorerStory[] = [
     }
   }
 
-  // Negation-aware safeguard detection per sentence/clause
+  // Negation-aware safeguard detection per sentence/clause: confirmed vs gap vs unverified
   const clauses = text.split(/[.!?\n;]+/).map((c) => c.trim()).filter(Boolean);
-  const presentCheckIds: string[] = [];
+  const confirmedCheckIds: string[] = [];
+  const gapCheckIds: string[] = [];
   for (const check of READINESS_CHECKS) {
     const rule = SAFEGUARD_RULES[check.id];
     if (!rule) continue;
-    const confirmed = clauses.some((clause) => rule.test(clause) && !NEGATION_RE.test(clause));
-    if (confirmed) presentCheckIds.push(check.id);
+    const matching = clauses.filter((clause) => rule.test(clause));
+    if (matching.length === 0) continue;
+    const hasConfirmed = matching.some((clause) => !NEGATION_RE.test(clause));
+    if (hasConfirmed) confirmedCheckIds.push(check.id);
+    else gapCheckIds.push(check.id);
   }
+  const presentCheckIds = confirmedCheckIds;
 
   // Risk problem mapping
   const riskProblems: string[] = [];
@@ -312,6 +322,8 @@ export function parsePastedContext(rawText: string, stories: ExplorerStory[] = [
     pattern: bestPattern,
     patternLabel: patternLabelOf(bestPattern),
     platforms,
+    confirmedCheckIds,
+    gapCheckIds,
     presentCheckIds,
     riskProblems,
     matchedStories,

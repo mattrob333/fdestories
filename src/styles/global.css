@@ -1459,6 +1459,96 @@
   .readiness-rail-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
   .readiness-gap { display: grid; gap: 3px; }
 
+  /* ---------- 3-state Deployment Review & /reviews/customer-support ---------- */
+  .review-switch {
+    display: inline-flex; flex-wrap: wrap; gap: 6px;
+    padding: 4px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface); width: fit-content;
+  }
+  .review-switch-link {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px;
+    border-radius: 6px; font-family: var(--font-mono); font-size: 0.875rem; font-weight: 600;
+    color: var(--muted-foreground);
+  }
+  .review-switch-link:hover { color: var(--foreground); background: var(--hover); }
+  .review-switch-link[aria-current="page"] {
+    background: var(--primary); color: var(--primary-foreground);
+  }
+  .review-telemetry {
+    padding: 12px 16px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface);
+  }
+  .readiness-glyph-strip {
+    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px;
+  }
+  .readiness-glyph {
+    display: grid; place-items: center; min-height: 30px;
+    border-radius: 4px; font-family: var(--font-mono); font-size: 0.875rem; font-weight: 700;
+  }
+  .readiness-glyph.is-confirmed { background: var(--primary); color: var(--primary-foreground); }
+  .readiness-glyph.is-unverified { border: 1px dashed var(--control); color: var(--muted-foreground); }
+  .readiness-glyph.is-gap { background: var(--signal); color: #0a0a0a; }
+  .readiness-counts-line { color: var(--foreground); }
+  .readiness-tri-row {
+    display: grid; gap: 10px; padding: 14px 16px;
+  }
+  .readiness-check-item.is-state-confirmed { background: var(--surface); }
+  .readiness-check-item.is-state-gap { border-left: 3px solid var(--signal); }
+  .tri-toggle {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  }
+  .tri-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 44px; padding: 6px 8px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--background);
+    color: var(--muted-foreground);
+    font-family: var(--font-mono); font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; white-space: nowrap;
+  }
+  .tri-btn:hover { border-color: var(--control); color: var(--foreground); }
+  .tri-btn.is-confirmed[aria-pressed="true"] {
+    background: var(--primary); color: var(--primary-foreground); border-color: var(--primary);
+  }
+  .tri-btn.is-unverified[aria-pressed="true"] {
+    border-style: dashed; border-color: var(--foreground); color: var(--foreground);
+  }
+  .tri-btn.is-gap[aria-pressed="true"] {
+    background: var(--signal); color: #0a0a0a; border-color: var(--signal); font-weight: 700;
+  }
+  .review-output-section {
+    padding-top: 24px; border-top: 1px solid var(--border);
+  }
+  .review-section-bar {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .review-ledger-list { display: grid; gap: 10px; }
+  .review-ledger-item {
+    display: grid; gap: 6px; padding: 14px 16px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+  }
+  .review-ledger-item.is-gap { border-left: 3px solid var(--signal); }
+  .review-ledger-item.is-unverified { border-style: dashed; border-color: var(--control); }
+  .review-ledger-item .btn-text { width: fit-content; }
+  .review-stories-grid {
+    display: grid; gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .review-story-card {
+    display: grid; gap: 4px; padding: 14px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+  }
+  .pilot-inquiry-card {
+    padding: 18px;
+    border: 1px solid var(--border); border-left: 3px solid var(--signal);
+    border-radius: 8px; background: var(--surface);
+  }
+  .eval-table td { vertical-align: top; }
+  @media (max-width: 767px) {
+    .tri-btn { font-size: 0.875rem; padding: 6px 4px; }
+    .readiness-glyph { font-size: 0.875rem; }
+  }
+
   /* ---------- Training: failure drills & 7-day course (/training) ---------- */
   .training-section {
     margin-top: 48px;

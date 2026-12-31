@@ -60,6 +60,9 @@ assert.equal(hc.pattern, 'rag-enterprise-search');
 assert.ok(hc.platforms.some((p) => p.slug === 'sharepoint'), 'Expected SharePoint platform');
 assert.ok(!hc.presentCheckIds.includes('golden-eval'), 'Negated golden eval must NOT count as present');
 assert.ok(!hc.presentCheckIds.includes('sme-hours'), 'Negated SME hours must NOT count as present');
+assert.ok(hc.gapCheckIds.includes('golden-eval'), 'Negated golden eval should be flagged as a gap');
+assert.ok(hc.gapCheckIds.includes('sme-hours'), 'Negated SME hours should be flagged as a gap');
+assert.ok(!hc.gapCheckIds.includes('spend-latency'), 'Unmentioned safeguard must remain unverified');
 assert.ok(hc.riskProblems.includes('security-compliance-rbac'), 'Expected RBAC risk');
 assert.equal(hc.matchedStories[0]?.id, 'clinic-stale-rag', 'Healthcare SharePoint RAG should rank first');
 

@@ -4,14 +4,43 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import CommunitySubscribe from '../components/CommunitySubscribe.astro';
 import JobsBoard from '../components/islands/JobsBoard';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getJobsFeed } from '../lib/jobs';
+import { getFeaturedJobs, getJobsFeed } from '../lib/jobs';
 import { breadcrumbJsonLd, collectionJsonLd } from '../lib/jsonld';
+import { getTagIndex } from '../lib/tags';
 
-const feed = getJobsFeed();
+const [feed, featuredJobs, index] = await Promise.all([
+  Promise.resolve(getJobsFeed()),
+  Promise.resolve(getFeaturedJobs()),
+  getTagIndex(),
+]);
+
 const fallbackDate = feed.updated_at ? feed.updated_at.slice(0, 10) : 'today';
+const softwareSlugs = index.platforms.map((t) => t.slug);
+const sectorLabels: Record<string, string> = {};
+for (const ind of index.industries) sectorLabels[ind.slug] = ind.label;
+const platformLabels: Record<string, string> = {};
+for (const pl of index.platforms) platformLabels[pl.slug] = pl.label;
+
+const telemetry: { value: string; label: string }[] = [
+  { value: feed.total_count.toLocaleString('en-US'), label: feed.total_count === 1 ? 'open role' : 'open roles' },
+  { value: feed.company_count.toLocaleString('en-US'), label: feed.company_count === 1 ? 'company' : 'companies' },
+];
+if (feed.direct_ats_count > 0) {
+  telemetry.push({ value: feed.direct_ats_count.toLocaleString('en-US'), label: 'direct ATS' });
+}
+if (feed.salary_count > 0) {
+  telemetry.push({ value: feed.salary_count.toLocaleString('en-US'), label: 'with listed pay' });
+}
+if (feed.remote_count > 0) {
+  telemetry.push({ value: feed.remote_count.toLocaleString('en-US'), label: 'remote' });
+}
+if ((feed.skills_count ?? 0) > 0) {
+  telemetry.push({ value: (feed.skills_count ?? 0).toLocaleString('en-US'), label: 'stack-tagged' });
+}
+
 const title = 'Forward-deployed engineer jobs';
 const description =
-  'Recent open Forward-Deployed Engineer roles pulled from employer career pages and job boards, with direct application links. Refreshed daily.';
+  `Recent open Forward-Deployed Engineer roles pulled from employer ATS boards and career pages (${feed.direct_ats_count} direct ATS links). Recruiting agencies filtered out.`;
 const jsonLd = [
   collectionJsonLd({
     name: title,
@@ -33,37 +62,53 @@ const jsonLd = [
       <p class="eyebrow eyebrow-accent">Live role feed · Refreshed daily</p>
       <h1 class="h-page">{title}</h1>
       <p class="lede muted measure">
-        Recent open FDE roles pulled directly from employer career pages and job boards. Agencies are filtered out and closed ATS roles drop daily.
+        Open FDE and AI-delivery roles pulled from employer ATS boards and career pages. Recruiting agencies are filtered out, closed ATS links drop automatically, and stack-matched postmortems sit right on each row.
       </p>
 
-      <div class="jobs-pulse-row">
-        <p class="hero-pulse">
+      <div class="jobs-telemetry" role="region" aria-label="Live job feed statistics">
+        <div class="jobs-telemetry-sync">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>
-            <b>Updated daily</b>
-            {' · '}Last sync <time datetime={feed.updated_at} data-relative-time>{fallbackDate}</time>{'\u00a0· '}<span class="whitespace-nowrap"><b>{feed.total_count.toLocaleString('en-US')}</b> open {feed.total_count === 1 ? 'role' : 'roles'}</span>{'\u00a0· '}<span class="whitespace-nowrap"><b>{feed.company_count.toLocaleString('en-US')}</b> {feed.company_count === 1 ? 'company' : 'companies'}</span>{feed.remote_count > 0 && (
-              <Fragment>{'\u00a0· '}<span class="whitespace-nowrap"><b>{feed.remote_count.toLocaleString('en-US')}</b> remote</span></Fragment>
-            )}{feed.salary_count > 0 && (
-              <Fragment>{'\u00a0· '}<span class="whitespace-nowrap"><b>{feed.salary_count.toLocaleString('en-US')}</b> with listed pay</span></Fragment>
-            )}
-          </span>
-        </p>
+          <span>Last sync <time datetime={feed.updated_at} data-relative-time>{fallbackDate}</time></span>
+        </div>
+        <dl class="jobs-telemetry-grid">
+          {telemetry.map((item) => (
+            <div class="jobs-telemetry-cell">
+              <dt class="jobs-telemetry-label">{item.label}</dt>
+              <dd class="jobs-telemetry-value nums">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      <div class="jobs-header-links small">
-        <a class="btn btn-sm" href="/api/jobs.json">
-          <FileJson aria-hidden="true" />JSON feed
-        </a>
-        <a class="btn-text jobs-prep-link" href="/training">
-          Preparing for interviews? Try 10 FDE failure drills <ArrowRight aria-hidden="true" />
-        </a>
+      <div class="jobs-header-bar">
+        <div class="jobs-header-links small">
+          <a class="btn btn-sm" href="/api/jobs.json">
+            <FileJson aria-hidden="true" />JSON feed
+          </a>
+          <a class="btn-text jobs-prep-link" href="/training#drills">
+            10 failure drills for interviews <ArrowRight aria-hidden="true" />
+          </a>
+        </div>
+        <p class="jobs-employer-line small">
+          <span class="jobs-employer-badge">FOR EMPLOYERS</span>
+          <a class="link" href="/hire">
+            Hiring FDEs? Feature a role or request a stack-matched assessment <ArrowRight aria-hidden="true" />
+          </a>
+        </p>
       </div>
     </header>
 
-    <JobsBoard client:load feed={feed} />
+    <JobsBoard
+      client:load
+      feed={feed}
+      featuredJobs={featuredJobs}
+      softwareSlugs={softwareSlugs}
+      sectorLabels={sectorLabels}
+      platformLabels={platformLabels}
+    />
 
     <div style="margin-top: 56px">
-      <CommunitySubscribe context="jobs" heading="Get new postmortems & the FDE Field Kit" />
+      <CommunitySubscribe context="jobs" heading="Get fresh FDE roles & the Starter Kit weekly" />
     </div>
   </div>
 </BaseLayout>

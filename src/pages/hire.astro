@@ -1,0 +1,117 @@
+---
+import Breadcrumb from '../components/Breadcrumb.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getJobsFeed } from '../lib/jobs';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+
+const feed = getJobsFeed();
+const endpoint = (import.meta.env.PUBLIC_SUBSCRIBE_ENDPOINT ?? '/api/subscribe').trim();
+const title = 'Hire a forward-deployed engineer';
+const description =
+  'Feature an open FDE role above our live ATS feed or request a stack-matched technical and discovery scenario assessment built from public postmortems.';
+const jsonLd = breadcrumbJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Hire FDEs', path: '/hire' },
+]);
+---
+<BaseLayout title={title} description={description} path="/hire" jsonLd={jsonLd} current="hire">
+  <div class="wrap page">
+    <div class="page-narrow stack-32">
+      <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'FDE Jobs', href: '/jobs' }, { name: 'Hire' }]} />
+
+      <header class="stack-16">
+        <p class="eyebrow eyebrow-accent">For employers · By request</p>
+        <h1 class="h-page">{title}</h1>
+        <p class="lede muted measure">
+          Reach practitioners reading enterprise AI postmortems and debugging real deployments. No recruiting agencies, no applicant-volume promises, and no self-serve checkout yet—every request is reviewed by hand.
+        </p>
+        <p class="small muted">
+          Current live board: <strong class="nums">{feed.total_count}</strong> open roles across <strong class="nums">{feed.company_count}</strong> companies (<strong class="nums">{feed.direct_ats_count}</strong> direct ATS links).
+        </p>
+      </header>
+
+      <section aria-labelledby="hire-options-title" class="stack-16">
+        <h2 id="hire-options-title" class="h2">Available options</h2>
+        <div class="table-scroll" role="region" tabindex="0" aria-label="Employer options">
+          <table class="table hire-table">
+            <thead>
+              <tr>
+                <th scope="col">Option</th>
+                <th scope="col">What it covers</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" style="background: none">Featured role listing</th>
+                <td>30-day quarantined placement above the editorial feed on <a class="link" href="/jobs">/jobs</a>, labeled <span class="mono">SPONSORED</span>. Subject to the same live ATS verification checks; dead or closed postings are pulled automatically.</td>
+                <td><span class="tag">BY REQUEST</span></td>
+              </tr>
+              <tr>
+                <th scope="row" style="background: none">Custom FDE scenario assessment</th>
+                <td>Stack-matched customer-discovery brief, failure drill, and scoring rubric built from public postmortems relevant to your role.</td>
+                <td><span class="tag">BY REQUEST · limited capacity</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="hire-firewall" aria-label="Editorial independence">
+          <p class="small">
+            <strong>Editorial firewall:</strong> Paid listings and employer assessments never influence story coverage, evidence tiers, freshness checks, or editorial rankings on fdestories.com. Featured listings are strictly excluded from <span class="mono">/api/jobs.json</span> and <span class="mono">/llms.txt</span>.
+          </p>
+        </aside>
+      </section>
+
+      <section id="inquiry" aria-labelledby="hire-form-title" class="panel stack-16">
+        <div class="stack-8">
+          <h2 id="hire-form-title" class="h2">Request details</h2>
+          <p class="small muted">Send your role link and stack. Matt replies by email with fit confirmation, timing, and invoice details.</p>
+        </div>
+
+        <form class="hire-form stack-16" data-hire-form data-endpoint={endpoint}>
+          <fieldset class="hire-radio-group">
+            <legend class="small strong">What are you interested in?</legend>
+            <label class="hire-radio-row">
+              <input type="radio" name="offer" value="employer-featured" checked />
+              <span>Featured role listing (30 days on /jobs)</span>
+            </label>
+            <label class="hire-radio-row">
+              <input type="radio" name="offer" value="employer-assessment" />
+              <span>Custom FDE scenario assessment (rubric + drill)</span>
+            </label>
+          </fieldset>
+
+          <div class="hire-fields-grid">
+            <div class="readiness-field">
+              <label for="hire-email" class="small strong">Work email</label>
+              <input id="hire-email" name="email" type="email" required autocomplete="email" class="input" placeholder="you@company.com" />
+            </div>
+            <div class="readiness-field">
+              <label for="hire-company" class="small strong">Company</label>
+              <input id="hire-company" name="company" type="text" required maxlength="100" class="input" placeholder="Acme Corp" />
+            </div>
+          </div>
+
+          <div class="readiness-field">
+            <label for="hire-role-url" class="small strong">Direct ATS role URL <span class="muted">(optional)</span></label>
+            <input id="hire-role-url" name="roleUrl" type="url" maxlength="300" class="input" placeholder="https://jobs.ashbyhq.com/your-company/..." />
+          </div>
+
+          <div class="readiness-field">
+            <label for="hire-note" class="small strong">Role stack &amp; notes <span class="muted">(optional)</span></label>
+            <textarea id="hire-note" name="inquiryNote" rows="3" maxlength="1000" class="input paste-box-input" placeholder="e.g., Snowflake + RAG + enterprise healthcare rollouts; hiring 2 senior FDEs in Q1."></textarea>
+          </div>
+
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+
+          <div class="hire-submit-row">
+            <button type="submit" class="btn btn-solid">Send inquiry</button>
+            <a class="btn-text small" href="/jobs">Back to live jobs board</a>
+          </div>
+          <p class="small muted" data-hire-status role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+<script>import '../scripts/hire';</script>

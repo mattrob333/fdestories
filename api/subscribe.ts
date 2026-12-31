@@ -7,7 +7,15 @@ const MAX_BODY_BYTES = 20_000;
 const REQUEST_TIMEOUT_MS = 8_000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const ALLOWED_OFFERS = ['starter-kit', 'premortem-report', 'risk-brief', 'job-alerts', 'weekly-brief'] as const;
+const ALLOWED_OFFERS = [
+  'starter-kit',
+  'premortem-report',
+  'risk-brief',
+  'job-alerts',
+  'weekly-brief',
+  'employer-featured',
+  'employer-assessment',
+] as const;
 export type SubscribeOffer = (typeof ALLOWED_OFFERS)[number];
 
 const ALLOWED_LISTS = ['weekly-brief', 'fde-jobs', '7-day-course', 'starter-kit'] as const;
@@ -45,6 +53,9 @@ export interface SubscribePayload {
   matchedStories?: MatchedStoryItem[];
   recommendedTemplates?: RecommendedTemplateItem[];
   jobFilterLabel?: string;
+  company?: string;
+  roleUrl?: string;
+  inquiryNote?: string;
 }
 
 interface NormalizedSubscription {
@@ -81,6 +92,8 @@ const DEFAULT_LISTS_BY_OFFER: Record<SubscribeOffer, ListId[]> = {
   'risk-brief': ['weekly-brief', 'starter-kit'],
   'job-alerts': ['fde-jobs', 'starter-kit'],
   'weekly-brief': ['weekly-brief', 'starter-kit'],
+  'employer-featured': ['weekly-brief'],
+  'employer-assessment': ['weekly-brief'],
 };
 
 function cleanText(val: unknown, max: number): string {
@@ -178,6 +191,15 @@ function sanitizePayload(raw: unknown): SubscribePayload {
 
   const jobFilterLabel = cleanText(obj.jobFilterLabel, 120);
   if (jobFilterLabel) out.jobFilterLabel = jobFilterLabel;
+
+  const company = cleanText(obj.company, 100);
+  if (company) out.company = company;
+
+  const rawRoleUrl = cleanText(obj.roleUrl, 300);
+  if (rawRoleUrl && /^https?:\/\//i.test(rawRoleUrl)) out.roleUrl = rawRoleUrl;
+
+  const inquiryNote = cleanText(obj.inquiryNote, 1000);
+  if (inquiryNote) out.inquiryNote = inquiryNote;
 
   return out;
 }
@@ -338,6 +360,26 @@ function buildDeliverableEmail(sub: NormalizedSubscription): { subject: string; 
     };
   }
 
+  if (offer === 'employer-featured' || offer === 'employer-assessment') {
+    const label = offer === 'employer-featured' ? 'Featured role listing inquiry' : 'Custom FDE scenario assessment inquiry';
+    const text = [
+      label,
+      payload.company ? `Company: ${payload.company}` : '',
+      payload.roleUrl ? `Role URL: ${payload.roleUrl}` : '',
+      '',
+      'Matt received your note and will reply by email with fit confirmation, timing, and next steps.',
+      'Paid placements never affect story coverage, evidence tiers, or editorial rankings.',
+    ].filter(Boolean).join('\n');
+    const html = wrapEmailHtml(
+      label,
+      `<p>Thanks for reaching out${payload.company ? ` from <strong>${escapeHtml(payload.company)}</strong>` : ''}.</p>
+<p>Matt received your note and will reply by email with fit confirmation, timing, and next steps.</p>
+${payload.roleUrl ? `<p style="font-size:14px;">Role URL noted: <a href="${escapeHtml(payload.roleUrl)}" style="color:#0a0a0a;">${escapeHtml(payload.roleUrl)}</a></p>` : ''}
+<p>Paid placements never affect story coverage, evidence tiers, or editorial rankings on fdestories.com.</p>`,
+    );
+    return { subject: `Received: ${label} (FDE Stories)`, text, html };
+  }
+
   if (offer === 'job-alerts') {
     const filterLine = payload.jobFilterLabel
       ? `Saved alert focus: ${payload.jobFilterLabel}`
@@ -345,7 +387,7 @@ function buildDeliverableEmail(sub: NormalizedSubscription): { subject: string; 
     const text = [
       'You are subscribed to Weekly FDE Job Alerts.',
       filterLine,
-      'Direct employer career links only—zero recruiting agencies.',
+      'Pulled from employer ATS boards and direct career pages—recruiting agencies filtered out.',
       '',
       `Browse open roles now: ${SITE_URL}/jobs`,
       `Practice 10 real failure drills before interviews: ${SITE_URL}/training#drills`,
@@ -355,7 +397,7 @@ function buildDeliverableEmail(sub: NormalizedSubscription): { subject: string; 
     const html = wrapEmailHtml(
       'Weekly FDE Job Alerts are on',
       `<p><strong>${escapeHtml(filterLine)}</strong></p>
-<p>Every week we send newly discovered Forward-Deployed Engineer roles pulled directly from employer career pages and job boards—zero recruiting agencies.</p>
+<p>Every week we send newly discovered Forward-Deployed Engineer roles pulled from employer ATS boards and direct career pages—recruiting agencies filtered out.</p>
 <p><a href="${SITE_URL}/jobs" style="color:#0a0a0a;font-weight:600;">Browse open FDE roles &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE_URL}/training#drills" style="color:#0a0a0a;">Try 10 failure drills</a></p>
 ${starterKitHtmlBlock()}`,
     );
@@ -393,6 +435,9 @@ function buildContextSummaryLines(sub: NormalizedSubscription): string[] {
   if (payload.detectedPattern) lines.push(`Pattern: ${payload.detectedPattern}`);
   if (payload.detectedPlatforms?.length) lines.push(`Platforms: ${payload.detectedPlatforms.join(', ')}`);
   if (payload.jobFilterLabel) lines.push(`Job filter: ${payload.jobFilterLabel}`);
+  if (payload.company) lines.push(`Company: ${payload.company}`);
+  if (payload.roleUrl) lines.push(`Role URL: ${payload.roleUrl}`);
+  if (payload.inquiryNote) lines.push('', 'Inquiry note:', payload.inquiryNote);
   if (payload.missingChecks?.length) {
     lines.push(`Missing checks: ${payload.missingChecks.map((c) => c.short).join('; ')}`);
   }
@@ -413,6 +458,9 @@ function successMessage(offer: SubscribeOffer, delivered: boolean): string {
     return delivered
       ? 'Brief sent! Check your inbox—and your full matched list is unlocked below.'
       : 'Saved! Your full matched list is unlocked below.';
+  }
+  if (offer === 'employer-featured' || offer === 'employer-assessment') {
+    return 'Received. Matt will follow up by email with fit details and next steps.';
   }
   if (offer === 'job-alerts') {
     return delivered

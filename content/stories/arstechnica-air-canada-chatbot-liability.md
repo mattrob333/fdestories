@@ -31,7 +31,7 @@ Ars Technica (February 16, 2024) reports the tribunal found the chatbot's statem
 
 ## How to respond
 
-- **Accountability stayed with the company.** Damages were calculated as the difference between what Moffatt paid ($1,640.36 CAD) and the bereavement-fare cost ($979.48 CAD), plus $36.14 pre-judgment interest and $125 in tribunal fees — $812.02 total.
+- **Accountability stayed with the company.** The tribunal ordered a partial refund of $650.88 CAD on the $1,640.36 CAD fare Moffatt paid, plus $36.14 CAD in pre-judgment interest and $125 CAD in tribunal fees — $812.02 CAD total.
 - **The chatbot appeared disabled.** When Ars visited Air Canada's website on Friday, no chatbot support was available, suggesting the airline had disabled it (Air Canada did not confirm).
 - **The CIO's original framing was an 'experiment'.** Mel Crocker had told the Globe and Mail the chatbot was launched to lighten call-center load during disruptions, with hopes to automate every service not requiring a 'human touch'.
 

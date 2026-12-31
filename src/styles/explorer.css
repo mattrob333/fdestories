@@ -201,6 +201,7 @@
     min-width: 44px;
   }
   .explorer .xp-facet > summary { min-height: 48px; }
+  .explorer .explorer-note .btn-text { display: flex; align-items: center; margin-top: 2px; }
   .explorer .xp-chips { flex-wrap: nowrap; overflow-x: auto; }
   .explorer .xp-chips .chip { flex: none; white-space: nowrap; }
 }

@@ -10,6 +10,7 @@ import type { EvalData } from '../src/lib/eval-data';
 import type { GraphData } from '../src/lib/graph';
 import { isFallbackPlatformLabel, tagLabel } from '../src/lib/labels';
 import { readList } from '../src/lib/sitemap-filter.mjs';
+import { checkExplorer } from './check-explorer';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST = join(ROOT, 'dist');
@@ -296,6 +297,12 @@ const usedPlatforms = new Set<string>();
   }
   const both = [...types].filter((s) => platforms.has(s));
   if (both.length) fail('7. Slugs in both software_types and platforms_used:', both);
+}
+
+{
+  const { failures, warnings } = checkExplorer(ROOT, DIST, storyIds);
+  if (failures.length) fail('7. Explorer data or taxonomy groups:', failures);
+  for (const warning of warnings) console.warn(`check-dist: ${warning}`);
 }
 
 // 8. Each page has one H1, a title, a description, and a canonical URL.

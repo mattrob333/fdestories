@@ -14,6 +14,7 @@ import { getJobsFeed } from '../lib/jobs';
 import { websiteJsonLd } from '../lib/jsonld';
 import { getPlaybooks } from '../lib/playbooks';
 import { getPipelineStats } from '../lib/pipeline-stats';
+import { prepareExplorer } from '../lib/explorer-graph';
 import { getStories, toExplorerStory } from '../lib/stories';
 import { getTagIndex, toOption } from '../lib/tags';
 import { getTemplates } from '../lib/templates';
@@ -38,7 +39,7 @@ const options = {
   tier: index.tiers,
 };
 const software = { platforms: index.platforms.map(toOption), types: index.softwareTypes.map(toOption) };
-const initial = stories.slice(0, 24).map(toExplorerStory);
+const { initial, causal } = prepareExplorer(stories.map(toExplorerStory));
 const homePrompts = PROMPTS.slice(0, 3);
 const pendingScript = `(function(){try{var p=new URLSearchParams(location.search),k=${JSON.stringify(EXPLORER_PARAMS)};for(var i=0;i<k.length;i++){if((p.get(k[i])||'').trim()){var l=document.querySelector('#explorer [data-story-list]');if(l)l.setAttribute('data-pending','');break}}}catch(e){}})();`;
 ---
@@ -173,10 +174,11 @@ const pendingScript = `(function(){try{var p=new URLSearchParams(location.search
       <StoryExplorer
         client:load
         initial={initial}
+        causal={causal}
         total={stories.length}
         options={options}
         software={software}
-        dataUrl="/data/explorer.json"
+        dataUrl="/data/explorer-v2.json"
         searchUrl="/data/search.json"
       />
       <script is:inline set:html={pendingScript} />

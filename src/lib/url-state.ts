@@ -1,9 +1,17 @@
 // Explorer state <-> URL query string. Pure: no React, no DOM.
-import { FACETS, SORTS, defaultSort, emptyState, type ExplorerState, type FacetKey, type Sort } from './filter';
+import ontology from '../../content/graph_ontology.json';
+import { FACETS, LEVELS, SEVERITIES, SIGNALS, SORTS, defaultSort, emptyState,
+  type ExplorerState, type FacetKey, type Sort } from './filter';
 
 export type KnownSlugs = Partial<Record<FacetKey, ReadonlySet<string>>>;
 
-export const EXPLORER_PARAMS = ['q', 'sort', 'show', ...FACETS] as const;
+export const EXPLORER_PARAMS = ['q', 'sort', 'show', ...FACETS, 'cluster'] as const;
+const causalSlugs: KnownSlugs = {
+  cause: new Set(ontology.root_causes.map(c => c.id)),
+  fix: new Set(ontology.solution_patterns.map(f => f.id)),
+  detect: new Set(ontology.detection_phases),
+  level: new Set(LEVELS), severity: new Set([...SEVERITIES, 'none']), signal: new Set(SIGNALS),
+};
 
 /** True when a query string carries at least one explorer parameter. */
 export function hasExplorerParams(search: string): boolean {
@@ -15,9 +23,10 @@ export function hasExplorerParams(search: string): boolean {
 export function parse(search: string, known: KnownSlugs = {}): ExplorerState {
   const p = new URLSearchParams(search);
   const state = emptyState();
-  state.q = (p.get('q') ?? '').slice(0, 200);
+  // A long pasted URL can straddle a surrogate pair at the input's UTF-16 limit.
+  state.q = (p.get('q') ?? '').slice(0, 200).replace(/[\uD800-\uDBFF]$/, '');
   for (const key of FACETS) {
-    const allowed = known[key];
+    const allowed = known[key] ?? causalSlugs[key];
     const seen = new Set<string>();
     for (const raw of (p.get(key) ?? '').split(',')) {
       const slug = raw.trim().toLowerCase();
@@ -27,6 +36,8 @@ export function parse(search: string, known: KnownSlugs = {}): ExplorerState {
     }
     state[key] = [...seen].sort();
   }
+  if (!state.cause.length) state.signal = state.signal.filter(v => v !== 'lead');
+  if (p.get('cluster') === 'all') state.cluster = 'all';
   const sort = p.get('sort') as Sort | null;
   state.sort = sort && SORTS.includes(sort) ? sort : defaultSort(state.q);
   const show = p.get('show');
@@ -38,9 +49,11 @@ export function parse(search: string, known: KnownSlugs = {}): ExplorerState {
 export function serialize(state: ExplorerState): string {
   const pairs: [string, string][] = [];
   for (const key of FACETS) {
-    if (state[key].length) pairs.push([key, [...state[key]].sort().join(',')]);
+    const values = key === 'signal' && !state.cause.length ? state.signal.filter(v => v !== 'lead') : state[key];
+    if (values.length) pairs.push([key, [...values].sort().join(',')]);
   }
-  const q = state.q.trim();
+  if (state.cluster === 'all') pairs.push(['cluster', 'all']);
+  const q = state.q.trim().replace(/[\uD800-\uDFFF]/gu, '\uFFFD');
   if (q) pairs.push(['q', q]);
   if (state.sort !== defaultSort(q)) pairs.push(['sort', state.sort]);
   if (state.show !== 'all') pairs.push(['show', state.show]);

@@ -16184,6 +16184,51 @@
       "reading_time_min": 3
     },
     {
+      "id": "llm-guided-algorithm-development-in-production-mip-solver",
+      "title": "LLM-Guided Algorithm Development in Production MIP Solver HiGHS",
+      "author": "Yuan Chiang, Qianlong Wang, Annan Li, Jianmin Wu, Dawei Yin, Dou Shen, Wenhui Fan",
+      "organization": "Independent Engineering",
+      "date": "2026-12-30",
+      "url": "https://arxiv.org/abs/2612.47670v1",
+      "source_type": "research-paper",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "evaluation-measurement",
+        "model-capability-gaps",
+        "latency-cost"
+      ],
+      "software_types": [
+        "code-engineering-ai"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "prototype-poc",
+        "evaluation-hardening",
+        "production-rollout"
+      ],
+      "summary": "The team built a framework that lets LLMs iteratively improve search rules in the HiGHS MIP solver. They exposed eight decisions as replaceable C++ functions that run without model inference at solve time. End-to-end solver performance selected advancing programs, and the LLM received tree size and LP work per node as feedback.",
+      "key_takeaways": [
+        "A staged curriculum helped LLMs revise interacting MIP search rules.",
+        "Performance-based selection beat single-rule tuning on held-out instances.",
+        "Replaceable C++ functions kept solve-time execution free of model inference."
+      ],
+      "evidence_tier": "T2",
+      "evidence_note": "Named authors report first-hand implementation in HiGHS; source is an arXiv preprint, not peer-reviewed.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "assumption_vs_reality": "The team expected LLM-guided edits to interacting solver rules to be hard to control. A four-stage curriculum that expanded the search space gradually produced rules that beat unmodified HiGHS at all five seeds.",
+      "slug": "llm-guided-algorithm-development-in-production-mip-solver",
+      "path": "/stories/llm-guided-algorithm-development-in-production-mip-solver",
+      "site_url": "https://fdestories.com/stories/llm-guided-algorithm-development-in-production-mip-solver",
+      "markdown_url": "https://fdestories.com/stories/llm-guided-algorithm-development-in-production-mip-solver.md",
+      "html_url": "https://fdestories.com/stories/llm-guided-algorithm-development-in-production-mip-solver",
+      "source_url": "https://arxiv.org/abs/2612.47670v1",
+      "word_count": 409,
+      "reading_time_min": 2
+    },
+    {
       "id": "llm-human-collaboration-for-search-clarification",
       "title": "LLM-Human Collaboration for Search Clarification Annotation",
       "author": "Leila Tavakoli",
@@ -33462,7 +33507,7 @@
   ],
   "site": "https://fdestories.com",
   "counts": {
-    "stories": 680,
+    "stories": 681,
     "playbooks": 5,
     "templates": 10,
     "platforms": 163,
@@ -33473,7 +33518,7 @@
     "content": "CC-BY-4.0",
     "notice": "Original editorial material only. Linked works belong to their respective owners."
   },
-  "total_stories": 680,
+  "total_stories": 681,
   "total_playbooks": 5,
   "total_templates": 10,
   "by_tag": {
@@ -33689,6 +33734,7 @@
         "linkedin-sql-bot-practical-text-to-sql-in-darwin",
         "llm-as-a-judge-is-not-an-oracle-deterministic-guardrails",
         "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+        "llm-guided-algorithm-development-in-production-mip-solver",
         "llm-human-collaboration-for-search-clarification",
         "llm-upgrade-regression-testing-detecting-task-level",
         "lmsys-routellm-routing",
@@ -35185,6 +35231,7 @@
         "llm-assisted-retro-documentation-for-legacy-cobol",
         "llm-augmented-reverse-engineering-of-business",
         "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+        "llm-guided-algorithm-development-in-production-mip-solver",
         "llm-human-collaboration-for-search-clarification",
         "llm-upgrade-regression-testing-detecting-task-level",
         "lmsys-routellm-routing",
@@ -36152,6 +36199,7 @@
         "leboncoin-building-and-sunsetting-ada-an-internal-llm",
         "lessons-from-building-an-ai-powered-soc",
         "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+        "llm-guided-algorithm-development-in-production-mip-solver",
         "llm-human-collaboration-for-search-clarification",
         "lmsys-routellm-routing",
         "longitudinal-aware-rag-evaluation-for-evolving-credit",
@@ -36361,6 +36409,7 @@
         "how-we-built-an-ai-sre-agent-that-investigates-like-a",
         "impel-enhances-automotive-dealership-customer-experience",
         "iterate-on-an-llm-serve-on-an-slm-distilling-a-home-care",
+        "llm-guided-algorithm-development-in-production-mip-solver",
         "llm-upgrade-regression-testing-detecting-task-level",
         "mechanically-enforced-specs-for-agentic-app-rebuilds",
         "microsoft-net-team-uses-copilot-coding-agent-for-dotnet",
@@ -36481,6 +36530,7 @@
         "incident-review-duo-agentic-chat-losing-messages-with",
         "leveraging-llms-for-legacy-code-modernization-challenges",
         "llm-as-a-judge-is-not-an-oracle-deterministic-guardrails",
+        "llm-guided-algorithm-development-in-production-mip-solver",
         "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
         "mechanically-enforced-specs-for-agentic-app-rebuilds",
         "meta-radar-risk-aware-automated-review-for-low-risk-diffs",
@@ -39645,6 +39695,7 @@
         "llm-as-a-judge-is-not-an-oracle-deterministic-guardrails",
         "llm-assisted-retro-documentation-for-legacy-cobol",
         "llm-augmented-reverse-engineering-of-business",
+        "llm-guided-algorithm-development-in-production-mip-solver",
         "llm-human-collaboration-for-search-clarification",
         "lmsys-routellm-routing",
         "lubu-labs-clinical-grade-patient-education-agent-with",
@@ -40007,6 +40058,7 @@
         "litecycle-phimex-customs-processor",
         "llm-as-a-judge-is-not-an-oracle-deterministic-guardrails",
         "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+        "llm-guided-algorithm-development-in-production-mip-solver",
         "llm-human-collaboration-for-search-clarification",
         "llm-upgrade-regression-testing-detecting-task-level",
         "lmsys-routellm-routing",
@@ -41124,6 +41176,7 @@
         "llm-assisted-retro-documentation-for-legacy-cobol",
         "llm-augmented-reverse-engineering-of-business",
         "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+        "llm-guided-algorithm-development-in-production-mip-solver",
         "llm-human-collaboration-for-search-clarification",
         "llm-upgrade-regression-testing-detecting-task-level",
         "lmsys-routellm-routing",
@@ -41828,6 +41881,7 @@
         "llm-as-a-judge-is-not-an-oracle-deterministic-guardrails",
         "llm-assisted-retro-documentation-for-legacy-cobol",
         "llm-augmented-reverse-engineering-of-business",
+        "llm-guided-algorithm-development-in-production-mip-solver",
         "llm-human-collaboration-for-search-clarification",
         "longitudinal-aware-rag-evaluation-for-evolving-credit",
         "longitudinal-taxonomy-of-silent-failures-in-a-production",
@@ -42342,6 +42396,7 @@
         "llm-as-a-judge-is-not-an-oracle-deterministic-guardrails",
         "llm-assisted-retro-documentation-for-legacy-cobol",
         "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+        "llm-guided-algorithm-development-in-production-mip-solver",
         "longitudinal-aware-rag-evaluation-for-evolving-credit",
         "longitudinal-taxonomy-of-silent-failures-in-a-production",
         "managing-supply-and-demand-balance-through-machine",
@@ -42845,7 +42900,7 @@
     "industries": {
       "media-entertainment": 12,
       "telecom": 17,
-      "horizontal-enterprise": 418,
+      "horizontal-enterprise": 419,
       "retail-ecommerce": 47,
       "healthcare": 96,
       "financial-services": 80,
@@ -42864,7 +42919,7 @@
       "user-adoption-change-mgmt": 98,
       "data-quality-silos": 158,
       "hallucination-reliability": 206,
-      "evaluation-measurement": 407,
+      "evaluation-measurement": 408,
       "security-compliance-rbac": 148,
       "stakeholder-alignment": 57,
       "production-monitoring-drift": 140,
@@ -42878,11 +42933,11 @@
       "scope-creep": 13,
       "audit-evidence-governance": 9,
       "legacy-integration": 69,
-      "latency-cost": 207,
+      "latency-cost": 208,
       "runaway-cost-loops": 19,
       "semantic-business-logic": 53,
       "enterprise-search-permissions": 11,
-      "model-capability-gaps": 42,
+      "model-capability-gaps": 43,
       "visual-inspection-quality": 6,
       "model-routing-cost": 11,
       "soc-alert-triage": 8,
@@ -42893,7 +42948,7 @@
       "crm-data-hygiene": 1
     },
     "software_types": {
-      "code-engineering-ai": 78,
+      "code-engineering-ai": 79,
       "agentic-workflow": 245,
       "legacy-code-modernization": 27,
       "customer-support-automation": 68,
@@ -43103,32 +43158,32 @@
       "railway": 1
     },
     "engagement_phases": {
-      "prototype-poc": 311,
-      "production-rollout": 436,
+      "prototype-poc": 312,
+      "production-rollout": 437,
       "handoff-maintenance": 111,
       "adoption-training": 66,
       "discovery-scoping": 228,
       "data-integration": 214,
-      "evaluation-hardening": 493,
+      "evaluation-hardening": 494,
       "security-governance": 92
     },
     "source_type": {
       "engineering-blog": 218,
       "postmortem": 44,
       "playbook": 16,
-      "research-paper": 145,
+      "research-paper": 146,
       "war-story": 96,
       "case-study": 85,
       "interview-podcast": 31,
       "community-discussion": 45
     },
     "evidence_tier": {
-      "T2": 402,
+      "T2": 403,
       "T1": 57,
       "T5": 95,
       "T3": 93,
       "T4": 33
     }
   },
-  "generated_at": "2026-12-31T06:26:21+00:00"
+  "generated_at": "2026-12-31T12:26:11+00:00"
 }

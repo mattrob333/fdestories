@@ -2,19 +2,19 @@
 id: "compound-ai-reliability-23-failure-modes-and-resilience"
 title: "Compound AI Reliability: 23 Failure Modes and Resilience Patterns from 150 Incidents"
 author: "Rudrendu Kumar Paul, Sourav Nandy"
-organization: "Independent Research"
+organization: "Boston University"
 date: "2026-10-01"
 url: "https://arxiv.org/abs/2610.02503"
 source_type: "research-paper"
 industries: ["horizontal-enterprise"]
-problem_types: ["production-monitoring-drift", "hallucination-reliability", "workflow-orchestration", "data-quality-silos", "latency-cost"]
+problem_types: ["production-monitoring-drift", "hallucination-reliability", "workflow-orchestration", "data-quality-silos", "latency-cost", "evaluation-measurement"]
 software_types: ["rag-enterprise-search", "agentic-workflow", "llm-evaluation-harness"]
 platforms_used: ["qdrant", "langgraph", "openai", "langchain", "llamaindex", "autogen", "crewai", "dspy", "haystack"]
-engagement_phases: ["discovery-scoping", "evaluation-hardening", "production-rollout"]
-summary: "The paper analyzes 150 production incident reports from compound AI systems. It defines 23 failure modes in five categories: retrieval, generation, tool, orchestration, and integration. Fault injection tests show that circuit breakers, quality gates, isolation, semantic validators, and typed interfaces reduce cascades and silent degradation."
+engagement_phases: ["discovery-scoping", "evaluation-hardening", "production-rollout", "handoff-maintenance"]
+summary: "The paper analyzes 150 production incident reports from compound AI systems, drawing on open-source projects and anonymized enterprise deployments. It defines 23 failure modes in five categories: retrieval, generation, tool, orchestration, and integration. Resilience patterns were measured through controlled fault injection on a representative six-component system, showing that circuit breakers, quality gates, isolation, semantic validators, and typed interfaces reduce cascades and silent degradation."
 key_takeaways: ["Most harm comes from boundary failures, not single-model failures.", "Quality gates catch silent degradation that health checks miss.", "Three or more resilience patterns cut MTTR by 71% in the reported tests."]
 evidence_tier: "T2"
-evidence_note: "Named authors report analysis of 150 incident reports and controlled fault injection experiments."
+evidence_note: "arXiv preprint by named authors combining analysis of 150 incident reports with controlled fault injection on one six-component test system. Reported effect sizes are test-system results, not production guarantees."
 usage_rights_status: "unknown"
 training_eligible: false
 assumption_vs_reality: "Teams expected per-component health checks to catch failures. In reality, failures at component boundaries passed health checks while answer quality dropped."
@@ -22,7 +22,7 @@ assumption_vs_reality: "Teams expected per-component health checks to catch fail
 
 ## Context
 
-The paper analyzes 150 production incident reports from compound AI systems. It defines 23 failure modes in five categories: retrieval, generation, tool, orchestration, and integration. Fault injection tests show that circuit breakers, quality gates, isolation, semantic validators, and typed interfaces reduce cascades and silent degradation.
+The paper analyzes 150 production incident reports from compound AI systems, drawing on open-source projects and anonymized enterprise deployments. It defines 23 failure modes in five categories: retrieval, generation, tool, orchestration, and integration. Resilience patterns were measured through controlled fault injection on a representative six-component system, showing that circuit breakers, quality gates, isolation, semantic validators, and typed interfaces reduce cascades and silent degradation.
 
 
 
@@ -32,7 +32,7 @@ The paper analyzes 150 production incident reports from compound AI systems. It 
 
 - **Silent quality degradation evaded standard monitoring.** — *Root cause:* Health checks measured latency, error rate, and uptime per component, not semantic relationships between components.
 - **Cascading errors propagated across component boundaries.** — *Root cause:* A failure in one component amplified through downstream components.
-- **Index drift changed embedding normalization and shifted similarity distributions.** — *Root cause:* An index rebuild changed embedding normalization, so top-k results contained 40% irrelevant documents.
+- **Index drift changed embedding normalization and shifted similarity distributions.** — *Root cause:* An index rebuild changed embedding normalization, so top-k results contained 40% irrelevant documents and answer quality fell from 0.82 to 0.59 F1 over an unnoticed 11 days while every health check passed and the generator kept writing fluent answers.
 
 ## How to respond
 
@@ -40,6 +40,8 @@ The paper analyzes 150 production incident reports from compound AI systems. It 
 - **Add output quality gates before user impact.** — Fault injection measured 73% of silent degradation caught.
 - **Isolate components to limit blast radius.** — Fault injection measured a 64% reduction in blast radius.
 - **Use semantic validators and typed interfaces at boundaries.** — Semantic validators caught 81% of semantic errors. Typed interfaces reduced integration failures by 92%.
+
+These effect sizes come from controlled fault-injection experiments on one six-component test system; the paper does not report that the originating deployments adopted the patterns.
 
 ## Measured outcomes and stack
 
@@ -76,8 +78,8 @@ The paper analyzes 150 production incident reports from compound AI systems. It 
 
 ## Evidence
 
-**T2** — Named authors report analysis of 150 incident reports and controlled fault injection experiments.
+**T2** — arXiv preprint by named authors combining analysis of 150 incident reports with controlled fault injection on one six-component test system. Reported effect sizes are test-system results, not production guarantees.
 
 ## Source
 
-[Rudrendu Kumar Paul, Sourav Nandy](https://arxiv.org/abs/2610.02503) · Independent Research · 2026-10-01
+[Rudrendu Kumar Paul, Sourav Nandy](https://arxiv.org/abs/2610.02503) · Boston University · 2026-10-01

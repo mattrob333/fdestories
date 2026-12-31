@@ -47,6 +47,9 @@
     "Validate both structural schemas and semantic consistency at every retriever, tool, and generator boundary."
   ],
   "earliest_detection_phase": "evaluation-hardening",
+  "custom_glue_built": [
+    "Fault injection experiments on a six-component compound AI system"
+  ],
   "severity": "high",
   "extraction_confidence": 0.9
 }

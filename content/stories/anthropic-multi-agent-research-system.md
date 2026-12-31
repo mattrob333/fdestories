@@ -7,9 +7,9 @@ date: "2025-06-13"
 url: "https://www.anthropic.com/engineering/multi-agent-research-system"
 source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
-problem_types: ["evaluation-measurement", "latency-cost", "workflow-orchestration"]
+problem_types: ["evaluation-measurement", "latency-cost", "workflow-orchestration", "hallucination-reliability"]
 software_types: ["agentic-workflow", "llm-evaluation-harness"]
-platforms_used: ["anthropic-claude"]
+platforms_used: ["anthropic-claude", "mcp", "slack"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "Anthropic describes how its research system delegates searches to several workers. Workers can repeat the same search or leave a question unanswered when their assignments overlap."
 key_takeaways: ["Give each worker a distinct question, a source boundary and a stopping rule.", "Check the combined answer for missing evidence and duplicate work."]
@@ -17,6 +17,7 @@ evidence_tier: "T2"
 evidence_note: "Anthropic tested its own Claude Research system. Results depend on how easily a question divides into independent searches."
 usage_rights_status: "unknown"
 training_eligible: false
+assumption_vs_reality: "The team expected short lead-agent instructions to guide subagents. Vague instructions caused duplicate searches and missed work, so they required detailed task descriptions."
 ---
 
 ## Context
@@ -29,12 +30,15 @@ Anthropic describes the journey of Claude's Research feature from prototype to p
 - **Single-agent token and context limits.** Sequential searching fails breadth-first queries: asked to identify all board members of Information Technology S&P 500 companies, the single agent failed with slow, sequential searches while the multi-agent system decomposed the task.
 - **Token economics.** Agents typically use ~4x more tokens than chat; multi-agent systems ~15x more. The architecture only pays where task value covers the increased performance cost.
 - **Poor-fit domains.** Tasks requiring all agents to share the same context or with many inter-agent dependencies fit poorly today; most coding tasks have fewer truly parallelizable tasks than research, and agents are not yet great at real-time coordination and delegation.
+- **Vague delegation and SEO source bias.** Short, vague lead-agent instructions (such as "research the semiconductor shortage") caused subagents to duplicate searches and leave gaps. Without source-quality heuristics, agents also favored SEO-optimized content farms over authoritative sources.
 
 ## How they fixed it
 
 - **Parallel compression via subagents.** Subagents operate in parallel with their own context windows, exploring different aspects and condensing the most important tokens for the lead agent; distinct tools, prompts and exploration trajectories reduce path dependency.
 - **Token-spending architecture.** In BrowseComp analysis, three factors explained 95% of performance variance: token usage alone 80%, then number of tool calls and model choice. Separate context windows add parallel reasoning capacity; upgrading to Claude Sonnet 4 beat doubling the token budget on Claude Sonnet 3.7.
 - **Fit criteria:** valuable, breadth-first tasks with multiple independent directions pursued simultaneously.
+- **Detailed subagent task specs and effort scaling.** Required the lead agent to specify each subagent's objective, output format, tools, and scope boundaries, and embedded effort-scaling rules in prompts by query complexity.
+- **Source-quality heuristics and calibrated evals.** Added source-quality heuristics to prompts after human testers caught selection bias toward content farms. Used a single LLM-as-judge call scoring 0.0–1.0 with pass/fail grading for clear-answer cases, paired with human testing for edge cases and hallucinations.
 
 ## Playbook steps
 

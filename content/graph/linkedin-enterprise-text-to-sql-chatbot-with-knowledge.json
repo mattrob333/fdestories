@@ -47,6 +47,10 @@
     "Run automatic syntax and hallucination validation on generated SQL before presenting results to users."
   ],
   "earliest_detection_phase": "data-integration",
+  "custom_glue_built": [
+    "Refreshed knowledge graph linking tables, example queries, documentation, and product areas",
+    "Query Writer Agent with a research step for table and column corrections"
+  ],
   "severity": "high",
   "extraction_confidence": 0.9
 }

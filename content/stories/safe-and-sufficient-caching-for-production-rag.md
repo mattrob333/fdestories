@@ -7,14 +7,14 @@ date: "2026-01-01"
 url: "https://doi.org/10.18653/2026.emnlp-industry.75"
 source_type: "research-paper"
 industries: ["horizontal-enterprise"]
-problem_types: ["latency-cost", "security-compliance-rbac", "production-monitoring-drift", "evaluation-measurement"]
+problem_types: ["latency-cost", "security-compliance-rbac", "production-monitoring-drift", "evaluation-measurement", "data-quality-silos"]
 software_types: ["rag-enterprise-search", "llm-caching"]
 platforms_used: []
-engagement_phases: ["evaluation-hardening", "production-rollout"]
-summary: "Production RAG systems repeat queries over changing documents and access rules. Naive caching can serve stale or unauthorized evidence. SSC caches evidence chunks with provenance and checks authorization and freshness before reuse."
+engagement_phases: ["evaluation-hardening", "production-rollout", "security-governance"]
+summary: "Production RAG systems repeat queries over changing documents and access rules. Naive caching can serve stale or unauthorized evidence. SSC caches evidence chunks with provenance and checks authorization and freshness before reuse. The study evaluates the approach on WebQuestions, HotpotQA, and a proprietary InternalQA workload that includes document versions and role-based access control."
 key_takeaways: ["Cache evidence chunks with provenance, not final answers.", "Gate reuse on authorization and freshness before ranking.", "SSC reported quality parity on WebQuestions and HotpotQA.", "The method is training-free and retriever-agnostic."]
 evidence_tier: "T1"
-evidence_note: "Peer-reviewed EMNLP Industry paper with named authors and reported experiments."
+evidence_note: "Peer-reviewed EMNLP Industry paper reporting benchmark experiments on public QA sets and a proprietary InternalQA workload, without a standalone production incident account."
 usage_rights_status: "unknown"
 training_eligible: false
 assumption_vs_reality: "Teams expected caching to cut latency safely. Naive caching instead caused stale evidence and access-control violations invisible on academic benchmarks."
@@ -22,7 +22,7 @@ assumption_vs_reality: "Teams expected caching to cut latency safely. Naive cach
 
 ## Context
 
-Production RAG systems repeat queries over changing documents and access rules. Naive caching can serve stale or unauthorized evidence. SSC caches evidence chunks with provenance and checks authorization and freshness before reuse.
+Production RAG systems repeat queries over changing documents and access rules. Naive caching can serve stale or unauthorized evidence. SSC caches evidence chunks with provenance and checks authorization and freshness before reuse. The study evaluates the approach on WebQuestions, HotpotQA, and a proprietary InternalQA workload that includes document versions and role-based access control.
 
 ## What went wrong
 
@@ -72,7 +72,7 @@ Production RAG systems repeat queries over changing documents and access rules. 
 
 ## Evidence
 
-**T1** — Peer-reviewed EMNLP Industry paper with named authors and reported experiments.
+**T1** — Peer-reviewed EMNLP Industry paper reporting benchmark experiments on public QA sets and a proprietary InternalQA workload, without a standalone production incident account.
 
 ## Source
 

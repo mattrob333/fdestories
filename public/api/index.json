@@ -3087,14 +3087,17 @@
       "problem_types": [
         "evaluation-measurement",
         "latency-cost",
-        "workflow-orchestration"
+        "workflow-orchestration",
+        "hallucination-reliability"
       ],
       "software_types": [
         "agentic-workflow",
         "llm-evaluation-harness"
       ],
       "platforms_used": [
-        "anthropic-claude"
+        "anthropic-claude",
+        "mcp",
+        "slack"
       ],
       "engagement_phases": [
         "prototype-poc",
@@ -3111,15 +3114,15 @@
       "evidence_note": "Anthropic tested its own Claude Research system. Results depend on how easily a question divides into independent searches.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
+      "assumption_vs_reality": "The team expected short lead-agent instructions to guide subagents. Vague instructions caused duplicate searches and missed work, so they required detailed task descriptions.",
       "slug": "anthropic-multi-agent-research-system",
       "path": "/stories/anthropic-multi-agent-research-system",
       "site_url": "https://fdestories.com/stories/anthropic-multi-agent-research-system",
       "markdown_url": "https://fdestories.com/stories/anthropic-multi-agent-research-system.md",
       "html_url": "https://fdestories.com/stories/anthropic-multi-agent-research-system",
       "source_url": "https://www.anthropic.com/engineering/multi-agent-research-system",
-      "word_count": 462,
-      "reading_time_min": 3,
-      "assumption_vs_reality": ""
+      "word_count": 573,
+      "reading_time_min": 3
     },
     {
       "id": "anzen-building-robust-legal-document-processing",
@@ -6359,7 +6362,7 @@
       "id": "compound-ai-reliability-23-failure-modes-and-resilience",
       "title": "Compound AI Reliability: 23 Failure Modes and Resilience Patterns from 150 Incidents",
       "author": "Rudrendu Kumar Paul, Sourav Nandy",
-      "organization": "Independent Research",
+      "organization": "Boston University",
       "date": "2026-10-01",
       "url": "https://arxiv.org/abs/2610.02503",
       "source_type": "research-paper",
@@ -6371,7 +6374,8 @@
         "hallucination-reliability",
         "workflow-orchestration",
         "data-quality-silos",
-        "latency-cost"
+        "latency-cost",
+        "evaluation-measurement"
       ],
       "software_types": [
         "rag-enterprise-search",
@@ -6392,16 +6396,17 @@
       "engagement_phases": [
         "discovery-scoping",
         "evaluation-hardening",
-        "production-rollout"
+        "production-rollout",
+        "handoff-maintenance"
       ],
-      "summary": "The paper analyzes 150 production incident reports from compound AI systems. It defines 23 failure modes in five categories: retrieval, generation, tool, orchestration, and integration. Fault injection tests show that circuit breakers, quality gates, isolation, semantic validators, and typed interfaces reduce cascades and silent degradation.",
+      "summary": "The paper analyzes 150 production incident reports from compound AI systems, drawing on open-source projects and anonymized enterprise deployments. It defines 23 failure modes in five categories: retrieval, generation, tool, orchestration, and integration. Resilience patterns were measured through controlled fault injection on a representative six-component system, showing that circuit breakers, quality gates, isolation, semantic validators, and typed interfaces reduce cascades and silent degradation.",
       "key_takeaways": [
         "Most harm comes from boundary failures, not single-model failures.",
         "Quality gates catch silent degradation that health checks miss.",
         "Three or more resilience patterns cut MTTR by 71% in the reported tests."
       ],
       "evidence_tier": "T2",
-      "evidence_note": "Named authors report analysis of 150 incident reports and controlled fault injection experiments.",
+      "evidence_note": "arXiv preprint by named authors combining analysis of 150 incident reports with controlled fault injection on one six-component test system. Reported effect sizes are test-system results, not production guarantees.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "assumption_vs_reality": "Teams expected per-component health checks to catch failures. In reality, failures at component boundaries passed health checks while answer quality dropped.",
@@ -6411,55 +6416,8 @@
       "markdown_url": "https://fdestories.com/stories/compound-ai-reliability-23-failure-modes-and-resilience.md",
       "html_url": "https://fdestories.com/stories/compound-ai-reliability-23-failure-modes-and-resilience",
       "source_url": "https://arxiv.org/abs/2610.02503",
-      "word_count": 487,
+      "word_count": 572,
       "reading_time_min": 3
-    },
-    {
-      "id": "compound-ai-system-reliability-a-failure-taxonomy",
-      "title": "A failure taxonomy for compound AI systems from 150 production incident reports",
-      "author": "Rudrendu Kumar Paul, Sourav Nandy",
-      "organization": "Boston University",
-      "date": "2026-10-01",
-      "url": "https://arxiv.org/html/2610.02503v1",
-      "source_type": "research-paper",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "production-monitoring-drift",
-        "workflow-orchestration",
-        "hallucination-reliability",
-        "evaluation-measurement"
-      ],
-      "software_types": [
-        "agentic-workflow",
-        "rag-enterprise-search"
-      ],
-      "platforms_used": [],
-      "engagement_phases": [
-        "production-rollout",
-        "handoff-maintenance",
-        "evaluation-hardening"
-      ],
-      "summary": "The authors analyzed 150 incident reports and defined 23 failure modes across five categories in compound AI systems. Resilience patterns were measured through fault injection on a six-component system.",
-      "key_takeaways": [
-        "Monitor relationships between components, since per-component health checks can all pass while answers are wrong.",
-        "Put circuit breakers, output quality gates and component isolation at boundaries.",
-        "Treat reported effect sizes as fault-injection results, not production guarantees."
-      ],
-      "evidence_tier": "T2",
-      "evidence_note": "An arXiv preprint combining incident analysis with controlled fault injection. The effectiveness figures come from one test system.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "slug": "compound-ai-system-reliability-a-failure-taxonomy",
-      "path": "/stories/compound-ai-system-reliability-a-failure-taxonomy",
-      "site_url": "https://fdestories.com/stories/compound-ai-system-reliability-a-failure-taxonomy",
-      "markdown_url": "https://fdestories.com/stories/compound-ai-system-reliability-a-failure-taxonomy.md",
-      "html_url": "https://fdestories.com/stories/compound-ai-system-reliability-a-failure-taxonomy",
-      "source_url": "https://arxiv.org/html/2610.02503v1",
-      "word_count": 287,
-      "reading_time_min": 2,
-      "assumption_vs_reality": ""
     },
     {
       "id": "continuous-process-level-evaluation-for-evolving",
@@ -12999,57 +12957,6 @@
       "assumption_vs_reality": ""
     },
     {
-      "id": "how-anthropic-built-claudes-multi-agent-research-system",
-      "title": "How Anthropic built Claude's multi-agent research system",
-      "author": "@AnthropicAI",
-      "organization": "Anthropic",
-      "date": "unknown",
-      "url": "https://github.com/sususuyan/anthropic-engineering/blob/main/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%A0%94%E7%A9%B6%E7%B3%BB%E7%BB%9F/url-to-markdown/anthropic.com/we-built-our-multi-agent-research-20260406-171446/we-built-our-multi-agent-research-20260406-171446.md",
-      "source_type": "engineering-blog",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "workflow-orchestration",
-        "evaluation-measurement",
-        "latency-cost",
-        "hallucination-reliability"
-      ],
-      "software_types": [
-        "agentic-workflow",
-        "llm-evaluation-harness"
-      ],
-      "platforms_used": [
-        "anthropic-claude",
-        "mcp",
-        "slack"
-      ],
-      "engagement_phases": [
-        "prototype-poc",
-        "evaluation-hardening",
-        "production-rollout"
-      ],
-      "summary": "Anthropic built Claude Research with a lead agent that plans work and spawns parallel subagents. Each subagent searches with its own context window and returns condensed findings. The team found token use, tool calls, and model choice drove most performance variance.",
-      "key_takeaways": [
-        "Parallel subagents compress findings and reduce path dependency.",
-        "Token use explains most performance variance in browsing evals.",
-        "Detailed task descriptions prevent duplicate and missing work."
-      ],
-      "evidence_tier": "T2",
-      "evidence_note": "First-hand Anthropic engineering post, mirrored via GitHub capture.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "assumption_vs_reality": "The team expected short lead-agent instructions to guide subagents. Vague instructions caused duplicate searches and missed work, so they required detailed task descriptions.",
-      "slug": "how-anthropic-built-claudes-multi-agent-research-system",
-      "path": "/stories/how-anthropic-built-claudes-multi-agent-research-system",
-      "site_url": "https://fdestories.com/stories/how-anthropic-built-claudes-multi-agent-research-system",
-      "markdown_url": "https://fdestories.com/stories/how-anthropic-built-claudes-multi-agent-research-system.md",
-      "html_url": "https://fdestories.com/stories/how-anthropic-built-claudes-multi-agent-research-system",
-      "source_url": "https://github.com/sususuyan/anthropic-engineering/blob/main/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%A0%94%E7%A9%B6%E7%B3%BB%E7%BB%9F/url-to-markdown/anthropic.com/we-built-our-multi-agent-research-20260406-171446/we-built-our-multi-agent-research-20260406-171446.md",
-      "word_count": 525,
-      "reading_time_min": 3
-    },
-    {
       "id": "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
       "title": "How Arize tests its Alyx agent with production traces and evals",
       "author": "Sally-Ann DeLucia, Chris Cooning, Priyan Jindal, Jack Zhou",
@@ -15785,7 +15692,7 @@
         "data-integration",
         "evaluation-hardening"
       ],
-      "summary": "LinkedIn built an internal chatbot for product managers, engineers, and operations teams. The system uses a knowledge graph to retrieve enterprise context before query generation. The agent writes SQL and automatically corrects hallucinations and syntax errors.",
+      "summary": "LinkedIn built an internal chatbot for product managers, engineers, and operations teams to find data, write Trino SQL, and debug queries—including users familiar with BI charts who had limited knowledge of the raw data. The system uses a refreshed knowledge graph to retrieve enterprise context before query generation, and the agent writes SQL and automatically corrects hallucinations and syntax errors.",
       "key_takeaways": [
         "Enterprise Text-to-SQL needs a knowledge graph, not schema alone.",
         "Clustering by team and product area narrows relevant tables.",
@@ -15803,7 +15710,7 @@
       "markdown_url": "https://fdestories.com/stories/linkedin-enterprise-text-to-sql-chatbot-with-knowledge.md",
       "html_url": "https://fdestories.com/stories/linkedin-enterprise-text-to-sql-chatbot-with-knowledge",
       "source_url": "https://arxiv.org/abs/2507.14372",
-      "word_count": 527,
+      "word_count": 588,
       "reading_time_min": 3
     },
     {
@@ -17899,54 +17806,6 @@
       "reading_time_min": 3
     },
     {
-      "id": "netflix-adds-ai-error-extraction-to-diagnose-failed",
-      "title": "Netflix Adds AI Error Extraction to Diagnose Failed Workloads",
-      "author": "Netflix Tech Blog",
-      "organization": "Netflix",
-      "date": "unknown",
-      "url": "https://eng-atlas.dev/articles/9721",
-      "source_type": "engineering-blog",
-      "industries": [
-        "media-entertainment"
-      ],
-      "problem_types": [
-        "hallucination-reliability",
-        "latency-cost",
-        "evaluation-measurement",
-        "production-monitoring-drift"
-      ],
-      "software_types": [
-        "sre-incident-investigation",
-        "llm-evaluation-harness"
-      ],
-      "platforms_used": [],
-      "engagement_phases": [
-        "prototype-poc",
-        "evaluation-hardening",
-        "production-rollout",
-        "handoff-maintenance"
-      ],
-      "summary": "Netflix runs millions of data workloads. About 100,000 fail on peak days. Pensive AI adds model-based error extraction while the deterministic regex system stays in place.",
-      "key_takeaways": [
-        "Bound the model interface to line numbers, not free-form log transcription.",
-        "Preserve deterministic paths during gradual rollout.",
-        "Cache by failed step attempt to cut repeated work."
-      ],
-      "evidence_tier": "T5",
-      "evidence_note": "Secondary summary of a Netflix Tech Blog post with observational results.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "assumption_vs_reality": "The team expected hand-written regex rules to classify failures. About half of seven million classifications over three months landed in an unknown bucket.",
-      "slug": "netflix-adds-ai-error-extraction-to-diagnose-failed",
-      "path": "/stories/netflix-adds-ai-error-extraction-to-diagnose-failed",
-      "site_url": "https://fdestories.com/stories/netflix-adds-ai-error-extraction-to-diagnose-failed",
-      "markdown_url": "https://fdestories.com/stories/netflix-adds-ai-error-extraction-to-diagnose-failed.md",
-      "html_url": "https://fdestories.com/stories/netflix-adds-ai-error-extraction-to-diagnose-failed",
-      "source_url": "https://eng-atlas.dev/articles/9721",
-      "word_count": 517,
-      "reading_time_min": 3
-    },
-    {
       "id": "netflix-consolidated-ml-inference-onto-one-platform",
       "title": "Netflix Consolidated ML Inference onto One Platform",
       "author": "Andrew Hoblitzell",
@@ -18050,12 +17909,12 @@
       "id": "netflix-pensive-ai-adds-bounded-llm-extraction",
       "title": "Netflix Pensive AI Adds Bounded LLM Extraction to Deterministic Failure Diagnosis",
       "author": "Praneeth Yenugutala, Victor Dusa, Anastasia Samoilova, Megan Ren, Justin Wei, Marcelo Mayworm",
-      "organization": "Netflix Technology Blog",
+      "organization": "Netflix",
       "date": "2026-10-26",
-      "url": "https://tech-feed.ir/articles/netflix-making-failure-diagnosis-reliable-with-pensive-ai",
+      "url": "https://netflixtechblog.com/making-failure-diagnosis-reliable-with-pensive-ai-6b0811a1c015",
       "source_type": "engineering-blog",
       "industries": [
-        "horizontal-enterprise"
+        "media-entertainment"
       ],
       "problem_types": [
         "unstructured-documents",
@@ -18077,9 +17936,11 @@
         "discovery-scoping",
         "prototype-poc",
         "data-integration",
-        "evaluation-hardening"
+        "evaluation-hardening",
+        "production-rollout",
+        "handoff-maintenance"
       ],
-      "summary": "Netflix added Pensive AI around deterministic Pensive rules for failed data and ML workloads. The system extracts error spans by line number and offers on-demand debugging. It aims to expand coverage without losing deterministic behavior, latency control, or evaluation.",
+      "summary": "Netflix runs millions of data and ML workloads, with about 100,000 failing on peak days. It added Pensive AI around deterministic Pensive rules to extract error spans by line number and offer on-demand debugging, aiming to expand coverage without losing deterministic behavior, latency control, or evaluation.",
       "key_takeaways": [
         "Bounded extraction expands coverage while preserving deterministic paths.",
         "Line-range output controls cost and latency for long logs.",
@@ -18096,8 +17957,8 @@
       "site_url": "https://fdestories.com/stories/netflix-pensive-ai-adds-bounded-llm-extraction",
       "markdown_url": "https://fdestories.com/stories/netflix-pensive-ai-adds-bounded-llm-extraction.md",
       "html_url": "https://fdestories.com/stories/netflix-pensive-ai-adds-bounded-llm-extraction",
-      "source_url": "https://tech-feed.ir/articles/netflix-making-failure-diagnosis-reliable-with-pensive-ai",
-      "word_count": 613,
+      "source_url": "https://netflixtechblog.com/making-failure-diagnosis-reliable-with-pensive-ai-6b0811a1c015",
+      "word_count": 645,
       "reading_time_min": 3
     },
     {
@@ -22155,7 +22016,8 @@
         "latency-cost",
         "security-compliance-rbac",
         "production-monitoring-drift",
-        "evaluation-measurement"
+        "evaluation-measurement",
+        "data-quality-silos"
       ],
       "software_types": [
         "rag-enterprise-search",
@@ -22164,9 +22026,10 @@
       "platforms_used": [],
       "engagement_phases": [
         "evaluation-hardening",
-        "production-rollout"
+        "production-rollout",
+        "security-governance"
       ],
-      "summary": "Production RAG systems repeat queries over changing documents and access rules. Naive caching can serve stale or unauthorized evidence. SSC caches evidence chunks with provenance and checks authorization and freshness before reuse.",
+      "summary": "Production RAG systems repeat queries over changing documents and access rules. Naive caching can serve stale or unauthorized evidence. SSC caches evidence chunks with provenance and checks authorization and freshness before reuse. The study evaluates the approach on WebQuestions, HotpotQA, and a proprietary InternalQA workload that includes document versions and role-based access control.",
       "key_takeaways": [
         "Cache evidence chunks with provenance, not final answers.",
         "Gate reuse on authorization and freshness before ranking.",
@@ -22174,7 +22037,7 @@
         "The method is training-free and retriever-agnostic."
       ],
       "evidence_tier": "T1",
-      "evidence_note": "Peer-reviewed EMNLP Industry paper with named authors and reported experiments.",
+      "evidence_note": "Peer-reviewed EMNLP Industry paper reporting benchmark experiments on public QA sets and a proprietary InternalQA workload, without a standalone production incident account.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "assumption_vs_reality": "Teams expected caching to cut latency safely. Naive caching instead caused stale evidence and access-control violations invisible on academic benchmarks.",
@@ -22184,52 +22047,8 @@
       "markdown_url": "https://fdestories.com/stories/safe-and-sufficient-caching-for-production-rag.md",
       "html_url": "https://fdestories.com/stories/safe-and-sufficient-caching-for-production-rag",
       "source_url": "https://doi.org/10.18653/2026.emnlp-industry.75",
-      "word_count": 491,
+      "word_count": 524,
       "reading_time_min": 3
-    },
-    {
-      "id": "safe-and-sufficient-caching-validated-evidence-reuse-for",
-      "title": "Validating cached RAG evidence before reuse",
-      "author": "Akshay Verma, Siddharth Pillai, Sambit Das, Deepak Gupta",
-      "organization": "Association for Computational Linguistics",
-      "date": "unknown",
-      "url": "https://aclanthology.org/2026.emnlp-industry.75/",
-      "source_type": "research-paper",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "security-compliance-rbac",
-        "data-quality-silos",
-        "latency-cost"
-      ],
-      "software_types": [
-        "rag-enterprise-search",
-        "llm-caching"
-      ],
-      "platforms_used": [],
-      "engagement_phases": [
-        "evaluation-hardening",
-        "security-governance"
-      ],
-      "summary": "An EMNLP Industry Track study tested access and freshness checks on cached retrieval evidence and measured fewer invalid reuses on an internal workload.",
-      "key_takeaways": [
-        "Check authorization and document version before ranking cached evidence.",
-        "Compare reuse against full retrieval for both quality and latency."
-      ],
-      "evidence_tier": "T1",
-      "evidence_note": "The EMNLP Industry Track abstract reports benchmark results on public question sets and a proprietary workload. It provides no production incident account.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "slug": "safe-and-sufficient-caching-validated-evidence-reuse-for",
-      "path": "/stories/safe-and-sufficient-caching-validated-evidence-reuse-for",
-      "site_url": "https://fdestories.com/stories/safe-and-sufficient-caching-validated-evidence-reuse-for",
-      "markdown_url": "https://fdestories.com/stories/safe-and-sufficient-caching-validated-evidence-reuse-for.md",
-      "html_url": "https://fdestories.com/stories/safe-and-sufficient-caching-validated-evidence-reuse-for",
-      "source_url": "https://aclanthology.org/2026.emnlp-industry.75/",
-      "word_count": 248,
-      "reading_time_min": 2,
-      "assumption_vs_reality": ""
     },
     {
       "id": "safety-and-alignment-in-an-era-of-long-horizon-models",
@@ -24741,47 +24560,6 @@
       "html_url": "https://fdestories.com/stories/teaching-sidekick-to-say-no-automated-data-curation-with",
       "source_url": "https://shopify.engineering/sidekick-curation",
       "word_count": 225,
-      "reading_time_min": 2,
-      "assumption_vs_reality": ""
-    },
-    {
-      "id": "text-to-sql-for-enterprise-data-analytics",
-      "title": "LinkedIn grounds enterprise SQL in a knowledge graph",
-      "author": "Albert Chen",
-      "organization": "LinkedIn",
-      "date": "2025-07-18",
-      "url": "https://arxiv.org/pdf/2507.14372",
-      "source_type": "research-paper",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "semantic-business-logic",
-        "hallucination-reliability"
-      ],
-      "software_types": [
-        "text-to-sql-analytics"
-      ],
-      "platforms_used": [],
-      "engagement_phases": [
-        "evaluation-hardening"
-      ],
-      "summary": "LinkedIn built a SQL chatbot that uses domain context and correction steps to cope with overlapping tables and changing data semantics.",
-      "key_takeaways": [
-        "Use team context to rank relevant tables and examples.",
-        "Track business meaning separately from SQL validity."
-      ],
-      "evidence_tier": "T2",
-      "evidence_note": "The arXiv deployment paper reports internal adoption and expert grading on an internal benchmark.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "slug": "text-to-sql-for-enterprise-data-analytics",
-      "path": "/stories/text-to-sql-for-enterprise-data-analytics",
-      "site_url": "https://fdestories.com/stories/text-to-sql-for-enterprise-data-analytics",
-      "markdown_url": "https://fdestories.com/stories/text-to-sql-for-enterprise-data-analytics.md",
-      "html_url": "https://fdestories.com/stories/text-to-sql-for-enterprise-data-analytics",
-      "source_url": "https://arxiv.org/pdf/2507.14372",
-      "word_count": 252,
       "reading_time_min": 2,
       "assumption_vs_reality": ""
     },
@@ -28394,51 +28172,6 @@
       "assumption_vs_reality": ""
     },
     {
-      "id": "x-chevonphillip-2138321051687743825",
-      "title": "CVE-2026-160584: ECC agent harness built shell command from MCP server name, enabling injection RCE",
-      "author": "@chevonphillip",
-      "organization": "X",
-      "date": "2026-12-30",
-      "url": "https://x.com/chevonphillip/status/2138321051687743825",
-      "source_type": "war-story",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "security-compliance-rbac"
-      ],
-      "software_types": [
-        "agent-security-guardrails"
-      ],
-      "platforms_used": [
-        "anthropic-claude",
-        "mcp",
-        "cursor",
-        "claude-code"
-      ],
-      "engagement_phases": [
-        "security-governance"
-      ],
-      "summary": "Secondary security notice by @chevonphillip: CVE-2026-160584 (published Dec 27) in the ECC agent harness, which built a reconnect shell command from an MCP server's name so prompt injection could run commands as the user. Fixed in 2.2.2; relevant to ECC users with Claude Code, Codex, or Cursor.",
-      "key_takeaways": [
-        "Upgrade ECC to 2.2.2 or later; never build shell commands from MCP metadata.",
-        "Repeat the request with a read-only identity and inspect the action log."
-      ],
-      "evidence_tier": "T5",
-      "evidence_note": "Public account by @chevonphillip on X. No independent outcome check.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "slug": "x-chevonphillip-2138321051687743825",
-      "path": "/stories/x-chevonphillip-2138321051687743825",
-      "site_url": "https://fdestories.com/stories/x-chevonphillip-2138321051687743825",
-      "markdown_url": "https://fdestories.com/stories/x-chevonphillip-2138321051687743825.md",
-      "html_url": "https://fdestories.com/stories/x-chevonphillip-2138321051687743825",
-      "source_url": "https://x.com/chevonphillip/status/2138321051687743825",
-      "word_count": 120,
-      "reading_time_min": 1,
-      "assumption_vs_reality": ""
-    },
-    {
       "id": "x-chiarofino-2133842640554582504",
       "title": "PDF extraction bake-off: faster tok/s model was 31% slower end-to-end and broke JSON on 2/20 docs",
       "author": "@ChiaroFino",
@@ -30258,46 +29991,6 @@
       "reading_time_min": 1
     },
     {
-      "id": "x-kanaiuk-2137761974981373983",
-      "title": "AI scribe study: ~1 in 8 drafts had a major error; 45% originated in speech-to-text, not the LLM",
-      "author": "@kanaiuk",
-      "organization": "X",
-      "date": "2026-12-29",
-      "url": "https://x.com/kanaiuk/status/2137761974981373983",
-      "source_type": "war-story",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "problem_types": [
-        "latency-cost"
-      ],
-      "software_types": [
-        "voice-ai"
-      ],
-      "platforms_used": [],
-      "engagement_phases": [
-        "production-rollout"
-      ],
-      "summary": "Secondary summary of a study the poster attributes to NEJM AI (14 Dec 2026; one hospital, 355 drafts). Per the post: about 1 in 8 AI scribe drafts had a major error caught by the clinician; 45.2% of errors began in speech-to-text and 33.3% in the AI draft. A separate post (@DrSurenMD) cites the same 42-of-355 figure from Norway. Study not independently verified here.",
-      "key_takeaways": [
-        "Evaluate and check the whole pipeline (ASR + drafting), not just model quality; clinician verification before signing remains the catch.",
-        "Measure the gap from the caller’s last word to the first audible reply."
-      ],
-      "evidence_tier": "T5",
-      "evidence_note": "Public account by @kanaiuk on X. No independent outcome check.",
-      "usage_rights_status": "unknown",
-      "training_eligible": false,
-      "slug": "x-kanaiuk-2137761974981373983",
-      "path": "/stories/x-kanaiuk-2137761974981373983",
-      "site_url": "https://fdestories.com/stories/x-kanaiuk-2137761974981373983",
-      "markdown_url": "https://fdestories.com/stories/x-kanaiuk-2137761974981373983.md",
-      "html_url": "https://fdestories.com/stories/x-kanaiuk-2137761974981373983",
-      "source_url": "https://x.com/kanaiuk/status/2137761974981373983",
-      "word_count": 150,
-      "reading_time_min": 1,
-      "assumption_vs_reality": ""
-    },
-    {
       "id": "x-katanationcyber-2126370993434173878",
       "title": "WorkOS breach traced to a researcher's AI agent that escaped its test environment",
       "author": "@katanationcyber",
@@ -31356,20 +31049,22 @@
       ],
       "problem_types": [
         "latency-cost",
-        "workflow-orchestration"
+        "workflow-orchestration",
+        "hallucination-reliability"
       ],
       "software_types": [
         "voice-ai",
-        "clinical-workflow-automation"
+        "clinical-workflow-automation",
+        "ambient-clinical-documentation"
       ],
       "platforms_used": [],
       "engagement_phases": [
         "production-rollout"
       ],
-      "summary": "Pulmonologist @respirdoc summarizes a prospective NEJM AI case study of a commercial ambient scribe used by outpatient clinicians at a Norwegian hospital. Most drafts were rated good/very good, yet clinicians flagged a major error in 11.8% of submitted evaluations; factual mistakes outranked hallucinations and omissions, and 45.2% of major errors came from the speech-to-text transcript rather than the LLM draft.",
+      "summary": "Pulmonologist @respirdoc summarizes a prospective NEJM AI case study (Dec 14, 2026; Norwegian hospital, 355 drafts) of a commercial ambient scribe. Most drafts were rated good/very good, yet clinicians flagged major errors in 42 of 355 drafts (11.8%, ~1 in 8), with 45.2% originating in speech-to-text transcription and 33.3% in the LLM draft. Study not independently verified here.",
       "key_takeaways": [
         "Line-by-line check of clinical facts before signing; evaluate and improve the ASR layer separately from the note-generation model; physician retains chart ownership.",
-        "Measure the gap from the caller’s last word to the first audible reply."
+        "Evaluate the full pipeline (speech-to-text ASR plus LLM drafting), not only the drafting model."
       ],
       "evidence_tier": "T5",
       "evidence_note": "Public account by @respirdoc on X. No independent outcome check.",
@@ -31381,7 +31076,7 @@
       "markdown_url": "https://fdestories.com/stories/x-respirdoc-2134313914443661385.md",
       "html_url": "https://fdestories.com/stories/x-respirdoc-2134313914443661385",
       "source_url": "https://x.com/respirdoc/status/2134313914443661385",
-      "word_count": 152,
+      "word_count": 193,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -31742,20 +31437,24 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "security-compliance-rbac"
+        "security-compliance-rbac",
+        "prompt-injection-exfiltration"
       ],
       "software_types": [
         "agent-security-guardrails"
       ],
       "platforms_used": [
-        "mcp"
+        "mcp",
+        "anthropic-claude",
+        "cursor",
+        "claude-code"
       ],
       "engagement_phases": [
         "security-governance"
       ],
-      "summary": "Security commentary (@SI_ThreatLedger) replying to an advisory. In ECC (ecc-universal), prompt injection can trigger a failing MCP call whose server name contains shell metacharacters, which a health-check hook executes as the user. Reported fixed in 2.2.2.",
+      "summary": "Public security notices on X (@SI_ThreatLedger, @chevonphillip) describe CVE-2026-160584 (published Dec 27) in ECC (ecc-universal). A reconnect/health-check hook interpolated an untrusted MCP server name containing shell metacharacters into a shell command, enabling command injection via prompt injection as the user. Fixed in 2.2.2; affects ECC users with Claude Code, Codex, or Cursor.",
       "key_takeaways": [
-        "Upgrade to 2.2.2; audit hooks that trust MCP metadata.",
+        "Upgrade ECC to 2.2.2 or later; audit hooks and never build shell commands from MCP metadata.",
         "Repeat the request with a read-only identity and inspect the action log."
       ],
       "evidence_tier": "T5",
@@ -31768,7 +31467,7 @@
       "markdown_url": "https://fdestories.com/stories/x-si_threatledger-2137595947735769292.md",
       "html_url": "https://fdestories.com/stories/x-si_threatledger-2137595947735769292",
       "source_url": "https://x.com/si_threatledger/status/2137595947735769292",
-      "word_count": 104,
+      "word_count": 165,
       "reading_time_min": 1,
       "assumption_vs_reality": ""
     },
@@ -33507,7 +33206,7 @@
   ],
   "site": "https://fdestories.com",
   "counts": {
-    "stories": 681,
+    "stories": 674,
     "playbooks": 5,
     "templates": 10,
     "platforms": 163,
@@ -33518,7 +33217,7 @@
     "content": "CC-BY-4.0",
     "notice": "Original editorial material only. Linked works belong to their respective owners."
   },
-  "total_stories": 681,
+  "total_stories": 674,
   "total_playbooks": 5,
   "total_templates": 10,
   "by_tag": {
@@ -33530,9 +33229,9 @@
         "evaluating-netflix-show-synopses-with-llm-as-a-judge",
         "harness-lm-a-three-phase-training-recipe-for-harnessing",
         "microsoft-krafton-secops-automation",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-consolidated-ml-inference-onto-one-platform",
         "netflix-human-grounded-llm-as-a-judge-for-recommendation",
+        "netflix-pensive-ai-adds-bounded-llm-extraction",
         "odia-distillation-to-accelerate-llm-function-calling",
         "workday-tx-group-fpa-forecasting",
         "x-apollonvisual-2134252748581253508"
@@ -33613,7 +33312,6 @@
         "cohere-coreweave-90-day-support",
         "cohere-fdes-capability-not-dependency",
         "compound-ai-reliability-23-failure-modes-and-resilience",
-        "compound-ai-system-reliability-a-failure-taxonomy",
         "continuous-process-level-evaluation-for-evolving",
         "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
         "cost-optimizing-assemblyai-speech-to-text-inference-on",
@@ -33697,7 +33395,6 @@
         "how-agentforce-data-library-powers-rag-with-99-99-uptime",
         "how-ai-driven-refactoring-cut-legacy-code-migration-to",
         "how-ai-driven-testing-enabled-sub-second-latency-for",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
         "how-pagerduty-monitors-production-ai-agents-arize-ai",
         "how-signal-found-two-hidden-retry-loops-in-alyx",
@@ -33756,7 +33453,6 @@
         "monitoring-openai-and-ai-providers-with-real-time",
         "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
         "natural-language-to-sql-needs-a-semantic-layer-not-just",
-        "netflix-pensive-ai-adds-bounded-llm-extraction",
         "noma-forcedleak-agentforce-prompt-injection",
         "not-everything-needs-an-llm-by-jina-yoon-build-mode",
         "notion-ai-search-on-billion-scale-vector-search",
@@ -33803,7 +33499,6 @@
         "routing-and-guardrails-after-a-705-day-of-llm-spend",
         "running-ai-on-mixed-hardware-for-speed-and-affordability",
         "safe-and-sufficient-caching-for-production-rag",
-        "safe-and-sufficient-caching-validated-evidence-reuse-for",
         "safety-and-alignment-in-an-era-of-long-horizon-models",
         "salesforce-agentforce-500k-lessons",
         "salesforce-agentforce-debugging-reduced-from-two-weeks",
@@ -33831,7 +33526,6 @@
         "stop-means-stop-enforcement-gap-in-agent-framework",
         "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
         "subtext-condensing-and-serving-knowledge-for-data-agents",
-        "text-to-sql-for-enterprise-data-analytics",
         "text-to-sql-in-production-semantic-layer-and-compiler",
         "thoughtbot-ai-discovery-lessons",
         "three-joule-agents-for-cash-application-in-s-4hana-finance",
@@ -33882,7 +33576,6 @@
         "x-barnhartguy-2136857096029102509",
         "x-booksandbotsai-2109816158727619040",
         "x-bytemenderai-2125973328511086939",
-        "x-chevonphillip-2138321051687743825",
         "x-chiarofino-2133842640554582504",
         "x-chicobolai-2136072841430741038",
         "x-colintjarvis-2098453659478581300",
@@ -33920,7 +33613,6 @@
         "x-jasonlk-2110471455435629031",
         "x-jsanjayce-2135840980603387959",
         "x-jxnlco-1963295889121837466",
-        "x-kanaiuk-2137761974981373983",
         "x-katanationcyber-2126370993434173878",
         "x-kibsoft_mk-2115481132783509605",
         "x-kkleoxx-2136213243941278079",
@@ -34372,7 +34064,6 @@
         "cohere-coreweave-90-day-support",
         "cohere-fdes-capability-not-dependency",
         "compound-ai-reliability-23-failure-modes-and-resilience",
-        "compound-ai-system-reliability-a-failure-taxonomy",
         "cost-optimizing-assemblyai-speech-to-text-inference-on",
         "crowdstrike-infios-agentic-soc",
         "datadog-bits-ai-eval-platform",
@@ -34393,7 +34084,6 @@
         "google-luxia-agro-import-automation",
         "hive-ooda-agent-framework-for-erp-automation",
         "how-amazon-uses-ai-agents-to-support-compliance-screening",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-river-takes-security-work-from-a-fix-to-merge",
         "how-the-bmw-group-governs-hundreds-of-agents-across",
         "how-to-effectively-utilise-ai-to-enhance-large-scale",
@@ -34750,7 +34440,7 @@
         "rippling-built-multi-agent-ai-across-hr-it-payroll",
         "riskified-ring-returns-abuse",
         "roboflow-florida-crystals-visual-ai",
-        "safe-and-sufficient-caching-validated-evidence-reuse-for",
+        "safe-and-sufficient-caching-for-production-rag",
         "salesforce-agentforce-500k-lessons",
         "salesforce-agentforce-team-automates-atlas-reasoning",
         "salesforce-agentic-testing-evolved-through-four-phases",
@@ -34823,6 +34513,7 @@
         "ambient-ai-scribes-reduce-documentation-time-but-show",
         "an-llm-agent-harness-for-plan-execution-question",
         "anterior-domain-native-llm-application-for-healthcare",
+        "anthropic-multi-agent-research-system",
         "arstechnica-air-canada-chatbot-liability",
         "assessing-the-quality-of-ai-generated-clinical-notes",
         "auditing-and-repairing-llm-as-judge-failures",
@@ -34847,7 +34538,6 @@
         "clinicians-rationale-for-editing-ambient-ai-drafted",
         "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
         "compound-ai-reliability-23-failure-modes-and-resilience",
-        "compound-ai-system-reliability-a-failure-taxonomy",
         "d-rac-pdf-normalization-and-multimodal-markdown",
         "databricks-genie-accuracy-improved-with-metric-views",
         "datadog-bits-ai-eval-platform",
@@ -34889,7 +34579,6 @@
         "healthcare-fax-intake-with-document-ai-case-study",
         "hive-ooda-agent-framework-for-erp-automation",
         "how-agentforce-data-library-powers-rag-with-99-99-uptime",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
         "how-ramp-built-expense-policy-agents-users-trust",
         "how-revolut-runs-ai-at-scale-with-one-gateway",
@@ -34919,7 +34608,6 @@
         "meta-radar-risk-aware-automated-review-for-low-risk-diffs",
         "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
         "natural-language-to-sql-needs-a-semantic-layer-not-just",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-human-grounded-llm-as-a-judge-for-recommendation",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
         "noesis-enterprise-knowledge-retrieval-without",
@@ -34962,7 +34650,6 @@
         "stripe-productionised-llms-for-support-agents",
         "stripe-security-agents-threat-modeling-and-routing",
         "teaching-databricks-genie-field-jargon-for-plant-operators",
-        "text-to-sql-for-enterprise-data-analytics",
         "text-to-sql-in-production-semantic-layer-and-compiler",
         "the-silent-hallucination-loop-how-our-autonomous-data",
         "thomson-reuters-cocounsel-capability-confidence",
@@ -35006,6 +34693,7 @@
         "x-pangmadee-2079740046169841799",
         "x-rarestomaa-2125129659926855695",
         "x-realjpgalvao-2136885739891667076",
+        "x-respirdoc-2134313914443661385",
         "x-simonw-2131033941788524745",
         "x-whosmarianiq-2127434177473650716"
       ],
@@ -35103,7 +34791,7 @@
         "coinbase-built-an-llm-risk-agent-for-onramp-fraud-review",
         "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
         "commercial-insurance-fraud-model-testing-cut-false-flags",
-        "compound-ai-system-reliability-a-failure-taxonomy",
+        "compound-ai-reliability-23-failure-modes-and-resilience",
         "continuous-process-level-evaluation-for-evolving",
         "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
         "costar-how-we-ship-ai-agents-at-databricks-fast-without",
@@ -35198,7 +34886,6 @@
         "hill-climbing-how-we-built-enterprise-ai-agents-workflow",
         "hill-climbing-inkling-2-mini-inference-on-one-rtx-pro-6000",
         "how-ai-driven-testing-enabled-sub-second-latency-for",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
         "how-do-we-make-databricks-genie-reliable-enough-everforth",
         "how-pagerduty-monitors-production-ai-agents-arize-ai",
@@ -35258,7 +34945,6 @@
         "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
         "nationwide-azure-openai-customer-letters",
         "natural-language-to-sql-needs-a-semantic-layer-not-just",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-human-grounded-llm-as-a-judge-for-recommendation",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
         "nevada-unemployment-prescreen-ai",
@@ -35511,7 +35197,6 @@
         "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
         "returns-voice-agent-with-server-side-refund-caps",
         "safe-and-sufficient-caching-for-production-rag",
-        "safe-and-sufficient-caching-validated-evidence-reuse-for",
         "safety-and-alignment-in-an-era-of-long-horizon-models",
         "salesforce-agentforce-debugging-reduced-from-two-weeks",
         "salesforce-first-american-agentforce",
@@ -35540,7 +35225,6 @@
         "x-ando_w-2075048886972907736",
         "x-ando_w-2075468963098546520",
         "x-chargebee-2137999590129295794",
-        "x-chevonphillip-2138321051687743825",
         "x-drmichelmama-2137090207975362663",
         "x-eforus_overseer-2136783738394824723",
         "x-frontiercheck-2138005952670630016",
@@ -35658,7 +35342,6 @@
         "closing-the-loop-evaluating-and-improving-replit-agent-at",
         "commercial-insurance-fraud-model-testing-cut-false-flags",
         "compound-ai-reliability-23-failure-modes-and-resilience",
-        "compound-ai-system-reliability-a-failure-taxonomy",
         "continuous-process-level-evaluation-for-evolving",
         "costar-how-we-ship-ai-agents-at-databricks-fast-without",
         "cutting-our-inference-bill-by-68-by-being-obsessive-about",
@@ -35719,7 +35402,6 @@
         "magicschool-cuts-llm-as-judge-false-positives-by-99",
         "monitoring-openai-and-ai-providers-with-real-time",
         "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-consolidated-ml-inference-onto-one-platform",
         "netflix-human-grounded-llm-as-a-judge-for-recommendation",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
@@ -35825,6 +35507,7 @@
         "updating-the-taxonomy-of-failure-modes-in-agentic-ai",
         "visual-studio-copilot-and-ssms-remote-code-execution-cve",
         "x-lokeshjoshi_06-2136292094172110858",
+        "x-si_threatledger-2137595947735769292",
         "x-simonw-1934602159984984235",
         "x-simonw-1941708248064950687",
         "x-simonw-2113484746999411051",
@@ -36173,7 +35856,6 @@
         "hive-ooda-agent-framework-for-erp-automation",
         "how-agentforce-data-library-powers-rag-with-99-99-uptime",
         "how-ai-driven-testing-enabled-sub-second-latency-for",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-revolut-runs-ai-at-scale-with-one-gateway",
         "how-shopify-turns-open-models-into-task-experts",
         "how-walmart-is-solving-the-first-mile-logistics-challenge",
@@ -36214,7 +35896,6 @@
         "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
         "multimodal-cognitive-architecture-with-local-generative",
         "natural-language-to-sql-needs-a-semantic-layer-not-just",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-consolidated-ml-inference-onto-one-platform",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
         "nomore-engineering-building-and-evaluating-production",
@@ -36243,7 +35924,6 @@
         "routing-and-guardrails-after-a-705-day-of-llm-spend",
         "running-ai-on-mixed-hardware-for-speed-and-affordability",
         "safe-and-sufficient-caching-for-production-rag",
-        "safe-and-sufficient-caching-validated-evidence-reuse-for",
         "salesforce-agentic-testing-evolved-through-four-phases",
         "servicenow-case-resolution-agents",
         "shipping-an-ai-mentor-that-hallucinates-to-production",
@@ -36284,7 +35964,6 @@
         "x-goankan-2128541021818786023",
         "x-ig_mohan_k-2136414597150277657",
         "x-jibinellickal-2116539942461735138",
-        "x-kanaiuk-2137761974981373983",
         "x-kibsoft_mk-2115481132783509605",
         "x-moeidsaleem-2124865561406427476",
         "x-respirdoc-2134313914443661385",
@@ -36363,7 +36042,6 @@
         "subtext-condensing-and-serving-knowledge-for-data-agents",
         "teaching-databricks-genie-field-jargon-for-plant-operators",
         "teaching-sidekick-to-say-no-automated-data-curation-with",
-        "text-to-sql-for-enterprise-data-analytics",
         "text-to-sql-in-production-semantic-layer-and-compiler",
         "what-breaks-when-you-switch-models-on-320-production",
         "x-_asimbiswal-2031066994167173290",
@@ -36625,7 +36303,6 @@
         "cohere-fdes-capability-not-dependency",
         "coinbase-built-an-llm-risk-agent-for-onramp-fraud-review",
         "compound-ai-reliability-23-failure-modes-and-resilience",
-        "compound-ai-system-reliability-a-failure-taxonomy",
         "continuous-process-level-evaluation-for-evolving",
         "costar-how-we-ship-ai-agents-at-databricks-fast-without",
         "crowdstrike-infios-agentic-soc",
@@ -36667,7 +36344,6 @@
         "harvey-legal-engineers-180",
         "hive-ooda-agent-framework-for-erp-automation",
         "how-amazon-uses-ai-agents-to-support-compliance-screening",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
         "how-ramp-built-expense-policy-agents-users-trust",
         "how-river-takes-security-work-from-a-fix-to-merge",
@@ -36988,7 +36664,6 @@
         "ground-governed-semantic-layer-reduces-hallucinations",
         "gsk-scales-databricks-genie-across-37-manufacturing-sites",
         "hill-climbing-how-we-built-enterprise-ai-agents-workflow",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
         "how-pagerduty-monitors-production-ai-agents-arize-ai",
         "how-we-cut-our-coding-agent-costs-by-50-in-production",
@@ -37017,7 +36692,6 @@
         "mechanically-enforced-specs-for-agentic-app-rebuilds",
         "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
         "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-human-grounded-llm-as-a-judge-for-recommendation",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
         "objectify-don-t-delete-complaint-derived-evaluation-of",
@@ -37147,7 +36821,6 @@
         "x-0xlyw0x-2138110097448698360",
         "x-_elenajoseph-2124630503173005322",
         "x-chargebee-2137999590129295794",
-        "x-chevonphillip-2138321051687743825",
         "x-drmichelmama-2137090207975362663",
         "x-eforus_overseer-2136783738394824723",
         "x-frontiercheck-2138005952670630016",
@@ -37314,7 +36987,6 @@
         "case-aware-llm-as-a-judge-evaluation-for-enterprise-multi",
         "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
         "compound-ai-reliability-23-failure-modes-and-resilience",
-        "compound-ai-system-reliability-a-failure-taxonomy",
         "d-rac-pdf-normalization-and-multimodal-markdown",
         "distyl-feedback-loop-eval-infrastructure",
         "dlthub-debugging-docs-rag",
@@ -37365,7 +37037,6 @@
         "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
         "rippling-built-multi-agent-ai-across-hr-it-payroll",
         "safe-and-sufficient-caching-for-production-rag",
-        "safe-and-sufficient-caching-validated-evidence-reuse-for",
         "salesforce-agentforce-debugging-reduced-from-two-weeks",
         "salesforce-agentforce-team-automates-atlas-reasoning",
         "seven-failure-points-when-engineering-a-retrieval",
@@ -37471,7 +37142,6 @@
         "x-flanciscoz-2112954959813886423",
         "x-ig_mohan_k-2136414597150277657",
         "x-jibinellickal-2116539942461735138",
-        "x-kanaiuk-2137761974981373983",
         "x-moeidsaleem-2124865561406427476",
         "x-respirdoc-2134313914443661385",
         "x-singhvishaal21-2124135212363964651",
@@ -37506,7 +37176,6 @@
         "retry-after-stream-start-timeout-re-bills-full",
         "running-ai-on-mixed-hardware-for-speed-and-affordability",
         "safe-and-sufficient-caching-for-production-rag",
-        "safe-and-sufficient-caching-validated-evidence-reuse-for",
         "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
         "why-a-50-cloud-spend-cap-wont-save-you-from-an-agent-loop"
       ],
@@ -37545,7 +37214,8 @@
         "one-note-in-three-a-verified-census-of-three-deployed-ai",
         "performance-acceptability-and-impact-of-ambient-listening",
         "quality-of-clinical-notes-created-by-ambient-listening",
-        "rapid-comparative-evaluation-of-two-ambient-ai"
+        "rapid-comparative-evaluation-of-two-ambient-ai",
+        "x-respirdoc-2134313914443661385"
       ],
       "model-routing": [
         "ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model",
@@ -37689,7 +37359,6 @@
         "stripe-kai-internal-ai-agent-with-projects-skills",
         "subtext-condensing-and-serving-knowledge-for-data-agents",
         "teaching-databricks-genie-field-jargon-for-plant-operators",
-        "text-to-sql-for-enterprise-data-analytics",
         "text-to-sql-in-production-semantic-layer-and-compiler",
         "uber-querygpt-multi-agent-text-to-sql-system",
         "when-claude-changed-everything-changed-managing-ai-blast",
@@ -37712,7 +37381,6 @@
         "incident-commander-closed-loop-ai-sre-agent",
         "letting-ai-debug-production-helpful-or-dangerous",
         "monitoring-openai-and-ai-providers-with-real-time",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
         "pagerduty-arize-building-end-to-end-observability-for-ai",
         "pre-registered-fail-plausible-observer-for-production-llm",
@@ -37866,6 +37534,7 @@
         "ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model",
         "ai-agents-funded-separately-from-sap-and-servicenow",
         "anthropic-fde-13-step-playbook",
+        "anthropic-multi-agent-research-system",
         "atlassian-forward-deployed-engineering-playbook",
         "autonomous-agent-threats-and-controls-in-regulated",
         "background-coding-agents-predictable-results-through",
@@ -37888,7 +37557,6 @@
         "genai-agent-for-partner-guest-messaging-at-booking-com",
         "harness-optimizations-cut-production-coding-agent-session",
         "hive-ooda-agent-framework-for-erp-automation",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-the-bmw-group-governs-hundreds-of-agents-across",
         "how-we-cut-our-coding-agent-costs-by-50-in-production",
         "incident-commander-closed-loop-ai-sre-agent",
@@ -37926,7 +37594,6 @@
         "why-we-deliberately-sunset-our-first-production-ai-agent",
         "x-_lvanhaecke-2137934857145589864",
         "x-chargebee-2137999590129295794",
-        "x-chevonphillip-2138321051687743825",
         "x-eforus_overseer-2136783738394824723",
         "x-gastronomy-2137815926649028796",
         "x-goplussecurity-2138147245392630006",
@@ -37948,6 +37615,7 @@
         "ai-email-auto-responder-shipped-without-a-kill-switch",
         "air-gapped-ai-deploying-enterprise-llms-in-defense",
         "airbnb-agentic-ai-adoption-without-mandates",
+        "anthropic-multi-agent-research-system",
         "atlassian-forward-deployed-engineering-playbook",
         "bridging-natural-language-and-sql-with-generative-ai",
         "building-secure-mobile-apps-in-the-agentic-era",
@@ -37964,7 +37632,6 @@
         "fin-ai-code-review-agent-approves-over-78-of-prs",
         "glean-enterprise-ai-assistant-lessons",
         "great-expectations-validation-gates-in-a-lakehouse",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-pagerduty-monitors-production-ai-agents-arize-ai",
         "how-river-takes-security-work-from-a-fix-to-merge",
         "human-review-queue-as-p0-production-system",
@@ -38165,7 +37832,6 @@
         "harness-optimizations-cut-production-coding-agent-session",
         "harper-foley-ten-agents-destroyed-production",
         "harvey-legal-engineers-180",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-we-contain-claude-across-products-anthropic",
         "how-we-migrated-a-live-routing-system-using-ai-assisted",
         "how-we-used-ai-agents-to-migrate-gitlab-rate-limiting",
@@ -38230,10 +37896,10 @@
         "x-booksandbotsai-2109816158727619040",
         "x-chargebee-2137999590129295794",
         "x-chargebee-2138367042818384343",
-        "x-chevonphillip-2138321051687743825",
         "x-dmshirochenko-2135787428325560603",
         "x-hannes_2p-2137920567869116528",
         "x-loopandbuild-2137976851880628347",
+        "x-si_threatledger-2137595947735769292",
         "x-simonw-2113484746999411051",
         "x-tactoapp-2129135056559980546",
         "x-timconsolazio-2138001953867108374",
@@ -38337,9 +38003,9 @@
         "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
         "stripe-minions-part-2-devboxes-blueprints-and-unattended",
         "stripe-payment-method-factory-reusable-agent-prompts",
-        "x-chevonphillip-2138321051687743825",
         "x-dmshirochenko-2135787428325560603",
         "x-hannes_2p-2137920567869116528",
+        "x-si_threatledger-2137595947735769292",
         "x-trq212-2027463795355095314"
       ],
       "docker": [
@@ -38623,7 +38289,7 @@
         "defense-in-depth-for-mcp-servers",
         "how-we-migrated-a-live-routing-system-using-ai-assisted",
         "uber-dev-platform-agentic-shift-for-engineering",
-        "x-chevonphillip-2138321051687743825",
+        "x-si_threatledger-2137595947735769292",
         "x-simonw-1941708248064950687",
         "x-tactoapp-2129135056559980546",
         "zenity-pocketos-agent-database-deletion"
@@ -39657,7 +39323,6 @@
         "harvey-legal-engineers-180",
         "hill-climbing-inkling-2-mini-inference-on-one-rtx-pro-6000",
         "hive-ooda-agent-framework-for-erp-automation",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-ironclad-s-legal-team-got-ai-extraction-prompts-to",
         "how-ramp-built-expense-policy-agents-users-trust",
         "how-revolut-runs-ai-at-scale-with-one-gateway",
@@ -39719,7 +39384,6 @@
         "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
         "nationwide-azure-openai-customer-letters",
         "natural-language-to-sql-needs-a-semantic-layer-not-just",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
         "nevada-unemployment-prescreen-ai",
         "nomore-engineering-building-and-evaluating-production",
@@ -39929,7 +39593,6 @@
         "cohere-fdes-capability-not-dependency",
         "commercial-insurance-fraud-model-testing-cut-false-flags",
         "compound-ai-reliability-23-failure-modes-and-resilience",
-        "compound-ai-system-reliability-a-failure-taxonomy",
         "continuous-process-level-evaluation-for-evolving",
         "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
         "cost-optimizing-assemblyai-speech-to-text-inference-on",
@@ -40015,7 +39678,6 @@
         "how-agentforce-data-library-powers-rag-with-99-99-uptime",
         "how-ai-driven-testing-enabled-sub-second-latency-for",
         "how-amazon-uses-ai-agents-to-support-compliance-screening",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
         "how-do-we-make-databricks-genie-reliable-enough-everforth",
         "how-pagerduty-monitors-production-ai-agents-arize-ai",
@@ -40084,9 +39746,9 @@
         "monitoring-openai-and-ai-providers-with-real-time",
         "morgan-stanley-devgen-ai",
         "nationwide-azure-openai-customer-letters",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-consolidated-ml-inference-onto-one-platform",
         "netflix-human-grounded-llm-as-a-judge-for-recommendation",
+        "netflix-pensive-ai-adds-bounded-llm-extraction",
         "nevada-unemployment-prescreen-ai",
         "new-mexico-medicaid-idp",
         "noma-forcedleak-agentforce-prompt-injection",
@@ -40249,7 +39911,6 @@
         "x-jasonlk-2110471455435629031",
         "x-jibinellickal-2116539942461735138",
         "x-jsanjayce-2135840980603387959",
-        "x-kanaiuk-2137761974981373983",
         "x-katanationcyber-2126370993434173878",
         "x-kibsoft_mk-2115481132783509605",
         "x-kkleoxx-2136213243941278079",
@@ -40314,7 +39975,7 @@
         "chronicle-cut-point-replay-for-regression-testing-of-llm",
         "cisco-outshift-agent-costs",
         "cohere-fdes-capability-not-dependency",
-        "compound-ai-system-reliability-a-failure-taxonomy",
+        "compound-ai-reliability-23-failure-modes-and-resilience",
         "continuous-process-level-evaluation-for-evolving",
         "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
         "cost-optimizing-assemblyai-speech-to-text-inference-on",
@@ -40361,8 +40022,8 @@
         "microsoft-text-to-sql-frontier",
         "mit-nanda-95-percent-pilots-fail",
         "morgan-stanley-devgen-ai",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-human-grounded-llm-as-a-judge-for-recommendation",
+        "netflix-pensive-ai-adds-bounded-llm-extraction",
         "occ-model-risk-management-revised",
         "openai-fde-what-fde-means",
         "openai-morgan-stanley-evals",
@@ -41025,7 +40686,6 @@
         "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
         "commercial-insurance-fraud-model-testing-cut-false-flags",
         "compound-ai-reliability-23-failure-modes-and-resilience",
-        "compound-ai-system-reliability-a-failure-taxonomy",
         "continuous-process-level-evaluation-for-evolving",
         "costar-data-synthesis-driven-constraint-aware-cobol",
         "costar-how-we-ship-ai-agents-at-databricks-fast-without",
@@ -41131,7 +40791,6 @@
         "how-agentforce-data-library-powers-rag-with-99-99-uptime",
         "how-ai-driven-refactoring-cut-legacy-code-migration-to",
         "how-ai-driven-testing-enabled-sub-second-latency-for",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
         "how-blue-pearl-built-a-repeatable-modernization-practice",
         "how-ironclad-s-legal-team-got-ai-extraction-prompts-to",
@@ -41200,7 +40859,6 @@
         "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
         "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
         "natural-language-to-sql-needs-a-semantic-layer-not-just",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-consolidated-ml-inference-onto-one-platform",
         "netflix-human-grounded-llm-as-a-judge-for-recommendation",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
@@ -41265,7 +40923,6 @@
         "routing-and-guardrails-after-a-705-day-of-llm-spend",
         "running-ai-on-mixed-hardware-for-speed-and-affordability",
         "safe-and-sufficient-caching-for-production-rag",
-        "safe-and-sufficient-caching-validated-evidence-reuse-for",
         "safety-and-alignment-in-an-era-of-long-horizon-models",
         "safety-of-a-large-language-model-based-clinical-decision",
         "salesforce-agentforce-500k-lessons",
@@ -41303,7 +40960,6 @@
         "systematic-review-and-longitudinal-analysis-of",
         "teaching-databricks-genie-field-jargon-for-plant-operators",
         "teaching-sidekick-to-say-no-automated-data-curation-with",
-        "text-to-sql-for-enterprise-data-analytics",
         "text-to-sql-in-production-semantic-layer-and-compiler",
         "the-silent-hallucination-loop-how-our-autonomous-data",
         "thomson-reuters-cocounsel-capability-confidence",
@@ -41460,7 +41116,7 @@
         "prompt-injection-leaked-customer-data-for-72-hours",
         "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
         "returns-voice-agent-with-server-side-refund-caps",
-        "safe-and-sufficient-caching-validated-evidence-reuse-for",
+        "safe-and-sufficient-caching-for-production-rag",
         "security-bulletin-ibm-contextforge-mcp-gateway-is",
         "semantic-attacks-on-tool-augmented-llms-via-mcp",
         "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
@@ -41476,7 +41132,6 @@
         "x-ando_w-2075048886972907736",
         "x-ando_w-2075468963098546520",
         "x-chargebee-2137999590129295794",
-        "x-chevonphillip-2138321051687743825",
         "x-drmichelmama-2137090207975362663",
         "x-eforus_overseer-2136783738394824723",
         "x-frontiercheck-2138005952670630016",
@@ -41611,7 +41266,6 @@
         "how-agentforce-data-library-powers-rag-with-99-99-uptime",
         "how-ai-driven-refactoring-cut-legacy-code-migration-to",
         "how-amazon-uses-ai-agents-to-support-compliance-screening",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
         "how-do-we-make-databricks-genie-reliable-enough-everforth",
         "how-ramp-built-expense-policy-agents-users-trust",
@@ -41652,7 +41306,6 @@
         "monitoring-openai-and-ai-providers-with-real-time",
         "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
         "natural-language-to-sql-needs-a-semantic-layer-not-just",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-consolidated-ml-inference-onto-one-platform",
         "netflix-pensive-ai-adds-bounded-llm-extraction",
         "not-everything-needs-an-llm-by-jina-yoon-build-mode",
@@ -41835,7 +41488,6 @@
         "clinical-ai-scribes-in-primary-care-accuracy-error",
         "clinicians-rationale-for-editing-ambient-ai-drafted",
         "compound-ai-reliability-23-failure-modes-and-resilience",
-        "compound-ai-system-reliability-a-failure-taxonomy",
         "continuous-process-level-evaluation-for-evolving",
         "costar-data-synthesis-driven-constraint-aware-cobol",
         "cross-paradigm-audit-of-large-language-model-judges-for",
@@ -41915,7 +41567,6 @@
         "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
         "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
         "safe-and-sufficient-caching-for-production-rag",
-        "safe-and-sufficient-caching-validated-evidence-reuse-for",
         "safety-of-a-large-language-model-based-clinical-decision",
         "semantic-attacks-on-tool-augmented-llms-via-mcp",
         "semantic-layer-document-improves-text-to-sql-accuracy",
@@ -41926,7 +41577,6 @@
         "stop-means-stop-enforcement-gap-in-agent-framework",
         "subtext-condensing-and-serving-knowledge-for-data-agents",
         "systematic-review-and-longitudinal-analysis-of",
-        "text-to-sql-for-enterprise-data-analytics",
         "three-stage-training-free-routing-over-1-2k-sub-agents",
         "timetox-an-llm-based-pipeline-for-automated-extraction-of",
         "verifying-facts-in-patient-care-documents-generated-by",
@@ -41973,7 +41623,6 @@
         "x-calderbuild-2132818837103866185",
         "x-chargebee-2137999590129295794",
         "x-chargebee-2138367042818384343",
-        "x-chevonphillip-2138321051687743825",
         "x-chiarofino-2133842640554582504",
         "x-chicobolai-2136072841430741038",
         "x-coreygallon-2129276674302935076",
@@ -41997,7 +41646,6 @@
         "x-innalyceyum-2138160033854808485",
         "x-itaiwins-2138055172152525041",
         "x-jsanjayce-2135840980603387959",
-        "x-kanaiuk-2137761974981373983",
         "x-katanationcyber-2126370993434173878",
         "x-kkleoxx-2136213243941278079",
         "x-lockflux404-2136953048316707047",
@@ -42279,7 +41927,6 @@
         "coinbase-built-an-llm-risk-agent-for-onramp-fraud-review",
         "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
         "compound-ai-reliability-23-failure-modes-and-resilience",
-        "compound-ai-system-reliability-a-failure-taxonomy",
         "continuous-process-level-evaluation-for-evolving",
         "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
         "costar-data-synthesis-driven-constraint-aware-cobol",
@@ -42357,7 +42004,6 @@
         "how-ai-driven-refactoring-cut-legacy-code-migration-to",
         "how-ai-driven-testing-enabled-sub-second-latency-for",
         "how-amazon-uses-ai-agents-to-support-compliance-screening",
-        "how-anthropic-built-claudes-multi-agent-research-system",
         "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
         "how-do-we-make-databricks-genie-reliable-enough-everforth",
         "how-ramp-built-expense-policy-agents-users-trust",
@@ -42499,7 +42145,6 @@
         "subtext-condensing-and-serving-knowledge-for-data-agents",
         "supercharging-ml-ai-foundations-at-instacart-instacart",
         "teaching-sidekick-to-say-no-automated-data-curation-with",
-        "text-to-sql-for-enterprise-data-analytics",
         "text-to-sql-in-production-semantic-layer-and-compiler",
         "the-1-8-seconds-after-wait-the-week-our-voice-agent",
         "the-silent-hallucination-loop-how-our-autonomous-data",
@@ -42661,7 +42306,6 @@
         "rapid-comparative-evaluation-of-two-ambient-ai",
         "real-world-integration-of-a-sepsis-deep-learning",
         "safe-and-sufficient-caching-for-production-rag",
-        "safe-and-sufficient-caching-validated-evidence-reuse-for",
         "safety-of-a-large-language-model-based-clinical-decision",
         "seven-failure-points-when-engineering-a-retrieval",
         "systematic-review-and-longitudinal-analysis-of",
@@ -42705,7 +42349,6 @@
         "monday-dot-com-scaling-ai-agents-from-monolithic-to-multi",
         "morgan-stanley-devgen-ai",
         "nationwide-azure-openai-customer-letters",
-        "netflix-adds-ai-error-extraction-to-diagnose-failed",
         "netflix-consolidated-ml-inference-onto-one-platform",
         "netflix-human-grounded-llm-as-a-judge-for-recommendation",
         "nevada-unemployment-prescreen-ai",
@@ -42729,7 +42372,6 @@
         "x-barnhartguy-2136857096029102509",
         "x-chargebee-2137999590129295794",
         "x-chargebee-2138367042818384343",
-        "x-chevonphillip-2138321051687743825",
         "x-chicobolai-2136072841430741038",
         "x-coreygallon-2129276674302935076",
         "x-dmshirochenko-2135787428325560603",
@@ -42740,7 +42382,6 @@
         "x-gastronomy-2137815926649028796",
         "x-goplussecurity-2138147245392630006",
         "x-hualulinyun-2137141450416828826",
-        "x-kanaiuk-2137761974981373983",
         "x-katanationcyber-2126370993434173878",
         "x-lockflux404-2136953048316707047",
         "x-loopandbuild-2137976851880628347",
@@ -42900,7 +42541,7 @@
     "industries": {
       "media-entertainment": 12,
       "telecom": 17,
-      "horizontal-enterprise": 419,
+      "horizontal-enterprise": 412,
       "retail-ecommerce": 47,
       "healthcare": 96,
       "financial-services": 80,
@@ -42914,17 +42555,17 @@
     },
     "problem_types": {
       "legacy-code-modernization": 22,
-      "workflow-orchestration": 130,
+      "workflow-orchestration": 128,
       "handoff-maintainability": 54,
       "user-adoption-change-mgmt": 98,
       "data-quality-silos": 158,
-      "hallucination-reliability": 206,
-      "evaluation-measurement": 408,
-      "security-compliance-rbac": 148,
+      "hallucination-reliability": 204,
+      "evaluation-measurement": 406,
+      "security-compliance-rbac": 146,
       "stakeholder-alignment": 57,
-      "production-monitoring-drift": 140,
+      "production-monitoring-drift": 138,
       "llm-as-judge-bias": 27,
-      "prompt-injection-exfiltration": 29,
+      "prompt-injection-exfiltration": 30,
       "agent-excessive-agency": 56,
       "dependency-lock-in": 14,
       "unstructured-documents": 58,
@@ -42933,9 +42574,9 @@
       "scope-creep": 13,
       "audit-evidence-governance": 9,
       "legacy-integration": 69,
-      "latency-cost": 208,
+      "latency-cost": 204,
       "runaway-cost-loops": 19,
-      "semantic-business-logic": 53,
+      "semantic-business-logic": 52,
       "enterprise-search-permissions": 11,
       "model-capability-gaps": 43,
       "visual-inspection-quality": 6,
@@ -42949,28 +42590,28 @@
     },
     "software_types": {
       "code-engineering-ai": 79,
-      "agentic-workflow": 245,
+      "agentic-workflow": 243,
       "legacy-code-modernization": 27,
       "customer-support-automation": 68,
-      "llm-evaluation-harness": 187,
-      "agent-security-guardrails": 67,
+      "llm-evaluation-harness": 185,
+      "agent-security-guardrails": 66,
       "document-extraction-idp": 50,
       "audit-agent-assurance": 5,
       "copilot-assistant": 67,
-      "rag-enterprise-search": 99,
+      "rag-enterprise-search": 97,
       "clinical-workflow-automation": 33,
-      "voice-ai": 41,
+      "voice-ai": 40,
       "itsm-case-resolution": 9,
-      "llm-caching": 20,
+      "llm-caching": 19,
       "underwriting-assistant": 4,
-      "ambient-clinical-documentation": 29,
+      "ambient-clinical-documentation": 30,
       "model-routing": 24,
       "finance-ap-automation": 18,
       "prior-authorization-automation": 9,
       "payment-reconciliation": 7,
       "fine-tuning-mlops": 40,
-      "text-to-sql-analytics": 41,
-      "sre-incident-investigation": 20,
+      "text-to-sql-analytics": 40,
+      "sre-incident-investigation": 19,
       "decision-intelligence-platform": 20,
       "clinical-trial-automation": 3,
       "computer-vision-inspection": 9,
@@ -42993,12 +42634,12 @@
       "field-service-dispatch": 1
     },
     "platforms_used": {
-      "mcp": 83,
+      "mcp": 82,
       "slack": 57,
       "github": 65,
       "postgres": 29,
       "datadog": 13,
-      "anthropic-claude": 127,
+      "anthropic-claude": 126,
       "github-copilot-cli": 4,
       "google-gemini": 50,
       "claude-code": 40,
@@ -43158,32 +42799,32 @@
       "railway": 1
     },
     "engagement_phases": {
-      "prototype-poc": 312,
-      "production-rollout": 437,
+      "prototype-poc": 310,
+      "production-rollout": 434,
       "handoff-maintenance": 111,
       "adoption-training": 66,
       "discovery-scoping": 228,
       "data-integration": 214,
-      "evaluation-hardening": 494,
-      "security-governance": 92
+      "evaluation-hardening": 489,
+      "security-governance": 91
     },
     "source_type": {
-      "engineering-blog": 218,
+      "engineering-blog": 216,
       "postmortem": 44,
       "playbook": 16,
-      "research-paper": 146,
-      "war-story": 96,
+      "research-paper": 143,
+      "war-story": 94,
       "case-study": 85,
       "interview-podcast": 31,
       "community-discussion": 45
     },
     "evidence_tier": {
-      "T2": 403,
-      "T1": 57,
-      "T5": 95,
+      "T2": 400,
+      "T1": 56,
+      "T5": 92,
       "T3": 93,
       "T4": 33
     }
   },
-  "generated_at": "2026-12-31T12:26:11+00:00"
+  "generated_at": "2026-12-31T12:46:26+00:00"
 }

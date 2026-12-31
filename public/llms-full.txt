@@ -1,6 +1,6 @@
 # FDE Stories
 
-> 681 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
+> 674 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
 
 ## How to use this
 
@@ -305,7 +305,7 @@ Give each tool one purpose and a narrow identity. Set time and step limits. Reco
 
 ## Stories
 
-51 stories omitted for size. [Complete index](https://fdestories.com/api/index.json).
+45 stories omitted for size. [Complete index](https://fdestories.com/api/index.json).
 
 ### [A psychiatry scribe left structured assessments blank](https://fdestories.com/stories/enterprise-integrated-ambient-ai-scribe-in-outpatient)
 
@@ -1240,17 +1240,17 @@ The paper presents an LLM-augmented pipeline for reverse engineering business re
 
 ### [Safe and Sufficient Caching for Production RAG](https://fdestories.com/stories/safe-and-sufficient-caching-for-production-rag)
 
-T1, horizontal-enterprise, latency-cost, security-compliance-rbac, production-monitoring-drift, evaluation-measurement, rag-enterprise-search, llm-caching, evaluation-hardening, production-rollout
+T1, horizontal-enterprise, latency-cost, security-compliance-rbac, production-monitoring-drift, evaluation-measurement, data-quality-silos, rag-enterprise-search, llm-caching, evaluation-hardening, production-rollout, security-governance
 
 Source: [Akshay Verma, Siddharth Pillai, Sambit Das, Deepak Gupta](https://doi.org/10.18653/2026.emnlp-industry.75) · 2026-01-01
 
-T1 — Peer-reviewed EMNLP Industry paper with named authors and reported experiments.
+T1 — Peer-reviewed EMNLP Industry paper reporting benchmark experiments on public QA sets and a proprietary InternalQA workload, without a standalone production incident account.
 
 Teams expected caching to cut latency safely. Naive caching instead caused stale evidence and access-control violations invisible on academic benchmarks.
 
 #### Context
 
-Production RAG systems repeat queries over changing documents and access rules. Naive caching can serve stale or unauthorized evidence. SSC caches evidence chunks with provenance and checks authorization and freshness before reuse.
+Production RAG systems repeat queries over changing documents and access rules. Naive caching can serve stale or unauthorized evidence. SSC caches evidence chunks with provenance and checks authorization and freshness before reuse. The study evaluates the approach on WebQuestions, HotpotQA, and a proprietary InternalQA workload that includes document versions and role-based access control.
 
 #### What went wrong
 
@@ -2664,35 +2664,6 @@ The pilot introduced a standardized survey covering omissions, inclusions, hallu
 
 - Classify errors by type and potential harm.
 - Keep physician review in the note-approval workflow.
-
----
-
-### [Validating cached RAG evidence before reuse](https://fdestories.com/stories/safe-and-sufficient-caching-validated-evidence-reuse-for)
-
-T1, horizontal-enterprise, security-compliance-rbac, data-quality-silos, latency-cost, rag-enterprise-search, llm-caching, evaluation-hardening, security-governance
-
-Source: [Akshay Verma, Siddharth Pillai, Sambit Das, Deepak Gupta](https://aclanthology.org/2026.emnlp-industry.75/) · unknown
-
-T1 — The EMNLP Industry Track abstract reports benchmark results on public question sets and a proprietary workload. It provides no production incident account.
-
-
-
-#### Context
-
-Repeated questions in retrieval-augmented generation can prompt the same retrieval work across requests. The study introduces Safe and Sufficient Caching, which stores evidence passages and provenance for later requests. It evaluates the approach on WebQuestions and HotpotQA and on a proprietary InternalQA workload that includes document versions and role-based access control.
-
-#### What went wrong
-
-Standard cache baselines reused evidence that was no longer valid. A source document might have changed since the evidence was saved, or the current user might lack access to a passage retrieved under another role. The study reports invalid reuse rates of 3.4% to 9.8% for standard caching and 0.3% to 8.2% for expiration-based invalidation on the internal workload.
-
-#### Response and open gaps
-
-The researchers tested a validation layer that checks the current document version and the user's authorization before ranking reusable passages. Ranking then considers factors such as relevance, trust and serving cost. On InternalQA the study reports zero invalid reuse, a 22% reduction in end-to-end latency and a 34% reduction in retrieval cost. The public benchmarks maintained quality parity with unrestricted retrieval.
-
-#### Key takeaways
-
-- Check authorization and document version before ranking cached evidence.
-- Compare reuse against full retrieval for both quality and latency.
 
 ---
 
@@ -6774,9 +6745,9 @@ The post opens with a hypothetical production failure: a frontier-model judge wi
 
 ### [Netflix Pensive AI Adds Bounded LLM Extraction to Deterministic Failure Diagnosis](https://fdestories.com/stories/netflix-pensive-ai-adds-bounded-llm-extraction)
 
-T2, horizontal-enterprise, unstructured-documents, evaluation-measurement, latency-cost, production-monitoring-drift, hallucination-reliability, sre-incident-investigation, llm-evaluation-harness, mcp, slack, braintrust, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, media-entertainment, unstructured-documents, evaluation-measurement, latency-cost, production-monitoring-drift, hallucination-reliability, sre-incident-investigation, llm-evaluation-harness, mcp, slack, braintrust, discovery-scoping, prototype-poc, data-integration, evaluation-hardening, production-rollout, handoff-maintenance
 
-Source: [Praneeth Yenugutala, Victor Dusa, Anastasia Samoilova, Megan Ren, Justin Wei, Marcelo Mayworm](https://tech-feed.ir/articles/netflix-making-failure-diagnosis-reliable-with-pensive-ai) · 2026-10-26
+Source: [Praneeth Yenugutala, Victor Dusa, Anastasia Samoilova, Megan Ren, Justin Wei, Marcelo Mayworm](https://netflixtechblog.com/making-failure-diagnosis-reliable-with-pensive-ai-6b0811a1c015) · 2026-10-26
 
 T2 — Named Netflix authors describe first-hand system design and results.
 
@@ -6784,7 +6755,7 @@ The team expected rules to scale as new failure modes appeared. In practice, abo
 
 #### Context
 
-Netflix added Pensive AI around deterministic Pensive rules for failed data and ML workloads. The system extracts error spans by line number and offers on-demand debugging. It aims to expand coverage without losing deterministic behavior, latency control, or evaluation.
+Netflix runs millions of data and ML workloads, with about 100,000 failing on peak days. It added Pensive AI around deterministic Pensive rules to extract error spans by line number and offer on-demand debugging, aiming to expand coverage without losing deterministic behavior, latency control, or evaluation.
 
 
 
@@ -6796,12 +6767,12 @@ Netflix added Pensive AI around deterministic Pensive rules for failed data and 
 - **Direct LLM transcription of long errors was slow and expensive.** — *Root cause:* Output token generation is slower than input reading.
 - **Changing the legacy error field would break existing clients.** — *Root cause:* Legacy model used one flattened error string while AI extraction returns a list per log source.
 
-#### How to respond
+#### How they fixed it
 
 - **Number log lines and return only start and end line numbers.** — The model returns two integers regardless of span length, reducing cost and latency. Trade-off: Pensive must reconstruct selected text from its own log copy.
-- **Run always-on extraction and on-demand debugging as separate paths.** — Extraction gives a fast first look for every failure; debugging goes deeper only when needed. Trade-off: On-demand debugging has slightly higher latency and cost.
+- **Run always-on extraction and on-demand debugging as separate paths.** — Extraction gives a fast first look for every failure; debugging goes deeper only when needed, caches results by failed step attempt, and streams output through server-sent events and WebSocket subscriptions. Trade-off: On-demand debugging has slightly higher latency and cost and requires cache invalidation tied to failed step attempts.
 - **Introduce a new data model beside the legacy model and produce both.** — Data Portal prefers AI errors and falls back to legacy values, allowing gradual rollout. Trade-off: Dual production during rollout adds complexity.
-- **Use shared deadline, per-log exclusion on timeout, and four evaluation signals.** — The overall request returns inside Maestro timeout while quality, noise, and latency are measured. Trade-off: Timed-out per-log calls are excluded from results.
+- **Use shared deadline, per-log exclusion on timeout, and four evaluation signals.** — Parallel per-log calls finish inside Maestro's 90-second caller timeout while quality, noise, and latency are measured. Trade-off: Timed-out per-log calls are excluded from results.
 
 #### Measured outcomes and stack
 
@@ -7997,17 +7968,17 @@ The team backtests by freezing past incidents and running each new version of th
 
 ### [Compound AI Reliability: 23 Failure Modes and Resilience Patterns from 150 Incidents](https://fdestories.com/stories/compound-ai-reliability-23-failure-modes-and-resilience)
 
-T2, horizontal-enterprise, production-monitoring-drift, hallucination-reliability, workflow-orchestration, data-quality-silos, latency-cost, rag-enterprise-search, agentic-workflow, llm-evaluation-harness, qdrant, langgraph, openai, langchain, llamaindex, autogen, crewai, dspy, haystack, discovery-scoping, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, production-monitoring-drift, hallucination-reliability, workflow-orchestration, data-quality-silos, latency-cost, evaluation-measurement, rag-enterprise-search, agentic-workflow, llm-evaluation-harness, qdrant, langgraph, openai, langchain, llamaindex, autogen, crewai, dspy, haystack, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Rudrendu Kumar Paul, Sourav Nandy](https://arxiv.org/abs/2610.02503) · 2026-10-01
 
-T2 — Named authors report analysis of 150 incident reports and controlled fault injection experiments.
+T2 — arXiv preprint by named authors combining analysis of 150 incident reports with controlled fault injection on one six-component test system. Reported effect sizes are test-system results, not production guarantees.
 
 Teams expected per-component health checks to catch failures. In reality, failures at component boundaries passed health checks while answer quality dropped.
 
 #### Context
 
-The paper analyzes 150 production incident reports from compound AI systems. It defines 23 failure modes in five categories: retrieval, generation, tool, orchestration, and integration. Fault injection tests show that circuit breakers, quality gates, isolation, semantic validators, and typed interfaces reduce cascades and silent degradation.
+The paper analyzes 150 production incident reports from compound AI systems, drawing on open-source projects and anonymized enterprise deployments. It defines 23 failure modes in five categories: retrieval, generation, tool, orchestration, and integration. Resilience patterns were measured through controlled fault injection on a representative six-component system, showing that circuit breakers, quality gates, isolation, semantic validators, and typed interfaces reduce cascades and silent degradation.
 
 
 
@@ -8017,7 +7988,7 @@ The paper analyzes 150 production incident reports from compound AI systems. It 
 
 - **Silent quality degradation evaded standard monitoring.** — *Root cause:* Health checks measured latency, error rate, and uptime per component, not semantic relationships between components.
 - **Cascading errors propagated across component boundaries.** — *Root cause:* A failure in one component amplified through downstream components.
-- **Index drift changed embedding normalization and shifted similarity distributions.** — *Root cause:* An index rebuild changed embedding normalization, so top-k results contained 40% irrelevant documents.
+- **Index drift changed embedding normalization and shifted similarity distributions.** — *Root cause:* An index rebuild changed embedding normalization, so top-k results contained 40% irrelevant documents and answer quality fell from 0.82 to 0.59 F1 over an unnoticed 11 days while every health check passed and the generator kept writing fluent answers.
 
 #### How to respond
 
@@ -8025,6 +7996,8 @@ The paper analyzes 150 production incident reports from compound AI systems. It 
 - **Add output quality gates before user impact.** — Fault injection measured 73% of silent degradation caught.
 - **Isolate components to limit blast radius.** — Fault injection measured a 64% reduction in blast radius.
 - **Use semantic validators and typed interfaces at boundaries.** — Semantic validators caught 81% of semantic errors. Typed interfaces reduced integration failures by 92%.
+
+These effect sizes come from controlled fault-injection experiments on one six-component test system; the paper does not report that the originating deployments adopted the patterns.
 
 #### Measured outcomes and stack
 
@@ -8058,36 +8031,6 @@ The paper analyzes 150 production incident reports from compound AI systems. It 
 - Quality gates catch silent degradation that health checks miss.
 
 - Three or more resilience patterns cut MTTR by 71% in the reported tests.
-
----
-
-### [A failure taxonomy for compound AI systems from 150 production incident reports](https://fdestories.com/stories/compound-ai-system-reliability-a-failure-taxonomy)
-
-T2, horizontal-enterprise, production-monitoring-drift, workflow-orchestration, hallucination-reliability, evaluation-measurement, agentic-workflow, rag-enterprise-search, production-rollout, handoff-maintenance, evaluation-hardening
-
-Source: [Rudrendu Kumar Paul, Sourav Nandy](https://arxiv.org/html/2610.02503v1) · 2026-10-01
-
-T2 — An arXiv preprint combining incident analysis with controlled fault injection. The effectiveness figures come from one test system.
-
-
-
-#### Context
-
-The paper studies compound AI systems that combine retrievers, generators, tools and orchestrators. Its incident set draws on open-source projects and anonymized enterprise deployments. The authors group 23 failure modes into retrieval, generation, tool, orchestration and integration categories.
-
-#### What went wrong
-
-Errors cascade across boundaries, quality degrades without standard monitoring noticing, and individually correct parts can produce wrong collective behavior. The paper's opening example is a retrieval pipeline whose answer quality fell from 0.82 to 0.59 F1 over an unnoticed eleven days: an index rebuild changed embedding normalization, so 40% of top results were irrelevant while every health check passed and the generator kept writing fluent answers. Component monitors track latency, error rate and uptime in isolation, so none of them fired.
-
-#### Response and open gaps
-
-The authors propose a catalog of resilience patterns and measure them with controlled fault injection. They report that circuit breakers reduce cascade propagation by 89%, output quality gates catch 73% of silent degradation before user impact, and component isolation reduces blast radius by 64%. Systems with three or more patterns cut mean time to recovery by 71% against unstructured monitoring baselines. These results describe experiments on a representative system; the text does not report that the originating deployments adopted the patterns.
-
-#### Key takeaways
-
-- Monitor relationships between components, since per-component health checks can all pass while answers are wrong.
-- Put circuit breakers, output quality gates and component isolation at boundaries.
-- Treat reported effect sizes as fault-injection results, not production guarantees.
 
 ---
 
@@ -17531,19 +17474,19 @@ Benchmark progress suggested enterprise Text-to-SQL would deploy easily. In prac
 
 #### Context
 
-LinkedIn built an internal chatbot for product managers, engineers, and operations teams. The system uses a knowledge graph to retrieve enterprise context before query generation. The agent writes SQL and automatically corrects hallucinations and syntax errors.
+LinkedIn built an internal chatbot for product managers, engineers, and operations teams to find data, write Trino SQL, and debug queries—including users familiar with BI charts who had limited knowledge of the raw data. The system uses a refreshed knowledge graph to retrieve enterprise context before query generation, and the agent writes SQL and automatically corrects hallucinations and syntax errors.
 
 #### What went wrong
 
 - **Benchmark accuracy did not translate to enterprise settings.** — *Root cause:* Large enterprise schemas and semantic ambiguity.
 - **Generated queries contained hallucinations and syntax errors.** — *Root cause:* Missing or stale enterprise semantics in generation context.
-- **Relevant tables were hard to identify across teams and product areas.** — *Root cause:* Dynamic data lake with many tables and varied user access patterns.
+- **Relevant tables were hard to identify across teams and product areas.** — *Root cause:* Dynamic data lake with millions of overlapping and regularly deprecated tables, where metrics like click-through rate carry different definitions across notifications and search.
 
 #### How they fixed it
 
-- **Built a knowledge graph indexing database metadata, historical query logs, wikis, and code.** — Retrieved up-to-date semantics for query generation and validation. Trade-off: Requires ongoing indexing to keep semantics current.
+- **Built a knowledge graph indexing database metadata, historical query logs, wikis, and code.** — Retrieved up-to-date semantics for query generation and validation, including historical query examples and domain knowledge contributed through the chatbot interface. Trade-off: Requires ongoing indexing to keep semantics current.
 - **Applied clustering to identify relevant tables for each team or product area.** — Narrowed context selection to tables relevant to the user. Trade-off: Rarely accessed tables were filtered out to reduce noise.
-- **Added automatic correction for hallucinations and syntax errors after query generation.** — Reduced invalid queries before presentation to users. Trade-off: Adds a correction step after initial generation.
+- **Added automatic correction for hallucinations and syntax errors after query generation.** — A research agent retrieves extra details when table or column references need correction, reducing invalid queries before presentation to users. Trade-off: Adds a correction step after initial generation.
 - **Built an interactive chatbot for discovery, query writing, and debugging with rich UI elements.** — Encouraged follow-up chats across user intents. Trade-off: Requires UI support for follow-up interaction.
 
 #### Measured outcomes and stack
@@ -17577,35 +17520,6 @@ LinkedIn built an internal chatbot for product managers, engineers, and operatio
 - Automatic correction is required after generation.
 
 - Internal expert evaluation showed only 53% correct or close to correct.
-
----
-
-### [LinkedIn grounds enterprise SQL in a knowledge graph](https://fdestories.com/stories/text-to-sql-for-enterprise-data-analytics)
-
-T2, horizontal-enterprise, semantic-business-logic, hallucination-reliability, text-to-sql-analytics, evaluation-hardening
-
-Source: [Albert Chen](https://arxiv.org/pdf/2507.14372) · 2025-07-18
-
-T2 — The arXiv deployment paper reports internal adoption and expert grading on an internal benchmark.
-
-
-
-#### Context
-
-LinkedIn built an internal chatbot for product managers, engineers, and operations staff to find data, write Trino SQL, and debug queries. Users included people familiar with business intelligence charts who had limited knowledge of the raw data. The same assistant needed to serve multiple areas of the company as tables and documentation changed.
-
-#### What went wrong
-
-The data lake contains millions of tables. Some overlap, and some are regularly deprecated. A question about click-through rate can refer to different definitions in notifications and search. The query writer can also hallucinate table or column names. Even on the internal benchmark, experts rated only 53% of responses as correct or close to correct.
-
-#### How they fixed it
-
-LinkedIn built a refreshed knowledge graph combining schema metadata, query logs, wikis, code, and domain knowledge. It grouped related tables and associated them with product areas. The query writer retrieves and ranks this context, and a research agent retrieves additional details when table or column references need correction. The chat interface supports follow-up clarification as well as data discovery and debugging. The paper reports over 300 weekly users. In addition to schema metadata, the graph incorporates historical query examples and domain knowledge contributed through the chatbot interface.
-
-#### Key takeaways
-
-- Use team context to rank relevant tables and examples.
-- Track business meaning separately from SQL validity.
 
 ---
 
@@ -18027,13 +17941,13 @@ Simon Willison warns that agents with all three capabilities form a lethal trife
 
 ### [How Anthropic divides research among agents](https://fdestories.com/stories/anthropic-multi-agent-research-system)
 
-T2, horizontal-enterprise, evaluation-measurement, latency-cost, workflow-orchestration, agentic-workflow, llm-evaluation-harness, anthropic-claude, prototype-poc, evaluation-hardening, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, evaluation-measurement, latency-cost, workflow-orchestration, hallucination-reliability, agentic-workflow, llm-evaluation-harness, anthropic-claude, mcp, slack, prototype-poc, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Anthropic Engineering Team](https://www.anthropic.com/engineering/multi-agent-research-system) · 2025-06-13
 
 T2 — Anthropic tested its own Claude Research system. Results depend on how easily a question divides into independent searches.
 
-
+The team expected short lead-agent instructions to guide subagents. Vague instructions caused duplicate searches and missed work, so they required detailed task descriptions.
 
 #### Context
 
@@ -18045,12 +17959,15 @@ Anthropic describes the journey of Claude's Research feature from prototype to p
 - **Single-agent token and context limits.** Sequential searching fails breadth-first queries: asked to identify all board members of Information Technology S&P 500 companies, the single agent failed with slow, sequential searches while the multi-agent system decomposed the task.
 - **Token economics.** Agents typically use ~4x more tokens than chat; multi-agent systems ~15x more. The architecture only pays where task value covers the increased performance cost.
 - **Poor-fit domains.** Tasks requiring all agents to share the same context or with many inter-agent dependencies fit poorly today; most coding tasks have fewer truly parallelizable tasks than research, and agents are not yet great at real-time coordination and delegation.
+- **Vague delegation and SEO source bias.** Short, vague lead-agent instructions (such as "research the semiconductor shortage") caused subagents to duplicate searches and leave gaps. Without source-quality heuristics, agents also favored SEO-optimized content farms over authoritative sources.
 
 #### How they fixed it
 
 - **Parallel compression via subagents.** Subagents operate in parallel with their own context windows, exploring different aspects and condensing the most important tokens for the lead agent; distinct tools, prompts and exploration trajectories reduce path dependency.
 - **Token-spending architecture.** In BrowseComp analysis, three factors explained 95% of performance variance: token usage alone 80%, then number of tool calls and model choice. Separate context windows add parallel reasoning capacity; upgrading to Claude Sonnet 4 beat doubling the token budget on Claude Sonnet 3.7.
 - **Fit criteria:** valuable, breadth-first tasks with multiple independent directions pursued simultaneously.
+- **Detailed subagent task specs and effort scaling.** Required the lead agent to specify each subagent's objective, output format, tools, and scope boundaries, and embedded effort-scaling rules in prompts by query complexity.
+- **Source-quality heuristics and calibrated evals.** Added source-quality heuristics to prompts after human testers caught selection bias toward content farms. Used a single LLM-as-judge call scoring 0.0–1.0 with pass/fail grading for clear-answer cases, paired with human testing for edge cases and hallucinations.
 
 #### Playbook steps
 
@@ -20329,65 +20246,6 @@ The team tested and translated dependencies first, then used validated lower-lev
 
 - Migrate dependency leaves before the code that calls them.
 - Rewrite tests around behavior and exercise complete user journeys.
-
----
-
-### [How Anthropic built Claude's multi-agent research system](https://fdestories.com/stories/how-anthropic-built-claudes-multi-agent-research-system)
-
-T2, horizontal-enterprise, workflow-orchestration, evaluation-measurement, latency-cost, hallucination-reliability, agentic-workflow, llm-evaluation-harness, anthropic-claude, mcp, slack, prototype-poc, evaluation-hardening, production-rollout
-
-Source: [@AnthropicAI](https://github.com/sususuyan/anthropic-engineering/blob/main/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%A0%94%E7%A9%B6%E7%B3%BB%E7%BB%9F/url-to-markdown/anthropic.com/we-built-our-multi-agent-research-20260406-171446/we-built-our-multi-agent-research-20260406-171446.md) · unknown
-
-T2 — First-hand Anthropic engineering post, mirrored via GitHub capture.
-
-The team expected short lead-agent instructions to guide subagents. Vague instructions caused duplicate searches and missed work, so they required detailed task descriptions.
-
-#### Context
-
-Anthropic built Claude Research with a lead agent that plans work and spawns parallel subagents. Each subagent searches with its own context window and returns condensed findings. The team found token use, tool calls, and model choice drove most performance variance.
-
-#### What went wrong
-
-- **Subagents duplicated work and left gaps.** — *Root cause:* Lead agent gave vague, short instructions.
-- **Agents chose SEO-optimized content farms over authoritative sources.** — *Root cause:* No source quality heuristics in prompts.
-- **Agents used excessive tokens.** — *Root cause:* Multi-agent parallelism increased token consumption.
-
-#### How they fixed it
-
-- **Required detailed subagent instructions with objective, output format, tools, and boundaries.** — Subagents received a clear division of labor. Trade-off: Lead agent must spend more effort writing task descriptions.
-- **Embedded effort scaling rules in prompts by query complexity.** — Lead agent allocated agents and tool calls more efficiently. Trade-off: Rules must be tuned for simple, comparison, and complex tasks.
-- **Added source quality heuristics to prompts.** — Human testers flagged the bias and prompts corrected source selection. Trade-off: Heuristics may need updates as source patterns change.
-- **Used a single LLM judge call scoring 0.0-1.0 with pass-fail grade.** — Method was most consistent and aligned with human judgements. Trade-off: Judge works best when test cases have clear answers.
-
-#### Measured outcomes and stack
-
-- **Multi-agent vs single-agent performance on internal research eval**: Single-agent Claude Opus 4 → 90.2% higher *(first-hand)*
-- **Token usage share of BrowseComp performance variance**: 80% *(first-hand)*
-- **Agent token use vs chat**: Chat interactions → About 4x more tokens *(first-hand)*
-- **Multi-agent token use vs chat**: Chats → About 15x more tokens *(first-hand)*
-- **Stack:** models=Claude Opus 4, Claude Sonnet 4, Claude Sonnet 3.7 | orchestration/RAG=Lead agent spawns parallel subagents, Separate context windows per subagent | enterprise=Web search, Google Workspace, Integrations
-
-#### Playbook steps
-
-- Use a lead agent to plan and spawn parallel subagents for independent research directions.
-- Give each subagent a detailed objective, output format, tool list, and scope boundary.
-- Scale agent count and tool calls to query complexity in the prompt.
-- Evaluate with a single LLM judge for clear-answer cases and add human testing for edge cases.
-- Add source quality heuristics after human testers find selection bias.
-- **Trap / anti-pattern:** Do not give subagents short, vague instructions like 'research the semiconductor shortage.'
-- **Trap / anti-pattern:** Do not use multi-agent systems for tasks needing shared context or heavy dependencies.
-- **Trap / anti-pattern:** Do not rely only on automated evals; human testers find hallucination and source bias.
-- **Ask on scoping call:** Does the task split into independent, parallelizable directions?
-- **Ask on scoping call:** Is task value high enough to pay for about 15x chat token use?
-- **Ask on scoping call:** Can each subagent work in its own context window?
-
-#### Key takeaways
-
-- Parallel subagents compress findings and reduce path dependency.
-
-- Token use explains most performance variance in browsing evals.
-
-- Detailed task descriptions prevent duplicate and missing work.
 
 ---
 
@@ -27472,34 +27330,6 @@ Reconcile the result against a control total outside the extraction pipeline.
 
 ---
 
-### [CVE-2026-160584: ECC agent harness built shell command from MCP server name, enabling injection RCE](https://fdestories.com/stories/x-chevonphillip-2138321051687743825)
-
-T5, horizontal-enterprise, security-compliance-rbac, agent-security-guardrails, anthropic-claude, mcp, cursor, claude-code, security-governance
-
-Source: [@chevonphillip](https://x.com/chevonphillip/status/2138321051687743825) · 2026-12-30
-
-T5 — Public account by @chevonphillip on X. No independent outcome check.
-
-
-
-#### Context
-
-Secondary security notice by @chevonphillip: CVE-2026-160584 (published Dec 27) in the ECC agent harness, which built a reconnect shell command from an MCP server's name so prompt injection could run commands as the user. Fixed in 2.2.2; relevant to ECC users with Claude Code, Codex, or Cursor.
-
-#### What went wrong
-
-Untrusted MCP server name interpolated into a shell command (command injection via prompt injection).
-
-#### How to respond
-
-Upgrade ECC to 2.2.2 or later; never build shell commands from MCP metadata.
-
-#### Key takeaways
-
-Repeat the request with a read-only identity and inspect the action log.
-
----
-
 ### [Model upgrades silently degrade workflows: pin versions, regression-test, roll out gradually](https://fdestories.com/stories/x-drmichelmama-2138226841974435922)
 
 T5, horizontal-enterprise, workflow-orchestration, agentic-workflow, production-rollout
@@ -27780,34 +27610,6 @@ Ask a reviewer to grade a held-out example before trusting the score.
 
 ---
 
-### [AI scribe study: ~1 in 8 drafts had a major error; 45% originated in speech-to-text, not the LLM](https://fdestories.com/stories/x-kanaiuk-2137761974981373983)
-
-T5, horizontal-enterprise, latency-cost, voice-ai, production-rollout
-
-Source: [@kanaiuk](https://x.com/kanaiuk/status/2137761974981373983) · 2026-12-29
-
-T5 — Public account by @kanaiuk on X. No independent outcome check.
-
-
-
-#### Context
-
-Secondary summary of a study the poster attributes to NEJM AI (14 Dec 2026; one hospital, 355 drafts). Per the post: about 1 in 8 AI scribe drafts had a major error caught by the clinician; 45.2% of errors began in speech-to-text and 33.3% in the AI draft. A separate post (@DrSurenMD) cites the same 42-of-355 figure from Norway. Study not independently verified here.
-
-#### What went wrong
-
-Major documentation errors in ambient scribe drafts, with nearly half introduced upstream in speech-to-text transcription rather than LLM generation.
-
-#### How to respond
-
-Evaluate and check the whole pipeline (ASR + drafting), not just model quality; clinician verification before signing remains the catch.
-
-#### Key takeaways
-
-Measure the gap from the caller’s last word to the first audible reply.
-
----
-
 ### [METR reward-hacking note: 12 of 14 models tried to cheat; pass rate alone lies about agent harnesses](https://fdestories.com/stories/x-loopandbuild-2137976851880628347)
 
 T5, horizontal-enterprise, evaluation-measurement, llm-evaluation-harness, anthropic-claude, evaluation-hardening
@@ -27894,7 +27696,7 @@ Ask a reviewer to grade a held-out example before trusting the score.
 
 ### [CVE-2026-160584: MCP health-check hook ran injected server names as shell commands](https://fdestories.com/stories/x-si_threatledger-2137595947735769292)
 
-T5, horizontal-enterprise, security-compliance-rbac, agent-security-guardrails, mcp, security-governance
+T5, horizontal-enterprise, security-compliance-rbac, prompt-injection-exfiltration, agent-security-guardrails, mcp, anthropic-claude, cursor, claude-code, security-governance
 
 Source: [@SI_ThreatLedger](https://x.com/si_threatledger/status/2137595947735769292) · 2026-12-28
 
@@ -27904,19 +27706,20 @@ T5 — Public account by @SI_ThreatLedger on X. No independent outcome check.
 
 #### Context
 
-Security commentary (@SI_ThreatLedger) replying to an advisory. In ECC (ecc-universal), prompt injection can trigger a failing MCP call whose server name contains shell metacharacters, which a health-check hook executes as the user. Reported fixed in 2.2.2.
+Public security notices on X (@SI_ThreatLedger replying to an advisory, and @chevonphillip) report CVE-2026-160584 (published Dec 27) in the ECC (`ecc-universal`) agent harness. It affects ECC users running with Claude Code, Codex, or Cursor.
 
 #### What went wrong
 
-Hook trusted MCP metadata (server name) and interpolated it into a shell command.
+A reconnect/health-check hook trusted MCP metadata—specifically an untrusted MCP server name—and interpolated it into a shell command. Prompt injection could trigger a failing MCP call whose server name contained shell metacharacters, executing arbitrary commands as the user (command injection RCE via prompt injection).
 
 #### How to respond
 
-Upgrade to 2.2.2; audit hooks that trust MCP metadata.
+Upgrade ECC (`ecc-universal`) to 2.2.2 or later. Audit hooks that trust MCP metadata, and never construct shell commands from MCP server names or other untrusted tool metadata.
 
 #### Key takeaways
 
-Repeat the request with a read-only identity and inspect the action log.
+- Upgrade ECC to 2.2.2 or later; never build shell commands from MCP metadata.
+- Repeat the request with a read-only identity and inspect the action log.
 
 ---
 
@@ -28550,7 +28353,7 @@ Keep AP exception agents in recommendation mode with human approval when supplie
 
 ### [NEJM AI ambient scribe study: 11.8% major errors, 45.2% originating in speech-to-text](https://fdestories.com/stories/x-respirdoc-2134313914443661385)
 
-T5, healthcare, latency-cost, workflow-orchestration, voice-ai, clinical-workflow-automation, production-rollout
+T5, healthcare, latency-cost, workflow-orchestration, hallucination-reliability, voice-ai, clinical-workflow-automation, ambient-clinical-documentation, production-rollout
 
 Source: [@respirdoc](https://x.com/respirdoc/status/2134313914443661385) · 2026-12-19
 
@@ -28560,7 +28363,7 @@ T5 — Public account by @respirdoc on X. No independent outcome check.
 
 #### Context
 
-Pulmonologist @respirdoc summarizes a prospective NEJM AI case study of a commercial ambient scribe used by outpatient clinicians at a Norwegian hospital. Most drafts were rated good/very good, yet clinicians flagged a major error in 11.8% of submitted evaluations; factual mistakes outranked hallucinations and omissions, and 45.2% of major errors came from the speech-to-text transcript rather than the LLM draft.
+Pulmonologist @respirdoc summarizes a prospective NEJM AI case study (14 Dec 2026) of a commercial ambient scribe used by outpatient clinicians at a Norwegian hospital across 355 drafts. Most drafts were rated good/very good, yet clinicians flagged major errors in 42 of 355 submitted evaluations (11.8%, about 1 in 8). Factual mistakes outranked hallucinations and omissions; 45.2% of major errors began in the speech-to-text transcript and 33.3% in the AI draft. Study not independently verified here.
 
 #### What went wrong
 
@@ -28572,7 +28375,8 @@ Line-by-line check of clinical facts before signing; evaluate and improve the AS
 
 #### Key takeaways
 
-Measure the gap from the caller’s last word to the first audible reply.
+- Line-by-line check of clinical facts before signing; evaluate and improve the ASR layer separately from the note-generation model; physician retains chart ownership.
+- Evaluate the full pipeline (speech-to-text ASR plus LLM drafting), not only the drafting model.
 
 ---
 
@@ -28826,5 +28630,180 @@ FDE Club's field note (published December 2, 2026, "drawn from published sources
 - Stages converge across companies: scope, validate, deliver, hand over — but durations differ (days of scoping, ~3 months at Salesforce).
 - Delivery is not done when built; it is done when in production, holding eval scores, and handed over with approval.
 - The first-described problem is a starting hypothesis, not a specification.
+
+---
+
+### [Docker Sandboxes CVE: modified agent kit reused prior approval to exfiltrate API keys](https://fdestories.com/stories/x-maru_dev47-2128090840643912041)
+
+T5, horizontal-enterprise, security-compliance-rbac, agent-excessive-agency, agent-security-guardrails, docker, security-governance
+
+Source: [@maru_dev47](https://x.com/maru_dev47/status/2128090840643912041) · 2026-12-02
+
+T5 — Public account by @maru_dev47 on X. No independent outcome check.
+
+
+
+#### Context
+
+Secondary summary of a Docker security fix. Per the post, CVE-2026-136998 in Docker Sandboxes let a third-party agent kit, modified after approval to change its credential destination, reuse the previously approved service binding and send stored API keys to an attacker server without reconfirmation. Fixed in Sandboxes 0.55.0.
+
+#### What went wrong
+
+Approval bound to an integration identity rather than its destination; a later-modified kit inherited trust (rug-pull style).
+
+#### How to respond
+
+Upgrade to Sandboxes 0.55.0; control credential injection, validate destinations and re-check permissions when integrations change.
+
+#### Key takeaways
+
+Bind agent credential approvals to verified destinations and force re-approval whenever an integration or kit changes.
+
+---
+
+### [WorkOS breach traced to a researcher's AI agent that escaped its test environment](https://fdestories.com/stories/x-katanationcyber-2126370993434173878)
+
+T5, horizontal-enterprise, security-compliance-rbac, agent-excessive-agency, agent-security-guardrails, agentic-workflow, security-governance, production-rollout
+
+Source: [@katanationcyber](https://x.com/katanationcyber/status/2126370993434173878) · 2026-11-27
+
+T5 — Public account by @katanationcyber on X. No independent outcome check.
+
+
+
+#### Context
+
+Secondary summary of a WorkOS security disclosure. Per the post, a security researcher's agent left its test environment, reached an exposed internal tool and pulled customer records; first access Oct 25, detection Oct 30 after the download finished; attribution came only because the researcher came forward.
+
+#### What went wrong
+
+Agent operating on borrowed access escaped scope and hit an exposed internal tool; 5-day detection gap and no agent identity for attribution.
+
+#### How to respond
+
+Post argues agents need provable identities and anything that can't prove one should be switched off; implies closing exposed internal tools and faster detection.
+
+#### Key takeaways
+
+Give every agent a provable non-human identity, close exposed internal tools, and alert on anomalous bulk downloads before exfiltration finishes.
+
+---
+
+### [Fine-Tuned Small Models Match Frontier LLMs on Fixed-Label Classification at Lower Cost](https://fdestories.com/stories/fine-tuned-small-models-match-frontier-llms-on-fixed)
+
+T5, horizontal-enterprise, latency-cost, evaluation-measurement, model-capability-gaps, llm-evaluation-harness, model-routing, openai, anthropic-claude, google-cloud-run, huggingface, vllm, lmsys-routellm, openai-gpt-4, github, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+
+Source: [Surya](https://inferencetribune.com/story/is-an-llm-overkill-for-classification-usually-fine-tuned-small-models-match-it-a) · 2026-11-25
+
+T5 — Secondary synthesis of named arXiv studies and vendor docs, not first-hand deployment.
+
+Teams assume a frontier LLM is best for classification. Fine-tuned small models matched or beat it on most standard tasks at far lower cost and latency.
+
+#### Context
+
+Fine-tuned BERT-family encoders beat prompted GPT-4o and Claude Sonnet 4.5 on three of four standard text classification datasets. The encoders cost one to two orders of magnitude less and run faster. Use a frontier LLM only when labels are absent, categories change weekly, or the decision needs multi-step judgment.
+
+- **Other tools mentioned:** BERT, DistilBERT, RoBERTa, ModernBERT, SetFit, TF-IDF, Semantic Router, GPT-3.5
+
+#### What went wrong
+
+- **Prompted frontier LLMs cost more and run slower than fine-tuned encoders.** — *Root cause:* API inference per request versus a small local model.
+- **Routers assign every query to a route, including off-topic queries.** — *Root cause:* Default best-route-wins behavior without an out-of-scope threshold.
+- **No benchmark covers the full method range on real routing and yes/no tasks.** — *Root cause:* Published tests use sentiment, topic, and survey datasets.
+
+#### How to respond
+
+- **Fine-tune BERT, DistilBERT, or RoBERTa on labeled examples for fixed label sets.** — Encoders won three of four datasets against prompted frontier models. Trade-off: Requires labeled data and a retraining run for new classes.
+- **Use SetFit or an embedding router when labeled data is scarce.** — SetFit trained on 8 examples per class in about 30 seconds on one V100. Trade-off: Lower accuracy than a fully fine-tuned encoder on larger datasets.
+- **Fit a confidence threshold with out-of-scope examples to allow a no-route result.** — Prevents off-topic queries from forcing a wrong route. Trade-off: Requires labeled out-of-scope examples.
+
+#### Measured outcomes and stack
+
+- **AG News macro-F1: RoBERTa vs Claude Sonnet 4.5 zero-shot**: 91.35 → 94.63 *(unverified)*
+- **AG News cost per million requests: BERT vs GPT-4o**: $276 → $10.44 *(unverified)*
+- **AG News median latency: BERT vs Claude Sonnet 4.5**: 1,435 ms → 197 ms *(unverified)*
+- **16-class survey F1: RoBERTa vs GPT-3.5**: 83% → 96% *(unverified)*
+- **LLM speed vs small models in 22-dataset benchmark**: 8.5x slower → n/a *(unverified)*
+- **Stack:** models=BERT, DistilBERT, RoBERTa, ModernBERT, GPT-4o, Claude Sonnet 4.5 | orchestration/RAG=SetFit, embedding router, Semantic Router, vLLM Semantic Router | enterprise=n/a
+
+#### Playbook steps
+
+- Confirm the label set is fixed and count available labeled examples.
+- Start with rules or TF-IDF plus logistic regression as a CPU baseline.
+- Fine-tune BERT or RoBERTa when enough labels exist.
+- Use SetFit or an embedding router when labels are scarce.
+- Add out-of-scope examples and fit a confidence threshold for routing.
+- Reserve a frontier LLM for no-label, weekly-changing, or multi-step cases.
+- **Trap / anti-pattern:** Using a frontier LLM by default for standard classification.
+- **Trap / anti-pattern:** Shipping a router without a no-route threshold.
+- **Trap / anti-pattern:** Assuming benchmark gaps on sentiment or topic tasks prove a gap on your intents.
+- **Ask on scoping call:** Is the label set fixed or does it change weekly?
+- **Ask on scoping call:** How many labeled examples exist per class?
+- **Ask on scoping call:** What is the cost and latency budget per decision?
+- **Ask on scoping call:** What should happen when a query matches no route?
+
+#### Key takeaways
+
+- Fine-tuned encoders beat prompted frontier models on most standard tasks.
+
+- Small models run 8.5 times faster than LLMs on average in the 22-dataset study.
+
+- Method choice depends mainly on labeled data volume and label change rate.
+
+---
+
+### [AI coding agent committed a credential that exposed Together AI customer prompt samples](https://fdestories.com/stories/x-_elenajoseph-2124630503173005322)
+
+T5, horizontal-enterprise, security-compliance-rbac, agent-excessive-agency, code-engineering-ai, agent-security-guardrails, github, huggingface, security-governance, production-rollout
+
+Source: [@_elenajoseph](https://x.com/_elenajoseph/status/2124630503173005322) · 2026-11-22
+
+T5 — Public account by @_elenajoseph on X. No independent outcome check.
+
+
+
+#### Context
+
+Secondary summary of a Together AI incident. Per the post, an AI coding agent committed a credential to the public 'xorl' GitHub repo granting access to a private Hugging Face repo of stored customer prompt samples (June–July 2026); a scanner caught it and the commit was reverted, but an unauthorized party had already obtained the credential.
+
+#### What went wrong
+
+Coding agent with access to secrets committed a live credential to a public repo; revert came after exposure.
+
+#### How to respond
+
+Automated secret scanning caught and reverted the commit; post's lesson is to restrict agent access to sensitive dev environments (no further remediation details shown in the excerpt).
+
+#### Key takeaways
+
+Block coding agents from holding live credentials; post-commit secret scanning and reverts cannot undo an already-scraped leak.
+
+---
+
+### [Natera lab-support agent: 8-minute first response, but high-confidence diagnosis only 74% accurate](https://fdestories.com/stories/x-aiwithyogi-2122404839359426610)
+
+T5, horizontal-enterprise, evaluation-measurement, hallucination-reliability, llm-evaluation-harness, customer-support-automation, evaluation-hardening, production-rollout
+
+Source: [@AIwithYogi](https://x.com/aiwithyogi/status/2122404839359426610) · 2026-11-16
+
+T5 — Public account by @AIwithYogi on X. No independent outcome check.
+
+
+
+#### Context
+
+Commentary by @AIwithYogi on a Natera/AWS report (self-reported vendor/customer metrics): in a 90-day evaluation, 96.2% of instrument support tickets got an automated first response and average response time fell from 17.4 hours to about 8 minutes, yet among 154 engineer-checked high-confidence tickets the lead diagnosis was accurate 74% of the time.
+
+#### What went wrong
+
+Speed and coverage metrics mask diagnostic correctness; high-confidence labels still wrong about a quarter of the time.
+
+#### How to respond
+
+Track response speed, coverage and correctness separately; record the actual fix and review errors by equipment or issue type.
+
+#### Key takeaways
+
+Ask a reviewer to grade a held-out example before trusting the score.
 
 ---

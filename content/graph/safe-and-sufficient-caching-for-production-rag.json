@@ -47,6 +47,9 @@
     "Enforce per-request authorization and document freshness checks before utility ranking."
   ],
   "earliest_detection_phase": "evaluation-hardening",
+  "custom_glue_built": [
+    "Safe and Sufficient Caching validation and evidence ranking layer"
+  ],
   "severity": "critical",
   "extraction_confidence": 0.95
 }

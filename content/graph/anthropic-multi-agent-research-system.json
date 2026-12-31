@@ -13,6 +13,11 @@
       "id": "unbounded-agent-loops-or-routing",
       "provenance": "reported",
       "note": "Multi-agent execution consumed roughly 15x chat tokens and overlapping worker routing caused duplicate searches or gaps."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Automated evals missed source-selection bias toward SEO content farms until human testers flagged it."
     }
   ],
   "solution_patterns": [
@@ -23,8 +28,13 @@
     },
     {
       "id": "budget-caps-loop-breakers-and-routing",
-      "fix_status": "suggested",
-      "note": "Assign distinct sub-questions, source boundaries, and stopping rules while explicitly budgeting 15x token costs against task value."
+      "fix_status": "implemented",
+      "note": "Embedded effort-scaling rules in prompts by query complexity and assigned distinct sub-questions, source boundaries, and stopping rules."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Paired a 0.0-1.0 pass-fail LLM judge with human testers who caught SEO content-farm bias and edge-case hallucinations."
     }
   ],
   "eval_tests": [

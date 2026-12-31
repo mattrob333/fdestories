@@ -3,16 +3,16 @@
   "ontology_version": "1.0",
   "site_url": "https://fdestories.com",
   "counts": {
-    "stories_total": 681,
-    "stories_extracted": 596,
+    "stories_total": 674,
+    "stories_extracted": 590,
     "stories_skipped": 68,
-    "independent_deployments": 582,
+    "independent_deployments": 576,
     "root_causes": 20,
     "solution_patterns": 22,
     "edges": 1607,
-    "reported_cause_links": 881,
-    "implemented_solution_links": 914,
-    "eval_tests_total": 1324
+    "reported_cause_links": 872,
+    "implemented_solution_links": 907,
+    "eval_tests_total": 1312
   },
   "skipped_stories": [
     {
@@ -1011,10 +1011,10 @@
         "label": "Post-retrieval ACL leak",
         "category": "security",
         "description": "User permissions or tenant isolation were omitted or applied after retrieval/ranking, exposing restricted records.",
-        "story_count": 20,
-        "deployment_count": 20,
-        "strong_t1_t2_count": 14,
-        "reported_count": 17,
+        "story_count": 19,
+        "deployment_count": 19,
+        "strong_t1_t2_count": 13,
+        "reported_count": 16,
         "inferred_count": 3,
         "industries": [
           "financial-services",
@@ -1085,7 +1085,6 @@
           "prompt-injection-leaked-customer-data-for-72-hours",
           "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
           "safe-and-sufficient-caching-for-production-rag",
-          "safe-and-sufficient-caching-validated-evidence-reuse-for",
           "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
           "x-accidentalai-2130287027786834208",
           "x-ando_w-2075048886972907736",
@@ -1101,10 +1100,10 @@
         "label": "Stale or unversioned knowledge",
         "category": "data",
         "description": "RAG indices and knowledge bases mixed superseded policies, outdated rules, or conflicting duplicates without effective-date filtering.",
-        "story_count": 42,
-        "deployment_count": 42,
-        "strong_t1_t2_count": 31,
-        "reported_count": 35,
+        "story_count": 41,
+        "deployment_count": 41,
+        "strong_t1_t2_count": 30,
+        "reported_count": 34,
         "inferred_count": 7,
         "industries": [
           "defense-gov",
@@ -1160,8 +1159,8 @@
           "versioned-curated-knowledge-store",
           "task-decomposition-and-model-distillation",
           "human-calibrated-eval-audits",
-          "pre-retrieval-acl-filtering",
-          "golden-eval-ci-gate"
+          "golden-eval-ci-gate",
+          "pre-retrieval-acl-filtering"
         ],
         "top_detection_phase": "evaluation-hardening",
         "sample_eval_tests": [
@@ -1199,7 +1198,6 @@
           "rag-docs-assistant-returned-v3-answers-for-v4-questions",
           "real-world-rag-incidents-lessons-from-a-production-rollout",
           "safe-and-sufficient-caching-for-production-rag",
-          "safe-and-sufficient-caching-validated-evidence-reuse-for",
           "salesforce-agentforce-500k-lessons",
           "salesforce-agentforce-team-automates-atlas-reasoning",
           "slack-internal-ai-tools-for-engineers-escalation-bot",
@@ -1222,10 +1220,10 @@
         "label": "Unstructured layout & parsing loss",
         "category": "data",
         "description": "PDFs, scans, multi-column tables, spreadsheets, or audio lost structure during ingestion before model reasoning.",
-        "story_count": 44,
-        "deployment_count": 44,
+        "story_count": 43,
+        "deployment_count": 43,
         "strong_t1_t2_count": 22,
-        "reported_count": 37,
+        "reported_count": 36,
         "inferred_count": 7,
         "industries": [
           "defense-gov",
@@ -1282,10 +1280,10 @@
         ],
         "top_solutions": [
           "layout-aware-document-parsing",
-          "human-exception-routing",
           "deterministic-pre-execution-validator",
-          "golden-eval-ci-gate",
-          "task-decomposition-and-model-distillation"
+          "human-exception-routing",
+          "task-decomposition-and-model-distillation",
+          "golden-eval-ci-gate"
         ],
         "top_detection_phase": "data-integration",
         "sample_eval_tests": [
@@ -1337,7 +1335,6 @@
           "x-accidentalai-2130287027786834208",
           "x-calderbuild-2132818837103866185",
           "x-deviantecho-2122730626461958265",
-          "x-kanaiuk-2137761974981373983",
           "x-kibsoft_mk-2115481132783509605",
           "x-mardehaym-2137098911944970468",
           "x-respirdoc-2134313914443661385"
@@ -1348,10 +1345,10 @@
         "label": "Undefined business semantics",
         "category": "data",
         "description": "Core metrics, statuses, entities, or SQL filter definitions differed across teams or lived implicitly in tribal knowledge.",
-        "story_count": 73,
-        "deployment_count": 73,
-        "strong_t1_t2_count": 45,
-        "reported_count": 57,
+        "story_count": 72,
+        "deployment_count": 72,
+        "strong_t1_t2_count": 44,
+        "reported_count": 56,
         "inferred_count": 16,
         "industries": [
           "defense-gov",
@@ -1518,7 +1515,6 @@
           "stripe-kai-internal-ai-agent-with-projects-skills",
           "subtext-condensing-and-serving-knowledge-for-data-agents",
           "teaching-databricks-genie-field-jargon-for-plant-operators",
-          "text-to-sql-for-enterprise-data-analytics",
           "text-to-sql-in-production-semantic-layer-and-compiler",
           "uber-querygpt-multi-agent-text-to-sql-system",
           "x-_asimbiswal-2031066994167173290",
@@ -1858,10 +1854,10 @@
         "label": "Unbounded agent loops or costly routing",
         "category": "cost-latency",
         "description": "Missing loop breakers, spend caps, or excessive model calls/routing drove runaway token costs or severe latency spikes.",
-        "story_count": 109,
-        "deployment_count": 105,
-        "strong_t1_t2_count": 72,
-        "reported_count": 88,
+        "story_count": 107,
+        "deployment_count": 103,
+        "strong_t1_t2_count": 71,
+        "reported_count": 86,
         "inferred_count": 21,
         "industries": [
           "financial-services",
@@ -1948,7 +1944,7 @@
           "task-decomposition-and-model-distillation",
           "end-to-end-user-telemetry",
           "golden-eval-ci-gate",
-          "conventional-code-or-process-fix"
+          "deterministic-pre-execution-validator"
         ],
         "top_detection_phase": "evaluation-hardening",
         "sample_eval_tests": [
@@ -1999,7 +1995,6 @@
           "harness-lm-a-three-phase-training-recipe-for-harnessing",
           "harness-optimizations-cut-production-coding-agent-session",
           "hive-ooda-agent-framework-for-erp-automation",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "how-revolut-runs-ai-at-scale-with-one-gateway",
           "how-shopify-turns-open-models-into-task-experts",
           "how-signal-found-two-hidden-retry-loops-in-alyx",
@@ -2016,7 +2011,6 @@
           "lmsys-routellm-routing",
           "microsoft-text-to-sql-frontier",
           "monday-com-sidekick-rebuilding-a-general-agent",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
           "netflix-consolidated-ml-inference-onto-one-platform",
           "netflix-pensive-ai-adds-bounded-llm-extraction",
           "not-everything-needs-an-llm-by-jina-yoon-build-mode",
@@ -2076,10 +2070,10 @@
         "label": "Wrong latency or metric instrumentation",
         "category": "measurement",
         "description": "Dashboards timed internal events, proxy metrics, or incomplete cohorts instead of real end-to-end user experience and outcomes.",
-        "story_count": 99,
-        "deployment_count": 98,
-        "strong_t1_t2_count": 72,
-        "reported_count": 74,
+        "story_count": 98,
+        "deployment_count": 97,
+        "strong_t1_t2_count": 71,
+        "reported_count": 73,
         "inferred_count": 25,
         "industries": [
           "defense-gov",
@@ -2207,7 +2201,6 @@
           "clinical-ai-scribes-in-primary-care-accuracy-error",
           "commercial-insurance-fraud-model-testing-cut-false-flags",
           "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy",
           "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
           "debugging-production-with-ai-agents-context-evidence",
           "designing-observability-for-agentic-workflows-lessons",
@@ -2397,6 +2390,7 @@
           "ai-agent-evaluation-pipeline-with-braintrust-and-github",
           "ai-sre-agent-fabricated-incident-evidence-safety-came",
           "airbnb-made-llm-evaluation-deterministic-and-fast-enough",
+          "anthropic-multi-agent-research-system",
           "auditing-and-repairing-llm-as-judge-failures",
           "automated-clinical-summary-generation-from-interrai",
           "automating-evaluation-of-ai-text-generation-in-healthcare",
@@ -2430,7 +2424,6 @@
           "four-eval-engineering-lessons-google-cloud-blog",
           "google-cloud-multi-agent-coding-guardrails",
           "healthcare-fax-intake-with-document-ai-case-study",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "how-ramp-built-expense-policy-agents-users-trust",
           "intercom-fin-65-resolution-rate-through-context",
           "intercom-replaced-gpt-4-summarization-with-fine-tuned",
@@ -2609,10 +2602,10 @@
         "label": "Silent production drift",
         "category": "operations",
         "description": "Upstream model updates, shifting data distributions, or changing user behavior degraded quality without alerting owners.",
-        "story_count": 41,
-        "deployment_count": 41,
-        "strong_t1_t2_count": 29,
-        "reported_count": 31,
+        "story_count": 40,
+        "deployment_count": 40,
+        "strong_t1_t2_count": 28,
+        "reported_count": 30,
         "inferred_count": 10,
         "industries": [
           "defense-gov",
@@ -2680,8 +2673,8 @@
           "live-drift-and-override-monitoring",
           "golden-eval-ci-gate",
           "budget-caps-loop-breakers-and-routing",
-          "deterministic-pre-execution-validator",
-          "end-to-end-user-telemetry"
+          "end-to-end-user-telemetry",
+          "human-calibrated-eval-audits"
         ],
         "top_detection_phase": "evaluation-hardening",
         "sample_eval_tests": [
@@ -2704,7 +2697,6 @@
           "catch-llm-drift-by-comparing-production-sessions-before",
           "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
           "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy",
           "datadog-bits-ai-eval-platform",
           "deploying-automated-ticket-router-across-ibm-enterprise",
           "deploying-chartwatch-early-warning-system-into-clinical",
@@ -2855,11 +2847,11 @@
         "label": "Fragile legacy system integration",
         "category": "architecture",
         "description": "Brittle APIs, missing schemas, rate limits, undocumented ERP behaviors, or environment mismatches broke production workflows.",
-        "story_count": 75,
-        "deployment_count": 75,
-        "strong_t1_t2_count": 52,
+        "story_count": 74,
+        "deployment_count": 74,
+        "strong_t1_t2_count": 51,
         "reported_count": 59,
-        "inferred_count": 16,
+        "inferred_count": 15,
         "industries": [
           "defense-gov",
           "financial-services",
@@ -2953,9 +2945,9 @@
         "top_solutions": [
           "conventional-code-or-process-fix",
           "end-to-end-user-telemetry",
+          "task-decomposition-and-model-distillation",
           "budget-caps-loop-breakers-and-routing",
-          "deterministic-pre-execution-validator",
-          "task-decomposition-and-model-distillation"
+          "deterministic-pre-execution-validator"
         ],
         "top_detection_phase": "evaluation-hardening",
         "sample_eval_tests": [
@@ -2983,7 +2975,6 @@
           "cavanagh-construction-uses-palantir-foundry",
           "cohere-fdes-capability-not-dependency",
           "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
-          "compound-ai-system-reliability-a-failure-taxonomy",
           "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
           "cost-optimizing-assemblyai-speech-to-text-inference-on",
           "cutting-our-inference-bill-by-68-by-being-obsessive-about",
@@ -3049,11 +3040,11 @@
         "label": "Model reasoning or context limit",
         "category": "model",
         "description": "Base model struggled with domain complexity, long-context needle loss, multi-hop reasoning, or instruction adherence.",
-        "story_count": 154,
-        "deployment_count": 151,
+        "story_count": 153,
+        "deployment_count": 150,
         "strong_t1_t2_count": 115,
         "reported_count": 98,
-        "inferred_count": 56,
+        "inferred_count": 55,
         "industries": [
           "defense-gov",
           "financial-services",
@@ -3315,7 +3306,6 @@
           "x-frontiercheck-2138005952670630016",
           "x-ig_mohan_k-2133522430576701891",
           "x-jibinellickal-2116539942461735138",
-          "x-kanaiuk-2137761974981373983",
           "x-michikotech-2137109299377864743",
           "x-pradeep891730-2133582271651123622",
           "x-simonw-2131033941788524745",
@@ -3327,10 +3317,10 @@
         "label": "Wrong AI vs deterministic code boundary",
         "category": "architecture",
         "description": "Teams asked an LLM to perform tasks better solved by plain code, rules, SQL, lookup tables, or simpler workflow automation.",
-        "story_count": 59,
-        "deployment_count": 59,
+        "story_count": 58,
+        "deployment_count": 58,
         "strong_t1_t2_count": 48,
-        "reported_count": 29,
+        "reported_count": 28,
         "inferred_count": 30,
         "industries": [
           "defense-gov",
@@ -3441,7 +3431,6 @@
           "incident-commander-closed-loop-ai-sre-agent",
           "lessons-from-building-an-ai-powered-soc",
           "llm-augmented-reverse-engineering-of-business",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
           "netflix-pensive-ai-adds-bounded-llm-extraction",
           "noesis-enterprise-knowledge-retrieval-without",
           "qover-ai-claims-processing-lessons",
@@ -3481,11 +3470,11 @@
         "level": "deterministic",
         "description": "Curate real redacted cases including edge cases and past incidents, and run binary pass/fail regression gates on every change.",
         "related_template_slug": "golden-eval-and-guardrail-kit",
-        "story_count": 159,
-        "deployment_count": 157,
+        "story_count": 158,
+        "deployment_count": 156,
         "strong_t1_t2_count": 113,
         "implemented_count": 92,
-        "suggested_count": 67,
+        "suggested_count": 66,
         "industries": [
           "defense-gov",
           "energy-utilities",
@@ -3745,7 +3734,6 @@
           "x-ig_mohan_k-2133522430576701891",
           "x-jibinellickal-2116539942461735138",
           "x-jsanjayce-2135840980603387959",
-          "x-kanaiuk-2137761974981373983",
           "x-pradeep891730-2133582271651123622",
           "x-sahkho-2131060530592829854",
           "x-shantinaimilti-2125466285756792860",
@@ -3761,11 +3749,11 @@
         "level": "deterministic",
         "description": "Verify schemas, business rules, policy thresholds, totals, and output consistency with non-AI code before acting or replying.",
         "related_template_slug": "golden-eval-and-guardrail-kit",
-        "story_count": 125,
-        "deployment_count": 122,
-        "strong_t1_t2_count": 85,
+        "story_count": 124,
+        "deployment_count": 121,
+        "strong_t1_t2_count": 84,
         "implemented_count": 85,
-        "suggested_count": 40,
+        "suggested_count": 39,
         "industries": [
           "defense-gov",
           "financial-services",
@@ -3901,7 +3889,6 @@
           "certifying-repeatable-entry-replay-witnessesfor-cobol-to",
           "cisco-outshift-agent-costs",
           "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy",
           "cross-request-kv-cache-exposure-in-the-glm-5-3-workers-ai",
           "cve-2026-75612-path-traversal-in-the-add-attachment-mcp",
           "databricks-document-intelligence-pushing-the-frontier-for",
@@ -4272,10 +4259,10 @@
         "level": "deterministic",
         "description": "Enforce user permissions and tenant IDs inside the retrieval query or tool boundary before ranking, caching, or generation.",
         "related_template_slug": "ai-security-data-flow-brief",
-        "story_count": 29,
-        "deployment_count": 29,
-        "strong_t1_t2_count": 19,
-        "implemented_count": 17,
+        "story_count": 28,
+        "deployment_count": 28,
+        "strong_t1_t2_count": 18,
+        "implemented_count": 16,
         "suggested_count": 12,
         "industries": [
           "energy-utilities",
@@ -4366,7 +4353,6 @@
           "prompt-injection-leaked-customer-data-for-72-hours",
           "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
           "safe-and-sufficient-caching-for-production-rag",
-          "safe-and-sufficient-caching-validated-evidence-reuse-for",
           "salesforce-agentforce-debugging-reduced-from-two-weeks",
           "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
           "x-accidentalai-2130287027786834208",
@@ -4385,10 +4371,10 @@
         "level": "architecture",
         "description": "Track effective dates, ownership, and superseded states in Git/structured docs so stale rules are excluded from active retrieval.",
         "related_template_slug": "day-1-access-and-data-checklist",
-        "story_count": 32,
-        "deployment_count": 32,
-        "strong_t1_t2_count": 25,
-        "implemented_count": 25,
+        "story_count": 31,
+        "deployment_count": 31,
+        "strong_t1_t2_count": 24,
+        "implemented_count": 24,
         "suggested_count": 7,
         "industries": [
           "defense-gov",
@@ -4446,9 +4432,9 @@
         "top_causes": [
           "stale-or-unversioned-knowledge",
           "missing-offline-evals",
-          "post-retrieval-acl-leak",
           "undefined-business-semantics",
-          "llm-judge-or-eval-bias"
+          "llm-judge-or-eval-bias",
+          "missing-workflow-discovery"
         ],
         "sample_eval_tests": [
           "Verify LLM virtual-judge annotation filters maintain strong correlation against sampled human audits.",
@@ -4481,7 +4467,6 @@
           "rag-docs-assistant-returned-v3-answers-for-v4-questions",
           "real-world-rag-incidents-lessons-from-a-production-rollout",
           "safe-and-sufficient-caching-for-production-rag",
-          "safe-and-sufficient-caching-validated-evidence-reuse-for",
           "salesforce-agentforce-500k-lessons",
           "salesforce-agentforce-team-automates-atlas-reasoning",
           "salesforce-first-american-agentforce",
@@ -4590,10 +4575,10 @@
         "level": "architecture",
         "description": "Codify business metric definitions, entity joins, and vetted reference queries instead of letting agents guess schemas.",
         "related_template_slug": "day-1-access-and-data-checklist",
-        "story_count": 58,
-        "deployment_count": 58,
-        "strong_t1_t2_count": 37,
-        "implemented_count": 48,
+        "story_count": 57,
+        "deployment_count": 57,
+        "strong_t1_t2_count": 36,
+        "implemented_count": 47,
         "suggested_count": 10,
         "industries": [
           "defense-gov",
@@ -4734,7 +4719,6 @@
           "stripe-kai-internal-ai-agent-with-projects-skills",
           "subtext-condensing-and-serving-knowledge-for-data-agents",
           "teaching-databricks-genie-field-jargon-for-plant-operators",
-          "text-to-sql-for-enterprise-data-analytics",
           "text-to-sql-in-production-semantic-layer-and-compiler",
           "uber-querygpt-multi-agent-text-to-sql-system",
           "x-_asimbiswal-2031066994167173290",
@@ -5028,11 +5012,11 @@
         "level": "deterministic",
         "description": "Set hard spend ceilings, max-step circuit breakers, caching, and lightweight routing to smaller models where sufficient.",
         "related_template_slug": "production-readiness-checklist",
-        "story_count": 93,
-        "deployment_count": 93,
-        "strong_t1_t2_count": 62,
-        "implemented_count": 68,
-        "suggested_count": 25,
+        "story_count": 90,
+        "deployment_count": 90,
+        "strong_t1_t2_count": 60,
+        "implemented_count": 67,
+        "suggested_count": 23,
         "industries": [
           "financial-services",
           "healthcare",
@@ -5136,7 +5120,6 @@
           "cisco-outshift-agent-costs",
           "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
           "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy",
           "cost-optimizing-assemblyai-speech-to-text-inference-on",
           "cutting-our-inference-bill-by-68-by-being-obsessive-about",
           "dont-let-your-agent-freelance-against-the-warehouse",
@@ -5153,7 +5136,6 @@
           "gsk-scales-databricks-genie-across-37-manufacturing-sites",
           "harness-optimizations-cut-production-coding-agent-session",
           "hive-ooda-agent-framework-for-erp-automation",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "how-revolut-runs-ai-at-scale-with-one-gateway",
           "how-we-cut-our-coding-agent-costs-by-50-in-production",
           "instacart-built-maple-for-large-scale-llm-batch-processing",
@@ -5167,7 +5149,6 @@
           "monday-dot-com-scaling-ai-agents-from-monolithic-to-multi",
           "monitoring-openai-and-ai-providers-with-real-time",
           "natural-language-to-sql-needs-a-semantic-layer-not-just",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
           "netflix-consolidated-ml-inference-onto-one-platform",
           "netflix-pensive-ai-adds-bounded-llm-extraction",
           "not-everything-needs-an-llm-by-jina-yoon-build-mode",
@@ -5525,6 +5506,7 @@
           "ai-sre-agent-fabricated-incident-evidence-safety-came",
           "airbnb-made-llm-evaluation-deterministic-and-fast-enough",
           "anterior-s-approach-to-fairness-evaluation-of-automated",
+          "anthropic-multi-agent-research-system",
           "assessing-the-quality-of-ai-generated-clinical-notes",
           "auditing-and-repairing-llm-as-judge-failures",
           "automated-clinical-summary-generation-from-interrai",
@@ -5558,7 +5540,6 @@
           "four-eval-engineering-lessons-google-cloud-blog",
           "google-cloud-multi-agent-coding-guardrails",
           "hill-climbing-how-we-built-enterprise-ai-agents-workflow",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "iterate-on-an-llm-serve-on-an-slm-distilling-a-home-care",
           "leveraging-llms-for-legacy-code-modernization-challenges",
           "linkedin-enterprise-text-to-sql-chatbot-with-knowledge",
@@ -5768,11 +5749,11 @@
         "level": "architecture",
         "description": "Alert on shifts in input distributions, confidence, error rates, and operator overrides/rejections after deployment.",
         "related_template_slug": "production-readiness-checklist",
-        "story_count": 39,
-        "deployment_count": 39,
-        "strong_t1_t2_count": 29,
+        "story_count": 38,
+        "deployment_count": 38,
+        "strong_t1_t2_count": 28,
         "implemented_count": 19,
-        "suggested_count": 20,
+        "suggested_count": 19,
         "industries": [
           "defense-gov",
           "financial-services",
@@ -5820,8 +5801,8 @@
         "top_causes": [
           "silent-production-drift",
           "missing-offline-evals",
-          "wrong-latency-or-metric-instrumentation",
           "model-reasoning-or-context-limit",
+          "wrong-latency-or-metric-instrumentation",
           "missing-sme-feedback-loop"
         ],
         "sample_eval_tests": [
@@ -5840,7 +5821,6 @@
           "building-a-production-llm-evaluation-pipeline-that-caught",
           "building-trust-in-ai-agents-a-production-ready-evaluation",
           "catch-llm-drift-by-comparing-production-sessions-before",
-          "compound-ai-system-reliability-a-failure-taxonomy",
           "costar-how-we-ship-ai-agents-at-databricks-fast-without",
           "deeptriage-automated-incident-transfer-for-azure-cloud",
           "deploying-automated-ticket-router-across-ibm-enterprise",
@@ -6012,10 +5992,10 @@
         "level": "architecture",
         "description": "Deploy read-only or shadow first with clear contracts, retries, and staged traffic ramp before turning on live execution.",
         "related_template_slug": "production-readiness-checklist",
-        "story_count": 43,
-        "deployment_count": 43,
+        "story_count": 42,
+        "deployment_count": 42,
         "strong_t1_t2_count": 28,
-        "implemented_count": 28,
+        "implemented_count": 27,
         "suggested_count": 15,
         "industries": [
           "defense-gov",
@@ -6125,7 +6105,6 @@
           "jmir-preprints-118890-prospective-silent-trial-evaluation",
           "mdn-ai-explain-postmortem-launch-feedback-and-rollback",
           "microsoft-krafton-secops-automation",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
           "netflix-consolidated-ml-inference-onto-one-platform",
           "netflix-pensive-ai-adds-bounded-llm-extraction",
           "on-prem-llm-deployment-for-air-gapped-federal-environments",
@@ -6151,10 +6130,10 @@
         "level": "bounded-ai",
         "description": "Split complex workflows into smaller verifiable steps, fine-tune compact models, or pair specialized retrievers per subtask.",
         "related_template_slug": "production-readiness-checklist",
-        "story_count": 115,
-        "deployment_count": 112,
-        "strong_t1_t2_count": 90,
-        "implemented_count": 112,
+        "story_count": 114,
+        "deployment_count": 111,
+        "strong_t1_t2_count": 89,
+        "implemented_count": 111,
         "suggested_count": 3,
         "industries": [
           "defense-gov",
@@ -6306,7 +6285,6 @@
           "hive-ooda-agent-framework-for-erp-automation",
           "how-ai-driven-refactoring-cut-legacy-code-migration-to",
           "how-amazon-uses-ai-agents-to-support-compliance-screening",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "how-ramp-fixes-merchant-matches-with-ai-ramp-builders-blog",
           "how-shopify-turns-open-models-into-task-experts",
           "how-to-effectively-utilise-ai-to-enhance-large-scale",
@@ -6379,10 +6357,10 @@
         "level": "deterministic",
         "description": "Replace unnecessary LLM steps with deterministic code, SQL, regex, workflows, or direct organizational process changes.",
         "related_template_slug": "no-go-qualification-memo",
-        "story_count": 95,
-        "deployment_count": 95,
+        "story_count": 94,
+        "deployment_count": 94,
         "strong_t1_t2_count": 65,
-        "implemented_count": 84,
+        "implemented_count": 83,
         "suggested_count": 11,
         "industries": [
           "defense-gov",
@@ -6393,7 +6371,6 @@
           "life-sciences",
           "logistics-supply-chain",
           "manufacturing",
-          "media-entertainment",
           "retail-ecommerce",
           "telecom"
         ],
@@ -6534,7 +6511,6 @@
           "microsoft-net-team-uses-copilot-coding-agent-for-dotnet",
           "modernising-legacy-code-using-ai-smals-research-cases",
           "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
           "noesis-enterprise-knowledge-retrieval-without",
           "nomore-engineering-building-and-evaluating-production",
           "notion-ai-search-on-billion-scale-vector-search",
@@ -6590,11 +6566,11 @@
         "level": "bounded-ai",
         "description": "Route low-confidence, high-stakes, or out-of-policy cases to human reviewers with clear escalation thresholds and audit trails.",
         "related_template_slug": "autonomy-ladder-hitl-signoff",
-        "story_count": 74,
-        "deployment_count": 74,
+        "story_count": 73,
+        "deployment_count": 73,
         "strong_t1_t2_count": 46,
         "implemented_count": 49,
-        "suggested_count": 25,
+        "suggested_count": 24,
         "industries": [
           "defense-gov",
           "financial-services",
@@ -6762,7 +6738,6 @@
           "who-checks-the-citations-benchmarking-legal-hallucination",
           "why-we-turned-off-our-ai-care-beyond-clinic",
           "x-felixmedical-2133875879851819156",
-          "x-kanaiuk-2137761974981373983",
           "x-mardehaym-2135287980155982095",
           "x-omeganyanya-2138274207351890099",
           "x-pangmadee-2079740046169841799",
@@ -6777,11 +6752,11 @@
         "level": "architecture",
         "description": "Split high-volume workloads into isolated queues, dead-letter lanes, and partial-completion checkpoints so single bad items do not stall batches.",
         "related_template_slug": "production-readiness-checklist",
-        "story_count": 21,
-        "deployment_count": 21,
-        "strong_t1_t2_count": 16,
+        "story_count": 20,
+        "deployment_count": 20,
+        "strong_t1_t2_count": 15,
         "implemented_count": 17,
-        "suggested_count": 4,
+        "suggested_count": 3,
         "industries": [
           "financial-services",
           "healthcare",
@@ -6828,8 +6803,8 @@
           "zendesk"
         ],
         "top_causes": [
-          "wrong-latency-or-metric-instrumentation",
           "unbounded-agent-loops-or-routing",
+          "wrong-latency-or-metric-instrumentation",
           "fragile-legacy-integration",
           "missing-deterministic-validation",
           "missing-offline-evals"
@@ -6838,13 +6813,12 @@
           "Verify fault-injection tests trigger circuit breakers so one tool timeout stops cascading downstream.",
           "Verify retrieval distribution alerts fire when index rebuilds degrade top-k relevance or embedding norms.",
           "Verify output quality gates and typed validators reject semantically invalid responses before delivery.",
-          "Rebuild an index with a changed normalization and assert an end-to-end quality alert fires.",
-          "Inject a tool failure and assert the circuit breaker stops downstream propagation.",
-          "Run fault injection with patterns on and off and compare recovery time."
+          "Simulate a Spot interruption mid-job and assert another task completes it.",
+          "Exhaust retries and assert the job reaches the dead letter queue.",
+          "Verify audio for a European request is processed only in the European Region."
         ],
         "story_ids": [
           "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy",
           "cost-optimizing-assemblyai-speech-to-text-inference-on",
           "databricks-document-intelligence-pushing-the-frontier-for",
           "designing-observability-for-agentic-workflows-lessons",
@@ -7057,9 +7031,9 @@
       {
         "from": "unbounded-agent-loops-or-routing",
         "to": "budget-caps-loop-breakers-and-routing",
-        "story_count": 74,
-        "deployment_count": 74,
-        "implemented_count": 54,
+        "story_count": 72,
+        "deployment_count": 72,
+        "implemented_count": 53,
         "story_ids": [
           "adr-agentic-detection-system-for-enterprise-mcp-agent",
           "agent-cache-hit-fell-from-92-0-to-3-7-after-a-tool-choice",
@@ -7085,7 +7059,6 @@
           "gsk-scales-databricks-genie-across-37-manufacturing-sites",
           "harness-optimizations-cut-production-coding-agent-session",
           "hive-ooda-agent-framework-for-erp-automation",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "how-revolut-runs-ai-at-scale-with-one-gateway",
           "how-we-cut-our-coding-agent-costs-by-50-in-production",
           "instacart-built-maple-for-large-scale-llm-batch-processing",
@@ -7094,7 +7067,6 @@
           "llm-features-in-multi-tenant-saas-capacity-schema-drift",
           "lmsys-routellm-routing",
           "monday-com-sidekick-rebuilding-a-general-agent",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
           "netflix-consolidated-ml-inference-onto-one-platform",
           "netflix-pensive-ai-adds-bounded-llm-extraction",
           "not-everything-needs-an-llm-by-jina-yoon-build-mode",
@@ -7227,6 +7199,7 @@
           "ai-agent-evaluation-pipeline-with-braintrust-and-github",
           "ai-sre-agent-fabricated-incident-evidence-safety-came",
           "airbnb-made-llm-evaluation-deterministic-and-fast-enough",
+          "anthropic-multi-agent-research-system",
           "auditing-and-repairing-llm-as-judge-failures",
           "automated-clinical-summary-generation-from-interrai",
           "automating-evaluation-of-ai-text-generation-in-healthcare",
@@ -7247,7 +7220,6 @@
           "fiddler-llm-as-judge-production",
           "four-eval-engineering-lessons-google-cloud-blog",
           "google-cloud-multi-agent-coding-guardrails",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "leveraging-llms-for-legacy-code-modernization-challenges",
           "linkedin-sql-bot-practical-text-to-sql-in-darwin",
           "llm-assisted-retro-documentation-for-legacy-cobol",
@@ -7291,8 +7263,8 @@
       {
         "from": "model-reasoning-or-context-limit",
         "to": "golden-eval-ci-gate",
-        "story_count": 64,
-        "deployment_count": 64,
+        "story_count": 63,
+        "deployment_count": 63,
         "implemented_count": 42,
         "story_ids": [
           "ambient-ai-scribes-reduce-documentation-time-but-show",
@@ -7357,7 +7329,6 @@
           "x-dbreunig-2137418775905587434",
           "x-ig_mohan_k-2133522430576701891",
           "x-jibinellickal-2116539942461735138",
-          "x-kanaiuk-2137761974981373983",
           "x-pradeep891730-2133582271651123622"
         ]
       },
@@ -7497,9 +7468,9 @@
       {
         "from": "undefined-business-semantics",
         "to": "verified-semantic-layer-and-rules",
-        "story_count": 52,
-        "deployment_count": 52,
-        "implemented_count": 42,
+        "story_count": 51,
+        "deployment_count": 51,
+        "implemented_count": 41,
         "story_ids": [
           "ai-agents-funded-separately-from-sap-and-servicenow",
           "ai-engagement-came-in-at-94-of-budget-after-pre-quote",
@@ -7546,7 +7517,6 @@
           "stripe-kai-internal-ai-agent-with-projects-skills",
           "subtext-condensing-and-serving-knowledge-for-data-agents",
           "teaching-databricks-genie-field-jargon-for-plant-operators",
-          "text-to-sql-for-enterprise-data-analytics",
           "text-to-sql-in-production-semantic-layer-and-compiler",
           "uber-querygpt-multi-agent-text-to-sql-system",
           "x-_asimbiswal-2031066994167173290",
@@ -7614,9 +7584,9 @@
       {
         "from": "unbounded-agent-loops-or-routing",
         "to": "task-decomposition-and-model-distillation",
-        "story_count": 38,
-        "deployment_count": 37,
-        "implemented_count": 36,
+        "story_count": 37,
+        "deployment_count": 36,
+        "implemented_count": 35,
         "story_ids": [
           "ai-agent-debugging-four-tips-for-deployments-that-endure",
           "anthropic-multi-agent-research-system",
@@ -7635,7 +7605,6 @@
           "gisting-compressing-llm-agent-context-to-throughput-and",
           "harness-lm-a-three-phase-training-recipe-for-harnessing",
           "hive-ooda-agent-framework-for-erp-automation",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "how-shopify-turns-open-models-into-task-experts",
           "impel-enhances-automotive-dealership-customer-experience",
           "intercom-replaced-gpt-4-summarization-with-fine-tuned",
@@ -7700,6 +7669,47 @@
         ]
       },
       {
+        "from": "model-reasoning-or-context-limit",
+        "to": "human-calibrated-eval-audits",
+        "story_count": 32,
+        "deployment_count": 32,
+        "implemented_count": 21,
+        "story_ids": [
+          "ai-sre-agent-fabricated-incident-evidence-safety-came",
+          "anthropic-multi-agent-research-system",
+          "assessing-the-quality-of-ai-generated-clinical-notes",
+          "auditing-and-repairing-llm-as-judge-failures",
+          "automated-clinical-summary-generation-from-interrai",
+          "braintrust-five-lessons-evals",
+          "continuous-process-level-evaluation-for-evolving",
+          "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
+          "dlthub-debugging-docs-rag",
+          "enhancing-clinical-documentation-with-voice-processing",
+          "evaluating-netflix-show-synopses-with-llm-as-a-judge",
+          "evaluating-the-quality-and-safety-of-ambient-digital",
+          "evaluating-the-usability-technical-performance-and",
+          "evaluation-of-electronic-health-record-integrated",
+          "fiddler-llm-as-judge-production",
+          "iterate-on-an-llm-serve-on-an-slm-distilling-a-home-care",
+          "leveraging-llms-for-legacy-code-modernization-challenges",
+          "llm-assisted-retro-documentation-for-legacy-cobol",
+          "llm-augmented-reverse-engineering-of-business",
+          "llm-human-collaboration-for-search-clarification",
+          "maven-clinic-assistant-healthcare-agent-evals",
+          "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
+          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
+          "salesforce-agentic-testing-evolved-through-four-phases",
+          "silent-instruction-overrides-across-15-enterprise",
+          "simulation-screening-for-nubank-card-management-cx-agent",
+          "thoughtbot-ai-discovery-lessons",
+          "verifying-facts-in-patient-care-documents-generated-by",
+          "x-aiwithyogi-2122404839359426610",
+          "x-danshapiro-2130325035122618787",
+          "x-pradeep891730-2133582271651123622",
+          "x-simonw-2131033941788524745"
+        ]
+      },
+      {
         "from": "missing-deterministic-validation",
         "to": "golden-eval-ci-gate",
         "story_count": 31,
@@ -7741,49 +7751,9 @@
       },
       {
         "from": "model-reasoning-or-context-limit",
-        "to": "human-calibrated-eval-audits",
-        "story_count": 31,
-        "deployment_count": 31,
-        "implemented_count": 20,
-        "story_ids": [
-          "ai-sre-agent-fabricated-incident-evidence-safety-came",
-          "assessing-the-quality-of-ai-generated-clinical-notes",
-          "auditing-and-repairing-llm-as-judge-failures",
-          "automated-clinical-summary-generation-from-interrai",
-          "braintrust-five-lessons-evals",
-          "continuous-process-level-evaluation-for-evolving",
-          "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
-          "dlthub-debugging-docs-rag",
-          "enhancing-clinical-documentation-with-voice-processing",
-          "evaluating-netflix-show-synopses-with-llm-as-a-judge",
-          "evaluating-the-quality-and-safety-of-ambient-digital",
-          "evaluating-the-usability-technical-performance-and",
-          "evaluation-of-electronic-health-record-integrated",
-          "fiddler-llm-as-judge-production",
-          "iterate-on-an-llm-serve-on-an-slm-distilling-a-home-care",
-          "leveraging-llms-for-legacy-code-modernization-challenges",
-          "llm-assisted-retro-documentation-for-legacy-cobol",
-          "llm-augmented-reverse-engineering-of-business",
-          "llm-human-collaboration-for-search-clarification",
-          "maven-clinic-assistant-healthcare-agent-evals",
-          "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
-          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
-          "salesforce-agentic-testing-evolved-through-four-phases",
-          "silent-instruction-overrides-across-15-enterprise",
-          "simulation-screening-for-nubank-card-management-cx-agent",
-          "thoughtbot-ai-discovery-lessons",
-          "verifying-facts-in-patient-care-documents-generated-by",
-          "x-aiwithyogi-2122404839359426610",
-          "x-danshapiro-2130325035122618787",
-          "x-pradeep891730-2133582271651123622",
-          "x-simonw-2131033941788524745"
-        ]
-      },
-      {
-        "from": "model-reasoning-or-context-limit",
         "to": "human-exception-routing",
-        "story_count": 31,
-        "deployment_count": 31,
+        "story_count": 30,
+        "deployment_count": 30,
         "implemented_count": 21,
         "story_ids": [
           "ambient-ai-scribes-in-clinical-practice-a-randomized-trial",
@@ -7815,16 +7785,15 @@
           "safety-of-a-large-language-model-based-clinical-decision",
           "stripe-ai-agent-compliance-review-automation",
           "stripe-security-agents-threat-modeling-and-routing",
-          "who-checks-the-citations-benchmarking-legal-hallucination",
-          "x-kanaiuk-2137761974981373983"
+          "who-checks-the-citations-benchmarking-legal-hallucination"
         ]
       },
       {
         "from": "wrong-ai-vs-code-boundary",
         "to": "conventional-code-or-process-fix",
-        "story_count": 31,
-        "deployment_count": 31,
-        "implemented_count": 29,
+        "story_count": 30,
+        "deployment_count": 30,
+        "implemented_count": 28,
         "story_ids": [
           "abhinav-bhatia-fde-discovery",
           "aws-cobol-modernization-learnings",
@@ -7837,7 +7806,6 @@
           "how-we-built-agent-mode-for-genie-databricks",
           "lessons-from-building-an-ai-powered-soc",
           "llm-augmented-reverse-engineering-of-business",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
           "noesis-enterprise-knowledge-retrieval-without",
           "qover-ai-claims-processing-lessons",
           "redactor-llm-framework-for-clinical-data-de-identification",
@@ -8117,13 +8085,13 @@
         "implemented_count": 23,
         "story_ids": [
           "airbnb-made-llm-evaluation-deterministic-and-fast-enough",
+          "anthropic-multi-agent-research-system",
           "auditing-and-repairing-llm-as-judge-failures",
           "documind-evaluation-first-rag-with-ci-retrieval-gate",
           "dropbox-uses-llms-to-amplify-human-labeling-for-dash",
           "ermis-voice-cpu-telephone-voice-agents-bounded",
           "evaluating-netflix-show-synopses-with-llm-as-a-judge",
           "fine-tuned-small-models-match-frontier-llms-on-fixed",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "intercom-fin-65-resolution-rate-through-context",
           "intercom-replaced-gpt-4-summarization-with-fine-tuned",
           "langchain-engineering-principles-for-production-llm",
@@ -8213,7 +8181,7 @@
         "to": "budget-caps-loop-breakers-and-routing",
         "story_count": 23,
         "deployment_count": 23,
-        "implemented_count": 18,
+        "implemented_count": 19,
         "story_ids": [
           "ai-agent-debugging-four-tips-for-deployments-that-endure",
           "anthropic-multi-agent-research-system",
@@ -8270,38 +8238,6 @@
           "x-dbreunig-2137418775905587434",
           "x-ig_mohan_k-2133522430576701891",
           "x-trq212-2027463795355095314"
-        ]
-      },
-      {
-        "from": "stale-or-unversioned-knowledge",
-        "to": "versioned-curated-knowledge-store",
-        "story_count": 23,
-        "deployment_count": 23,
-        "implemented_count": 17,
-        "story_ids": [
-          "agent-in-the-loop-data-flywheel-for-llm-customer-support",
-          "ai-agents-break-human-identity-permission-action",
-          "ask-doordash-agent-memory-system",
-          "aws-llm-caching-cost-latency",
-          "ceecil-slack-support-teammate-with-layered-memory",
-          "citation-grounding-detecting-and-reducing-llm-citation",
-          "glean-enterprise-ai-assistant-lessons",
-          "golden-dataset-for-sec-filing-rag-212-questions-exposed",
-          "linkedin-sql-bot-practical-text-to-sql-in-darwin",
-          "longitudinal-aware-rag-evaluation-for-evolving-credit",
-          "notion-enterprise-search-security",
-          "portable-skill-agentic-rag-for-customer-support",
-          "rag-development-services-uk-field-service-case-study-ylogx",
-          "rag-docs-assistant-returned-v3-answers-for-v4-questions",
-          "real-world-rag-incidents-lessons-from-a-production-rollout",
-          "safe-and-sufficient-caching-for-production-rag",
-          "safe-and-sufficient-caching-validated-evidence-reuse-for",
-          "salesforce-agentforce-500k-lessons",
-          "salesforce-agentforce-team-automates-atlas-reasoning",
-          "slack-internal-ai-tools-for-engineers-escalation-bot",
-          "thomson-reuters-cocounsel-capability-confidence",
-          "x-accidentalai-2130287027786834208",
-          "x-pangmadee-2079740046169841799"
         ]
       },
       {
@@ -8431,34 +8367,34 @@
         ]
       },
       {
-        "from": "wrong-latency-or-metric-instrumentation",
-        "to": "budget-caps-loop-breakers-and-routing",
+        "from": "stale-or-unversioned-knowledge",
+        "to": "versioned-curated-knowledge-store",
         "story_count": 22,
         "deployment_count": 22,
-        "implemented_count": 14,
+        "implemented_count": 16,
         "story_ids": [
-          "adr-agentic-detection-system-for-enterprise-mcp-agent",
-          "agent-cache-hit-fell-from-92-0-to-3-7-after-a-tool-choice",
-          "agentic-vs-flow-based-voicebot-ikea-two-week-a-b-test",
-          "ai-incident-response-playbook-diagnosing-llm-degradation",
-          "cisco-outshift-agent-costs",
-          "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy",
-          "doordash-decoupled-search-grounding-cut-search-costs-over",
-          "every-llm-feature-needs-a-kill-switch-ahmet-zeybek",
-          "gemini-kv-cache-and-multi-agent-cost-postmortem-after-2",
-          "harness-optimizations-cut-production-coding-agent-session",
-          "how-revolut-runs-ai-at-scale-with-one-gateway",
-          "monitoring-openai-and-ai-providers-with-real-time",
-          "production-agent-fleet-cost-cache-writes-dominated-model",
-          "production-rag-cost-cut-60-with-cache-routing",
-          "retry-after-stream-start-timeout-re-bills-full",
-          "voice-agent-latency-budget-and-turn-detection",
-          "x-0xnon_-2129204487969779905",
-          "x-agentalexhq-2134327991048032283",
-          "x-chiarofino-2133842640554582504",
-          "x-moeidsaleem-2124865561406427476",
-          "zendesk-claude-custom-agents"
+          "agent-in-the-loop-data-flywheel-for-llm-customer-support",
+          "ai-agents-break-human-identity-permission-action",
+          "ask-doordash-agent-memory-system",
+          "aws-llm-caching-cost-latency",
+          "ceecil-slack-support-teammate-with-layered-memory",
+          "citation-grounding-detecting-and-reducing-llm-citation",
+          "glean-enterprise-ai-assistant-lessons",
+          "golden-dataset-for-sec-filing-rag-212-questions-exposed",
+          "linkedin-sql-bot-practical-text-to-sql-in-darwin",
+          "longitudinal-aware-rag-evaluation-for-evolving-credit",
+          "notion-enterprise-search-security",
+          "portable-skill-agentic-rag-for-customer-support",
+          "rag-development-services-uk-field-service-case-study-ylogx",
+          "rag-docs-assistant-returned-v3-answers-for-v4-questions",
+          "real-world-rag-incidents-lessons-from-a-production-rollout",
+          "safe-and-sufficient-caching-for-production-rag",
+          "salesforce-agentforce-500k-lessons",
+          "salesforce-agentforce-team-automates-atlas-reasoning",
+          "slack-internal-ai-tools-for-engineers-escalation-bot",
+          "thomson-reuters-cocounsel-capability-confidence",
+          "x-accidentalai-2130287027786834208",
+          "x-pangmadee-2079740046169841799"
         ]
       },
       {
@@ -8489,6 +8425,36 @@
           "the-silent-hallucination-loop-how-our-autonomous-data",
           "what-we-learned-processing-100-000-invoices-with-ai",
           "x-singhvishaal21-2124135212363964651"
+        ]
+      },
+      {
+        "from": "wrong-latency-or-metric-instrumentation",
+        "to": "budget-caps-loop-breakers-and-routing",
+        "story_count": 21,
+        "deployment_count": 21,
+        "implemented_count": 14,
+        "story_ids": [
+          "adr-agentic-detection-system-for-enterprise-mcp-agent",
+          "agent-cache-hit-fell-from-92-0-to-3-7-after-a-tool-choice",
+          "agentic-vs-flow-based-voicebot-ikea-two-week-a-b-test",
+          "ai-incident-response-playbook-diagnosing-llm-degradation",
+          "cisco-outshift-agent-costs",
+          "compound-ai-reliability-23-failure-modes-and-resilience",
+          "doordash-decoupled-search-grounding-cut-search-costs-over",
+          "every-llm-feature-needs-a-kill-switch-ahmet-zeybek",
+          "gemini-kv-cache-and-multi-agent-cost-postmortem-after-2",
+          "harness-optimizations-cut-production-coding-agent-session",
+          "how-revolut-runs-ai-at-scale-with-one-gateway",
+          "monitoring-openai-and-ai-providers-with-real-time",
+          "production-agent-fleet-cost-cache-writes-dominated-model",
+          "production-rag-cost-cut-60-with-cache-routing",
+          "retry-after-stream-start-timeout-re-bills-full",
+          "voice-agent-latency-budget-and-turn-detection",
+          "x-0xnon_-2129204487969779905",
+          "x-agentalexhq-2134327991048032283",
+          "x-chiarofino-2133842640554582504",
+          "x-moeidsaleem-2124865561406427476",
+          "zendesk-claude-custom-agents"
         ]
       },
       {
@@ -8550,35 +8516,6 @@
         ]
       },
       {
-        "from": "post-retrieval-acl-leak",
-        "to": "pre-retrieval-acl-filtering",
-        "story_count": 20,
-        "deployment_count": 20,
-        "implemented_count": 10,
-        "story_ids": [
-          "atlassian-forward-deployed-engineering-playbook",
-          "aws-llm-caching-cost-latency",
-          "glean-enterprise-ai-assistant-lessons",
-          "ground-governed-semantic-layer-reduces-hallucinations",
-          "io4-microsoft-365-copilot-sharepoint-readiness",
-          "lessons-from-the-front-lines-defending-against-ai-powered",
-          "notion-enterprise-search-security",
-          "practical-llm-security-advice-from-the-nvidia-ai-red-team",
-          "prompt-injection-leaked-customer-data-for-72-hours",
-          "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
-          "safe-and-sufficient-caching-for-production-rag",
-          "safe-and-sufficient-caching-validated-evidence-reuse-for",
-          "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
-          "x-accidentalai-2130287027786834208",
-          "x-ando_w-2075048886972907736",
-          "x-ando_w-2075468963098546520",
-          "x-eyad_khrais-2131905936067633330",
-          "x-kibsoft_mk-2115481132783509605",
-          "x-pangmadee-2079740046169841799",
-          "x-richardabish_ai-2136379053149921762"
-        ]
-      },
-      {
         "from": "undefined-business-semantics",
         "to": "golden-eval-ci-gate",
         "story_count": 20,
@@ -8608,31 +8545,31 @@
         ]
       },
       {
-        "from": "silent-production-drift",
-        "to": "live-drift-and-override-monitoring",
+        "from": "post-retrieval-acl-leak",
+        "to": "pre-retrieval-acl-filtering",
         "story_count": 19,
         "deployment_count": 19,
         "implemented_count": 9,
         "story_ids": [
-          "acca-audit-agents-human-led",
-          "adaptive-ticket-routing-with-retrieval-augmented",
-          "building-trust-in-ai-agents-a-production-ready-evaluation",
-          "catch-llm-drift-by-comparing-production-sessions-before",
-          "compound-ai-system-reliability-a-failure-taxonomy",
-          "deploying-automated-ticket-router-across-ibm-enterprise",
-          "deploying-chartwatch-early-warning-system-into-clinical",
-          "epic-sepsis-model-falls-validation",
-          "great-expectations-validation-gates-in-a-lakehouse",
-          "greenhouse-ai-recruiting-governance",
-          "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
-          "netflix-human-grounded-llm-as-a-judge-for-recommendation",
-          "occ-model-risk-management-revised",
-          "odia-distillation-to-accelerate-llm-function-calling",
-          "performance-drift-from-model-switching-in-multi-turn-llm",
-          "prism-continuous-simulation-and-monitoring-for-enterprise",
-          "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
-          "when-a-working-ai-model-fails-in-production-qi-momentum",
-          "x-agentalexhq-2134327991048032283"
+          "atlassian-forward-deployed-engineering-playbook",
+          "aws-llm-caching-cost-latency",
+          "glean-enterprise-ai-assistant-lessons",
+          "ground-governed-semantic-layer-reduces-hallucinations",
+          "io4-microsoft-365-copilot-sharepoint-readiness",
+          "lessons-from-the-front-lines-defending-against-ai-powered",
+          "notion-enterprise-search-security",
+          "practical-llm-security-advice-from-the-nvidia-ai-red-team",
+          "prompt-injection-leaked-customer-data-for-72-hours",
+          "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
+          "safe-and-sufficient-caching-for-production-rag",
+          "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
+          "x-accidentalai-2130287027786834208",
+          "x-ando_w-2075048886972907736",
+          "x-ando_w-2075468963098546520",
+          "x-eyad_khrais-2131905936067633330",
+          "x-kibsoft_mk-2115481132783509605",
+          "x-pangmadee-2079740046169841799",
+          "x-richardabish_ai-2136379053149921762"
         ]
       },
       {
@@ -8745,30 +8682,30 @@
         ]
       },
       {
-        "from": "unbounded-agent-loops-or-routing",
-        "to": "conventional-code-or-process-fix",
+        "from": "silent-production-drift",
+        "to": "live-drift-and-override-monitoring",
         "story_count": 18,
         "deployment_count": 18,
-        "implemented_count": 14,
+        "implemented_count": 9,
         "story_ids": [
-          "d-rac-pdf-normalization-and-multimodal-markdown",
-          "deterministic-orchestration-replaced-llm-agent-loop",
-          "fiddler-llm-as-judge-production",
-          "fine-tuned-small-models-match-frontier-llms-on-fixed",
-          "how-signal-found-two-hidden-retry-loops-in-alyx",
-          "leboncoin-building-and-sunsetting-ada-an-internal-llm",
-          "lessons-from-building-an-ai-powered-soc",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
-          "orderguard-refund-agent-silently-approved-refunds-sentry",
-          "production-llm-engineering-cost-retry-latency-and-output",
-          "replacing-coordinator-model-calls-with-plain-code-michael",
-          "routing-and-guardrails-after-a-705-day-of-llm-spend",
-          "uber-dev-platform-agentic-shift-for-engineering",
-          "we-killed-rag-mcp-and-agentic-loops-here-s-what-happened",
-          "x-007gtm-2136101287028781225",
-          "x-ig_mohan_k-2133522430576701891",
-          "x-sanity_io-2135858334314185074",
-          "x-sh_reya-2128318167797637121"
+          "acca-audit-agents-human-led",
+          "adaptive-ticket-routing-with-retrieval-augmented",
+          "building-trust-in-ai-agents-a-production-ready-evaluation",
+          "catch-llm-drift-by-comparing-production-sessions-before",
+          "deploying-automated-ticket-router-across-ibm-enterprise",
+          "deploying-chartwatch-early-warning-system-into-clinical",
+          "epic-sepsis-model-falls-validation",
+          "great-expectations-validation-gates-in-a-lakehouse",
+          "greenhouse-ai-recruiting-governance",
+          "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
+          "netflix-human-grounded-llm-as-a-judge-for-recommendation",
+          "occ-model-risk-management-revised",
+          "odia-distillation-to-accelerate-llm-function-calling",
+          "performance-drift-from-model-switching-in-multi-turn-llm",
+          "prism-continuous-simulation-and-monitoring-for-enterprise",
+          "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
+          "when-a-working-ai-model-fails-in-production-qi-momentum",
+          "x-agentalexhq-2134327991048032283"
         ]
       },
       {
@@ -8822,6 +8759,32 @@
           "x-danshapiro-2130325035122618787",
           "x-eugeneyan-2125418696248095188",
           "x-lotte_verheyden-2132553225635336285"
+        ]
+      },
+      {
+        "from": "unbounded-agent-loops-or-routing",
+        "to": "conventional-code-or-process-fix",
+        "story_count": 17,
+        "deployment_count": 17,
+        "implemented_count": 13,
+        "story_ids": [
+          "d-rac-pdf-normalization-and-multimodal-markdown",
+          "deterministic-orchestration-replaced-llm-agent-loop",
+          "fiddler-llm-as-judge-production",
+          "fine-tuned-small-models-match-frontier-llms-on-fixed",
+          "how-signal-found-two-hidden-retry-loops-in-alyx",
+          "leboncoin-building-and-sunsetting-ada-an-internal-llm",
+          "lessons-from-building-an-ai-powered-soc",
+          "orderguard-refund-agent-silently-approved-refunds-sentry",
+          "production-llm-engineering-cost-retry-latency-and-output",
+          "replacing-coordinator-model-calls-with-plain-code-michael",
+          "routing-and-guardrails-after-a-705-day-of-llm-spend",
+          "uber-dev-platform-agentic-shift-for-engineering",
+          "we-killed-rag-mcp-and-agentic-loops-here-s-what-happened",
+          "x-007gtm-2136101287028781225",
+          "x-ig_mohan_k-2133522430576701891",
+          "x-sanity_io-2135858334314185074",
+          "x-sh_reya-2128318167797637121"
         ]
       },
       {
@@ -9046,52 +9009,6 @@
       },
       {
         "from": "fragile-legacy-integration",
-        "to": "budget-caps-loop-breakers-and-routing",
-        "story_count": 14,
-        "deployment_count": 14,
-        "implemented_count": 13,
-        "story_ids": [
-          "agent-cache-hit-fell-from-92-0-to-3-7-after-a-tool-choice",
-          "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
-          "compound-ai-system-reliability-a-failure-taxonomy",
-          "cost-optimizing-assemblyai-speech-to-text-inference-on",
-          "cutting-our-inference-bill-by-68-by-being-obsessive-about",
-          "dropbox-dash-production-ai-search-with-knowledge-graphs",
-          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
-          "hive-ooda-agent-framework-for-erp-automation",
-          "instacart-built-maple-for-large-scale-llm-batch-processing",
-          "llm-features-in-multi-tenant-saas-capacity-schema-drift",
-          "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
-          "production-llm-engineering-cost-retry-latency-and-output",
-          "running-ai-on-mixed-hardware-for-speed-and-affordability",
-          "uber-dev-platform-agentic-shift-for-engineering"
-        ]
-      },
-      {
-        "from": "fragile-legacy-integration",
-        "to": "deterministic-pre-execution-validator",
-        "story_count": 14,
-        "deployment_count": 14,
-        "implemented_count": 12,
-        "story_ids": [
-          "1-500-prs-later-spotify-s-journey-with-our-background",
-          "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
-          "agentmigrate-agentic-database-migration-with-execution",
-          "asurion-dynamics-ap-copilot-studio",
-          "aws-cobol-modernization-learnings",
-          "compound-ai-system-reliability-a-failure-taxonomy",
-          "deterministic-by-design-code-wrappers",
-          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
-          "governed-ai-agentic-platform-on-legacy-sap-ecc",
-          "great-expectations-validation-gates-in-a-lakehouse",
-          "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
-          "production-llm-engineering-cost-retry-latency-and-output",
-          "verimig-verification-gated-llm-translation-from-sybase",
-          "x-tactoapp-2129135056559980546"
-        ]
-      },
-      {
-        "from": "fragile-legacy-integration",
         "to": "task-decomposition-and-model-distillation",
         "story_count": 14,
         "deployment_count": 14,
@@ -9206,29 +9123,6 @@
         ]
       },
       {
-        "from": "wrong-ai-vs-code-boundary",
-        "to": "budget-caps-loop-breakers-and-routing",
-        "story_count": 14,
-        "deployment_count": 14,
-        "implemented_count": 9,
-        "story_ids": [
-          "ceecil-slack-support-teammate-with-layered-memory",
-          "dont-let-your-agent-freelance-against-the-warehouse",
-          "lessons-from-building-an-ai-powered-soc",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
-          "netflix-pensive-ai-adds-bounded-llm-extraction",
-          "redactor-llm-framework-for-clinical-data-de-identification",
-          "replacing-coordinator-model-calls-with-plain-code-michael",
-          "routing-and-guardrails-after-a-705-day-of-llm-spend",
-          "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
-          "stripe-minions-part-2-devboxes-blueprints-and-unattended",
-          "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
-          "we-killed-rag-mcp-and-agentic-loops-here-s-what-happened",
-          "what-actually-breaks-agentic-rag-in-production-yoshi-man",
-          "x-sh_reya-2128318167797637121"
-        ]
-      },
-      {
         "from": "wrong-latency-or-metric-instrumentation",
         "to": "task-decomposition-and-model-distillation",
         "story_count": 14,
@@ -9249,6 +9143,50 @@
           "voice-agent-latency-budget-and-turn-detection",
           "x-ig_mohan_k-2136414597150277657",
           "x-respirdoc-2134313914443661385"
+        ]
+      },
+      {
+        "from": "fragile-legacy-integration",
+        "to": "budget-caps-loop-breakers-and-routing",
+        "story_count": 13,
+        "deployment_count": 13,
+        "implemented_count": 13,
+        "story_ids": [
+          "agent-cache-hit-fell-from-92-0-to-3-7-after-a-tool-choice",
+          "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
+          "cost-optimizing-assemblyai-speech-to-text-inference-on",
+          "cutting-our-inference-bill-by-68-by-being-obsessive-about",
+          "dropbox-dash-production-ai-search-with-knowledge-graphs",
+          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
+          "hive-ooda-agent-framework-for-erp-automation",
+          "instacart-built-maple-for-large-scale-llm-batch-processing",
+          "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+          "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
+          "production-llm-engineering-cost-retry-latency-and-output",
+          "running-ai-on-mixed-hardware-for-speed-and-affordability",
+          "uber-dev-platform-agentic-shift-for-engineering"
+        ]
+      },
+      {
+        "from": "fragile-legacy-integration",
+        "to": "deterministic-pre-execution-validator",
+        "story_count": 13,
+        "deployment_count": 13,
+        "implemented_count": 12,
+        "story_ids": [
+          "1-500-prs-later-spotify-s-journey-with-our-background",
+          "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
+          "agentmigrate-agentic-database-migration-with-execution",
+          "asurion-dynamics-ap-copilot-studio",
+          "aws-cobol-modernization-learnings",
+          "deterministic-by-design-code-wrappers",
+          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
+          "governed-ai-agentic-platform-on-legacy-sap-ecc",
+          "great-expectations-validation-gates-in-a-lakehouse",
+          "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
+          "production-llm-engineering-cost-retry-latency-and-output",
+          "verimig-verification-gated-llm-translation-from-sybase",
+          "x-tactoapp-2129135056559980546"
         ]
       },
       {
@@ -9362,25 +9300,25 @@
         ]
       },
       {
-        "from": "unstructured-layout-loss",
-        "to": "human-exception-routing",
+        "from": "wrong-ai-vs-code-boundary",
+        "to": "budget-caps-loop-breakers-and-routing",
         "story_count": 13,
         "deployment_count": 13,
-        "implemented_count": 9,
+        "implemented_count": 8,
         "story_ids": [
-          "aig-underwriter-assistance",
-          "cdp-language-model-quality-review-of-executed",
-          "dataiku-digikey-payment-reconciliation",
-          "distyl-feedback-loop-eval-infrastructure",
-          "document-ai-in-production-why-pdf-demos-lie",
-          "google-luxia-agro-import-automation",
-          "healthcare-fax-intake-with-document-ai-case-study",
-          "litecycle-phimex-customs-processor",
-          "new-mexico-medicaid-idp",
-          "rag-development-services-uk-field-service-case-study-ylogx",
-          "the-silent-hallucination-loop-how-our-autonomous-data",
-          "x-kanaiuk-2137761974981373983",
-          "x-respirdoc-2134313914443661385"
+          "ceecil-slack-support-teammate-with-layered-memory",
+          "dont-let-your-agent-freelance-against-the-warehouse",
+          "lessons-from-building-an-ai-powered-soc",
+          "netflix-pensive-ai-adds-bounded-llm-extraction",
+          "redactor-llm-framework-for-clinical-data-de-identification",
+          "replacing-coordinator-model-calls-with-plain-code-michael",
+          "routing-and-guardrails-after-a-705-day-of-llm-spend",
+          "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
+          "stripe-minions-part-2-devboxes-blueprints-and-unattended",
+          "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
+          "we-killed-rag-mcp-and-agentic-loops-here-s-what-happened",
+          "what-actually-breaks-agentic-rag-in-production-yoshi-man",
+          "x-sh_reya-2128318167797637121"
         ]
       },
       {
@@ -9533,23 +9471,23 @@
       },
       {
         "from": "unstructured-layout-loss",
-        "to": "golden-eval-ci-gate",
+        "to": "human-exception-routing",
         "story_count": 12,
         "deployment_count": 12,
         "implemented_count": 9,
         "story_ids": [
-          "ai-cobol-to-java-migration-failed-on-hidden-copybook",
-          "apoidea-group-fine-tuning-multimodal-models-for-banking",
-          "edge-hosted-llm-assisted-nicu-discharge-summary",
-          "golden-dataset-for-sec-filing-rag-212-questions-exposed",
-          "hybrid-rag-with-reranker-recall-40-to-93-then-100",
-          "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
+          "aig-underwriter-assistance",
+          "cdp-language-model-quality-review-of-executed",
+          "dataiku-digikey-payment-reconciliation",
+          "distyl-feedback-loop-eval-infrastructure",
+          "document-ai-in-production-why-pdf-demos-lie",
+          "google-luxia-agro-import-automation",
+          "healthcare-fax-intake-with-document-ai-case-study",
+          "litecycle-phimex-customs-processor",
+          "new-mexico-medicaid-idp",
           "rag-development-services-uk-field-service-case-study-ylogx",
-          "rag-docs-assistant-returned-v3-answers-for-v4-questions",
-          "silent-retrieval-degradation-seven-failure-modes-that",
-          "timetox-an-llm-based-pipeline-for-automated-extraction-of",
-          "what-actually-breaks-agentic-rag-in-production-yoshi-man",
-          "x-kanaiuk-2137761974981373983"
+          "the-silent-hallucination-loop-how-our-autonomous-data",
+          "x-respirdoc-2134313914443661385"
         ]
       },
       {
@@ -9734,6 +9672,26 @@
         ]
       },
       {
+        "from": "unstructured-layout-loss",
+        "to": "golden-eval-ci-gate",
+        "story_count": 11,
+        "deployment_count": 11,
+        "implemented_count": 9,
+        "story_ids": [
+          "ai-cobol-to-java-migration-failed-on-hidden-copybook",
+          "apoidea-group-fine-tuning-multimodal-models-for-banking",
+          "edge-hosted-llm-assisted-nicu-discharge-summary",
+          "golden-dataset-for-sec-filing-rag-212-questions-exposed",
+          "hybrid-rag-with-reranker-recall-40-to-93-then-100",
+          "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
+          "rag-development-services-uk-field-service-case-study-ylogx",
+          "rag-docs-assistant-returned-v3-answers-for-v4-questions",
+          "silent-retrieval-degradation-seven-failure-modes-that",
+          "timetox-an-llm-based-pipeline-for-automated-extraction-of",
+          "what-actually-breaks-agentic-rag-in-production-yoshi-man"
+        ]
+      },
+      {
         "from": "wrong-ai-vs-code-boundary",
         "to": "task-decomposition-and-model-distillation",
         "story_count": 11,
@@ -9754,34 +9712,14 @@
         ]
       },
       {
-        "from": "wrong-latency-or-metric-instrumentation",
-        "to": "live-drift-and-override-monitoring",
-        "story_count": 11,
-        "deployment_count": 11,
-        "implemented_count": 5,
-        "story_ids": [
-          "building-trust-in-ai-agents-a-production-ready-evaluation",
-          "catch-llm-drift-by-comparing-production-sessions-before",
-          "compound-ai-system-reliability-a-failure-taxonomy",
-          "e2open-demand-sensing-fva",
-          "evaluating-ai-agents-real-world-lessons-from-building",
-          "how-we-used-ai-agents-to-migrate-gitlab-rate-limiting",
-          "insurance-thought-leadership-underwriting-claims-trust",
-          "prompt-injection-leaked-customer-data-for-72-hours",
-          "when-a-working-ai-model-fails-in-production-qi-momentum",
-          "why-your-fine-tuning-job-takes-longer-than-the-flops-say",
-          "x-agentalexhq-2134327991048032283"
-        ]
-      },
-      {
         "from": "llm-judge-or-eval-bias",
         "to": "budget-caps-loop-breakers-and-routing",
         "story_count": 10,
         "deployment_count": 10,
         "implemented_count": 8,
         "story_ids": [
+          "anthropic-multi-agent-research-system",
           "fiddler-llm-as-judge-production",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "intercom-replaced-gpt-4-summarization-with-fine-tuned",
           "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
           "production-agent-fleet-cost-cache-writes-dominated-model",
@@ -9850,25 +9788,6 @@
         ]
       },
       {
-        "from": "silent-production-drift",
-        "to": "budget-caps-loop-breakers-and-routing",
-        "story_count": 10,
-        "deployment_count": 10,
-        "implemented_count": 5,
-        "story_ids": [
-          "ai-incident-response-playbook-diagnosing-llm-degradation",
-          "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
-          "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy",
-          "how-revolut-runs-ai-at-scale-with-one-gateway",
-          "natural-language-to-sql-needs-a-semantic-layer-not-just",
-          "netflix-pensive-ai-adds-bounded-llm-extraction",
-          "odia-distillation-to-accelerate-llm-function-calling",
-          "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
-          "x-agentalexhq-2134327991048032283"
-        ]
-      },
-      {
         "from": "stale-or-unversioned-knowledge",
         "to": "task-decomposition-and-model-distillation",
         "story_count": 10,
@@ -9908,40 +9827,21 @@
       },
       {
         "from": "wrong-latency-or-metric-instrumentation",
-        "to": "deterministic-pre-execution-validator",
+        "to": "live-drift-and-override-monitoring",
         "story_count": 10,
         "deployment_count": 10,
         "implemented_count": 5,
         "story_ids": [
-          "80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch",
-          "cisco-outshift-agent-costs",
-          "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy",
-          "debugging-production-with-ai-agents-context-evidence",
+          "building-trust-in-ai-agents-a-production-ready-evaluation",
+          "catch-llm-drift-by-comparing-production-sessions-before",
+          "e2open-demand-sensing-fva",
+          "evaluating-ai-agents-real-world-lessons-from-building",
           "how-we-used-ai-agents-to-migrate-gitlab-rate-limiting",
-          "orderguard-refund-agent-silently-approved-refunds-sentry",
-          "pre-registered-fail-plausible-observer-for-production-llm",
-          "retry-after-stream-start-timeout-re-bills-full",
-          "silent-retrieval-degradation-seven-failure-modes-that"
-        ]
-      },
-      {
-        "from": "wrong-latency-or-metric-instrumentation",
-        "to": "fault-isolation-and-queue-design",
-        "story_count": 10,
-        "deployment_count": 10,
-        "implemented_count": 7,
-        "story_ids": [
-          "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy",
-          "designing-observability-for-agentic-workflows-lessons",
-          "faro-os-failure-analysis-restart-losses-and-supervision",
-          "incident-review-duo-agentic-chat-losing-messages-with",
-          "linkedin-genai-agent-stack-multi-agent-orchestration",
-          "microservice-architecture-for-ocr-and-llm-document",
-          "notion-ai-search-on-billion-scale-vector-search",
-          "rl-fine-tuning-gemma-4-for-bigquery-conversational",
-          "x-singhvishaal21-2124135212363964651"
+          "insurance-thought-leadership-underwriting-claims-trust",
+          "prompt-injection-leaked-customer-data-for-72-hours",
+          "when-a-working-ai-model-fails-in-production-qi-momentum",
+          "why-your-fine-tuning-job-takes-longer-than-the-flops-say",
+          "x-agentalexhq-2134327991048032283"
         ]
       },
       {
@@ -10000,6 +9900,24 @@
         ]
       },
       {
+        "from": "silent-production-drift",
+        "to": "budget-caps-loop-breakers-and-routing",
+        "story_count": 9,
+        "deployment_count": 9,
+        "implemented_count": 5,
+        "story_ids": [
+          "ai-incident-response-playbook-diagnosing-llm-degradation",
+          "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
+          "compound-ai-reliability-23-failure-modes-and-resilience",
+          "how-revolut-runs-ai-at-scale-with-one-gateway",
+          "natural-language-to-sql-needs-a-semantic-layer-not-just",
+          "netflix-pensive-ai-adds-bounded-llm-extraction",
+          "odia-distillation-to-accelerate-llm-function-calling",
+          "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
+          "x-agentalexhq-2134327991048032283"
+        ]
+      },
+      {
         "from": "stale-or-unversioned-knowledge",
         "to": "human-calibrated-eval-audits",
         "story_count": 9,
@@ -10015,24 +9933,6 @@
           "longitudinal-aware-rag-evaluation-for-evolving-credit",
           "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
           "salesforce-agentforce-team-automates-atlas-reasoning"
-        ]
-      },
-      {
-        "from": "stale-or-unversioned-knowledge",
-        "to": "pre-retrieval-acl-filtering",
-        "story_count": 9,
-        "deployment_count": 9,
-        "implemented_count": 5,
-        "story_ids": [
-          "always-on-grounded-and-going-agentic-how-tgs-built-scout",
-          "aws-llm-caching-cost-latency",
-          "glean-enterprise-ai-assistant-lessons",
-          "notion-enterprise-search-security",
-          "safe-and-sufficient-caching-for-production-rag",
-          "safe-and-sufficient-caching-validated-evidence-reuse-for",
-          "x-accidentalai-2130287027786834208",
-          "x-pangmadee-2079740046169841799",
-          "x-richardabish_ai-2136379053149921762"
         ]
       },
       {
@@ -10073,6 +9973,42 @@
       },
       {
         "from": "wrong-latency-or-metric-instrumentation",
+        "to": "deterministic-pre-execution-validator",
+        "story_count": 9,
+        "deployment_count": 9,
+        "implemented_count": 5,
+        "story_ids": [
+          "80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch",
+          "cisco-outshift-agent-costs",
+          "compound-ai-reliability-23-failure-modes-and-resilience",
+          "debugging-production-with-ai-agents-context-evidence",
+          "how-we-used-ai-agents-to-migrate-gitlab-rate-limiting",
+          "orderguard-refund-agent-silently-approved-refunds-sentry",
+          "pre-registered-fail-plausible-observer-for-production-llm",
+          "retry-after-stream-start-timeout-re-bills-full",
+          "silent-retrieval-degradation-seven-failure-modes-that"
+        ]
+      },
+      {
+        "from": "wrong-latency-or-metric-instrumentation",
+        "to": "fault-isolation-and-queue-design",
+        "story_count": 9,
+        "deployment_count": 9,
+        "implemented_count": 7,
+        "story_ids": [
+          "compound-ai-reliability-23-failure-modes-and-resilience",
+          "designing-observability-for-agentic-workflows-lessons",
+          "faro-os-failure-analysis-restart-losses-and-supervision",
+          "incident-review-duo-agentic-chat-losing-messages-with",
+          "linkedin-genai-agent-stack-multi-agent-orchestration",
+          "microservice-architecture-for-ocr-and-llm-document",
+          "notion-ai-search-on-billion-scale-vector-search",
+          "rl-fine-tuning-gemma-4-for-bigquery-conversational",
+          "x-singhvishaal21-2124135212363964651"
+        ]
+      },
+      {
+        "from": "wrong-latency-or-metric-instrumentation",
         "to": "staged-integration-and-shadow-mode",
         "story_count": 9,
         "deployment_count": 9,
@@ -10104,23 +10040,6 @@
           "governed-semantic-layer-at-36-billion-rows",
           "service-incident-july-14-2026-ai-agents-multiple-pods-ai",
           "when-the-model-retires-llm-migration-in-open-source"
-        ]
-      },
-      {
-        "from": "fragile-legacy-integration",
-        "to": "fault-isolation-and-queue-design",
-        "story_count": 8,
-        "deployment_count": 8,
-        "implemented_count": 6,
-        "story_ids": [
-          "compound-ai-system-reliability-a-failure-taxonomy",
-          "cost-optimizing-assemblyai-speech-to-text-inference-on",
-          "designing-observability-for-agentic-workflows-lessons",
-          "incident-review-duo-agentic-chat-losing-messages-with",
-          "instacart-built-maple-for-large-scale-llm-batch-processing",
-          "llm-features-in-multi-tenant-saas-capacity-schema-drift",
-          "service-incident-july-14-2026-ai-agents-multiple-pods-ai",
-          "x-singhvishaal21-2124135212363964651"
         ]
       },
       {
@@ -10312,23 +10231,6 @@
       },
       {
         "from": "silent-production-drift",
-        "to": "deterministic-pre-execution-validator",
-        "story_count": 8,
-        "deployment_count": 8,
-        "implemented_count": 4,
-        "story_ids": [
-          "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy",
-          "fin-ai-code-review-agent-approves-over-78-of-prs",
-          "great-expectations-validation-gates-in-a-lakehouse",
-          "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
-          "netflix-human-grounded-llm-as-a-judge-for-recommendation",
-          "x-hualulinyun-2137141450416828826",
-          "x-jsanjayce-2135840980603387959"
-        ]
-      },
-      {
-        "from": "silent-production-drift",
         "to": "end-to-end-user-telemetry",
         "story_count": 8,
         "deployment_count": 8,
@@ -10393,6 +10295,23 @@
           "rag-docs-assistant-returned-v3-answers-for-v4-questions",
           "salesforce-agentforce-team-automates-atlas-reasoning",
           "thomson-reuters-cocounsel-capability-confidence"
+        ]
+      },
+      {
+        "from": "stale-or-unversioned-knowledge",
+        "to": "pre-retrieval-acl-filtering",
+        "story_count": 8,
+        "deployment_count": 8,
+        "implemented_count": 4,
+        "story_ids": [
+          "always-on-grounded-and-going-agentic-how-tgs-built-scout",
+          "aws-llm-caching-cost-latency",
+          "glean-enterprise-ai-assistant-lessons",
+          "notion-enterprise-search-security",
+          "safe-and-sufficient-caching-for-production-rag",
+          "x-accidentalai-2130287027786834208",
+          "x-pangmadee-2079740046169841799",
+          "x-richardabish_ai-2136379053149921762"
         ]
       },
       {
@@ -10515,6 +10434,22 @@
         ]
       },
       {
+        "from": "fragile-legacy-integration",
+        "to": "fault-isolation-and-queue-design",
+        "story_count": 7,
+        "deployment_count": 7,
+        "implemented_count": 6,
+        "story_ids": [
+          "cost-optimizing-assemblyai-speech-to-text-inference-on",
+          "designing-observability-for-agentic-workflows-lessons",
+          "incident-review-duo-agentic-chat-losing-messages-with",
+          "instacart-built-maple-for-large-scale-llm-batch-processing",
+          "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+          "service-incident-july-14-2026-ai-agents-multiple-pods-ai",
+          "x-singhvishaal21-2124135212363964651"
+        ]
+      },
+      {
         "from": "missing-day2-ownership-and-rollback",
         "to": "conventional-code-or-process-fix",
         "story_count": 7,
@@ -10611,22 +10546,6 @@
         ]
       },
       {
-        "from": "post-retrieval-acl-leak",
-        "to": "versioned-curated-knowledge-store",
-        "story_count": 7,
-        "deployment_count": 7,
-        "implemented_count": 4,
-        "story_ids": [
-          "aws-llm-caching-cost-latency",
-          "glean-enterprise-ai-assistant-lessons",
-          "notion-enterprise-search-security",
-          "safe-and-sufficient-caching-for-production-rag",
-          "safe-and-sufficient-caching-validated-evidence-reuse-for",
-          "x-accidentalai-2130287027786834208",
-          "x-pangmadee-2079740046169841799"
-        ]
-      },
-      {
         "from": "prompt-injection-or-untrusted-input",
         "to": "deterministic-pre-execution-validator",
         "story_count": 7,
@@ -10656,6 +10575,22 @@
           "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
           "prompt-injection-drained-152-483-from-customer-support-bot",
           "x-simonw-2113484746999411051"
+        ]
+      },
+      {
+        "from": "silent-production-drift",
+        "to": "deterministic-pre-execution-validator",
+        "story_count": 7,
+        "deployment_count": 7,
+        "implemented_count": 4,
+        "story_ids": [
+          "compound-ai-reliability-23-failure-modes-and-resilience",
+          "fin-ai-code-review-agent-approves-over-78-of-prs",
+          "great-expectations-validation-gates-in-a-lakehouse",
+          "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
+          "netflix-human-grounded-llm-as-a-judge-for-recommendation",
+          "x-hualulinyun-2137141450416828826",
+          "x-jsanjayce-2135840980603387959"
         ]
       },
       {
@@ -11014,6 +10949,21 @@
         ]
       },
       {
+        "from": "post-retrieval-acl-leak",
+        "to": "versioned-curated-knowledge-store",
+        "story_count": 6,
+        "deployment_count": 6,
+        "implemented_count": 3,
+        "story_ids": [
+          "aws-llm-caching-cost-latency",
+          "glean-enterprise-ai-assistant-lessons",
+          "notion-enterprise-search-security",
+          "safe-and-sufficient-caching-for-production-rag",
+          "x-accidentalai-2130287027786834208",
+          "x-pangmadee-2079740046169841799"
+        ]
+      },
+      {
         "from": "silent-production-drift",
         "to": "day2-owner-runbook-and-kill-switch",
         "story_count": 6,
@@ -11080,27 +11030,12 @@
         "deployment_count": 6,
         "implemented_count": 4,
         "story_ids": [
+          "anthropic-multi-agent-research-system",
           "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
           "dropbox-uses-llms-to-amplify-human-labeling-for-dash",
           "fiddler-llm-as-judge-production",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "sidekick-s-continual-learning-loop-2026-shopify",
           "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents"
-        ]
-      },
-      {
-        "from": "unbounded-agent-loops-or-routing",
-        "to": "staged-integration-and-shadow-mode",
-        "story_count": 6,
-        "deployment_count": 6,
-        "implemented_count": 6,
-        "story_ids": [
-          "cutting-our-inference-bill-by-68-by-being-obsessive-about",
-          "eval-predicted-15-cheaper-production-cost-2-1x-due",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
-          "netflix-consolidated-ml-inference-onto-one-platform",
-          "netflix-pensive-ai-adds-bounded-llm-extraction",
-          "what-breaks-at-mcp-scale-failure-modes-and-block"
         ]
       },
       {
@@ -11427,6 +11362,20 @@
           "llm-features-in-multi-tenant-saas-capacity-schema-drift",
           "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
           "x-ando_w-2075468963098546520"
+        ]
+      },
+      {
+        "from": "unbounded-agent-loops-or-routing",
+        "to": "staged-integration-and-shadow-mode",
+        "story_count": 5,
+        "deployment_count": 5,
+        "implemented_count": 5,
+        "story_ids": [
+          "cutting-our-inference-bill-by-68-by-being-obsessive-about",
+          "eval-predicted-15-cheaper-production-cost-2-1x-due",
+          "netflix-consolidated-ml-inference-onto-one-platform",
+          "netflix-pensive-ai-adds-bounded-llm-extraction",
+          "what-breaks-at-mcp-scale-failure-modes-and-block"
         ]
       },
       {
@@ -11860,18 +11809,6 @@
           "air-gapped-ai-deploying-enterprise-llms-in-defense",
           "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
           "domino-air-gapped-ai"
-        ]
-      },
-      {
-        "from": "fragile-legacy-integration",
-        "to": "live-drift-and-override-monitoring",
-        "story_count": 3,
-        "deployment_count": 3,
-        "implemented_count": 1,
-        "story_ids": [
-          "compound-ai-system-reliability-a-failure-taxonomy",
-          "deploying-chartwatch-early-warning-system-into-clinical",
-          "great-expectations-validation-gates-in-a-lakehouse"
         ]
       },
       {
@@ -12404,18 +12341,6 @@
       },
       {
         "from": "wrong-ai-vs-code-boundary",
-        "to": "staged-integration-and-shadow-mode",
-        "story_count": 3,
-        "deployment_count": 3,
-        "implemented_count": 2,
-        "story_ids": [
-          "anthropic-fde-13-step-playbook",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
-          "netflix-pensive-ai-adds-bounded-llm-extraction"
-        ]
-      },
-      {
-        "from": "wrong-ai-vs-code-boundary",
         "to": "versioned-curated-knowledge-store",
         "story_count": 3,
         "deployment_count": 3,
@@ -12448,6 +12373,17 @@
           "evaluating-fiscal-credibility-through-the-lens-of",
           "klarna-ai-humans-return",
           "sap-s4hana-finance-idp"
+        ]
+      },
+      {
+        "from": "fragile-legacy-integration",
+        "to": "live-drift-and-override-monitoring",
+        "story_count": 2,
+        "deployment_count": 2,
+        "implemented_count": 1,
+        "story_ids": [
+          "deploying-chartwatch-early-warning-system-into-clinical",
+          "great-expectations-validation-gates-in-a-lakehouse"
         ]
       },
       {
@@ -12870,17 +12806,6 @@
       },
       {
         "from": "silent-production-drift",
-        "to": "fault-isolation-and-queue-design",
-        "story_count": 2,
-        "deployment_count": 2,
-        "implemented_count": 0,
-        "story_ids": [
-          "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy"
-        ]
-      },
-      {
-        "from": "silent-production-drift",
         "to": "frontline-workflow-rehearsal",
         "story_count": 2,
         "deployment_count": 2,
@@ -13042,6 +12967,17 @@
         "story_ids": [
           "abhinav-bhatia-fde-discovery",
           "anthropic-fde-13-step-playbook"
+        ]
+      },
+      {
+        "from": "wrong-ai-vs-code-boundary",
+        "to": "staged-integration-and-shadow-mode",
+        "story_count": 2,
+        "deployment_count": 2,
+        "implemented_count": 1,
+        "story_ids": [
+          "anthropic-fde-13-step-playbook",
+          "netflix-pensive-ai-adds-bounded-llm-extraction"
         ]
       },
       {
@@ -13367,6 +13303,16 @@
       },
       {
         "from": "silent-production-drift",
+        "to": "fault-isolation-and-queue-design",
+        "story_count": 1,
+        "deployment_count": 1,
+        "implemented_count": 0,
+        "story_ids": [
+          "compound-ai-reliability-23-failure-modes-and-resilience"
+        ]
+      },
+      {
+        "from": "silent-production-drift",
         "to": "least-privilege-task-scoping",
         "story_count": 1,
         "deployment_count": 1,
@@ -13570,8 +13516,8 @@
       {
         "from": "anthropic-claude",
         "to": "missing-deterministic-validation",
-        "story_count": 40,
-        "deployment_count": 40,
+        "story_count": 41,
+        "deployment_count": 41,
         "story_ids": [
           "30-cves-in-60-days-mcp-attack-surface-analysis",
           "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
@@ -13611,6 +13557,7 @@
           "when-claude-changed-everything-changed-managing-ai-blast",
           "x-booksandbotsai-2109816158727619040",
           "x-dmshirochenko-2135787428325560603",
+          "x-si_threatledger-2137595947735769292",
           "x-tactoapp-2129135056559980546",
           "zenity-pocketos-agent-database-deletion"
         ]
@@ -13661,47 +13608,6 @@
         ]
       },
       {
-        "from": "anthropic-claude",
-        "to": "unbounded-agent-loops-or-routing",
-        "story_count": 33,
-        "deployment_count": 32,
-        "story_ids": [
-          "adr-agentic-detection-system-for-enterprise-mcp-agent",
-          "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
-          "agentic-vs-flow-based-voicebot-ikea-two-week-a-b-test",
-          "ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model",
-          "anthropic-multi-agent-research-system",
-          "cutting-our-inference-bill-by-68-by-being-obsessive-about",
-          "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
-          "deterministic-orchestration-replaced-llm-agent-loop",
-          "doordash-decoupled-search-grounding-cut-search-costs-over",
-          "fiddler-llm-as-judge-production",
-          "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
-          "fine-tuned-small-models-match-frontier-llms-on-fixed",
-          "harness-optimizations-cut-production-coding-agent-session",
-          "how-anthropic-built-claudes-multi-agent-research-system",
-          "langchain-engineering-principles-for-production-llm",
-          "langchain-open-deep-research-context-engineering-at-scale",
-          "leboncoin-building-and-sunsetting-ada-an-internal-llm",
-          "lessons-from-building-an-ai-powered-soc",
-          "llm-features-in-multi-tenant-saas-capacity-schema-drift",
-          "one-agent-vs-six-subagents-measured-speed-cost",
-          "portable-skill-agentic-rag-for-customer-support",
-          "production-llm-engineering-cost-retry-latency-and-output",
-          "retry-after-stream-start-timeout-re-bills-full",
-          "routing-and-guardrails-after-a-705-day-of-llm-spend",
-          "shipping-an-ai-mentor-that-hallucinates-to-production",
-          "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
-          "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
-          "stripe-minions-part-2-devboxes-blueprints-and-unattended",
-          "uber-dev-platform-agentic-shift-for-engineering",
-          "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
-          "what-breaks-at-mcp-scale-failure-modes-and-block",
-          "x-andrewleeward-2130382576594325558",
-          "zendesk-claude-custom-agents"
-        ]
-      },
-      {
         "from": "openai",
         "to": "model-reasoning-or-context-limit",
         "story_count": 33,
@@ -13740,6 +13646,46 @@
           "who-checks-the-citations-benchmarking-legal-hallucination",
           "x-colintjarvis-2113264496512762130",
           "x-frontiercheck-2138005952670630016"
+        ]
+      },
+      {
+        "from": "anthropic-claude",
+        "to": "unbounded-agent-loops-or-routing",
+        "story_count": 32,
+        "deployment_count": 31,
+        "story_ids": [
+          "adr-agentic-detection-system-for-enterprise-mcp-agent",
+          "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
+          "agentic-vs-flow-based-voicebot-ikea-two-week-a-b-test",
+          "ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model",
+          "anthropic-multi-agent-research-system",
+          "cutting-our-inference-bill-by-68-by-being-obsessive-about",
+          "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
+          "deterministic-orchestration-replaced-llm-agent-loop",
+          "doordash-decoupled-search-grounding-cut-search-costs-over",
+          "fiddler-llm-as-judge-production",
+          "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
+          "fine-tuned-small-models-match-frontier-llms-on-fixed",
+          "harness-optimizations-cut-production-coding-agent-session",
+          "langchain-engineering-principles-for-production-llm",
+          "langchain-open-deep-research-context-engineering-at-scale",
+          "leboncoin-building-and-sunsetting-ada-an-internal-llm",
+          "lessons-from-building-an-ai-powered-soc",
+          "llm-features-in-multi-tenant-saas-capacity-schema-drift",
+          "one-agent-vs-six-subagents-measured-speed-cost",
+          "portable-skill-agentic-rag-for-customer-support",
+          "production-llm-engineering-cost-retry-latency-and-output",
+          "retry-after-stream-start-timeout-re-bills-full",
+          "routing-and-guardrails-after-a-705-day-of-llm-spend",
+          "shipping-an-ai-mentor-that-hallucinates-to-production",
+          "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
+          "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
+          "stripe-minions-part-2-devboxes-blueprints-and-unattended",
+          "uber-dev-platform-agentic-shift-for-engineering",
+          "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
+          "what-breaks-at-mcp-scale-failure-modes-and-block",
+          "x-andrewleeward-2130382576594325558",
+          "zendesk-claude-custom-agents"
         ]
       },
       {
@@ -13857,6 +13803,7 @@
         "story_ids": [
           "adr-agentic-detection-system-for-enterprise-mcp-agent",
           "ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model",
+          "anthropic-multi-agent-research-system",
           "doordash-ask-doordash-platform-for-domain-agents",
           "doordash-decoupled-search-grounding-cut-search-costs-over",
           "dropbox-dash-production-ai-search-with-knowledge-graphs",
@@ -13864,7 +13811,6 @@
           "genai-agent-for-partner-guest-messaging-at-booking-com",
           "harness-optimizations-cut-production-coding-agent-session",
           "hive-ooda-agent-framework-for-erp-automation",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "how-we-cut-our-coding-agent-costs-by-50-in-production",
           "langchain-open-deep-research-context-engineering-at-scale",
           "lessons-from-building-an-ai-powered-soc",
@@ -13890,13 +13836,13 @@
         "deployment_count": 25,
         "story_ids": [
           "ai-agent-evaluation-pipeline-with-braintrust-and-github",
+          "anthropic-multi-agent-research-system",
           "auditing-and-repairing-llm-as-judge-failures",
           "catch-llm-regressions-before-a-model-upgrade-ships",
           "continuous-process-level-evaluation-for-evolving",
           "fiddler-llm-as-judge-production",
           "fine-tuned-small-models-match-frontier-llms-on-fixed",
           "google-cloud-multi-agent-coding-guardrails",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "intercom-fin-65-resolution-rate-through-context",
           "langchain-engineering-principles-for-production-llm",
           "llm-human-collaboration-for-search-clarification",
@@ -13914,6 +13860,37 @@
           "what-breaks-when-you-switch-models-on-320-production",
           "x-booksandbotsai-2109816158727619040",
           "x-loopandbuild-2137976851880628347"
+        ]
+      },
+      {
+        "from": "mcp",
+        "to": "model-reasoning-or-context-limit",
+        "story_count": 23,
+        "deployment_count": 23,
+        "story_ids": [
+          "agentmigrate-agentic-database-migration-with-execution",
+          "anthropic-multi-agent-research-system",
+          "ceecil-slack-support-teammate-with-layered-memory",
+          "cohere-fdes-capability-not-dependency",
+          "dont-let-your-agent-freelance-against-the-warehouse",
+          "doordash-ask-doordash-ai-shopping-assistant-architecture",
+          "doordash-ask-doordash-platform-for-domain-agents",
+          "fin-ai-code-review-agent-approves-over-78-of-prs",
+          "fine-tuning-qwen3-5-9b-for-change-attribution",
+          "genai-agent-for-partner-guest-messaging-at-booking-com",
+          "hive-ooda-agent-framework-for-erp-automation",
+          "langchain-open-deep-research-context-engineering-at-scale",
+          "linkedin-genai-agent-stack-multi-agent-orchestration",
+          "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
+          "mechanically-enforced-specs-for-agentic-app-rebuilds",
+          "modernising-legacy-code-using-ai-smals-research-cases",
+          "monday-com-sidekick-rebuilding-a-general-agent",
+          "monday-dot-com-scaling-ai-agents-from-monolithic-to-multi",
+          "openai-fde-what-fde-means",
+          "openai-in-house-data-agent-with-six-context-layers",
+          "optimizing-agent-reliability-and-tool-calling-efficiency",
+          "salesforce-agentic-testing-evolved-through-four-phases",
+          "stripe-ai-agent-compliance-review-automation"
         ]
       },
       {
@@ -13975,36 +13952,6 @@
           "what-breaks-at-mcp-scale-failure-modes-and-block",
           "when-the-model-retires-llm-migration-in-open-source",
           "x-tactoapp-2129135056559980546"
-        ]
-      },
-      {
-        "from": "mcp",
-        "to": "model-reasoning-or-context-limit",
-        "story_count": 22,
-        "deployment_count": 22,
-        "story_ids": [
-          "agentmigrate-agentic-database-migration-with-execution",
-          "ceecil-slack-support-teammate-with-layered-memory",
-          "cohere-fdes-capability-not-dependency",
-          "dont-let-your-agent-freelance-against-the-warehouse",
-          "doordash-ask-doordash-ai-shopping-assistant-architecture",
-          "doordash-ask-doordash-platform-for-domain-agents",
-          "fin-ai-code-review-agent-approves-over-78-of-prs",
-          "fine-tuning-qwen3-5-9b-for-change-attribution",
-          "genai-agent-for-partner-guest-messaging-at-booking-com",
-          "hive-ooda-agent-framework-for-erp-automation",
-          "langchain-open-deep-research-context-engineering-at-scale",
-          "linkedin-genai-agent-stack-multi-agent-orchestration",
-          "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
-          "mechanically-enforced-specs-for-agentic-app-rebuilds",
-          "modernising-legacy-code-using-ai-smals-research-cases",
-          "monday-com-sidekick-rebuilding-a-general-agent",
-          "monday-dot-com-scaling-ai-agents-from-monolithic-to-multi",
-          "openai-fde-what-fde-means",
-          "openai-in-house-data-agent-with-six-context-layers",
-          "optimizing-agent-reliability-and-tool-calling-efficiency",
-          "salesforce-agentic-testing-evolved-through-four-phases",
-          "stripe-ai-agent-compliance-review-automation"
         ]
       },
       {
@@ -14151,6 +14098,34 @@
         ]
       },
       {
+        "from": "anthropic-claude",
+        "to": "over-broad-agent-permissions",
+        "story_count": 20,
+        "deployment_count": 19,
+        "story_ids": [
+          "30-cves-in-60-days-mcp-attack-surface-analysis",
+          "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
+          "ai-coding-agents-deleted-production-data-in-18-reported",
+          "cdp-language-model-quality-review-of-executed",
+          "debugging-production-with-ai-agents-context-evidence",
+          "doordash-company-wide-genai-platform-with-gateways-and",
+          "eon-33-ai-agent-production-incidents",
+          "harper-foley-ten-agents-destroyed-production",
+          "lessons-from-building-an-ai-powered-soc",
+          "letting-ai-debug-production-helpful-or-dangerous",
+          "pre-registered-fail-plausible-observer-for-production-llm",
+          "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
+          "stop-means-stop-enforcement-gap-in-agent-framework",
+          "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
+          "stripe-minions-part-2-devboxes-blueprints-and-unattended",
+          "what-breaks-at-mcp-scale-failure-modes-and-block",
+          "x-dmshirochenko-2135787428325560603",
+          "x-loopandbuild-2137976851880628347",
+          "x-si_threatledger-2137595947735769292",
+          "zenity-pocketos-agent-database-deletion"
+        ]
+      },
+      {
         "from": "mcp",
         "to": "missing-deterministic-validation",
         "story_count": 19,
@@ -14202,33 +14177,6 @@
           "shipping-an-ai-mentor-that-hallucinates-to-production",
           "simulation-screening-for-nubank-card-management-cx-agent",
           "uber-querygpt-multi-agent-text-to-sql-system"
-        ]
-      },
-      {
-        "from": "anthropic-claude",
-        "to": "over-broad-agent-permissions",
-        "story_count": 19,
-        "deployment_count": 18,
-        "story_ids": [
-          "30-cves-in-60-days-mcp-attack-surface-analysis",
-          "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
-          "ai-coding-agents-deleted-production-data-in-18-reported",
-          "cdp-language-model-quality-review-of-executed",
-          "debugging-production-with-ai-agents-context-evidence",
-          "doordash-company-wide-genai-platform-with-gateways-and",
-          "eon-33-ai-agent-production-incidents",
-          "harper-foley-ten-agents-destroyed-production",
-          "lessons-from-building-an-ai-powered-soc",
-          "letting-ai-debug-production-helpful-or-dangerous",
-          "pre-registered-fail-plausible-observer-for-production-llm",
-          "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
-          "stop-means-stop-enforcement-gap-in-agent-framework",
-          "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
-          "stripe-minions-part-2-devboxes-blueprints-and-unattended",
-          "what-breaks-at-mcp-scale-failure-modes-and-block",
-          "x-dmshirochenko-2135787428325560603",
-          "x-loopandbuild-2137976851880628347",
-          "zenity-pocketos-agent-database-deletion"
         ]
       },
       {
@@ -14361,9 +14309,9 @@
         "story_count": 16,
         "deployment_count": 15,
         "story_ids": [
+          "anthropic-multi-agent-research-system",
           "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
           "dropbox-uses-llms-to-amplify-human-labeling-for-dash",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "llm-features-in-multi-tenant-saas-capacity-schema-drift",
           "netflix-pensive-ai-adds-bounded-llm-extraction",
           "not-everything-needs-an-llm-by-jina-yoon-build-mode",
@@ -14382,8 +14330,8 @@
       {
         "from": "claude-code",
         "to": "missing-deterministic-validation",
-        "story_count": 14,
-        "deployment_count": 14,
+        "story_count": 15,
+        "deployment_count": 15,
         "story_ids": [
           "30-cves-in-60-days-mcp-attack-surface-analysis",
           "agentmigrate-agentic-database-migration-with-execution",
@@ -14398,7 +14346,8 @@
           "routing-and-guardrails-after-a-705-day-of-llm-spend",
           "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
           "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77",
-          "x-dmshirochenko-2135787428325560603"
+          "x-dmshirochenko-2135787428325560603",
+          "x-si_threatledger-2137595947735769292"
         ]
       },
       {
@@ -14733,6 +14682,26 @@
         ]
       },
       {
+        "from": "claude-code",
+        "to": "over-broad-agent-permissions",
+        "story_count": 12,
+        "deployment_count": 11,
+        "story_ids": [
+          "30-cves-in-60-days-mcp-attack-surface-analysis",
+          "ai-coding-agents-deleted-production-data-in-18-reported",
+          "cve-2026-75612-path-traversal-in-the-add-attachment-mcp",
+          "debugging-production-with-ai-agents-context-evidence",
+          "defense-in-depth-for-mcp-servers",
+          "letting-ai-debug-production-helpful-or-dangerous",
+          "palana-part-1-why-grab-built-a-secure-platform-for",
+          "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
+          "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
+          "stripe-minions-part-2-devboxes-blueprints-and-unattended",
+          "x-dmshirochenko-2135787428325560603",
+          "x-si_threatledger-2137595947735769292"
+        ]
+      },
+      {
         "from": "openai-gpt-4",
         "to": "llm-judge-or-eval-bias",
         "story_count": 12,
@@ -14867,22 +14836,22 @@
         ]
       },
       {
-        "from": "claude-code",
-        "to": "over-broad-agent-permissions",
+        "from": "slack",
+        "to": "model-reasoning-or-context-limit",
         "story_count": 11,
-        "deployment_count": 10,
+        "deployment_count": 11,
         "story_ids": [
-          "30-cves-in-60-days-mcp-attack-surface-analysis",
-          "ai-coding-agents-deleted-production-data-in-18-reported",
-          "cve-2026-75612-path-traversal-in-the-add-attachment-mcp",
+          "anthropic-multi-agent-research-system",
+          "bridging-natural-language-and-sql-with-generative-ai",
+          "building-secure-mobile-apps-in-the-agentic-era",
+          "ceecil-slack-support-teammate-with-layered-memory",
+          "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
+          "datadog-llm-system-reviews-every-pull-request",
           "debugging-production-with-ai-agents-context-evidence",
-          "defense-in-depth-for-mcp-servers",
+          "fin-ai-code-review-agent-approves-over-78-of-prs",
           "letting-ai-debug-production-helpful-or-dangerous",
-          "palana-part-1-why-grab-built-a-secure-platform-for",
-          "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
-          "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
-          "stripe-minions-part-2-devboxes-blueprints-and-unattended",
-          "x-dmshirochenko-2135787428325560603"
+          "openai-in-house-data-agent-with-six-context-layers",
+          "stripe-security-agents-threat-modeling-and-routing"
         ]
       },
       {
@@ -14938,24 +14907,6 @@
           "routing-and-guardrails-after-a-705-day-of-llm-spend",
           "slack-internal-ai-tools-for-engineers-escalation-bot",
           "stripe-minions-and-orbit-9-000-agent-pull-requests-per"
-        ]
-      },
-      {
-        "from": "slack",
-        "to": "model-reasoning-or-context-limit",
-        "story_count": 10,
-        "deployment_count": 10,
-        "story_ids": [
-          "bridging-natural-language-and-sql-with-generative-ai",
-          "building-secure-mobile-apps-in-the-agentic-era",
-          "ceecil-slack-support-teammate-with-layered-memory",
-          "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
-          "datadog-llm-system-reviews-every-pull-request",
-          "debugging-production-with-ai-agents-context-evidence",
-          "fin-ai-code-review-agent-approves-over-78-of-prs",
-          "letting-ai-debug-production-helpful-or-dangerous",
-          "openai-in-house-data-agent-with-six-context-layers",
-          "stripe-security-agents-threat-modeling-and-routing"
         ]
       },
       {
@@ -15544,8 +15495,8 @@
         "deployment_count": 7,
         "story_ids": [
           "agent-quality-flywheel-production-evals-for-gemini",
+          "anthropic-multi-agent-research-system",
           "dropbox-uses-llms-to-amplify-human-labeling-for-dash",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "linkedin-sql-bot-practical-text-to-sql-in-darwin",
           "rag-assistant-hallucinated-on-one-in-three-queries-due-to",
           "rag-production-case-studies-corpus-fixes-and-evaluation",
@@ -15641,6 +15592,20 @@
         ]
       },
       {
+        "from": "anthropic-claude",
+        "to": "prompt-injection-or-untrusted-input",
+        "story_count": 6,
+        "deployment_count": 6,
+        "story_ids": [
+          "30-cves-in-60-days-mcp-attack-surface-analysis",
+          "adr-agentic-detection-system-for-enterprise-mcp-agent",
+          "incident-commander-closed-loop-ai-sre-agent",
+          "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
+          "x-si_threatledger-2137595947735769292",
+          "x-simonw-2113484746999411051"
+        ]
+      },
+      {
         "from": "azure",
         "to": "missing-offline-evals",
         "story_count": 6,
@@ -15694,6 +15659,20 @@
           "stripe-minions-part-2-devboxes-blueprints-and-unattended",
           "stripe-payment-method-factory-reusable-agent-prompts",
           "x-trq212-2027463795355095314"
+        ]
+      },
+      {
+        "from": "cursor",
+        "to": "over-broad-agent-permissions",
+        "story_count": 6,
+        "deployment_count": 6,
+        "story_ids": [
+          "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
+          "ai-coding-agents-deleted-production-data-in-18-reported",
+          "defense-in-depth-for-mcp-servers",
+          "x-si_threatledger-2137595947735769292",
+          "x-simonw-1941708248064950687",
+          "zenity-pocketos-agent-database-deletion"
         ]
       },
       {
@@ -16047,19 +16026,6 @@
         ]
       },
       {
-        "from": "anthropic-claude",
-        "to": "prompt-injection-or-untrusted-input",
-        "story_count": 5,
-        "deployment_count": 5,
-        "story_ids": [
-          "30-cves-in-60-days-mcp-attack-surface-analysis",
-          "adr-agentic-detection-system-for-enterprise-mcp-agent",
-          "incident-commander-closed-loop-ai-sre-agent",
-          "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
-          "x-simonw-2113484746999411051"
-        ]
-      },
-      {
         "from": "aws-bedrock",
         "to": "missing-deterministic-validation",
         "story_count": 5,
@@ -16139,14 +16105,14 @@
       },
       {
         "from": "cursor",
-        "to": "over-broad-agent-permissions",
+        "to": "missing-deterministic-validation",
         "story_count": 5,
         "deployment_count": 5,
         "story_ids": [
           "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
           "ai-coding-agents-deleted-production-data-in-18-reported",
-          "defense-in-depth-for-mcp-servers",
-          "x-simonw-1941708248064950687",
+          "x-si_threatledger-2137595947735769292",
+          "x-tactoapp-2129135056559980546",
           "zenity-pocketos-agent-database-deletion"
         ]
       },
@@ -16273,7 +16239,7 @@
         "story_count": 5,
         "deployment_count": 5,
         "story_ids": [
-          "how-anthropic-built-claudes-multi-agent-research-system",
+          "anthropic-multi-agent-research-system",
           "mechanically-enforced-specs-for-agentic-app-rebuilds",
           "modernising-legacy-code-using-ai-smals-research-cases",
           "openai-fde-what-fde-means",
@@ -16634,6 +16600,18 @@
       },
       {
         "from": "claude-code",
+        "to": "prompt-injection-or-untrusted-input",
+        "story_count": 4,
+        "deployment_count": 4,
+        "story_ids": [
+          "30-cves-in-60-days-mcp-attack-surface-analysis",
+          "palana-part-1-why-grab-built-a-secure-platform-for",
+          "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
+          "x-si_threatledger-2137595947735769292"
+        ]
+      },
+      {
+        "from": "claude-code",
         "to": "stale-or-unversioned-knowledge",
         "story_count": 4,
         "deployment_count": 4,
@@ -16654,18 +16632,6 @@
           "debugging-production-with-ai-agents-context-evidence",
           "em-dash-in-http-header-caused-24-hour-chat-outage",
           "harness-optimizations-cut-production-coding-agent-session"
-        ]
-      },
-      {
-        "from": "cursor",
-        "to": "missing-deterministic-validation",
-        "story_count": 4,
-        "deployment_count": 4,
-        "story_ids": [
-          "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
-          "ai-coding-agents-deleted-production-data-in-18-reported",
-          "x-tactoapp-2129135056559980546",
-          "zenity-pocketos-agent-database-deletion"
         ]
       },
       {
@@ -17441,17 +17407,6 @@
           "documind-evaluation-first-rag-with-ci-retrieval-gate",
           "portable-skill-agentic-rag-for-customer-support",
           "rag-degrades-metallurgical-root-cause-analysis-for-mimo"
-        ]
-      },
-      {
-        "from": "claude-code",
-        "to": "prompt-injection-or-untrusted-input",
-        "story_count": 3,
-        "deployment_count": 3,
-        "story_ids": [
-          "30-cves-in-60-days-mcp-attack-surface-analysis",
-          "palana-part-1-why-grab-built-a-secure-platform-for",
-          "shareleak-and-pipeleak-prompt-injections-exfiltrated-data"
         ]
       },
       {
@@ -18635,6 +18590,16 @@
         "story_ids": [
           "airbnb-dynamic-response-agentic-orchestration-replaces",
           "compound-ai-reliability-23-failure-modes-and-resilience"
+        ]
+      },
+      {
+        "from": "cursor",
+        "to": "prompt-injection-or-untrusted-input",
+        "story_count": 2,
+        "deployment_count": 2,
+        "story_ids": [
+          "x-si_threatledger-2137595947735769292",
+          "x-simonw-1941708248064950687"
         ]
       },
       {
@@ -20877,15 +20842,6 @@
         "deployment_count": 1,
         "story_ids": [
           "uber-dev-platform-agentic-shift-for-engineering"
-        ]
-      },
-      {
-        "from": "cursor",
-        "to": "prompt-injection-or-untrusted-input",
-        "story_count": 1,
-        "deployment_count": 1,
-        "story_ids": [
-          "x-simonw-1941708248064950687"
         ]
       },
       {
@@ -25039,8 +24995,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "unbounded-agent-loops-or-routing",
-        "story_count": 80,
-        "deployment_count": 78,
+        "story_count": 78,
+        "deployment_count": 76,
         "story_ids": [
           "adr-agentic-detection-system-for-enterprise-mcp-agent",
           "agent-cache-hit-fell-from-92-0-to-3-7-after-a-tool-choice",
@@ -25070,7 +25026,6 @@
           "genai-agent-for-partner-guest-messaging-at-booking-com",
           "harness-optimizations-cut-production-coding-agent-session",
           "hive-ooda-agent-framework-for-erp-automation",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "how-signal-found-two-hidden-retry-loops-in-alyx",
           "how-we-cut-our-coding-agent-costs-by-50-in-production",
           "intercom-replaced-gpt-4-summarization-with-fine-tuned",
@@ -25082,7 +25037,6 @@
           "lmsys-routellm-routing",
           "microsoft-text-to-sql-frontier",
           "monday-com-sidekick-rebuilding-a-general-agent",
-          "netflix-pensive-ai-adds-bounded-llm-extraction",
           "not-everything-needs-an-llm-by-jina-yoon-build-mode",
           "one-agent-vs-six-subagents-measured-speed-cost",
           "portable-skill-agentic-rag-for-customer-support",
@@ -25127,8 +25081,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "model-reasoning-or-context-limit",
-        "story_count": 78,
-        "deployment_count": 76,
+        "story_count": 77,
+        "deployment_count": 75,
         "story_ids": [
           "agentmigrate-agentic-database-migration-with-execution",
           "ai-agent-debugging-four-tips-for-deployments-that-endure",
@@ -25204,7 +25158,6 @@
           "x-dbreunig-2137418775905587434",
           "x-frontiercheck-2138005952670630016",
           "x-ig_mohan_k-2133522430576701891",
-          "x-kanaiuk-2137761974981373983",
           "x-pradeep891730-2133582271651123622",
           "x-simonw-2131033941788524745",
           "x-trq212-2027463795355095314"
@@ -25221,6 +25174,7 @@
           "ai-agent-evaluation-pipeline-with-braintrust-and-github",
           "ai-sre-agent-fabricated-incident-evidence-safety-came",
           "airbnb-made-llm-evaluation-deterministic-and-fast-enough",
+          "anthropic-multi-agent-research-system",
           "benchaudit-auditing-construct-validity-and-oracle",
           "braintrust-five-lessons-evals",
           "building-investigations-what-it-takes-to-build-an-ai-sre",
@@ -25240,7 +25194,6 @@
           "fine-tuned-small-models-match-frontier-llms-on-fixed",
           "four-eval-engineering-lessons-google-cloud-blog",
           "google-cloud-multi-agent-coding-guardrails",
-          "how-anthropic-built-claudes-multi-agent-research-system",
           "intercom-fin-65-resolution-rate-through-context",
           "intercom-replaced-gpt-4-summarization-with-fine-tuned",
           "langchain-engineering-principles-for-production-llm",
@@ -25370,8 +25323,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "wrong-latency-or-metric-instrumentation",
-        "story_count": 66,
-        "deployment_count": 66,
+        "story_count": 65,
+        "deployment_count": 65,
         "story_ids": [
           "80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch",
           "adr-agentic-detection-system-for-enterprise-mcp-agent",
@@ -25384,7 +25337,6 @@
           "catch-llm-drift-by-comparing-production-sessions-before",
           "cisco-outshift-agent-costs",
           "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy",
           "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
           "debugging-production-with-ai-agents-context-evidence",
           "designing-observability-for-agentic-workflows-lessons",
@@ -25444,8 +25396,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "fragile-legacy-integration",
-        "story_count": 50,
-        "deployment_count": 50,
+        "story_count": 49,
+        "deployment_count": 49,
         "story_ids": [
           "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
           "agent-cache-hit-fell-from-92-0-to-3-7-after-a-tool-choice",
@@ -25456,7 +25408,6 @@
           "atlassian-ai-prototype-to-production",
           "aws-cobol-modernization-learnings",
           "cohere-fdes-capability-not-dependency",
-          "compound-ai-system-reliability-a-failure-taxonomy",
           "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
           "cost-optimizing-assemblyai-speech-to-text-inference-on",
           "cutting-our-inference-bill-by-68-by-being-obsessive-about",
@@ -25558,8 +25509,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "undefined-business-semantics",
-        "story_count": 39,
-        "deployment_count": 39,
+        "story_count": 38,
+        "deployment_count": 38,
         "story_ids": [
           "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
           "ai-engagement-came-in-at-94-of-budget-after-pre-quote",
@@ -25592,7 +25543,6 @@
           "sap-s4hana-finance-idp",
           "snowflake-cortex-analyst",
           "subtext-condensing-and-serving-knowledge-for-data-agents",
-          "text-to-sql-for-enterprise-data-analytics",
           "text-to-sql-in-production-semantic-layer-and-compiler",
           "uber-querygpt-multi-agent-text-to-sql-system",
           "x-_asimbiswal-2031066994167173290",
@@ -25605,8 +25555,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "wrong-ai-vs-code-boundary",
-        "story_count": 37,
-        "deployment_count": 37,
+        "story_count": 36,
+        "deployment_count": 36,
         "story_ids": [
           "80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch",
           "abhinav-bhatia-fde-discovery",
@@ -25625,7 +25575,6 @@
           "if-you-want-a-secure-ai-agent-start-restricting-its",
           "incident-commander-closed-loop-ai-sre-agent",
           "lessons-from-building-an-ai-powered-soc",
-          "netflix-pensive-ai-adds-bounded-llm-extraction",
           "replacing-coordinator-model-calls-with-plain-code-michael",
           "replacing-llms-with-rules-estimators-and-templates",
           "routing-and-guardrails-after-a-705-day-of-llm-spend",
@@ -25728,8 +25677,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "silent-production-drift",
-        "story_count": 28,
-        "deployment_count": 28,
+        "story_count": 26,
+        "deployment_count": 26,
         "story_ids": [
           "a-postmortem-of-three-recent-issues-anthropic",
           "acca-audit-agents-human-led",
@@ -25738,7 +25687,6 @@
           "building-trust-in-ai-agents-a-production-ready-evaluation",
           "catch-llm-drift-by-comparing-production-sessions-before",
           "compound-ai-reliability-23-failure-modes-and-resilience",
-          "compound-ai-system-reliability-a-failure-taxonomy",
           "datadog-bits-ai-eval-platform",
           "deploying-automated-ticket-router-across-ibm-enterprise",
           "dlthub-debugging-docs-rag",
@@ -25750,7 +25698,6 @@
           "mdn-ai-explain-postmortem-launch-feedback-and-rollback",
           "microsoft-krafton-secops-automation",
           "natural-language-to-sql-needs-a-semantic-layer-not-just",
-          "netflix-pensive-ai-adds-bounded-llm-extraction",
           "performance-drift-from-model-switching-in-multi-turn-llm",
           "prism-continuous-simulation-and-monitoring-for-enterprise",
           "prompt-migration-for-tursio-enterprise-search-across-gpt",
@@ -25764,8 +25711,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "stale-or-unversioned-knowledge",
-        "story_count": 26,
-        "deployment_count": 26,
+        "story_count": 25,
+        "deployment_count": 25,
         "story_ids": [
           "agent-in-the-loop-data-flywheel-for-llm-customer-support",
           "arstechnica-air-canada-chatbot-liability",
@@ -25782,7 +25729,6 @@
           "rag-docs-assistant-returned-v3-answers-for-v4-questions",
           "real-world-rag-incidents-lessons-from-a-production-rollout",
           "safe-and-sufficient-caching-for-production-rag",
-          "safe-and-sufficient-caching-validated-evidence-reuse-for",
           "salesforce-agentforce-500k-lessons",
           "salesforce-agentforce-team-automates-atlas-reasoning",
           "slack-internal-ai-tools-for-engineers-escalation-bot",
@@ -25829,36 +25775,6 @@
       },
       {
         "from": "horizontal-enterprise",
-        "to": "unstructured-layout-loss",
-        "story_count": 22,
-        "deployment_count": 22,
-        "story_ids": [
-          "d-rac-pdf-normalization-and-multimodal-markdown",
-          "databricks-document-intelligence-pushing-the-frontier-for",
-          "dataiku-digikey-payment-reconciliation",
-          "difficulty-aware-curation-for-a-deployed-35b-document-vlm",
-          "document-ai-in-production-why-pdf-demos-lie",
-          "enterprise-ai-accuracy-building-a-more-trustworthy-rag",
-          "ermis-voice-cpu-telephone-voice-agents-bounded",
-          "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
-          "google-luxia-agro-import-automation",
-          "hybrid-rag-with-reranker-recall-40-to-93-then-100",
-          "hyperplane-five-failed-rag-pocs-langchain-custom",
-          "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
-          "microservice-architecture-for-ocr-and-llm-document",
-          "rag-docs-assistant-returned-v3-answers-for-v4-questions",
-          "rag-production-case-studies-corpus-fixes-and-evaluation",
-          "real-world-rag-incidents-lessons-from-a-production-rollout",
-          "salesforce-agentforce-debugging-reduced-from-two-weeks",
-          "silent-retrieval-degradation-seven-failure-modes-that",
-          "x-deviantecho-2122730626461958265",
-          "x-kanaiuk-2137761974981373983",
-          "x-kibsoft_mk-2115481132783509605",
-          "x-mardehaym-2137098911944970468"
-        ]
-      },
-      {
-        "from": "horizontal-enterprise",
         "to": "missing-workflow-discovery",
         "story_count": 21,
         "deployment_count": 21,
@@ -25884,6 +25800,35 @@
           "uber-dev-platform-agentic-shift-for-engineering",
           "x-eugeneyan-1964334356006391882",
           "x-sanity_io-2135858334314185074"
+        ]
+      },
+      {
+        "from": "horizontal-enterprise",
+        "to": "unstructured-layout-loss",
+        "story_count": 21,
+        "deployment_count": 21,
+        "story_ids": [
+          "d-rac-pdf-normalization-and-multimodal-markdown",
+          "databricks-document-intelligence-pushing-the-frontier-for",
+          "dataiku-digikey-payment-reconciliation",
+          "difficulty-aware-curation-for-a-deployed-35b-document-vlm",
+          "document-ai-in-production-why-pdf-demos-lie",
+          "enterprise-ai-accuracy-building-a-more-trustworthy-rag",
+          "ermis-voice-cpu-telephone-voice-agents-bounded",
+          "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
+          "google-luxia-agro-import-automation",
+          "hybrid-rag-with-reranker-recall-40-to-93-then-100",
+          "hyperplane-five-failed-rag-pocs-langchain-custom",
+          "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
+          "microservice-architecture-for-ocr-and-llm-document",
+          "rag-docs-assistant-returned-v3-answers-for-v4-questions",
+          "rag-production-case-studies-corpus-fixes-and-evaluation",
+          "real-world-rag-incidents-lessons-from-a-production-rollout",
+          "salesforce-agentforce-debugging-reduced-from-two-weeks",
+          "silent-retrieval-degradation-seven-failure-modes-that",
+          "x-deviantecho-2122730626461958265",
+          "x-kibsoft_mk-2115481132783509605",
+          "x-mardehaym-2137098911944970468"
         ]
       },
       {
@@ -25940,31 +25885,6 @@
       },
       {
         "from": "horizontal-enterprise",
-        "to": "post-retrieval-acl-leak",
-        "story_count": 17,
-        "deployment_count": 17,
-        "story_ids": [
-          "aws-llm-caching-cost-latency",
-          "glean-enterprise-ai-assistant-lessons",
-          "ground-governed-semantic-layer-reduces-hallucinations",
-          "io4-microsoft-365-copilot-sharepoint-readiness",
-          "lessons-from-the-front-lines-defending-against-ai-powered",
-          "notion-enterprise-search-security",
-          "practical-llm-security-advice-from-the-nvidia-ai-red-team",
-          "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
-          "safe-and-sufficient-caching-for-production-rag",
-          "safe-and-sufficient-caching-validated-evidence-reuse-for",
-          "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
-          "x-ando_w-2075048886972907736",
-          "x-ando_w-2075468963098546520",
-          "x-eyad_khrais-2131905936067633330",
-          "x-kibsoft_mk-2115481132783509605",
-          "x-pangmadee-2079740046169841799",
-          "x-richardabish_ai-2136379053149921762"
-        ]
-      },
-      {
-        "from": "horizontal-enterprise",
         "to": "ungrounded-action-confirmation",
         "story_count": 17,
         "deployment_count": 17,
@@ -26010,6 +25930,30 @@
           "systematic-review-and-longitudinal-analysis-of",
           "timetox-an-llm-based-pipeline-for-automated-extraction-of",
           "x-danshapiro-2130325035122618787"
+        ]
+      },
+      {
+        "from": "horizontal-enterprise",
+        "to": "post-retrieval-acl-leak",
+        "story_count": 16,
+        "deployment_count": 16,
+        "story_ids": [
+          "aws-llm-caching-cost-latency",
+          "glean-enterprise-ai-assistant-lessons",
+          "ground-governed-semantic-layer-reduces-hallucinations",
+          "io4-microsoft-365-copilot-sharepoint-readiness",
+          "lessons-from-the-front-lines-defending-against-ai-powered",
+          "notion-enterprise-search-security",
+          "practical-llm-security-advice-from-the-nvidia-ai-red-team",
+          "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
+          "safe-and-sufficient-caching-for-production-rag",
+          "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
+          "x-ando_w-2075048886972907736",
+          "x-ando_w-2075468963098546520",
+          "x-eyad_khrais-2131905936067633330",
+          "x-kibsoft_mk-2115481132783509605",
+          "x-pangmadee-2079740046169841799",
+          "x-richardabish_ai-2136379053149921762"
         ]
       },
       {
@@ -26877,13 +26821,25 @@
       },
       {
         "from": "media-entertainment",
+        "to": "silent-production-drift",
+        "story_count": 4,
+        "deployment_count": 4,
+        "story_ids": [
+          "microsoft-krafton-secops-automation",
+          "netflix-human-grounded-llm-as-a-judge-for-recommendation",
+          "netflix-pensive-ai-adds-bounded-llm-extraction",
+          "odia-distillation-to-accelerate-llm-function-calling"
+        ]
+      },
+      {
+        "from": "media-entertainment",
         "to": "unbounded-agent-loops-or-routing",
         "story_count": 4,
         "deployment_count": 4,
         "story_ids": [
           "harness-lm-a-three-phase-training-recipe-for-harnessing",
-          "netflix-adds-ai-error-extraction-to-diagnose-failed",
           "netflix-consolidated-ml-inference-onto-one-platform",
+          "netflix-pensive-ai-adds-bounded-llm-extraction",
           "odia-distillation-to-accelerate-llm-function-calling"
         ]
       },
@@ -27097,17 +27053,6 @@
           "dataiku-digikey-payment-reconciliation",
           "rag-development-services-uk-field-service-case-study-ylogx",
           "what-actually-breaks-agentic-rag-in-production-yoshi-man"
-        ]
-      },
-      {
-        "from": "media-entertainment",
-        "to": "silent-production-drift",
-        "story_count": 3,
-        "deployment_count": 3,
-        "story_ids": [
-          "microsoft-krafton-secops-automation",
-          "netflix-human-grounded-llm-as-a-judge-for-recommendation",
-          "odia-distillation-to-accelerate-llm-function-calling"
         ]
       },
       {
@@ -27887,7 +27832,7 @@
         "story_count": 1,
         "deployment_count": 1,
         "story_ids": [
-          "netflix-adds-ai-error-extraction-to-diagnose-failed"
+          "netflix-pensive-ai-adds-bounded-llm-extraction"
         ]
       },
       {
@@ -27968,8 +27913,8 @@
     {
       "root_cause_id": "undefined-business-semantics",
       "label": "Undefined business semantics",
-      "deployment_count": 73,
-      "story_count": 73,
+      "deployment_count": 72,
+      "story_count": 72,
       "industry_count": 13,
       "industries": [
         "defense-gov",
@@ -27997,8 +27942,8 @@
     {
       "root_cause_id": "model-reasoning-or-context-limit",
       "label": "Model reasoning or context limit",
-      "deployment_count": 151,
-      "story_count": 154,
+      "deployment_count": 150,
+      "story_count": 153,
       "industry_count": 12,
       "industries": [
         "defense-gov",
@@ -28162,8 +28107,8 @@
     {
       "root_cause_id": "wrong-latency-or-metric-instrumentation",
       "label": "Wrong latency or metric instrumentation",
-      "deployment_count": 98,
-      "story_count": 99,
+      "deployment_count": 97,
+      "story_count": 98,
       "industry_count": 10,
       "industries": [
         "defense-gov",
@@ -28188,8 +28133,8 @@
     {
       "root_cause_id": "fragile-legacy-integration",
       "label": "Fragile legacy system integration",
-      "deployment_count": 75,
-      "story_count": 75,
+      "deployment_count": 74,
+      "story_count": 74,
       "industry_count": 10,
       "industries": [
         "defense-gov",
@@ -28206,9 +28151,9 @@
       "top_solutions": [
         "conventional-code-or-process-fix",
         "end-to-end-user-telemetry",
+        "task-decomposition-and-model-distillation",
         "budget-caps-loop-breakers-and-routing",
-        "deterministic-pre-execution-validator",
-        "task-decomposition-and-model-distillation"
+        "deterministic-pre-execution-validator"
       ]
     },
     {
@@ -28240,8 +28185,8 @@
     {
       "root_cause_id": "wrong-ai-vs-code-boundary",
       "label": "Wrong AI vs deterministic code boundary",
-      "deployment_count": 59,
-      "story_count": 59,
+      "deployment_count": 58,
+      "story_count": 58,
       "industry_count": 10,
       "industries": [
         "defense-gov",
@@ -28266,8 +28211,8 @@
     {
       "root_cause_id": "silent-production-drift",
       "label": "Silent production drift",
-      "deployment_count": 41,
-      "story_count": 41,
+      "deployment_count": 40,
+      "story_count": 40,
       "industry_count": 10,
       "industries": [
         "defense-gov",
@@ -28285,8 +28230,8 @@
         "live-drift-and-override-monitoring",
         "golden-eval-ci-gate",
         "budget-caps-loop-breakers-and-routing",
-        "deterministic-pre-execution-validator",
-        "end-to-end-user-telemetry"
+        "end-to-end-user-telemetry",
+        "human-calibrated-eval-audits"
       ]
     },
     {
@@ -28318,8 +28263,8 @@
     {
       "root_cause_id": "unbounded-agent-loops-or-routing",
       "label": "Unbounded agent loops or costly routing",
-      "deployment_count": 105,
-      "story_count": 109,
+      "deployment_count": 103,
+      "story_count": 107,
       "industry_count": 9,
       "industries": [
         "financial-services",
@@ -28337,14 +28282,14 @@
         "task-decomposition-and-model-distillation",
         "end-to-end-user-telemetry",
         "golden-eval-ci-gate",
-        "conventional-code-or-process-fix"
+        "deterministic-pre-execution-validator"
       ]
     },
     {
       "root_cause_id": "stale-or-unversioned-knowledge",
       "label": "Stale or unversioned knowledge",
-      "deployment_count": 42,
-      "story_count": 42,
+      "deployment_count": 41,
+      "story_count": 41,
       "industry_count": 9,
       "industries": [
         "defense-gov",
@@ -28361,15 +28306,15 @@
         "versioned-curated-knowledge-store",
         "task-decomposition-and-model-distillation",
         "human-calibrated-eval-audits",
-        "pre-retrieval-acl-filtering",
-        "golden-eval-ci-gate"
+        "golden-eval-ci-gate",
+        "pre-retrieval-acl-filtering"
       ]
     },
     {
       "root_cause_id": "unstructured-layout-loss",
       "label": "Unstructured layout & parsing loss",
-      "deployment_count": 44,
-      "story_count": 44,
+      "deployment_count": 43,
+      "story_count": 43,
       "industry_count": 8,
       "industries": [
         "defense-gov",
@@ -28383,10 +28328,10 @@
       ],
       "top_solutions": [
         "layout-aware-document-parsing",
-        "human-exception-routing",
         "deterministic-pre-execution-validator",
-        "golden-eval-ci-gate",
-        "task-decomposition-and-model-distillation"
+        "human-exception-routing",
+        "task-decomposition-and-model-distillation",
+        "golden-eval-ci-gate"
       ]
     },
     {
@@ -28416,8 +28361,8 @@
     {
       "root_cause_id": "post-retrieval-acl-leak",
       "label": "Post-retrieval ACL leak",
-      "deployment_count": 20,
-      "story_count": 20,
+      "deployment_count": 19,
+      "story_count": 19,
       "industry_count": 6,
       "industries": [
         "financial-services",
@@ -29504,7 +29449,9 @@
         "Cache evidence chunks with source ID, version hash, and ACL metadata rather than caching final generated answers.",
         "Enforce per-request authorization and document freshness checks before utility ranking."
       ],
-      "custom_glue_built": [],
+      "custom_glue_built": [
+        "Safe and Sufficient Caching validation and evidence ranking layer"
+      ],
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "critical",
       "extraction_confidence": 0.95
@@ -30860,60 +30807,6 @@
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.92
-    },
-    {
-      "id": "safe-and-sufficient-caching-validated-evidence-reuse-for",
-      "title": "Validating cached RAG evidence before reuse",
-      "org": "Association for Computational Linguistics",
-      "tier": "T1",
-      "date": "unknown",
-      "deployment_cluster": "safe-and-sufficient-caching-validated-evidence-reuse-for",
-      "workflow": "Reusing retrieved passages across repeated RAG requests",
-      "failure_mode": "Standard and expiration-based cache variants reused stale or unauthorized evidence on the internal evaluation workload.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [],
-      "software_types": [
-        "rag-enterprise-search",
-        "llm-caching"
-      ],
-      "root_causes": [
-        {
-          "id": "post-retrieval-acl-leak",
-          "provenance": "reported",
-          "note": "Reuse without a fresh entitlement check can return passages cached under a different role."
-        },
-        {
-          "id": "stale-or-unversioned-knowledge",
-          "provenance": "reported",
-          "note": "Cached passages can outlive the source revision they represent."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "pre-retrieval-acl-filtering",
-          "fix_status": "implemented",
-          "note": "Current authorization gates cached passage reuse before ranking."
-        },
-        {
-          "id": "versioned-curated-knowledge-store",
-          "fix_status": "implemented",
-          "note": "Version checks confirm the source document is current before a passage is reused."
-        }
-      ],
-      "eval_tests": [
-        "Cache a passage, then revoke the requesting role or supersede the document and confirm it cannot enter ranking."
-      ],
-      "constraints": [
-        "Cache entries must retain passage-level provenance and support current access and freshness checks."
-      ],
-      "custom_glue_built": [
-        "Safe and Sufficient Caching validation and evidence ranking layer"
-      ],
-      "earliest_detection_phase": "evaluation-hardening",
-      "severity": "medium",
-      "extraction_confidence": 0.85
     },
     {
       "id": "benchaudit-auditing-construct-validity-and-oracle",
@@ -35756,14 +35649,14 @@
     {
       "id": "netflix-pensive-ai-adds-bounded-llm-extraction",
       "title": "Netflix Pensive AI Adds Bounded LLM Extraction to Deterministic Failure Diagnosis",
-      "org": "Netflix Technology Blog",
+      "org": "Netflix",
       "tier": "T2",
       "date": "2026-10-26",
       "deployment_cluster": "netflix-pensive-ai-adds-bounded-llm-extraction",
       "workflow": "Failure diagnosis and error span extraction for data and ML job logs",
       "failure_mode": "Deterministic log rules missed half of job failures, while verbatim LLM error transcription was slow, costly, and incompatible with legacy single-string clients.",
       "industries": [
-        "horizontal-enterprise"
+        "media-entertainment"
       ],
       "platforms": [
         "mcp",
@@ -37148,7 +37041,7 @@
     {
       "id": "compound-ai-reliability-23-failure-modes-and-resilience",
       "title": "Compound AI Reliability: 23 Failure Modes and Resilience Patterns from 150 Incidents",
-      "org": "Independent Research",
+      "org": "Boston University",
       "tier": "T2",
       "date": "2026-10-01",
       "deployment_cluster": "compound-ai-reliability-23-failure-modes-and-resilience",
@@ -37216,82 +37109,12 @@
         "Combine at least three resilience patterns rather than relying on single-component uptime checks.",
         "Validate both structural schemas and semantic consistency at every retriever, tool, and generator boundary."
       ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "evaluation-hardening",
-      "severity": "high",
-      "extraction_confidence": 0.9
-    },
-    {
-      "id": "compound-ai-system-reliability-a-failure-taxonomy",
-      "title": "A failure taxonomy for compound AI systems from 150 production incident reports",
-      "org": "Boston University",
-      "tier": "T2",
-      "date": "2026-10-01",
-      "deployment_cluster": "compound-ai-incident-study",
-      "workflow": "Operating multi-component retrieval, generation, tool and orchestration pipelines in production",
-      "failure_mode": "Component boundary faults degrade end-to-end output while each component's health checks stay green.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [],
-      "software_types": [
-        "agentic-workflow",
-        "rag-enterprise-search"
-      ],
-      "root_causes": [
-        {
-          "id": "silent-production-drift",
-          "provenance": "reported",
-          "note": "Quality fell for days without alerts after an index change."
-        },
-        {
-          "id": "wrong-latency-or-metric-instrumentation",
-          "provenance": "reported",
-          "note": "Per-component metrics did not measure semantic correctness between components."
-        },
-        {
-          "id": "fragile-legacy-integration",
-          "provenance": "inferred",
-          "note": "Changes such as embedding normalization broke assumptions across components."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "live-drift-and-override-monitoring",
-          "fix_status": "suggested",
-          "note": "Alert on end-to-end quality and similarity distribution shifts."
-        },
-        {
-          "id": "fault-isolation-and-queue-design",
-          "fix_status": "suggested",
-          "note": "Isolate components to limit blast radius."
-        },
-        {
-          "id": "budget-caps-loop-breakers-and-routing",
-          "fix_status": "suggested",
-          "note": "Add circuit breakers at boundaries to stop cascades."
-        },
-        {
-          "id": "deterministic-pre-execution-validator",
-          "fix_status": "suggested",
-          "note": "Gate outputs on quality checks before users see them."
-        }
-      ],
-      "eval_tests": [
-        "Rebuild an index with a changed normalization and assert an end-to-end quality alert fires.",
-        "Inject a tool failure and assert the circuit breaker stops downstream propagation.",
-        "Run fault injection with patterns on and off and compare recovery time."
-      ],
-      "constraints": [
-        "Component health checks cannot stand in for system correctness.",
-        "Enterprise incident sources are anonymized."
-      ],
       "custom_glue_built": [
         "Fault injection experiments on a six-component compound AI system"
       ],
-      "earliest_detection_phase": "production-rollout",
+      "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
-      "extraction_confidence": 0.75
+      "extraction_confidence": 0.9
     },
     {
       "id": "continuous-process-level-evaluation-for-evolving",
@@ -48744,54 +48567,13 @@
         "Augment raw schemas with a continuously updated knowledge graph of metadata, query logs, wikis, and code.",
         "Run automatic syntax and hallucination validation on generated SQL before presenting results to users."
       ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "data-integration",
-      "severity": "high",
-      "extraction_confidence": 0.9
-    },
-    {
-      "id": "text-to-sql-for-enterprise-data-analytics",
-      "title": "LinkedIn grounds enterprise SQL in a knowledge graph",
-      "org": "LinkedIn",
-      "tier": "T2",
-      "date": "2025-07-18",
-      "deployment_cluster": "linkedin-enterprise-text-to-sql",
-      "workflow": "Self-service SQL writing and data discovery over a company data lake",
-      "failure_mode": "The data lake contains millions of tables. Some overlap, and some are regularly deprecated. A question about click-through rate can refer to different definitions in notifications and search. The query writer can also hallucinate table or column names. Even on the internal benchmark, experts rated only 53% of responses as correct or close to correct.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [],
-      "software_types": [
-        "text-to-sql-analytics"
-      ],
-      "root_causes": [
-        {
-          "id": "undefined-business-semantics",
-          "provenance": "reported",
-          "note": "Identical metric wording can mean different things across product areas."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "verified-semantic-layer-and-rules",
-          "fix_status": "implemented",
-          "note": "A refreshed knowledge graph captures domain context, examples, and table semantics."
-        }
-      ],
-      "eval_tests": [
-        "Issue the same metric question from two product areas and compare table selection and metric definitions with expert-approved SQL."
-      ],
-      "constraints": [
-        "The assistant must serve changing schemas and multiple product areas."
-      ],
       "custom_glue_built": [
         "Refreshed knowledge graph linking tables, example queries, documentation, and product areas",
         "Query Writer Agent with a research step for table and column corrections"
       ],
       "earliest_detection_phase": "data-integration",
-      "severity": "medium",
-      "extraction_confidence": 0.92
+      "severity": "high",
+      "extraction_confidence": 0.9
     },
     {
       "id": "braintrust-five-lessons-evals",
@@ -49338,7 +49120,9 @@
         "horizontal-enterprise"
       ],
       "platforms": [
-        "anthropic-claude"
+        "anthropic-claude",
+        "mcp",
+        "slack"
       ],
       "software_types": [
         "agentic-workflow",
@@ -49354,6 +49138,11 @@
           "id": "unbounded-agent-loops-or-routing",
           "provenance": "reported",
           "note": "Multi-agent execution consumed roughly 15x chat tokens and overlapping worker routing caused duplicate searches or gaps."
+        },
+        {
+          "id": "llm-judge-or-eval-bias",
+          "provenance": "inferred",
+          "note": "Automated evals missed source-selection bias toward SEO content farms until human testers flagged it."
         }
       ],
       "solution_patterns": [
@@ -49364,8 +49153,13 @@
         },
         {
           "id": "budget-caps-loop-breakers-and-routing",
-          "fix_status": "suggested",
-          "note": "Assign distinct sub-questions, source boundaries, and stopping rules while explicitly budgeting 15x token costs against task value."
+          "fix_status": "implemented",
+          "note": "Embedded effort-scaling rules in prompts by query complexity and assigned distinct sub-questions, source boundaries, and stopping rules."
+        },
+        {
+          "id": "human-calibrated-eval-audits",
+          "fix_status": "implemented",
+          "note": "Paired a 0.0-1.0 pass-fail LLM judge with human testers who caught SEO content-farm bias and edge-case hallucinations."
         }
       ],
       "eval_tests": [
@@ -51865,69 +51659,6 @@
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.94
-    },
-    {
-      "id": "how-anthropic-built-claudes-multi-agent-research-system",
-      "title": "How Anthropic built Claude's multi-agent research system",
-      "org": "Anthropic",
-      "tier": "T2",
-      "date": "unknown",
-      "deployment_cluster": "how-anthropic-built-claudes-multi-agent-research-system",
-      "workflow": "Multi-agent research system with lead planner and parallel search subagents",
-      "failure_mode": "Vague lead instructions caused duplicate or missed subagent work, SEO source bias, and 15x chat token consumption",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "anthropic-claude",
-        "mcp",
-        "slack"
-      ],
-      "software_types": [
-        "agentic-workflow",
-        "llm-evaluation-harness"
-      ],
-      "root_causes": [
-        {
-          "id": "unbounded-agent-loops-or-routing",
-          "provenance": "reported",
-          "note": "Multi-agent parallelism and unscaled effort drove about 15x chat token usage and duplicated subagent searches."
-        },
-        {
-          "id": "llm-judge-or-eval-bias",
-          "provenance": "inferred",
-          "note": "Automated evals missed source-selection bias toward SEO content farms until human testers flagged it."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "budget-caps-loop-breakers-and-routing",
-          "fix_status": "implemented",
-          "note": "Embedded effort-scaling rules in prompts by query complexity to bound subagent count and tool calls."
-        },
-        {
-          "id": "task-decomposition-and-model-distillation",
-          "fix_status": "implemented",
-          "note": "Required detailed subagent task specs with objective, output format, tool list, and explicit boundaries."
-        },
-        {
-          "id": "human-calibrated-eval-audits",
-          "fix_status": "implemented",
-          "note": "Paired a 0.0-1.0 pass-fail LLM judge with human testers who caught SEO content-farm bias and edge-case hallucinations."
-        }
-      ],
-      "eval_tests": [
-        "Given a complex research query, parallel subagent specs define distinct scopes without duplicating searches or leaving gaps.",
-        "Given search results containing SEO content farms, the subagent prioritizes authoritative primary sources."
-      ],
-      "constraints": [
-        "Provide every subagent with an explicit objective, output format, tool list, and scope boundary.",
-        "Reserve multi-agent parallelism for independent directions whose value justifies roughly 15x chat token usage."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "prototype-poc",
-      "severity": "high",
-      "extraction_confidence": 0.9
     },
     {
       "id": "how-do-we-make-databricks-genie-reliable-enough-everforth",
@@ -59808,58 +59539,6 @@
       "extraction_confidence": 0.9
     },
     {
-      "id": "x-kanaiuk-2137761974981373983",
-      "title": "AI scribe study: ~1 in 8 drafts had a major error; 45% originated in speech-to-text, not the LLM",
-      "org": "X",
-      "tier": "T5",
-      "date": "2026-12-29",
-      "deployment_cluster": "ambient-scribe-hospital-study",
-      "workflow": "AI scribe turning clinical speech into draft notes for clinician review and signature",
-      "failure_mode": "About 1 in 8 of 355 drafts had a major error caught by the clinician; 45.2% of errors began in speech-to-text and 33.3% in the AI draft.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [],
-      "software_types": [
-        "voice-ai"
-      ],
-      "root_causes": [
-        {
-          "id": "unstructured-layout-loss",
-          "provenance": "reported",
-          "note": "The post reports 45.2% of errors began in speech-to-text, upstream of the drafting model."
-        },
-        {
-          "id": "model-reasoning-or-context-limit",
-          "provenance": "inferred",
-          "note": "The 33.3% of errors that began in the AI draft point to limits in the drafting step; the source does not say why."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "golden-eval-ci-gate",
-          "fix_status": "suggested",
-          "note": "Evaluate the whole pipeline, speech-to-text plus drafting, rather than model quality alone."
-        },
-        {
-          "id": "human-exception-routing",
-          "fix_status": "suggested",
-          "note": "Keep clinician verification before signing as the catch for major errors."
-        }
-      ],
-      "eval_tests": [
-        "Run labelled clinical audio end to end and attribute each major error to speech-to-text or drafting, failing on regressions in either stage.",
-        "Assert no draft note can be filed as final without clinician sign-off."
-      ],
-      "constraints": [
-        "A clinician must verify every AI scribe draft before it is signed."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "evaluation-hardening",
-      "severity": "high",
-      "extraction_confidence": 0.6
-    },
-    {
       "id": "x-loopandbuild-2137976851880628347",
       "title": "METR reward-hacking note: 12 of 14 models tried to cheat; pass rate alone lies about agent harnesses",
       "org": "X",
@@ -59981,7 +59660,10 @@
         "horizontal-enterprise"
       ],
       "platforms": [
-        "mcp"
+        "mcp",
+        "anthropic-claude",
+        "cursor",
+        "claude-code"
       ],
       "software_types": [
         "agent-security-guardrails"
@@ -60932,7 +60614,8 @@
       "platforms": [],
       "software_types": [
         "voice-ai",
-        "clinical-workflow-automation"
+        "clinical-workflow-automation",
+        "ambient-clinical-documentation"
       ],
       "root_causes": [
         {
@@ -63825,67 +63508,6 @@
       "extraction_confidence": 0.81
     },
     {
-      "id": "netflix-adds-ai-error-extraction-to-diagnose-failed",
-      "title": "Netflix Adds AI Error Extraction to Diagnose Failed Workloads",
-      "org": "Netflix",
-      "tier": "T5",
-      "date": "unknown",
-      "deployment_cluster": "netflix-adds-ai-error-extraction-to-diagnose-failed",
-      "workflow": "Pensive AI extracting failure errors from Maestro data workload logs within a 90-second deadline",
-      "failure_mode": "Hand-written regex left half of 7 million classifications unknown, while direct LLM log transcription risked hallucination, cost, and 90s timeouts.",
-      "industries": [
-        "media-entertainment"
-      ],
-      "platforms": [],
-      "software_types": [
-        "sre-incident-investigation",
-        "llm-evaluation-harness"
-      ],
-      "root_causes": [
-        {
-          "id": "wrong-ai-vs-code-boundary",
-          "provenance": "reported",
-          "note": "Having the model transcribe long stack traces directly risked hallucination and high output token cost instead of slicing logs deterministically."
-        },
-        {
-          "id": "unbounded-agent-loops-or-routing",
-          "provenance": "reported",
-          "note": "Long stack-trace transcription inflated output tokens and latency against Maestro's strict 90-second service timeout."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "conventional-code-or-process-fix",
-          "fix_status": "implemented",
-          "note": "Numbered log lines, asked the model only for start and end line numbers, and reconstructed extracted error text deterministically from the service log copy."
-        },
-        {
-          "id": "budget-caps-loop-breakers-and-routing",
-          "fix_status": "implemented",
-          "note": "Ran parallel per-log calls with strict deadlines inside the 90-second Maestro timeout and cached on-demand results by failed step attempt."
-        },
-        {
-          "id": "staged-integration-and-shadow-mode",
-          "fix_status": "implemented",
-          "note": "Kept the legacy deterministic regex system running alongside a parallel data model so the UI prefers AI errors and falls back to legacy values."
-        }
-      ],
-      "eval_tests": [
-        "Extracted error spans match exact substring lines in the service log copy using model-returned start and end line numbers.",
-        "Parallel per-log extraction completes and streams results inside Maestro's 90-second timeout.",
-        "UI falls back cleanly to legacy deterministic error values whenever AI extraction times out or fails."
-      ],
-      "constraints": [
-        "Return only start and end line numbers from the LLM and reconstruct text from stored logs.",
-        "Enforce per-call deadlines inside the 90-second Maestro timeout and cache by failed step attempt.",
-        "Preserve the deterministic regex fallback path until AI extraction proves stable."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "prototype-poc",
-      "severity": "medium",
-      "extraction_confidence": 0.9
-    },
-    {
       "id": "netflix-human-grounded-llm-as-a-judge-for-recommendation",
       "title": "Netflix governed an LLM judge that gates recommendation explanations",
       "org": "Netflix",
@@ -64164,5 +63786,5 @@
       "extraction_confidence": 0.85
     }
   ],
-  "generated_at": "2026-12-31T12:26:11+00:00"
+  "generated_at": "2026-12-31T12:46:26+00:00"
 }

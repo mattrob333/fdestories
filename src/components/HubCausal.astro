@@ -1,0 +1,60 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { requireGraphData } from '../lib/graph';
+import { hubCausal } from '../lib/hub-causal';
+import type { Tag } from '../lib/tags';
+
+interface Props { tag: Tag }
+const { tag } = Astro.props;
+const summary = hubCausal(requireGraphData(), tag.stories.map((s) => s.id));
+const facet = tag.kind === 'problem' || tag.kind === 'industry' ? tag.kind : 'software';
+const href = `/evals?${facet}=${tag.slug}`;
+---
+{summary && (
+  <section class="hub-causal" aria-labelledby="what-breaks">
+    <h2 class="h2" id="what-breaks">What breaks here</h2>
+    <div class="hub-columns">
+      {summary.causes.length > 0 && (
+        <div>
+          <h3 class="h3">Most reported causes</h3>
+          <ul class="stack-16">
+            {summary.causes.map((c) => (
+              <li>
+                {c.label}
+                <p class="small muted nums">{c.count} of {summary.deployments} deployments</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {summary.fixes.length > 0 && (
+        <div>
+          <h3 class="h3">Fixes teams implemented</h3>
+          <ul class="stack-16">
+            {summary.fixes.map((fix) => (
+              <li>
+                <a class="link" href={`/templates/${fix.template}`}>{fix.label}</a>
+                <p class="small muted nums">{fix.count} of {summary.deployments} deployments</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {summary.tests.length > 0 && (
+        <div class="hub-tests">
+          <h3 class="h3">Tests to run</h3>
+          <ul class="stack-16">
+            {summary.tests.map((test) => (
+              <li>
+                {test.text}
+                <p class="small muted"><a class="link" href={`/stories/${test.id}#field-kit`} title={test.title}>T{test.tier} · {test.org}</a></p>
+              </li>
+            ))}
+          </ul>
+          <a class="hub-all-tests link" href={href}>See all tests <ArrowRight size={16} aria-hidden="true" /></a>
+        </div>
+      )}
+    </div>
+    <p class="small muted">Counts cover stories in this archive, not the industry.</p>
+  </section>
+)}

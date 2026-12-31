@@ -9,6 +9,7 @@ import { getTagIndex, tagHref, type Tag } from '../lib/tags';
 import { listPhrase, plural } from '../lib/text';
 import type { FacetKey } from '../lib/filter';
 import Breadcrumb from './Breadcrumb.astro';
+import HubCausal from './HubCausal.astro';
 import StoryList from './StoryList.astro';
 import TagLink from './TagLink.astro';
 
@@ -114,6 +115,8 @@ const jsonLd = [
       <h1 class="h-page">{heading}</h1>
       <p class="lede">{intro}</p>
     </header>
+
+    <HubCausal tag={tag} />
 
     <section style="margin-top: 40px" aria-labelledby="hub-stories">
       <h2 id="hub-stories" class="sr-only">Stories</h2>

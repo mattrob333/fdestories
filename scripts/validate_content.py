@@ -792,7 +792,7 @@ def load_graph(root=ROOT, docs=None, taxonomy=None, site=SITE):
     return payload
 
 
-def validate_jobs(root=ROOT):
+def validate_jobs(root=ROOT, story_ids=None):
     path = root / "content/jobs.json"
     if not path.exists():
         return None
@@ -807,6 +807,8 @@ def validate_jobs(root=ROOT):
     require(data["total_count"] == len(jobs), "jobs.json total_count mismatch")
     seen_ids = set()
     seen_urls = set()
+    valid_source_kinds = {"direct_ats", "employer_site", "aggregator"}
+    valid_seniorities = {"Junior", "Mid", "Senior", "Staff/Principal", "Lead/Manager", "Unspecified"}
     for job in jobs:
         require(isinstance(job, dict), "job entry must be an object")
         for fld in ("id", "title", "company", "apply_url"):
@@ -819,15 +821,56 @@ def validate_jobs(root=ROOT):
         require(cu not in seen_urls, f"duplicate job url {apply_url}")
         seen_ids.add(job["id"])
         seen_urls.add(cu)
-        for fld in ("title", "company", "company_domain", "location", "salary_display", "sector", "ats", "source"):
+        for fld in ("title", "company", "company_domain", "location", "salary_display", "sector", "ats", "source", "summary", "ghost_score_provider"):
             val = job.get(fld)
+            if fld == "sector" and val is None:
+                raise ValueError(f"job {job['id']} sector must be string, not null")
             if val:
                 require(isinstance(val, str), f"job {fld} must be string")
                 clean(val)
-        for skill in job.get("skills") or []:
-            require(isinstance(skill, str), "job skill must be string")
-            clean(skill)
+        if job.get("source_kind"):
+            require(job["source_kind"] in valid_source_kinds, f"invalid job source_kind {job['source_kind']}")
+        if job.get("seniority"):
+            require(job["seniority"] in valid_seniorities, f"invalid job seniority {job['seniority']}")
+        for arr_fld in ("skills", "platforms", "matched_problems"):
+            for item in job.get(arr_fld) or []:
+                require(isinstance(item, str), f"job {arr_fld} item must be string")
+                clean(item)
+        ghost = job.get("ghost_score")
+        if ghost is not None:
+            require(isinstance(ghost, (int, float)) and not isinstance(ghost, bool), "job ghost_score must be number or null")
+            require(bool(job.get("ghost_score_provider")), "job ghost_score requires ghost_score_provider")
+        for ms in job.get("matched_stories") or []:
+            require(isinstance(ms, dict), "job matched_stories item must be object")
+            ms_id = ms.get("id")
+            require(isinstance(ms_id, str) and ms_id.strip(), "matched story missing id")
+            if story_ids is not None:
+                require(ms_id in story_ids, f"job {job['id']} matched unknown story {ms_id}")
+            if ms.get("title"):
+                clean(str(ms["title"]))
+            if ms.get("reason"):
+                clean(str(ms["reason"]))
     return data, raw
+
+
+def validate_featured_jobs(root=ROOT):
+    path = root / "content/featured_jobs.json"
+    if not path.exists():
+        return []
+    require(not path.is_symlink(), "refusing symlink featured_jobs.json")
+    data = json.loads(path.read_text("utf-8"))
+    require(isinstance(data, dict) and isinstance(data.get("featured"), list), "featured_jobs.json must have featured list")
+    seen_ids = set()
+    for item in data["featured"]:
+        require(isinstance(item, dict), "featured job must be object")
+        for fld in ("id", "title", "company", "apply_url", "sponsor"):
+            val = item.get(fld)
+            require(isinstance(val, str) and val.strip(), f"featured job missing {fld}")
+            clean(val)
+        require(item["apply_url"].startswith("https://"), "featured job apply_url must be https://")
+        require(item["id"] not in seen_ids, f"duplicate featured job id {item['id']}")
+        seen_ids.add(item["id"])
+    return data["featured"]
 
 
 def write(path, content):
@@ -854,7 +897,9 @@ def main():
         require(not (urlsplit(site).query or urlsplit(site).fragment), "invalid site URL")
         docs, taxonomy, routes = load(ROOT, site)
         templates = load_templates(ROOT, routes, site)
-        jobs_info = validate_jobs(ROOT)
+        story_ids = {p.split("/")[-1] for p in docs if p.startswith("/stories/")}
+        jobs_info = validate_jobs(ROOT, story_ids=story_ids)
+        validate_featured_jobs(ROOT)
         graph_data = load_graph(ROOT, docs, taxonomy, site)
         short = [p for p, (_, b) in docs.items() if p.startswith("/stories/") and len(b.split()) < 150]
         if short:
@@ -877,7 +922,7 @@ def main():
                 jobs_line = (
                     f"\n## Live FDE Jobs\n\n"
                     f"- [Open FDE job postings JSON]({site}/api/jobs.json): "
-                    f"{len(jobs_data['jobs'])} recent open Forward-Deployed Engineer roles with direct application links.\n"
+                    f"{len(jobs_data['jobs'])} recent open Forward-Deployed Engineer roles from employer ATS boards and career pages.\n"
                 )
                 generated["public/llms.txt"] = generated["public/llms.txt"].rstrip() + "\n" + jobs_line
         for name, content in generated.items():

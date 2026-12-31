@@ -640,4 +640,4 @@ Showing 500 stories by tier and date. [Browse all 634 stories](https://fdestorie
 
 ## Live FDE Jobs
 
-- [Open FDE job postings JSON](https://fdestories.com/api/jobs.json): 63 recent open Forward-Deployed Engineer roles with direct application links.
+- [Open FDE job postings JSON](https://fdestories.com/api/jobs.json): 172 recent open Forward-Deployed Engineer roles from employer ATS boards and career pages.

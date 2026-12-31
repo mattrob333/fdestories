@@ -106,10 +106,16 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
   }
   if (!missing.includes('api/jobs.json') && existsSync(join(ROOT, 'content/jobs.json'))) {
     try {
-      const distJobs = JSON.parse(read(join(DIST, 'api/jobs.json'))) as { total_count?: number; jobs?: unknown[] };
+      const distJobs = JSON.parse(read(join(DIST, 'api/jobs.json'))) as { total_count?: number; jobs?: { id?: string }[] };
       const srcJobs = JSON.parse(read(join(ROOT, 'content/jobs.json'))) as { total_count?: number; jobs?: unknown[] };
       if (!Array.isArray(distJobs.jobs) || distJobs.total_count !== distJobs.jobs.length || distJobs.total_count !== srcJobs.total_count) {
         fail('2. dist/api/jobs.json does not match content/jobs.json. Run `python scripts/validate_content.py`.');
+      }
+      if (existsSync(join(ROOT, 'content/featured_jobs.json'))) {
+        const feat = JSON.parse(read(join(ROOT, 'content/featured_jobs.json'))) as { featured?: { id?: string; apply_url?: string }[] };
+        const featIds = new Set((feat.featured ?? []).map((f) => f.id).filter(Boolean));
+        const leaked = (distJobs.jobs ?? []).filter((j) => j.id && featIds.has(j.id));
+        if (leaked.length) fail('2. Featured jobs leaked into dist/api/jobs.json.');
       }
     } catch {
       fail('2. dist/api/jobs.json is not valid JSON.');

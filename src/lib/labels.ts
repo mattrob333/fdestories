@@ -9,10 +9,10 @@ const TOKENS: Record<string, string> = {
 };
 
 export const PLATFORM_OVERRIDES: Record<string, string> = {
-  openai: 'OpenAI', 'openai-gpt-4': 'OpenAI GPT-4',
+  openai: 'OpenAI',
   'openai-codex': 'OpenAI Codex', 'openai-whisper': 'OpenAI Whisper',
-  'azure-openai': 'Azure OpenAI', 'azure-gov-openai': 'Azure Government OpenAI',
-  'anthropic-claude': 'Claude', 'claude-code': 'Claude Code',
+  'azure-gov-openai': 'Azure Government OpenAI',
+  'anthropic-claude': 'Claude', databricks: 'Databricks',
   'palantir-aip': 'Palantir AIP', 'sap-s4hana': 'SAP S/4HANA',
   'sap-ecc': 'SAP ECC', 'sap-document-ai': 'SAP Document AI',
   langchain: 'LangChain', langgraph: 'LangGraph',

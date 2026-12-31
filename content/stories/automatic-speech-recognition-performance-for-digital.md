@@ -2,7 +2,7 @@
 id: "automatic-speech-recognition-performance-for-digital"
 title: "Where clinical speech recognition still makes mistakes"
 author: "Brian D Tran"
-organization: "University of California Irvine"
+organization: "University of California, Irvine"
 date: "2023-04-29"
 url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10148344/"
 source_type: "research-paper"
@@ -42,4 +42,4 @@ The study provides measured error rates for candidate components under ideal rec
 
 ## Source
 
-[Brian D Tran](https://pmc.ncbi.nlm.nih.gov/articles/PMC10148344/) · University of California Irvine · 2023-04-29
+[Brian D Tran](https://pmc.ncbi.nlm.nih.gov/articles/PMC10148344/) · University of California, Irvine · 2023-04-29

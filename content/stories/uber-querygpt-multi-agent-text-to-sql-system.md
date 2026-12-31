@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["hallucination-reliability", "latency-cost", "evaluation-measurement", "data-quality-silos"]
 software_types: ["text-to-sql-analytics"]
-platforms_used: ["openai-gpt-4"]
+platforms_used: ["openai"]
 engagement_phases: ["prototype-poc", "data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Uber replaced a single RAG text-to-SQL call with four specialized agents. The agents classify intent, select tables, prune columns, and generate SQL. The system reported 1.2 million interactive queries per month and 300 daily active users after limited release."
 key_takeaways: ["Narrow classification tasks outperformed open-ended generation.", "Domain workspaces improved relevance over universal search.", "Token management required architecture, not just a larger context window.", "Component-level evaluation made failures debuggable."]

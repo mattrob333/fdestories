@@ -9,7 +9,7 @@ source_type: "case-study"
 industries: ["financial-services", "insurance"]
 problem_types: ["data-quality-silos", "user-adoption-change-mgmt", "evaluation-measurement", "legacy-integration"]
 software_types: ["copilot-assistant", "rag-enterprise-search", "customer-support-automation"]
-platforms_used: ["azure-openai", "azure-databricks", "teradata-vantagecloud"]
+platforms_used: ["azure", "azure-databricks", "teradata-vantagecloud", "openai"]
 engagement_phases: ["discovery-scoping", "data-integration", "prototype-poc", "production-rollout", "adoption-training"]
 summary: "Technology Record describes Nationwide’s use of Azure OpenAI to draft letters. Staff had to gather customer information across several sources before writing a reply."
 key_takeaways: ["Bring approved records together and generate a draft from the relevant facts.", "Verify names, dates and amounts against the underlying records."]

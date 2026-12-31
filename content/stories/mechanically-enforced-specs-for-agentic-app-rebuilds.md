@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "hallucination-reliability", "model-capability-gaps", "workflow-orchestration", "handoff-maintainability"]
 software_types: ["code-engineering-ai", "llm-evaluation-harness", "prompt-regression-testing"]
-platforms_used: ["openai", "mcp", "github", "openai-codex", "openai-gpt-4", "anthropic-claude", "oracle"]
+platforms_used: ["openai", "mcp", "github", "openai-codex", "anthropic-claude", "oracle"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "The report tests contract locking for AI agent app rebuilds. It finds structural mismatches fail fast when contracts lock early. Corrections show shipped hooks did not enforce rules and bypasses existed."
 key_takeaways: ["Contract locking targets structural shape, not only behavior.", "Enforcement claims need bypass testing across all write paths.", "Three-level verification catches errors single-level checks miss.", "Feedback loops can regress equivalence on some scenarios."]

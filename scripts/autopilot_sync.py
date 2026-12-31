@@ -208,7 +208,7 @@ def classify(item, taxonomy):
             "invalid platforms")
     explicit = {x.lower().strip() for x in platforms}
     aliases = {"anthropic-claude": "Claude", "google-gemini": "Gemini", "aws-bedrock": "Bedrock",
-               "microsoft-teams": "Microsoft Teams", "openai-gpt-4": "GPT-4"}
+               "microsoft-teams": "Microsoft Teams", "openai": "GPT-4"}
     guards = {"box", "epic", "linear", "cursor", "notion", "glean", "slack", "stripe", "oracle",
               "ambience", "abridge", "railway", "sierra", "workday", "ironclad", "harvey",
               "airflow", "playwright", "git", "snowflake", "obsidian", "docker", "supabase",

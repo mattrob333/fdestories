@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "evaluation-measurement", "hallucination-reliability", "model-capability-gaps"]
 software_types: ["rag-enterprise-search", "text-to-sql-analytics", "prompt-regression-testing"]
-platforms_used: ["openai", "openai-gpt-4", "openai-codex", "anthropic-claude", "snowflake", "databricks-lakehouse", "microsoft-fabric", "bigquery", "azure"]
+platforms_used: ["openai", "openai-codex", "anthropic-claude", "snowflake", "databricks", "microsoft-fabric", "bigquery", "azure"]
 engagement_phases: ["discovery-scoping", "evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "Tursio built enterprise search on GPT-4-32k in 2023. Successive GPT deprecations forced migrations to GPT-4.5-preview and then GPT-4.1. The team built a prompt migration framework with prompt redesign and a migration testbed."
 key_takeaways: ["Prompt migration needs lifecycle management and robust testing.", "Newer models may need more explicit prompts than older models.", "A testbed helps restore consistency after model upgrades."]

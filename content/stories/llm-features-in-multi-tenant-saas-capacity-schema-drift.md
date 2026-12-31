@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise", "retail-ecommerce", "financial-services", "life-sciences"]
 problem_types: ["latency-cost", "production-monitoring-drift", "evaluation-measurement", "dependency-lock-in", "security-compliance-rbac"]
 software_types: ["agentic-workflow", "llm-caching", "llm-evaluation-harness", "prompt-regression-testing"]
-platforms_used: ["datadog", "langchain", "n8n", "anthropic-claude", "mcp", "openai", "claude-code", "slack"]
+platforms_used: ["datadog", "langchain", "n8n", "anthropic-claude", "mcp", "openai", "slack"]
 engagement_phases: ["production-rollout", "evaluation-hardening", "security-governance", "data-integration"]
 summary: "The team ships LLM features into GFoundry, a multi-tenant B2B SaaS for talent management. They report that provider capacity, tool schema drift, tenant boundaries, and prompt caching cause more production failures than model output quality. They add queueing and budgeting between the application and the model provider."
 key_takeaways: ["Capacity errors, not hallucinations, dominate reported LLM production failures.", "Tool schemas act as contracts and need contract tests.", "Prompt caching determines whether long-running agents are economically feasible.", "Tenant isolation must cover prompts, cache, and observability.", "The team has not yet built schema contract tests or end-state evaluation."]

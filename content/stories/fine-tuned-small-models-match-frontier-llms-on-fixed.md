@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "evaluation-measurement", "model-capability-gaps"]
 software_types: ["llm-evaluation-harness", "model-routing"]
-platforms_used: ["openai", "anthropic-claude", "google-cloud-run", "huggingface", "vllm", "lmsys-routellm", "openai-gpt-4", "github"]
+platforms_used: ["openai", "anthropic-claude", "google-cloud-run", "huggingface", "vllm", "lmsys-routellm", "github"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "Fine-tuned BERT-family encoders beat prompted GPT-4o and Claude Sonnet 4.5 on three of four standard text classification datasets. The encoders cost one to two orders of magnitude less and run faster. Use a frontier LLM only when labels are absent, categories change weekly, or the decision needs multi-step judgment."
 key_takeaways: ["Fine-tuned encoders beat prompted frontier models on most standard tasks.", "Small models run 8.5 times faster than LLMs on average in the 22-dataset study.", "Method choice depends mainly on labeled data volume and label change rate."]

@@ -7,7 +7,7 @@ date: "2025-07-01"
 url: "https://www.businessinsider.com/devgen-ai-tool-saved-morgan-stanley-280-000-hours-jobs-2025-7"
 source_type: "case-study"
 industries: ["financial-services"]
-problem_types: ["legacy-code-modernization", "evaluation-measurement", "stakeholder-alignment"]
+problem_types: ["evaluation-measurement", "stakeholder-alignment"]
 software_types: ["legacy-code-modernization", "code-engineering-ai"]
 platforms_used: ["openai"]
 engagement_phases: ["prototype-poc", "production-rollout", "adoption-training", "handoff-maintenance"]

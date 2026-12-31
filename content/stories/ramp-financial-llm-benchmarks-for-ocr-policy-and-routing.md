@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["financial-services"]
 problem_types: ["evaluation-measurement", "unstructured-documents", "latency-cost", "security-compliance-rbac"]
 software_types: ["document-extraction-idp", "finance-ap-automation", "llm-evaluation-harness", "agentic-workflow"]
-platforms_used: ["anthropic-claude", "openai", "google-gemini", "openai-gpt-4"]
+platforms_used: ["anthropic-claude", "openai", "google-gemini"]
 engagement_phases: ["evaluation-hardening", "production-rollout"]
 summary: "Ramp built internal benchmarks for invoice OCR, financial statement OCR, policy review, autocoding, compliance, and fund routing. The team tested Claude, GPT, Gemini, and other models on real customer tasks. Results varied by task. Cost and latency mattered as much as accuracy."
 key_takeaways: ["Gemini 3 Flash led invoice OCR on cost-adjusted performance.", "Claude models were more precise on financial statements at strict tolerance.", "Gemini 3 models led autocoding on accuracy and latency.", "Fund routing results were consistent across models and favored cost and tools."]

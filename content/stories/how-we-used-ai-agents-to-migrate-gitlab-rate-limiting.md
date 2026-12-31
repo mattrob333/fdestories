@@ -7,7 +7,7 @@ date: "2026-07-08"
 url: "https://about.gitlab.com/blog/ai-agents-for-migrating-rate-limiting-system/"
 source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
-problem_types: ["legacy-code-modernization", "production-monitoring-drift", "workflow-orchestration", "legacy-integration"]
+problem_types: ["production-monitoring-drift", "workflow-orchestration", "legacy-integration"]
 software_types: ["code-engineering-ai", "agentic-workflow", "legacy-code-modernization"]
 platforms_used: ["anthropic-claude"]
 engagement_phases: ["production-rollout", "evaluation-hardening", "handoff-maintenance"]

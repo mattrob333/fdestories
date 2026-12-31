@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["financial-services"]
 problem_types: ["agent-excessive-agency", "latency-cost", "evaluation-measurement", "handoff-maintainability"]
 software_types: ["code-engineering-ai", "agentic-workflow"]
-platforms_used: ["mcp", "stripe", "anthropic-claude", "claude-code", "slack", "notion-ai"]
+platforms_used: ["mcp", "stripe", "anthropic-claude", "slack", "notion-ai"]
 engagement_phases: ["prototype-poc", "data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Stripe runs unattended coding agents called minions on isolated devboxes. Each minion produces pull requests with no human-written code. A custom harness, blueprints, and local lint and CI loops provide feedback before human review."
 key_takeaways: ["Isolation made full agent permissions safe inside a devbox.", "A warm devbox pool removed startup delay for parallel agent runs.", "Blueprints and local feedback loops mattered more than a generic agent loop.", "Human review remained the final gate after bounded autonomous retries."]

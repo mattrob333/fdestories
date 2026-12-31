@@ -7,7 +7,7 @@ date: "2025-08-27"
 url: "https://www.martinfowler.com/articles/research-review-rebuild.html"
 source_type: "engineering-blog"
 industries: ["healthcare"]
-problem_types: ["legacy-code-modernization", "legacy-integration"]
+problem_types: ["legacy-integration"]
 software_types: ["legacy-code-modernization", "code-engineering-ai"]
 platforms_used: ["mcp", "anthropic-claude", "hl7-fhir"]
 engagement_phases: ["discovery-scoping", "prototype-poc"]

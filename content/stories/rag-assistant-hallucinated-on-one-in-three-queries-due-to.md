@@ -9,7 +9,7 @@ source_type: "postmortem"
 industries: ["horizontal-enterprise"]
 problem_types: ["hallucination-reliability", "evaluation-measurement"]
 software_types: ["rag-enterprise-search"]
-platforms_used: ["azure-openai", "qdrant", "slack", "openai", "azure", "langgraph", "llamaindex", "github", "kubernetes"]
+platforms_used: ["azure", "qdrant", "slack", "openai", "langgraph", "llamaindex", "github", "kubernetes"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "A RAG knowledge assistant indexed about 2,800 internal documents for pre-sales and support staff. It used top-5 cosine similarity retrieval with no reranker or score threshold. In production, about one in three queries returned plausible answers with wrong or invented citations."
 key_takeaways: ["Eval distribution must match user distribution, not corpus distribution.", "A threshold and reranker prevent marginal chunks from causing hallucination.", "Treat the eval set as a maintained artifact, not a one-time test."]

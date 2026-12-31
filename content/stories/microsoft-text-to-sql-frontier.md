@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["semantic-business-logic", "data-quality-silos", "evaluation-measurement", "legacy-integration"]
 software_types: ["text-to-sql-analytics", "agentic-workflow"]
-platforms_used: ["azure-databricks", "databricks-genie", "microsoft-agent-framework", "github-copilot-cli", "azure"]
+platforms_used: ["databricks", "azure-databricks", "databricks-genie", "microsoft-agent-framework", "github-copilot-cli", "azure"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "Microsoft describes testing natural-language queries against live schemas. The database can validate syntax without checking what the business means by a sale."
 key_takeaways: ["Inspect the schema, run a bounded query and compare the result with a known business example.", "Include cancellations and refunds in the test data."]

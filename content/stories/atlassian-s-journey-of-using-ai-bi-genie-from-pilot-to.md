@@ -9,7 +9,7 @@ source_type: "case-study"
 industries: ["horizontal-enterprise"]
 problem_types: ["semantic-business-logic", "data-quality-silos"]
 software_types: ["text-to-sql-analytics"]
-platforms_used: ["databricks-genie", "databricks-unity-catalog", "dbt", "confluence"]
+platforms_used: ["databricks-genie", "databricks", "dbt", "confluence"]
 engagement_phases: ["data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Atlassian improved reported query accuracy by expanding table descriptions, clarifying metric definitions, and adding example queries, while noting narrow spaces outperformed broader ones."
 key_takeaways: ["Benchmark simple questions separately from queries that require several joins.", "Give domain teams responsibility for their spaces while sharing standards and benchmarks."]

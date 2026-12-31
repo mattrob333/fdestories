@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["retail-ecommerce"]
 problem_types: ["production-monitoring-drift", "evaluation-measurement"]
 software_types: ["llm-evaluation-harness", "rag-enterprise-search"]
-platforms_used: ["openai", "openai-gpt-4"]
+platforms_used: ["openai"]
 engagement_phases: ["evaluation-hardening"]
 summary: "A loyalty and gifting platform added a golden evaluation set and sampled live traffic after degraded answers reached users."
 key_takeaways: ["Include prior failure cases and routine production questions.", "Sample live inputs to detect shifts outside the fixed set."]

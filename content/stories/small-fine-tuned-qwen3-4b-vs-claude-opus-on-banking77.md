@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["financial-services"]
 problem_types: ["evaluation-measurement", "latency-cost"]
 software_types: ["llm-evaluation-harness", "model-routing"]
-platforms_used: ["anthropic-claude", "github", "claude-code"]
+platforms_used: ["anthropic-claude", "github"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "The author fine-tuned Qwen3-4B with LoRA on Banking77 intent data. With 9,993 labels it reached 94.3% accuracy on 500 test messages. Claude Opus 5.5 with five retrieved examples reached 94.2% on the same set."
 key_takeaways: ["A fine-tuned 4B model can match a frontier model on one narrow intent task.", "Retrieved examples help the frontier model more at low label counts.", "Most top-system errors traced to wrong or ambiguous gold labels.", "Self-hosting pays off only above roughly 40–260 requests per hour."]

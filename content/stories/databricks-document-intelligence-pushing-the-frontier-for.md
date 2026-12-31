@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["unstructured-documents", "model-capability-gaps", "latency-cost"]
 software_types: ["document-extraction-idp", "agentic-workflow"]
-platforms_used: ["databricks-lakehouse"]
+platforms_used: ["databricks"]
 engagement_phases: ["data-integration", "evaluation-hardening", "production-rollout"]
 summary: "In a vendor product announcement for Precision Mode, Databricks describes extraction failures on cross-page references, long outputs, and reasoning-heavy schemas, pairing fine-tuned extraction models with a decomposition harness and self-reported benchmarks."
 key_takeaways: ["Test extraction on the longest documents and largest outputs, where truncation appears.", "Decompose large jobs, keep intermediate results and reconcile into one schema.", "Benchmark against chunk-and-merge as well as single model calls."]

@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["agent-excessive-agency", "security-compliance-rbac"]
 software_types: ["agent-security-guardrails", "code-engineering-ai"]
-platforms_used: ["anthropic-claude", "claude-code"]
+platforms_used: ["anthropic-claude"]
 engagement_phases: ["security-governance", "production-rollout"]
 summary: "Anthropic observed approval fatigue in Claude Code and combined selective automation with limits on what agents can reach."
 key_takeaways: ["Separate the frequency of approvals from the quality of supervision.", "Check containment against the actual workspace available in each product."]

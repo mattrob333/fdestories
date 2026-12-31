@@ -9,7 +9,7 @@ source_type: "case-study"
 industries: ["legal"]
 problem_types: ["unstructured-documents", "hallucination-reliability", "user-adoption-change-mgmt", "data-quality-silos"]
 software_types: ["contract-review-redlining", "document-extraction-idp", "agentic-workflow"]
-platforms_used: ["openai", "openai-gpt-4"]
+platforms_used: ["openai"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout", "adoption-training"]
 summary: "OpenAI describes Ironclad’s work on automated first reviews. A broad rewrite forces lawyers to verify language that never needed to change."
 key_takeaways: ["Limit the proposed edit to the clause that violates the review rule.", "Compare the redline against unchanged neighboring clauses."]

@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "evaluation-measurement"]
 software_types: ["code-engineering-ai", "llm-evaluation-harness"]
-platforms_used: ["claude-code", "docker", "git", "anthropic-claude", "stripe"]
+platforms_used: ["anthropic-claude", "docker", "git", "stripe"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "The author compared a six-subagent flow with a single agent plus reviewer over 24 runs on five real tasks. The single agent ran faster and used fewer tokens. It missed bugs the six-agent flow caught. The author adopted a hybrid that restored one read-only qa subagent."
 key_takeaways: ["The single agent cut median active time by 71% and output tokens by 73%.", "Speed gains came with a quality loss on framework edge cases.", "A read-only qa subagent restored detection without restoring all six agents.", "The hybrid still failed the pre-set win rule but was adopted for time and attention gains."]

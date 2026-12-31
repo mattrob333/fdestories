@@ -9,7 +9,7 @@ source_type: "postmortem"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "latency-cost"]
 software_types: ["copilot-assistant", "agentic-workflow"]
-platforms_used: ["openai", "anthropic-claude", "google-gemini", "claude-code"]
+platforms_used: ["openai", "anthropic-claude", "google-gemini"]
 engagement_phases: ["production-rollout", "evaluation-hardening"]
 summary: "Déblo chat failed silently on web and mobile for 24 hours. A non-ASCII X-Title header raised UnicodeEncodeError in httpx before any request left the backend. A 6-line fix replaced the header value with ASCII."
 key_takeaways: ["A single non-ASCII character in a header can block all requests.", "Silent failure needs backend trace, not UI guessing.", "Probe settings must match production settings."]

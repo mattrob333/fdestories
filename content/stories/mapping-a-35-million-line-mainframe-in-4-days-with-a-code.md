@@ -7,7 +7,7 @@ date: "2026-11-06"
 url: "https://ai.engineer/talks/oWqsBuhRRZ4-we-mapped-35-million-line-mainframe"
 source_type: "interview-podcast"
 industries: ["financial-services", "telecom"]
-problem_types: ["legacy-integration", "legacy-code-modernization", "evaluation-measurement", "semantic-business-logic"]
+problem_types: ["legacy-integration", "evaluation-measurement", "semantic-business-logic"]
 software_types: ["legacy-code-modernization", "code-engineering-ai", "llm-evaluation-harness"]
 platforms_used: ["google-gemini", "mcp", "postgres"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout"]

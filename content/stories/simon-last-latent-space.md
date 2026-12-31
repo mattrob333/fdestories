@@ -9,7 +9,7 @@ source_type: "case-study"
 industries: ["horizontal-enterprise"]
 problem_types: ["model-capability-gaps", "workflow-orchestration"]
 software_types: ["agentic-workflow", "copilot-assistant"]
-platforms_used: ["notion-ai", "openai-gpt-4"]
+platforms_used: ["notion-ai", "openai"]
 engagement_phases: ["prototype-poc"]
 summary: "Notion replaced a lossless XML representation of blocks with familiar Markdown and simplified database queries after early agents struggled with internal formats."
 key_takeaways: ["Check how reliably a model edits blocks in each candidate representation.", "Include everyday tasks when testing the impact of specialized tools."]

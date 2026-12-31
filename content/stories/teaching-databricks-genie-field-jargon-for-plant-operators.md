@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["manufacturing"]
 problem_types: ["semantic-business-logic", "hallucination-reliability", "user-adoption-change-mgmt"]
 software_types: ["text-to-sql-analytics", "field-service-dispatch"]
-platforms_used: ["databricks-genie", "databricks-apps", "databricks-lakehouse", "mcp"]
+platforms_used: ["databricks-genie", "databricks-apps", "databricks", "mcp"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "The author built a Genie coworker for bottling plant operators who never query data. The agent needed plant-specific jargon, rules, and time scopes before it could answer correctly. The team encoded those terms in Genie ontology, agent instructions, and examples."
 key_takeaways: ["An agent must speak the user's language before it speaks SQL.", "Rules and scopes hide business logic, not just synonyms.", "Same data and technology gave different business impact with different agent instructions.", "Collect, persist, and validate language words before go-live."]

@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["runaway-cost-loops", "latency-cost", "model-routing-cost", "evaluation-measurement"]
 software_types: ["model-routing", "llm-evaluation-harness"]
-platforms_used: ["anthropic-claude", "claude-code", "slack", "github", "kubernetes"]
+platforms_used: ["anthropic-claude", "slack", "github", "kubernetes"]
 engagement_phases: ["discovery-scoping", "evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "A $705 single-day Anthropic bill triggered a one-month cost audit. The audit found 90.3% of $4,691 monthly cost came from Opus main-session turns. The team added explicit model routing, retro-based escalation, cron offloading, and context hygiene."
 key_takeaways: ["Frequency drives cost more than unit price alone.", "Main-session model choice was the largest leak, not subagents.", "Cron offloading removes cost for non-judgment monitoring.", "Retro-based escalation has no automatic demotion and needs manual review."]

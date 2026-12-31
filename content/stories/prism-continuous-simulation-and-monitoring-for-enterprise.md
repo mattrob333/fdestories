@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "production-monitoring-drift", "llm-as-judge-bias"]
 software_types: ["copilot-assistant", "llm-evaluation-harness", "prompt-regression-testing"]
-platforms_used: ["openai", "openai-gpt-4", "dspy"]
+platforms_used: ["openai", "dspy"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "PRISM treats prompt engineering as continuous reliability work. It generates tests from requirements, simulates multi-turn conversations, uses an LLM-as-judge, diagnoses failures, and repairs the prompt. The team ran PRISM daily across 35 enterprise agents for three weeks on Yellow.ai V3."
 key_takeaways: ["Prompt reliability needs scheduled monitoring, not only launch-time testing.", "Multi-turn simulation catches tool, routing, and memory failures.", "Repair only the changeable frontend prompt to limit blast radius."]

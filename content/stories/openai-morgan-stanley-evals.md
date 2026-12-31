@@ -9,7 +9,7 @@ source_type: "case-study"
 industries: ["financial-services"]
 problem_types: ["evaluation-measurement", "hallucination-reliability", "security-compliance-rbac", "data-quality-silos", "user-adoption-change-mgmt"]
 software_types: ["rag-enterprise-search", "copilot-assistant"]
-platforms_used: ["openai", "openai-gpt-4", "salesforce"]
+platforms_used: ["openai", "salesforce"]
 engagement_phases: ["evaluation-hardening", "production-rollout", "adoption-training", "handoff-maintenance"]
 summary: "OpenAI describes working with advisors on an internal knowledge assistant. A plausible summary can omit a condition that changes the advice."
 key_takeaways: ["Have advisors and prompt engineers grade answers against the same source documents.", "Include an example where a single omitted exception changes the result."]

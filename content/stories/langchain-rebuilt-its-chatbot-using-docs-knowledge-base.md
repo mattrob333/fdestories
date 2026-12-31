@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["enterprise-search-permissions", "evaluation-measurement", "latency-cost", "production-monitoring-drift"]
 software_types: ["rag-enterprise-search", "agentic-workflow", "copilot-assistant", "llm-evaluation-harness"]
-platforms_used: ["langchain", "langgraph", "langsmith", "anthropic-claude", "openai", "claude-code", "google-gemini", "notion-ai"]
+platforms_used: ["langchain", "langgraph", "langsmith", "anthropic-claude", "openai", "google-gemini", "notion-ai"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "LangChain rebuilt chat.langchain.com after support engineers did not use the original prototype. Engineers used a manual three-step workflow: docs, knowledge base, then codebase search in Claude Code. The team automated that workflow with specialized subagents and split the public product into a fast createAgent mode and a Deep Agent mode for code questions."
 key_takeaways: ["The internal workflow became the design for the public product.", "Subagents prevent context bloat by filtering results before synthesis.", "Model choice and tool-call discipline drive documentation Q&A speed."]

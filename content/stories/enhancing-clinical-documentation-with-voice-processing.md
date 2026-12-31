@@ -2,7 +2,7 @@
 id: "enhancing-clinical-documentation-with-voice-processing"
 title: "Ophthalmic voice documentation passed its viability bar with term and latency limits left"
 author: "Yupeng Xu et al."
-organization: "NPJ Digital Medicine"
+organization: "npj Digital Medicine"
 date: "2025-11-28"
 url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12753627/"
 source_type: "research-paper"
@@ -14,7 +14,7 @@ engagement_phases: ["prototype-poc", "evaluation-hardening"]
 summary: "The LAOS system combines speech recognition, retrieval and a LoRA-adapted language model to draft ophthalmology admission reports, surgery records and discharge summaries. Evaluators reported gains alongside trouble with compound terms and occasional peak latency."
 key_takeaways: ["Test speech recognition on real operating room and clinic audio before trusting downstream drafts.", "Count compound specialty terms as a separate error class.", "Check performance outside controlled environments, where the authors report weaker results."]
 evidence_tier: "T1"
-evidence_note: "Peer-reviewed NPJ Digital Medicine study combining text metrics with physician validation. The clinical scale data came from first-year resident ophthalmologists."
+evidence_note: "Peer-reviewed npj Digital Medicine study combining text metrics with physician validation. The clinical scale data came from first-year resident ophthalmologists."
 usage_rights_status: "unknown"
 training_eligible: false
 ---
@@ -41,8 +41,8 @@ The available text does not describe a fix for compound terms, peak latency or d
 
 ## Evidence
 
-**T1**: Peer-reviewed NPJ Digital Medicine study combining text metrics with physician validation. The clinical scale data came from first-year resident ophthalmologists.
+**T1**: Peer-reviewed npj Digital Medicine study combining text metrics with physician validation. The clinical scale data came from first-year resident ophthalmologists.
 
 ## Source
 
-[Yupeng Xu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12753627/) · NPJ Digital Medicine · 2025-11-28
+[Yupeng Xu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12753627/) · npj Digital Medicine · 2025-11-28

@@ -7,9 +7,9 @@ date: "2026-02-05"
 url: "https://veriprajna.com/blog/ai-cobol-java-migration-knowledge-graphs"
 source_type: "engineering-blog"
 industries: ["financial-services"]
-problem_types: ["legacy-integration", "legacy-code-modernization", "hallucination-reliability", "evaluation-measurement", "handoff-maintainability"]
+problem_types: ["legacy-integration", "hallucination-reliability", "evaluation-measurement", "handoff-maintainability"]
 software_types: ["legacy-code-modernization", "llm-evaluation-harness"]
-platforms_used: ["openai-gpt-4", "anthropic-claude"]
+platforms_used: ["openai", "anthropic-claude"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "AI translated COBOL to Java that compiled and passed unit tests, then corrupted a database on first wire transfer. The cause was a hidden COPYBOOK definition with a REDEFINES clause the model never saw. The team built a structural knowledge graph to map dependencies before translation."
 key_takeaways: ["Code is not text; text-only translation can look right and behave wrong.", "Hidden shared definitions cause semantic errors that compilation cannot catch.", "A dependency graph makes missing context retrievable and decisions auditable.", "Graph build cost is upfront; wrapper AI shifts cost to later hallucination debugging."]

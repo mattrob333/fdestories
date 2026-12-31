@@ -2,7 +2,7 @@
 id: "how-signal-found-two-hidden-retry-loops-in-alyx"
 title: "An OK trace hid 43 dataset calls in Arize's Alyx agent"
 author: "Nancy Chauhan"
-organization: "Arize"
+organization: "Arize AI"
 date: "2026-08-27"
 url: "https://arize.com/blog/how-signal-found-two-hidden-retry-loops-in-alyx/"
 source_type: "engineering-blog"
@@ -42,4 +42,4 @@ The task tool now returns the current list as a successful result when the reque
 
 ## Source
 
-[Nancy Chauhan](https://arize.com/blog/how-signal-found-two-hidden-retry-loops-in-alyx/) · Arize · 2026-08-27
+[Nancy Chauhan](https://arize.com/blog/how-signal-found-two-hidden-retry-loops-in-alyx/) · Arize AI · 2026-08-27

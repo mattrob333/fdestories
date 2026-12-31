@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["data-quality-silos", "semantic-business-logic", "evaluation-measurement", "latency-cost"]
 software_types: ["text-to-sql-analytics", "llm-evaluation-harness", "decision-intelligence-platform"]
-platforms_used: ["databricks-lakehouse", "databricks-genie", "microsoft-fabric", "microsoft-365-copilot", "databricks-unity-catalog", "snowflake"]
+platforms_used: ["databricks", "databricks-genie", "microsoft-fabric", "microsoft-365-copilot", "snowflake"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "The team replaced conflicting KPI definitions with one governed semantic layer. Databricks handled data engineering. Microsoft Fabric and Power BI exposed governed metrics. The team tested five architectures on datasets from 6 billion to 36 billion rows."
 key_takeaways: ["One centralized semantic layer should serve every consumption channel.", "Design the grain on purpose before query tuning.", "Use two owners per metric to preserve accountability.", "Test AI-readiness with ground-truth prompts, not claims."]

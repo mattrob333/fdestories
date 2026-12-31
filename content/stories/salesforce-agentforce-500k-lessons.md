@@ -9,7 +9,7 @@ source_type: "case-study"
 industries: ["horizontal-enterprise"]
 problem_types: ["user-adoption-change-mgmt", "evaluation-measurement", "stakeholder-alignment", "data-quality-silos", "workflow-orchestration"]
 software_types: ["customer-support-automation", "agentic-workflow", "copilot-assistant"]
-platforms_used: ["salesforce", "salesforce-agentforce", "salesforce-data-cloud"]
+platforms_used: ["salesforce", "salesforce-data-cloud"]
 engagement_phases: ["discovery-scoping", "data-integration", "prototype-poc", "production-rollout", "adoption-training", "evaluation-hardening"]
 summary: "Salesforce describes lessons from half a million customer conversations. Some requests need a person even when the assistant can keep talking."
 key_takeaways: ["Define the conditions for transfer and pass the conversation history to the next person.", "Check whether customers have to repeat their request."]

@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "evaluation-measurement", "stakeholder-alignment", "scope-creep"]
 software_types: ["agentic-workflow"]
-platforms_used: ["anthropic-claude", "openai-gpt-4", "google-gemini", "google-cloud-run", "docker"]
+platforms_used: ["anthropic-claude", "openai", "google-gemini", "google-cloud-run", "docker"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Faro OS was an agent platform for multi-step business tasks in real browsers. The platform closed after failures recorded from April to August 2026. The author found one recorded cause for 151 failed task records: runs lost on server restart."
 key_takeaways: ["One recorded cause hid unknown next failures and unknown rates.", "Missing search made research tasks depend on model recall risk.", "Supervision debt names the gap between apparent and usable oversight.", "The remediation plan has no confirmed live fix."]

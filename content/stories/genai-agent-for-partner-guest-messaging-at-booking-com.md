@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["data-quality-silos", "hallucination-reliability", "latency-cost", "evaluation-measurement", "security-compliance-rbac"]
 software_types: ["agentic-workflow", "customer-support-automation", "llm-evaluation-harness"]
-platforms_used: ["langgraph", "kubernetes", "openai", "weaviate", "kafka", "mcp", "openai-gpt-4"]
+platforms_used: ["langgraph", "kubernetes", "openai", "weaviate", "kafka", "mcp"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Booking.com built a tool-calling GenAI agent to suggest replies to guest messages. The agent uses LangGraph to choose templates, generate custom text, or abstain. It runs as a Kubernetes microservice with guardrails, PII redaction, and human review."
 key_takeaways: ["Prefer partner templates, generate only with enough context, and abstain otherwise.", "Guardrails and human review protect trust more than generation quality alone.", "Tool pre-selection controls latency and token cost in agentic workflows.", "Multilingual retrieval needs language-specific testing and model choice."]

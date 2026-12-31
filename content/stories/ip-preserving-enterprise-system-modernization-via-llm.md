@@ -7,9 +7,9 @@ date: "2026-10-07"
 url: "https://doi.org/10.1145/3832783.3834533"
 source_type: "research-paper"
 industries: ["logistics-supply-chain"]
-problem_types: ["legacy-code-modernization", "security-compliance-rbac", "evaluation-measurement", "legacy-integration"]
+problem_types: ["security-compliance-rbac", "evaluation-measurement", "legacy-integration"]
 software_types: ["legacy-code-modernization", "llm-evaluation-harness"]
-platforms_used: ["ollama", "oracle", "anthropic-claude", "claude-code"]
+platforms_used: ["ollama", "oracle", "anthropic-claude"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "The team modernized a port terminal operating system with over 22,000 source files. Local LLMs extracted a four-view specification on-premises. Cloud models then generated target code from the specification only. The pipeline produced 5,451 behavioral tests and two runnable stacks."
 key_takeaways: ["A specification boundary can separate local extraction from cloud code generation.", "Prompt engineering dominated legacy documentation in this case.", "Test-first generation created a regression baseline before implementation.", "Validation did not cover production performance, security hardening, or live data."]

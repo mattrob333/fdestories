@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "production-monitoring-drift"]
 software_types: ["llm-evaluation-harness", "agentic-workflow"]
-platforms_used: ["claude-code", "openai-codex", "anthropic-claude", "oracle"]
+platforms_used: ["anthropic-claude", "openai-codex", "oracle"]
 engagement_phases: ["evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "The paper tests outcome-only evaluation for evolving enterprise agent skills. It adds process-level checks for tool selection, arguments, execution order, and database integrity. In 240 trials, most runs that passed final numerical checks still showed process deviations."
 key_takeaways: ["Outcome-only checks missed most process deviations in passing runs.", "Process checks exposed wrong tool scope, skipped readbacks, and wrong-table writes.", "Template tests can support regression coverage across specifications, models, and harnesses."]

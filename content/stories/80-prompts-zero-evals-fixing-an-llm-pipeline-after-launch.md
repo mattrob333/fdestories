@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "data-quality-silos", "unstructured-documents", "production-monitoring-drift", "hallucination-reliability"]
 software_types: ["document-extraction-idp"]
-platforms_used: ["openai-gpt-4"]
+platforms_used: ["openai"]
 engagement_phases: ["discovery-scoping", "evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "A client shipped an 80-prompt LLM pipeline to extract data from commercial real estate PDFs with no evals, audit trail, or dashboards. By month five, operators archived 70-80% of AI output. The fix focused on instrumentation, human correction audit trails, deterministic warnings, and isolated per-field prompts."
 key_takeaways: ["Instrumentation revealed concentrated failures that anecdotes hid.", "Operational friction and duplicates drove many archives, not only hallucination.", "Per-field prompt isolation enables safe iteration and traceability.", "A misleading confidence signal should be removed, not tuned."]

@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "production-monitoring-drift", "llm-as-judge-bias"]
 software_types: ["agentic-workflow", "llm-evaluation-harness", "prompt-regression-testing"]
-platforms_used: ["openai", "openai-gpt-4", "anthropic-claude"]
+platforms_used: ["openai", "anthropic-claude"]
 engagement_phases: ["evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "Static evals test only cases written before a model or prompt change. They can pass while production behavior worsens. Record the model, prompt, and context for every session. Then compare before-and-after production sessions by task type."
 key_takeaways: ["Evals cover only pre-change cases. Production sessions cover real traffic.", "Log the answering model, not only the requested model.", "Compare rates by task type and rule out traffic-mix shifts first.", "Replay real sessions before shipping and keep failures as golden cases."]

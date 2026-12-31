@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["financial-services"]
 problem_types: ["legacy-integration", "handoff-maintainability", "evaluation-measurement", "workflow-orchestration"]
 software_types: ["code-engineering-ai", "agentic-workflow"]
-platforms_used: ["claude-code", "stripe", "anthropic-claude"]
+platforms_used: ["anthropic-claude", "stripe"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Stripe built a factory from over 100 reusable prompts to build payment method integrations. An orchestrator delegates discrete steps to isolated implementation agents. Each step maps to one pull request for human review. The factory reduced integration timelines from as long as six months to two to six weeks."
 key_takeaways: ["Hardened reusable prompts beat starting from scratch on repeated integrations.", "An observer agent exposes hidden waste in otherwise successful runs.", "Prompt maintenance needs a feedback loop from real runs and reviews.", "Code-based orchestration is more predictable than an LLM orchestrator for delegation.", "Small, step-sized pull requests keep agent output reviewable."]

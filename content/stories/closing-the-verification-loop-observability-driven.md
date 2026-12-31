@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "latency-cost"]
 software_types: ["code-engineering-ai"]
-platforms_used: ["datadog", "claude-code", "openai-codex", "kafka"]
+platforms_used: ["datadog", "anthropic-claude", "openai-codex", "kafka"]
 engagement_phases: ["evaluation-hardening"]
 summary: "Datadog layered compatibility, simulation, and mirrored traffic checks after a generated Redis-compatible server passed tests with behavioral and memory issues."
 key_takeaways: ["Test compatibility at the response boundary.", "Measure resource footprint on mirrored workloads as well as microbenchmarks."]

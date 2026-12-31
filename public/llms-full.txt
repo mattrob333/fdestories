@@ -438,7 +438,7 @@ The researchers tried baseline, rules, demonstrations and ensemble configuration
 
 ### [IP-Preserving Enterprise System Modernization via LLM-Driven Specification Extraction](https://fdestories.com/stories/ip-preserving-enterprise-system-modernization-via-llm)
 
-T1, logistics-supply-chain, legacy-code-modernization, security-compliance-rbac, evaluation-measurement, legacy-integration, llm-evaluation-harness, ollama, oracle, anthropic-claude, claude-code, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T1, logistics-supply-chain, security-compliance-rbac, evaluation-measurement, legacy-integration, legacy-code-modernization, llm-evaluation-harness, ollama, oracle, anthropic-claude, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Andreas Biesdorf, Eckhard Seibert, Nicole Wengatz, Bart Carpels, Tom Schoonbaert](https://doi.org/10.1145/3832783.3834533) · 2026-10-07
 
@@ -506,7 +506,7 @@ The team modernized a port terminal operating system with over 22,000 source fil
 
 ### [RAG degrades metallurgical root cause analysis for MiMo-v2.5](https://fdestories.com/stories/rag-degrades-metallurgical-root-cause-analysis-for-mimo)
 
-T1, manufacturing, evaluation-measurement, model-capability-gaps, data-quality-silos, rag-enterprise-search, llm-evaluation-harness, bm25, openai-gpt-4, anthropic-claude, google-gemini, discovery-scoping, evaluation-hardening
+T1, manufacturing, evaluation-measurement, model-capability-gaps, data-quality-silos, rag-enterprise-search, llm-evaluation-harness, bm25, openai, anthropic-claude, google-gemini, discovery-scoping, evaluation-hardening
 
 Source: [Ahmad Ridwan Fauzi](https://doi.org/10.1016/j.rineng.2026.113136) · 2026-09-23
 
@@ -1182,7 +1182,7 @@ The team took several precautions and measurements around the trial. Before impl
 
 ### [LLM-Augmented Reverse Engineering of Business Requirements from Legacy COBOL and PL/I](https://fdestories.com/stories/llm-augmented-reverse-engineering-of-business)
 
-T1, financial-services, legacy-integration, legacy-code-modernization, evaluation-measurement, openai, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T1, financial-services, legacy-integration, evaluation-measurement, legacy-code-modernization, openai, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Ankur Kalohia](https://doi.org/10.18653/v1/2026.acl-industry.4) · 2026-01-01
 
@@ -1368,7 +1368,7 @@ T1, healthcare, unstructured-documents, model-capability-gaps, latency-cost, eva
 
 Source: [Yupeng Xu et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12753627/) · 2025-11-28
 
-T1 — Peer-reviewed NPJ Digital Medicine study combining text metrics with physician validation. The clinical scale data came from first-year resident ophthalmologists.
+T1 — Peer-reviewed npj Digital Medicine study combining text metrics with physician validation. The clinical scale data came from first-year resident ophthalmologists.
 
 
 
@@ -1608,7 +1608,7 @@ Doctors rated potential clinical severity, and the researchers incorporated thos
 
 ### [Who saved time with Epic’s patient message drafts?](https://fdestories.com/stories/an-ai-powered-strategy-for-managing-patient-messaging)
 
-T1, healthcare, evaluation-measurement, user-adoption-change-mgmt, clinical-workflow-automation, copilot-assistant, epic, openai-gpt-4, evaluation-hardening, production-rollout
+T1, healthcare, evaluation-measurement, user-adoption-change-mgmt, clinical-workflow-automation, copilot-assistant, epic, openai, evaluation-hardening, production-rollout
 
 Source: [Stephon Proctor, Greg Lawton, Shikha Sinha](https://pmc.ncbi.nlm.nih.gov/articles/PMC12328029/) · 2025-08-06
 
@@ -1747,7 +1747,7 @@ This is a literature review, so it reports no fix that the authors built or depl
 
 ### [Experimental Assessment of AI Systems for Contract Analysis and Risk Detection](https://fdestories.com/stories/experimental-assessment-of-ai-systems-for-contract)
 
-T1, legal, hallucination-reliability, evaluation-measurement, unstructured-documents, latency-cost, model-capability-gaps, contract-review-redlining, clm-contract-intelligence, llm-evaluation-harness, openai-gpt-4, anthropic-claude, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
+T1, legal, hallucination-reliability, evaluation-measurement, unstructured-documents, latency-cost, model-capability-gaps, contract-review-redlining, clm-contract-intelligence, llm-evaluation-harness, openai, anthropic-claude, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Tatiana Suplicy Barbosa, Douglas De Castro, Anand Kumar Singh, Salvatore Vitale](https://doi.org/10.48161/qtj.v5n1a81) · 2025-01-04
 
@@ -1965,7 +1965,7 @@ The study reports no redesign that was carried out. Its authors recommend ongoin
 
 ### [RouteLLM tested which requests need a stronger model](https://fdestories.com/stories/lmsys-routellm-routing)
 
-T1, horizontal-enterprise, model-routing-cost, latency-cost, evaluation-measurement, model-routing, llm-evaluation-harness, lmsys-routellm, openai-gpt-4, prototype-poc, evaluation-hardening, production-rollout
+T1, horizontal-enterprise, model-routing-cost, latency-cost, evaluation-measurement, model-routing, llm-evaluation-harness, lmsys-routellm, openai, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph E. Gonzalez, M Waleed Kadous & Ion Stoica](https://www.lmsys.org/blog/2024-07-01-routellm/) · 2024-07-01
 
@@ -2007,7 +2007,7 @@ More capable models tend to be more expensive, so routing all queries to the lar
 
 ### [Where retrieval-augmented generation fails in practice](https://fdestories.com/stories/seven-failure-points-when-engineering-a-retrieval)
 
-T1, horizontal-enterprise, evaluation-measurement, hallucination-reliability, rag-enterprise-search, llm-evaluation-harness, openai-gpt-4, evaluation-hardening
+T1, horizontal-enterprise, evaluation-measurement, hallucination-reliability, rag-enterprise-search, llm-evaluation-harness, openai, evaluation-hardening
 
 Source: [Scott Barnett, Stefanus Kurniawan, Srikanth Thudumu, Zach Brannelly, Mohamed Abdelrazek](https://acm-stag.literatumonline.com/doi/10.1145/3644815.3644945) · 2024-04-14
 
@@ -2094,7 +2094,7 @@ The study provides measured error rates for candidate components under ideal rec
 
 ### [Deploying automated ticket router across IBM enterprise](https://fdestories.com/stories/deploying-automated-ticket-router-across-ibm-enterprise)
 
-T1, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, data-quality-silos, workflow-orchestration, itsm-case-resolution, databricks-lakehouse, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T1, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, data-quality-silos, workflow-orchestration, itsm-case-resolution, databricks, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Samuel Ackerman, Lincoln Alexander, Margaret Bennett, Donglin Chen, Eitan Farchi, Autumn Houseknecht, Padmanabhan Santhanam](https://doi.org/10.1002/aaai.12079) · 2023-03-01
 
@@ -2522,7 +2522,7 @@ In the observed examinations the linked-color imaging pass produced fewer false-
 
 ### [LLM-Human Collaboration for Search Clarification Annotation](https://fdestories.com/stories/llm-human-collaboration-for-search-clarification)
 
-T1, horizontal-enterprise, evaluation-measurement, hallucination-reliability, latency-cost, llm-evaluation-harness, openai-gpt-4, anthropic-claude, cohere-command, github, cohere-north, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+T1, horizontal-enterprise, evaluation-measurement, hallucination-reliability, latency-cost, llm-evaluation-harness, openai, anthropic-claude, cohere-command, github, cohere-north, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Leila Tavakoli](https://par.nsf.gov/servlets/purl/10679547) · unknown
 
@@ -3007,7 +3007,7 @@ Replay the failed case and confirm that a previously successful case still works
 
 ### [Company-brain vault for agents: one writer only, health checks before sync, access control is the hard part](https://fdestories.com/stories/x-hannes_2p-2137920567869116528)
 
-T2, horizontal-enterprise, data-quality-silos, security-compliance-rbac, rag-enterprise-search, agent-security-guardrails, anthropic-claude, mcp, stripe, github, git, obsidian, claude-code, data-integration, security-governance
+T2, horizontal-enterprise, data-quality-silos, security-compliance-rbac, rag-enterprise-search, agent-security-guardrails, anthropic-claude, mcp, stripe, github, git, obsidian, data-integration, security-governance
 
 Source: [@hannes_2p](https://x.com/hannes_2p/status/2137920567869116528) · 2026-12-29
 
@@ -3299,7 +3299,7 @@ The author built an SRE agent that ingests Sentry webhooks through one LangGraph
 
 ### [One agent vs six subagents: measured speed, cost, and quality loss](https://fdestories.com/stories/one-agent-vs-six-subagents-measured-speed-cost)
 
-T2, horizontal-enterprise, latency-cost, evaluation-measurement, code-engineering-ai, llm-evaluation-harness, claude-code, docker, git, anthropic-claude, stripe, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, latency-cost, evaluation-measurement, code-engineering-ai, llm-evaluation-harness, anthropic-claude, docker, git, stripe, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Rubén Rangel](https://dev.to/rubenerangel/one-agent-or-six-my-ai-flow-was-slow-and-expensive-so-i-measured-it-before-changing-it-355j) · 2026-12-27
 
@@ -4755,7 +4755,7 @@ The researchers defined 15 indicators covering areas such as comprehension, comp
 
 ### [Harness optimizations cut production coding agent session cost by 51% on Opus](https://fdestories.com/stories/harness-optimizations-cut-production-coding-agent-session)
 
-T2, horizontal-enterprise, latency-cost, evaluation-measurement, code-engineering-ai, model-routing, llm-caching, anthropic-claude, openai-codex, claude-code, openai, mcp, google-gemini, prototype-poc, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, latency-cost, evaluation-measurement, code-engineering-ai, model-routing, llm-caching, anthropic-claude, openai-codex, openai, mcp, google-gemini, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Hakan Torun, Ali Yilmaz](https://arxiv.org/html/2612.11850) · 2026-12-07
 
@@ -5029,7 +5029,7 @@ The team used an LLM judge to check whether Model A answers matched scraped webs
 
 ### [Faro OS failure analysis: restart losses and supervision debt](https://fdestories.com/stories/faro-os-failure-analysis-restart-losses-and-supervision)
 
-T2, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, stakeholder-alignment, scope-creep, agentic-workflow, anthropic-claude, openai-gpt-4, google-gemini, google-cloud-run, docker, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, stakeholder-alignment, scope-creep, agentic-workflow, anthropic-claude, openai, google-gemini, google-cloud-run, docker, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Mehul Pradhan](https://doi.org/10.5281/zenodo.24756060) · 2026-12-02
 
@@ -5673,7 +5673,7 @@ Measure the gap from the caller’s last word to the first audible reply.
 
 ### [AI agents funded separately from SAP and ServiceNow platforms stall in production](https://fdestories.com/stories/ai-agents-funded-separately-from-sap-and-servicenow)
 
-T2, financial-services, healthcare, insurance, defense-gov, legacy-integration, dependency-lock-in, stakeholder-alignment, semantic-business-logic, runaway-cost-loops, agentic-workflow, finance-ap-automation, payment-reconciliation, prior-authorization-automation, anthropic-claude, salesforce-agentforce, salesforce, servicenow, sap-ecc, sap-s4hana, mcp, palantir-foundry, openai, microsoft-copilot-studio, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, financial-services, healthcare, insurance, defense-gov, legacy-integration, dependency-lock-in, stakeholder-alignment, semantic-business-logic, runaway-cost-loops, agentic-workflow, finance-ap-automation, payment-reconciliation, prior-authorization-automation, anthropic-claude, salesforce, servicenow, sap-ecc, sap-s4hana, mcp, palantir-foundry, openai, microsoft-copilot-studio, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Vipin Jain](https://www.cio.com/article/4251456/claude-copilot-and-agentforce-are-ready-are-your-sap-and-servicenow-platforms-ready.html) · 2026-11-20
 
@@ -5806,7 +5806,7 @@ Each app now has a map of security-sensitive items grouped into surfaces such as
 
 ### [The yt-mcp attachment patch confined file access](https://fdestories.com/stories/cve-2026-75612-path-traversal-in-the-add-attachment-mcp)
 
-T2, horizontal-enterprise, security-compliance-rbac, agent-excessive-agency, agent-security-guardrails, mcp, claude-code, security-governance
+T2, horizontal-enterprise, security-compliance-rbac, agent-excessive-agency, agent-security-guardrails, mcp, anthropic-claude, security-governance
 
 Source: [NotCVE](https://notcve.org/cve/CVE-2026-75612) · 2026-11-18
 
@@ -5983,7 +5983,7 @@ A support bot passed every written test question the team created. The bot then 
 
 ### [Debugging Production With AI Agents: Context, Evidence, and Steering](https://fdestories.com/stories/debugging-production-with-ai-agents-context-evidence)
 
-T2, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, latency-cost, handoff-maintainability, agentic-workflow, sre-incident-investigation, code-engineering-ai, slack, github, claude-code, openai-codex, anthropic-claude, docker, datadog, discovery-scoping, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, latency-cost, handoff-maintainability, agentic-workflow, sre-incident-investigation, code-engineering-ai, slack, github, anthropic-claude, openai-codex, docker, datadog, discovery-scoping, production-rollout, handoff-maintenance
 
 Source: [Arseniy Potapov](https://potapov.dev/blog/debugging-with-ai/) · 2026-11-09
 
@@ -6084,7 +6084,7 @@ The production privacy gate checks separately for real names and for contact det
 
 ### [Salesforce Agentforce Team Automates Atlas Reasoning Engine Engineering With Layered AI Evaluation](https://fdestories.com/stories/salesforce-agentforce-team-automates-atlas-reasoning)
 
-T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, data-quality-silos, handoff-maintainability, production-monitoring-drift, code-engineering-ai, llm-evaluation-harness, rag-enterprise-search, salesforce-agentforce, slack, salesforce, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, data-quality-silos, handoff-maintainability, production-monitoring-drift, code-engineering-ai, llm-evaluation-harness, rag-enterprise-search, salesforce, slack, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Fereydoon Vafaei](https://engineering.salesforce.com/using-ai-to-build-ai-how-agentforce-engineers-scale-automation-without-sacrificing-reliability/) · 2026-11-09
 
@@ -6195,7 +6195,7 @@ Splunk's Global Security Organization (GSO) runs the SOC that protects Splunk an
 
 ### [RECAST: Pre-registered test of agent-built COBOL migrations against legacy program](https://fdestories.com/stories/recast-pre-registered-test-of-agent-built-cobol)
 
-T2, financial-services, legacy-integration, legacy-code-modernization, evaluation-measurement, hallucination-reliability, llm-evaluation-harness, mcp, oracle, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, financial-services, legacy-integration, evaluation-measurement, hallucination-reliability, legacy-code-modernization, llm-evaluation-harness, mcp, oracle, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Bogdan Raduta](https://doi.org/10.5281/zenodo.24223974) · 2026-11-03
 
@@ -6459,7 +6459,7 @@ The team created overlapping network partitions, so a shipment can be considered
 
 ### [Mechanically-Enforced Specs for Agentic App Rebuilds](https://fdestories.com/stories/mechanically-enforced-specs-for-agentic-app-rebuilds)
 
-T2, horizontal-enterprise, evaluation-measurement, hallucination-reliability, model-capability-gaps, workflow-orchestration, handoff-maintainability, code-engineering-ai, llm-evaluation-harness, prompt-regression-testing, openai, mcp, github, openai-codex, openai-gpt-4, anthropic-claude, oracle, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, evaluation-measurement, hallucination-reliability, model-capability-gaps, workflow-orchestration, handoff-maintainability, code-engineering-ai, llm-evaluation-harness, prompt-regression-testing, openai, mcp, github, openai-codex, anthropic-claude, oracle, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Parker Fawcett](https://arxiv.org/html/2608.23616) · 2026-10-29
 
@@ -7068,7 +7068,7 @@ Francisco Izaguirre of 11x states that TTFT is a model metric and perceived late
 
 ### [How entry replay exposed COBOL-to-Java translation defects](https://fdestories.com/stories/certifying-repeatable-entry-replay-witnessesfor-cobol-to)
 
-T2, financial-services, legacy-code-modernization, evaluation-measurement, evaluation-hardening
+T2, financial-services, evaluation-measurement, legacy-code-modernization, evaluation-hardening
 
 Source: [Andras L. Ferenczi](https://arxiv.org/html/2610.27272) · 2026-10-19
 
@@ -7427,7 +7427,7 @@ A financial controller built about 50 Claude skills for reconciliations, accrual
 
 ### [Catch LLM regressions before a model upgrade ships](https://fdestories.com/stories/catch-llm-regressions-before-a-model-upgrade-ships)
 
-T2, horizontal-enterprise, evaluation-measurement, model-capability-gaps, latency-cost, llm-evaluation-harness, prompt-regression-testing, agentic-workflow, anthropic-claude, openai-gpt-4, oracle, discovery-scoping, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, evaluation-measurement, model-capability-gaps, latency-cost, llm-evaluation-harness, prompt-regression-testing, agentic-workflow, anthropic-claude, openai, oracle, discovery-scoping, evaluation-hardening, production-rollout
 
 Source: [Lukas Babaliauskas](https://www.evalshift.dev/blog/llm-regression-testing-model-upgrade) · 2026-10-12
 
@@ -7555,7 +7555,7 @@ Stripe tested prompted LLMs for fraud risk assessment. Prompted models trailed h
 
 ### [DepWareTrans: Dependency-Aware Incremental Repository Migration](https://fdestories.com/stories/depwaretrans-dependency-aware-incremental-repository)
 
-T2, horizontal-enterprise, legacy-integration, legacy-code-modernization, evaluation-measurement, code-engineering-ai, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, legacy-integration, evaluation-measurement, legacy-code-modernization, code-engineering-ai, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Sivajeet Chand, Alexander Pretschner, Steve Haupt, Derui Zhu, Sushant Kumar Pandey](https://arxiv.org/abs/2608.14128) · 2026-10-07
 
@@ -7914,7 +7914,7 @@ These effect sizes come from controlled fault-injection experiments on one six-c
 
 ### [Continuous Process-Level Evaluation for Evolving Enterprise AI Agent Skills](https://fdestories.com/stories/continuous-process-level-evaluation-for-evolving)
 
-T2, horizontal-enterprise, evaluation-measurement, production-monitoring-drift, llm-evaluation-harness, agentic-workflow, claude-code, openai-codex, anthropic-claude, oracle, evaluation-hardening, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, evaluation-measurement, production-monitoring-drift, llm-evaluation-harness, agentic-workflow, anthropic-claude, openai-codex, oracle, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Ngoc Phuoc An Vo, Aarya Mayurpalsingh Doshi, Vadim Sheinin](https://arxiv.org/abs/2610.01833) · 2026-10-01
 
@@ -7976,7 +7976,7 @@ The paper tests outcome-only evaluation for evolving enterprise agent skills. It
 
 ### [Copilot quota exhaustion forced switch to Codex for Eight.ly code review](https://fdestories.com/stories/copilot-quota-exhaustion-forced-switch-to-codex-for-eight)
 
-T2, horizontal-enterprise, evaluation-measurement, latency-cost, handoff-maintainability, code-engineering-ai, github, openai-codex, claude-code, anthropic-claude, openai, discovery-scoping, prototype-poc, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, evaluation-measurement, latency-cost, handoff-maintainability, code-engineering-ai, github, openai-codex, anthropic-claude, openai, discovery-scoping, prototype-poc, production-rollout, handoff-maintenance
 
 Source: [Michael Ashley](https://mjashley.com/writing/the-day-copilot-ran-out-of-reviews) · 2026-10-01
 
@@ -8046,7 +8046,7 @@ Copilot hit its review quota during a bug sprint on Eight.ly OS. The author swit
 
 ### [Stripe Payment Method Factory: Reusable Agent Prompts for Payment Integrations](https://fdestories.com/stories/stripe-payment-method-factory-reusable-agent-prompts)
 
-T2, financial-services, legacy-integration, handoff-maintainability, evaluation-measurement, workflow-orchestration, code-engineering-ai, agentic-workflow, claude-code, stripe, anthropic-claude, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, financial-services, legacy-integration, handoff-maintainability, evaluation-measurement, workflow-orchestration, code-engineering-ai, agentic-workflow, anthropic-claude, stripe, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [About the authors](https://stripe.dev/blog/stripes-payment-method-factory-orchestrating-agents-for-repeated-custom-integrations) · 2026-09-30
 
@@ -8120,7 +8120,7 @@ Stripe built a factory from over 100 reusable prompts to build payment method in
 
 ### [Governed Semantic Layer at 36 Billion Rows](https://fdestories.com/stories/governed-semantic-layer-at-36-billion-rows)
 
-T2, horizontal-enterprise, data-quality-silos, semantic-business-logic, evaluation-measurement, latency-cost, text-to-sql-analytics, llm-evaluation-harness, decision-intelligence-platform, databricks-lakehouse, databricks-genie, microsoft-fabric, microsoft-365-copilot, databricks-unity-catalog, snowflake, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, horizontal-enterprise, data-quality-silos, semantic-business-logic, evaluation-measurement, latency-cost, text-to-sql-analytics, llm-evaluation-harness, decision-intelligence-platform, databricks, databricks-genie, microsoft-fabric, microsoft-365-copilot, snowflake, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Atul Upadhyay](https://medium.com/@atulatul_69582/from-data-chaos-to-ai-ready-analytics-building-a-semantic-layer-at-multi-billion-row-scale-e678f0fc8601) · 2026-09-29
 
@@ -8341,7 +8341,7 @@ AI agents inherit permission models built for human users. The author reports ca
 
 ### [When the Model Retires: LLM Migration in Open-Source Applications](https://fdestories.com/stories/when-the-model-retires-llm-migration-in-open-source)
 
-T2, horizontal-enterprise, dependency-lock-in, production-monitoring-drift, model-governance-mrm, llm-evaluation-harness, openai, anthropic-claude, google-gemini, github, langchain, openai-gpt-4, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, dependency-lock-in, production-monitoring-drift, model-governance-mrm, llm-evaluation-harness, openai, anthropic-claude, google-gemini, github, langchain, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Hyungjin Lukas Kim](https://arxiv.org/abs/2609.31288) · 2026-09-25
 
@@ -8451,7 +8451,7 @@ Distyl engineering (Marilena Batatoudi, 2026-09-24) recounts a summer internship
 
 ### [Simulation screening for Nubank Card Management CX agent at 140M scale](https://fdestories.com/stories/simulation-screening-for-nubank-card-management-cx-agent)
 
-T2, financial-services, evaluation-measurement, latency-cost, hallucination-reliability, customer-support-automation, agentic-workflow, llm-evaluation-harness, openai, openai-gpt-4, google-gemini, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+T2, financial-services, evaluation-measurement, latency-cost, hallucination-reliability, customer-support-automation, agentic-workflow, llm-evaluation-harness, openai, google-gemini, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Edesio Alcoba, Kevin Rossell, Aman Gupta, and others](https://arxiv.org/abs/2609.30137) · 2026-09-24
 
@@ -8580,7 +8580,7 @@ Datadog fine-tuned Qwen3.5-9B on teacher traces from GLM-5.3 to attribute produc
 
 ### [Salesforce traced missing agent replies across fragmented session logs](https://fdestories.com/stories/ai-agent-observability-detecting-silent-ai-failures)
 
-T2, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, agentic-workflow, salesforce-agentforce, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, agentic-workflow, salesforce, evaluation-hardening, production-rollout
 
 Source: [Archana Kumari, Yushu Yao and Priya Lal](https://engineering.salesforce.com/ai-agent-observability-making-silent-production-failures-visible-and-actionable/) · 2026-09-22
 
@@ -8613,7 +8613,7 @@ The team joined events across the user journey and linked alerts to session deta
 
 ### [D-RAC: PDF Normalization and Multimodal Markdown Conversion for Retrieval-Aware Chunking](https://fdestories.com/stories/d-rac-pdf-normalization-and-multimodal-markdown)
 
-T2, horizontal-enterprise, unstructured-documents, data-quality-silos, latency-cost, hallucination-reliability, evaluation-measurement, rag-enterprise-search, llm-evaluation-harness, openai-gpt-4, google-gemini, pymupdf, aws-bedrock, pdfminer, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, horizontal-enterprise, unstructured-documents, data-quality-silos, latency-cost, hallucination-reliability, evaluation-measurement, rag-enterprise-search, llm-evaluation-harness, openai, google-gemini, pymupdf, aws-bedrock, pdfminer, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Uday Allu, Abhivanth Sivaprakash, Pratik Singh, Aman Manocha](https://arxiv.org/abs/2609.24220) · 2026-09-21
 
@@ -8737,7 +8737,7 @@ The authors propose a shared multilingual benchmark drawn from real visits. Thei
 
 ### [Why the Genie team replaced a supervisor and sub-agents with a single agent](https://fdestories.com/stories/how-we-built-agent-mode-for-genie-databricks)
 
-T2, horizontal-enterprise, workflow-orchestration, hallucination-reliability, semantic-business-logic, latency-cost, text-to-sql-analytics, agentic-workflow, databricks-genie, prototype-poc, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, workflow-orchestration, hallucination-reliability, semantic-business-logic, latency-cost, text-to-sql-analytics, agentic-workflow, databricks, databricks-genie, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Alan Lee, Ryan Ziegler](https://answers.databricks.com/we-built-agent-mode-genie-Zp9e7d2YsGc) · 2026-09-15
 
@@ -8767,7 +8767,7 @@ They removed the sub-agents and gave one agent composable SQL tools, so each sta
 
 ### [Moving settled card transitions into code cut an agent fleet's coordination spend](https://fdestories.com/stories/replacing-coordinator-model-calls-with-plain-code-michael)
 
-T2, horizontal-enterprise, latency-cost, runaway-cost-loops, workflow-orchestration, model-routing-cost, agentic-workflow, code-engineering-ai, model-routing, claude-code, openai-codex, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, latency-cost, runaway-cost-loops, workflow-orchestration, model-routing-cost, agentic-workflow, code-engineering-ai, model-routing, anthropic-claude, openai-codex, production-rollout, handoff-maintenance
 
 Source: [Michael Cabassol](https://ucby.io/projects/omnigent/deterministic) · 2026-09-13
 
@@ -9093,7 +9093,7 @@ The team built three coordinating agents for billing and collections email. A cl
 
 ### [Ferryman: Verified Oracle PL/SQL to PostgreSQL Translation with Claude](https://fdestories.com/stories/ferryman-verified-oracle-pl-sql-to-postgresql-translation)
 
-T2, horizontal-enterprise, legacy-code-modernization, hallucination-reliability, evaluation-measurement, llm-evaluation-harness, anthropic-claude, postgres, oracle, prototype-poc, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, legacy-code-modernization, llm-evaluation-harness, anthropic-claude, postgres, oracle, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Michael Tokar, CISSP](https://www.linkedin.com/posts/michael-tokar-cissp-9ba678172_github-miketokarferryman-activity-7500909457367822336-iwR9) · 2026-09-02
 
@@ -9845,7 +9845,7 @@ Snowflake built governed semantic views and used its dbt integration to version,
 
 ### [Governed AI Agentic Platform on Legacy SAP ECC](https://fdestories.com/stories/governed-ai-agentic-platform-on-legacy-sap-ecc)
 
-T2, horizontal-enterprise, manufacturing, legacy-integration, data-quality-silos, security-compliance-rbac, semantic-business-logic, evaluation-measurement, agentic-workflow, copilot-assistant, decision-intelligence-platform, fpa-forecasting, sap-ecc, claude-code, openai-codex, anthropic-claude, sap-s4hana, jira, github, workday, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, horizontal-enterprise, manufacturing, legacy-integration, data-quality-silos, security-compliance-rbac, semantic-business-logic, evaluation-measurement, agentic-workflow, copilot-assistant, decision-intelligence-platform, fpa-forecasting, sap-ecc, anthropic-claude, openai-codex, sap-s4hana, jira, github, workday, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Mo Khan](https://khanmjk-outlet.blogspot.com/2026/08/the-operating-system-of-business-how-i.html) · 2026-08-14
 
@@ -10106,7 +10106,7 @@ Nubank built customer support agents for more than 100 million users. The team u
 
 ### [Unplanned GPT-4 Migration Caused $42,000 Retry Loop and Three SEV-1 Incidents](https://fdestories.com/stories/unplanned-gpt-4-migration-caused-42-000-retry-loop-and)
 
-T2, horizontal-enterprise, latency-cost, runaway-cost-loops, hallucination-reliability, security-compliance-rbac, production-monitoring-drift, customer-support-automation, rag-enterprise-search, llm-evaluation-harness, openai-gpt-4, pinecone, datadog, slack, zendesk, openai, prototype-poc, production-rollout, evaluation-hardening, security-governance
+T2, horizontal-enterprise, latency-cost, runaway-cost-loops, hallucination-reliability, security-compliance-rbac, production-monitoring-drift, customer-support-automation, rag-enterprise-search, llm-evaluation-harness, openai, pinecone, datadog, slack, zendesk, prototype-poc, production-rollout, evaluation-hardening, security-governance
 
 Source: [Bing Wang](https://nodefunc.com/blogs/the-real-cost-of-an-unplanned-ai-migration-a-post-mortem-analysis) · 2026-08-07
 
@@ -11086,7 +11086,7 @@ The team replaced the validator model with deterministic Python built on Pydanti
 
 ### [GitLab's agent-assisted rate limiter migration and the misses it exposed](https://fdestories.com/stories/how-we-used-ai-agents-to-migrate-gitlab-rate-limiting)
 
-T2, horizontal-enterprise, legacy-code-modernization, production-monitoring-drift, workflow-orchestration, legacy-integration, code-engineering-ai, agentic-workflow, anthropic-claude, production-rollout, evaluation-hardening, handoff-maintenance
+T2, horizontal-enterprise, production-monitoring-drift, workflow-orchestration, legacy-integration, code-engineering-ai, agentic-workflow, legacy-code-modernization, anthropic-claude, production-rollout, evaluation-hardening, handoff-maintenance
 
 Source: [Sam Wiskow](https://about.gitlab.com/blog/ai-agents-for-migrating-rate-limiting-system/) · 2026-07-08
 
@@ -11178,7 +11178,7 @@ GROUND constrains LLM-generated SQL to a governed semantic layer. It supplies ap
 
 ### [Claude Code Macro Migration Analyzer for 3,500 Legacy Spreadsheets](https://fdestories.com/stories/claude-code-macro-migration-analyzer-for-3-500-legacy)
 
-T2, horizontal-enterprise, legacy-integration, security-compliance-rbac, legacy-code-modernization, claude-code, microsoft-sharepoint, power-automate, anthropic-claude, azure, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, horizontal-enterprise, legacy-integration, security-compliance-rbac, legacy-code-modernization, anthropic-claude, microsoft-sharepoint, power-automate, azure, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Kawula Dave](https://checkyourlogs.net/using-claude-code-to-help-migrate-years-of-legacy-spreadsheets-to-sharepoint-and-pinpoint-the-bad-code-buried-inside-them/) · 2026-07-03
 
@@ -11311,7 +11311,7 @@ DoorDash built an evaluation harness for Ask DoorDash, an agentic ordering exper
 
 ### [AgentMigrate: Agentic Database Migration with Execution-Grounded Validation](https://fdestories.com/stories/agentmigrate-agentic-database-migration-with-execution)
 
-T2, horizontal-enterprise, legacy-integration, evaluation-measurement, hallucination-reliability, semantic-business-logic, legacy-code-modernization, mcp, postgres, oracle, anthropic-claude, claude-code, aws-bedrock, prototype-poc, data-integration, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, legacy-integration, evaluation-measurement, hallucination-reliability, semantic-business-logic, legacy-code-modernization, mcp, postgres, oracle, anthropic-claude, aws-bedrock, prototype-poc, data-integration, evaluation-hardening, production-rollout
 
 Source: [Jinze Yu](https://dl.acm.org/doi/full/10.1145/3810991.3811630) · 2026-06-26
 
@@ -11527,7 +11527,7 @@ The partners reconfigured llm-d for the mixed cluster. Its router tracks the cac
 
 ### [Grab built Palana to contain autonomous agents away from laptop credentials](https://fdestories.com/stories/palana-part-1-why-grab-built-a-secure-platform-for)
 
-T2, horizontal-enterprise, security-compliance-rbac, agent-excessive-agency, prompt-injection-exfiltration, agent-security-guardrails, agentic-workflow, kubernetes, claude-code, slack, security-governance, production-rollout
+T2, horizontal-enterprise, security-compliance-rbac, agent-excessive-agency, prompt-injection-exfiltration, agent-security-guardrails, agentic-workflow, kubernetes, anthropic-claude, slack, security-governance, production-rollout
 
 Source: [Kevin Littlejohn](https://engineering.grab.com/palana-part-1-secure-platform-for-ai-agents) · 2026-06-19
 
@@ -11839,7 +11839,7 @@ The study tracked a personal-assistant agent runtime in production since March 2
 
 ### [RAG Assistant Hallucinated on One in Three Queries Due to Eval Distribution Gap](https://fdestories.com/stories/rag-assistant-hallucinated-on-one-in-three-queries-due-to)
 
-T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, rag-enterprise-search, azure-openai, qdrant, slack, openai, azure, langgraph, llamaindex, github, kubernetes, prototype-poc, evaluation-hardening, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, rag-enterprise-search, azure, qdrant, slack, openai, langgraph, llamaindex, github, kubernetes, prototype-poc, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Mohak Deep Singh](https://mohakdeepsingh.dev/blog/how-a-rag-system-i-built-was-hallucinating-every-third-query) · 2026-06-09
 
@@ -12093,7 +12093,7 @@ Shopify moved to one monorepo called World and built environments with Nix in ea
 
 ### [Why Claude Code needed more than repeated permission prompts](https://fdestories.com/stories/how-we-contain-claude-across-products-anthropic)
 
-T2, horizontal-enterprise, agent-excessive-agency, security-compliance-rbac, agent-security-guardrails, code-engineering-ai, anthropic-claude, claude-code, security-governance, production-rollout
+T2, horizontal-enterprise, agent-excessive-agency, security-compliance-rbac, agent-security-guardrails, code-engineering-ai, anthropic-claude, security-governance, production-rollout
 
 Source: [Anthropic Engineering](https://www.anthropic.com/research/how-we-contain-claude) · 2026-05-25
 
@@ -12151,7 +12151,7 @@ Vorel runs a grader asynchronously on each spoken turn. It compares the utteranc
 
 ### [Em-Dash in HTTP Header Caused 24-Hour Chat Outage](https://fdestories.com/stories/em-dash-in-http-header-caused-24-hour-chat-outage)
 
-T2, horizontal-enterprise, production-monitoring-drift, latency-cost, copilot-assistant, agentic-workflow, openai, anthropic-claude, google-gemini, claude-code, production-rollout, evaluation-hardening
+T2, horizontal-enterprise, production-monitoring-drift, latency-cost, copilot-assistant, agentic-workflow, openai, anthropic-claude, google-gemini, production-rollout, evaluation-hardening
 
 Source: [Juste Thales Gnimavo](https://thalesandhisaictoclaude.com/deblo/how-we-built-deblo-em-dash-killed-production) · 2026-05-19
 
@@ -12306,7 +12306,7 @@ ADR secures AI agents that use the Model Context Protocol. The system collects a
 
 ### [PRISM: Continuous Simulation and Monitoring for Enterprise Prompt Reliability](https://fdestories.com/stories/prism-continuous-simulation-and-monitoring-for-enterprise)
 
-T2, horizontal-enterprise, evaluation-measurement, production-monitoring-drift, llm-as-judge-bias, copilot-assistant, llm-evaluation-harness, prompt-regression-testing, openai, openai-gpt-4, dspy, prototype-poc, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, evaluation-measurement, production-monitoring-drift, llm-as-judge-bias, copilot-assistant, llm-evaluation-harness, prompt-regression-testing, openai, dspy, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Keshava Chaitanya, Jahnavi Gundakaram](https://arxiv.org/abs/2605.15665) · 2026-05-15
 
@@ -12433,7 +12433,7 @@ The paper describes three microservices for classification, OCR, and LLM field e
 
 ### [Production samples caught regressions a fixed eval set could miss](https://fdestories.com/stories/building-a-production-llm-evaluation-pipeline-that-caught)
 
-T2, retail-ecommerce, production-monitoring-drift, evaluation-measurement, llm-evaluation-harness, rag-enterprise-search, openai, openai-gpt-4, evaluation-hardening
+T2, retail-ecommerce, production-monitoring-drift, evaluation-measurement, llm-evaluation-harness, rag-enterprise-search, openai, evaluation-hardening
 
 Source: [Safkat Nirjash](https://nirjash.com/writing/llm-evaluation-pipeline-case-study) · 2026-05-09
 
@@ -12522,7 +12522,7 @@ The post describes an agent lifecycle of Build, Test, Deploy, and Monitor. A suc
 
 ### [LLM features in multi-tenant SaaS: capacity, schema drift, and caching gaps](https://fdestories.com/stories/llm-features-in-multi-tenant-saas-capacity-schema-drift)
 
-T2, horizontal-enterprise, retail-ecommerce, financial-services, life-sciences, latency-cost, production-monitoring-drift, evaluation-measurement, dependency-lock-in, security-compliance-rbac, agentic-workflow, llm-caching, llm-evaluation-harness, prompt-regression-testing, datadog, langchain, n8n, anthropic-claude, mcp, openai, claude-code, slack, production-rollout, evaluation-hardening, security-governance, data-integration
+T2, horizontal-enterprise, retail-ecommerce, financial-services, life-sciences, latency-cost, production-monitoring-drift, evaluation-measurement, dependency-lock-in, security-compliance-rbac, agentic-workflow, llm-caching, llm-evaluation-harness, prompt-regression-testing, datadog, langchain, n8n, anthropic-claude, mcp, openai, slack, production-rollout, evaluation-hardening, security-governance, data-integration
 
 Source: [Pedro Trindade](https://ubbin.com/why-your-agent-works-on-tuesday-notes-from-a-small-team-building-llm-features-into-a-multi-tenant-saas/) · 2026-05-07
 
@@ -12596,7 +12596,7 @@ The team ships LLM features into GFoundry, a multi-tenant B2B SaaS for talent ma
 
 ### [A SQL query can run and still answer the wrong question](https://fdestories.com/stories/microsoft-text-to-sql-frontier)
 
-T2, horizontal-enterprise, semantic-business-logic, data-quality-silos, evaluation-measurement, legacy-integration, text-to-sql-analytics, agentic-workflow, azure-databricks, databricks-genie, microsoft-agent-framework, github-copilot-cli, azure, prototype-poc, evaluation-hardening, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, semantic-business-logic, data-quality-silos, evaluation-measurement, legacy-integration, text-to-sql-analytics, agentic-workflow, databricks, azure-databricks, databricks-genie, microsoft-agent-framework, github-copilot-cli, azure, prototype-poc, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Ashley Costigane](https://devblogs.microsoft.com/microsoft-frontier-company-engineering/llm-sql-query-generation) · 2026-05-07
 
@@ -12643,7 +12643,7 @@ Microsoft Frontier Company Engineering evaluates natural-language-to-SQL agents 
 
 ### [Text-to-SQL in Production: Semantic Layer and Compiler Over Raw SQL](https://fdestories.com/stories/text-to-sql-in-production-semantic-layer-and-compiler)
 
-T2, horizontal-enterprise, semantic-business-logic, evaluation-measurement, latency-cost, hallucination-reliability, data-quality-silos, text-to-sql-analytics, dbt, snowflake-cortex, snowflake, databricks-lakehouse, airflow, bigquery, azure, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, horizontal-enterprise, semantic-business-logic, evaluation-measurement, latency-cost, hallucination-reliability, data-quality-silos, text-to-sql-analytics, dbt, snowflake-cortex, snowflake, databricks, airflow, bigquery, azure, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Dinesh Chandra](https://www.datalane-data.blog/blog/text-to-sql-in-production/) · 2026-05-06
 
@@ -12712,7 +12712,7 @@ The author shipped text-to-SQL twice. The first version generated SQL directly a
 
 ### [How Arize tests its Alyx agent with production traces and evals](https://fdestories.com/stories/how-arize-tests-ai-agents-with-traces-evals-and-ci-cd)
 
-T2, horizontal-enterprise, evaluation-measurement, production-monitoring-drift, hallucination-reliability, agentic-workflow, llm-evaluation-harness, prompt-regression-testing, openai-gpt-4, evaluation-hardening, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, evaluation-measurement, production-monitoring-drift, hallucination-reliability, agentic-workflow, llm-evaluation-harness, prompt-regression-testing, openai, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Sally-Ann DeLucia, Chris Cooning, Priyan Jindal, Jack Zhou](https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/) · 2026-05-05
 
@@ -12925,7 +12925,7 @@ The team built A2A-Attack to test enterprise AI agents with adaptive, multi-turn
 
 ### [Semantic Layer Document Improves Text-to-SQL Accuracy by 17-23 Points](https://fdestories.com/stories/semantic-layer-document-improves-text-to-sql-accuracy)
 
-T2, retail-ecommerce, semantic-business-logic, hallucination-reliability, evaluation-measurement, text-to-sql-analytics, llm-evaluation-harness, anthropic-claude, openai, openai-gpt-4, openai-codex, snowflake, snowflake-cortex, databricks-lakehouse, github, dbt, prototype-poc, evaluation-hardening
+T2, retail-ecommerce, semantic-business-logic, hallucination-reliability, evaluation-measurement, text-to-sql-analytics, llm-evaluation-harness, anthropic-claude, openai, openai-codex, snowflake, snowflake-cortex, databricks, github, dbt, prototype-poc, evaluation-hardening
 
 Source: [Michael Rumiantsau, Ivan Fokeev](https://arxiv.org/abs/2604.25149) · 2026-04-28
 
@@ -13029,7 +13029,7 @@ Qover, an embedded-insurance provider, explored AI in 2024 starting from frontli
 
 ### [RouteNLP: Closed-Loop LLM Routing Cuts Pilot Inference Cost 58%](https://fdestories.com/stories/routenlp-closed-loop-llm-routing-cuts-pilot-inference)
 
-T2, horizontal-enterprise, financial-services, legal, latency-cost, evaluation-measurement, model-routing-cost, model-routing, vllm, openai, openai-gpt-4, prototype-poc, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, financial-services, legal, latency-cost, evaluation-measurement, model-routing-cost, model-routing, vllm, openai, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Dongxin Guo, Jikun Wu, Siu Ming Yiu](https://arxiv.org/abs/2604.23577) · 2026-04-26
 
@@ -13297,7 +13297,7 @@ Ramp built on-device receipt detection for its iOS app to keep photos private. S
 
 ### [LLM-Assisted Retro-Documentation for Legacy COBOL Applications in Banking](https://fdestories.com/stories/llm-assisted-retro-documentation-for-legacy-cobol)
 
-T2, financial-services, legacy-code-modernization, hallucination-reliability, evaluation-measurement, handoff-maintainability, model-governance-mrm, llm-evaluation-harness, github, discovery-scoping, prototype-poc, evaluation-hardening, security-governance
+T2, financial-services, hallucination-reliability, evaluation-measurement, handoff-maintainability, model-governance-mrm, legacy-code-modernization, llm-evaluation-harness, github, discovery-scoping, prototype-poc, evaluation-hardening, security-governance
 
 Source: [Mahdi Latreche, Elouan Marsot, Emma Asma Daumas, Azzedine Idir Ait Said, Damien Droisy, Mariam Barry](https://dl.acm.org/doi/full/10.1145/3786170.3788390) · 2026-04-12
 
@@ -13428,7 +13428,7 @@ Netflix built an LLM-as-a-Judge system to score show synopses at scale. The syst
 
 ### [30 CVEs in 60 Days: MCP Attack Surface Analysis](https://fdestories.com/stories/30-cves-in-60-days-mcp-attack-surface-analysis)
 
-T2, horizontal-enterprise, security-compliance-rbac, prompt-injection-exfiltration, agent-excessive-agency, dependency-lock-in, agentic-workflow, agent-security-guardrails, llm-evaluation-harness, mcp, anthropic-claude, github-copilot-cli, google-gemini, claude-code, github, docker, kubernetes, git, discovery-scoping, evaluation-hardening, security-governance, production-rollout
+T2, horizontal-enterprise, security-compliance-rbac, prompt-injection-exfiltration, agent-excessive-agency, dependency-lock-in, agentic-workflow, agent-security-guardrails, llm-evaluation-harness, mcp, anthropic-claude, github-copilot-cli, google-gemini, github, docker, kubernetes, git, discovery-scoping, evaluation-hardening, security-governance, production-rollout
 
 Source: [Kuan-Hsin Lin](https://doi.org/10.5281/zenodo.19476482) · 2026-04-09
 
@@ -13677,7 +13677,7 @@ A GPT-4o support agent leaked other customers' data for 72 hours. An attacker in
 
 ### [80 prompts, zero evals: fixing an LLM pipeline after launch](https://fdestories.com/stories/80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch)
 
-T2, horizontal-enterprise, evaluation-measurement, data-quality-silos, unstructured-documents, production-monitoring-drift, hallucination-reliability, document-extraction-idp, openai-gpt-4, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, evaluation-measurement, data-quality-silos, unstructured-documents, production-monitoring-drift, hallucination-reliability, document-extraction-idp, openai, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Enrico Teotti](https://teotti.com/80-prompts-zero-evals-fixing-llm-pipeline-after-launch/) · 2026-03-25
 
@@ -13783,7 +13783,7 @@ The authors used real-world extraction stability as the deciding factor and ran 
 
 ### [How Databricks replaced manual agent review with trace judges and CI tests](https://fdestories.com/stories/costar-how-we-ship-ai-agents-at-databricks-fast-without)
 
-T2, horizontal-enterprise, evaluation-measurement, production-monitoring-drift, llm-as-judge-bias, agentic-workflow, code-engineering-ai, llm-evaluation-harness, databricks-genie, evaluation-hardening, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, evaluation-measurement, production-monitoring-drift, llm-as-judge-bias, agentic-workflow, code-engineering-ai, llm-evaluation-harness, databricks, databricks-genie, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Alkis Polyzotis](https://www.databricks.com/blog/costar-how-we-ship-ai-agents-databricks-fast-without-breaking-things) · 2026-03-20
 
@@ -13933,7 +13933,7 @@ Engineers changed the code to stop the looping bot behavior. Error rates fell an
 
 ### [Datadog tests agent-written systems against production-like workloads](https://fdestories.com/stories/closing-the-verification-loop-observability-driven)
 
-T2, horizontal-enterprise, evaluation-measurement, latency-cost, code-engineering-ai, datadog, claude-code, openai-codex, kafka, evaluation-hardening
+T2, horizontal-enterprise, evaluation-measurement, latency-cost, code-engineering-ai, datadog, anthropic-claude, openai-codex, kafka, evaluation-hardening
 
 Source: [Alp Keles](https://www.datadoghq.com/blog/ai/harness-first-agents/) · 2026-03-09
 
@@ -13992,7 +13992,7 @@ The first patch removed in-memory caching of failed public key fetches so every 
 
 ### [Ramp Financial LLM Benchmarks for OCR, Policy, and Routing](https://fdestories.com/stories/ramp-financial-llm-benchmarks-for-ocr-policy-and-routing)
 
-T2, financial-services, evaluation-measurement, unstructured-documents, latency-cost, security-compliance-rbac, document-extraction-idp, finance-ap-automation, llm-evaluation-harness, agentic-workflow, anthropic-claude, openai, google-gemini, openai-gpt-4, evaluation-hardening, production-rollout
+T2, financial-services, evaluation-measurement, unstructured-documents, latency-cost, security-compliance-rbac, document-extraction-idp, finance-ap-automation, llm-evaluation-harness, agentic-workflow, anthropic-claude, openai, google-gemini, evaluation-hardening, production-rollout
 
 Source: [Kedar Thakkar, Anton Biryukov, Ashwin Kumar](https://engineering.ramp.com/post/financial-benchmarks) · 2026-03-09
 
@@ -14349,7 +14349,7 @@ The team transcribed audio on-device and sent only text and field metadata for c
 
 ### [Claude Code replaced RAG with agentic grep](https://fdestories.com/stories/x-trq212-2027463795355095314)
 
-T2, horizontal-enterprise, model-capability-gaps, workflow-orchestration, code-engineering-ai, rag-enterprise-search, claude-code, anthropic-claude, prototype-poc, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, model-capability-gaps, workflow-orchestration, code-engineering-ai, rag-enterprise-search, anthropic-claude, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [@trq212](https://x.com/trq212/status/2027463795355095314) · 2026-02-27
 
@@ -14497,7 +14497,7 @@ Dropbox Dash uses retrieval-augmented generation for enterprise search. A traine
 
 ### [Case-Aware LLM-as-a-Judge Evaluation for Enterprise Multi-Turn RAG](https://fdestories.com/stories/case-aware-llm-as-a-judge-evaluation-for-enterprise-multi)
 
-T2, horizontal-enterprise, evaluation-measurement, llm-as-judge-bias, hallucination-reliability, rag-enterprise-search, llm-evaluation-harness, openai, openai-gpt-4, azure, azure-openai, evaluation-hardening, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, evaluation-measurement, llm-as-judge-bias, hallucination-reliability, rag-enterprise-search, llm-evaluation-harness, openai, azure, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Mukul Chhabra, Luigi Medrano, Arush Verma](https://arxiv.org/abs/2602.20379) · 2026-02-23
 
@@ -14557,7 +14557,7 @@ The paper targets multi-turn, case-based enterprise RAG in technical support and
 
 ### [Stripe Minions Part 2: Devboxes, Blueprints, and Unattended Coding Agents](https://fdestories.com/stories/stripe-minions-part-2-devboxes-blueprints-and-unattended)
 
-T2, financial-services, agent-excessive-agency, latency-cost, evaluation-measurement, handoff-maintainability, code-engineering-ai, agentic-workflow, mcp, stripe, anthropic-claude, claude-code, slack, notion-ai, prototype-poc, data-integration, evaluation-hardening, production-rollout
+T2, financial-services, agent-excessive-agency, latency-cost, evaluation-measurement, handoff-maintainability, code-engineering-ai, agentic-workflow, mcp, stripe, anthropic-claude, slack, notion-ai, prototype-poc, data-integration, evaluation-hardening, production-rollout
 
 Source: [Alistair Gray](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) · 2026-02-19
 
@@ -15132,7 +15132,7 @@ The team deployed a RAG system for credit policy question answering in April 202
 
 ### [Portable Skill Agentic RAG for Customer Support Resolution Workflows](https://fdestories.com/stories/portable-skill-agentic-rag-for-customer-support)
 
-T2, horizontal-enterprise, unstructured-documents, latency-cost, handoff-maintainability, evaluation-measurement, rag-enterprise-search, customer-support-automation, agentic-workflow, claude-code, bm25, openai-gpt-4, anthropic-claude, prototype-poc, data-integration, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, unstructured-documents, latency-cost, handoff-maintainability, evaluation-measurement, rag-enterprise-search, customer-support-automation, agentic-workflow, anthropic-claude, bm25, openai, prototype-poc, data-integration, evaluation-hardening, production-rollout
 
 Source: [Istok Bako, Bonan Min, Tiffany Shao, Claire Cheng, Yashar Mehdad](https://arxiv.org/abs/2610.14428) · 2026-01-01
 
@@ -15316,7 +15316,7 @@ Echelon decomposed tasks into orchestrated sub-agents with interface contracts. 
 
 ### [Spotify checks the scope of agent edits before opening a pull request](https://fdestories.com/stories/background-coding-agents-predictable-results-through)
 
-T2, media-entertainment, hallucination-reliability, workflow-orchestration, code-engineering-ai, agentic-workflow, mcp, claude-code, prototype-poc, evaluation-hardening
+T2, media-entertainment, hallucination-reliability, workflow-orchestration, code-engineering-ai, agentic-workflow, mcp, anthropic-claude, prototype-poc, evaluation-hardening
 
 Source: [Spotify Engineering](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) · 2025-12-09
 
@@ -15345,7 +15345,7 @@ Spotify gave the agent a single verification tool through MCP. Independent verif
 
 ### [Semantic Attacks on Tool-Augmented LLMs via MCP Descriptor Manipulation](https://fdestories.com/stories/semantic-attacks-on-tool-augmented-llms-via-mcp)
 
-T2, horizontal-enterprise, prompt-injection-exfiltration, agent-excessive-agency, security-compliance-rbac, agentic-workflow, agent-security-guardrails, mcp, openai-gpt-4, discovery-scoping, evaluation-hardening, security-governance, production-rollout
+T2, horizontal-enterprise, prompt-injection-exfiltration, agent-excessive-agency, security-compliance-rbac, agentic-workflow, agent-security-guardrails, mcp, openai, discovery-scoping, evaluation-hardening, security-governance, production-rollout
 
 Source: [Saeid Jamshidi](https://arxiv.org/abs/2512.06556) · 2025-12-06
 
@@ -15628,7 +15628,7 @@ DoorDash built an internal agentic platform to unify knowledge spread across wik
 
 ### [Spotify replaces complex migration scripts with a background coding agent](https://fdestories.com/stories/1-500-prs-later-spotify-s-journey-with-our-background)
 
-T2, media-entertainment, legacy-code-modernization, workflow-orchestration, handoff-maintainability, code-engineering-ai, agentic-workflow, mcp, slack, github, prototype-poc, production-rollout, handoff-maintenance
+T2, media-entertainment, workflow-orchestration, handoff-maintainability, code-engineering-ai, agentic-workflow, legacy-code-modernization, mcp, slack, github, prototype-poc, production-rollout, handoff-maintenance
 
 Source: [Max Charas, Marc Bruggmann](https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1) · 2025-11-06
 
@@ -15658,7 +15658,7 @@ The team replaced the deterministic migration script with an agent that follows 
 
 ### [GenAI Agent for Partner-Guest Messaging at Booking.com](https://fdestories.com/stories/genai-agent-for-partner-guest-messaging-at-booking-com)
 
-T2, horizontal-enterprise, data-quality-silos, hallucination-reliability, latency-cost, evaluation-measurement, security-compliance-rbac, agentic-workflow, customer-support-automation, llm-evaluation-harness, langgraph, kubernetes, openai, weaviate, kafka, mcp, openai-gpt-4, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, horizontal-enterprise, data-quality-silos, hallucination-reliability, latency-cost, evaluation-measurement, security-compliance-rbac, agentic-workflow, customer-support-automation, llm-evaluation-harness, langgraph, kubernetes, openai, weaviate, kafka, mcp, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Başak Tuğçe Eskili](https://booking.ai/building-a-genai-agent-for-partner-guest-messaging-f54afb72e6cf) · 2025-10-31
 
@@ -15888,7 +15888,7 @@ The authors recommend reviewing delegated authorization so retrieval respects th
 
 ### [A sales lead exposed a gap in Agentforce controls](https://fdestories.com/stories/noma-forcedleak-agentforce-prompt-injection)
 
-T2, horizontal-enterprise, prompt-injection-exfiltration, security-compliance-rbac, agent-excessive-agency, agent-security-guardrails, agentic-workflow, salesforce-agentforce, salesforce, security-governance, production-rollout, evaluation-hardening
+T2, horizontal-enterprise, prompt-injection-exfiltration, security-compliance-rbac, agent-excessive-agency, agent-security-guardrails, agentic-workflow, salesforce, security-governance, production-rollout, evaluation-hardening
 
 Source: [Sasi Levi](https://noma.security/blog/forcedleak-agent-risks-exposed-in-salesforce-agentforce) · 2025-09-25
 
@@ -15925,7 +15925,7 @@ Review stored records when a security incident involves untrusted data. A new in
 
 ### [Three serving bugs degraded Claude responses](https://fdestories.com/stories/a-postmortem-of-three-recent-issues-anthropic)
 
-T2, horizontal-enterprise, production-monitoring-drift, hallucination-reliability, copilot-assistant, anthropic-claude, aws-bedrock, vertex-ai, claude-code, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, production-monitoring-drift, hallucination-reliability, copilot-assistant, anthropic-claude, aws-bedrock, vertex-ai, evaluation-hardening, production-rollout
 
 Source: [Anthropic Engineering](https://www.anthropic.com/research/a-postmortem-of-three-recent-issues) · 2025-09-17
 
@@ -15958,7 +15958,7 @@ Engineers corrected the mapping between context lengths and server pools and dep
 
 ### [Supabase scopes MCP access after a prompt injection demonstration](https://fdestories.com/stories/defense-in-depth-for-mcp-servers)
 
-T2, horizontal-enterprise, prompt-injection-exfiltration, security-compliance-rbac, agent-security-guardrails, supabase, mcp, cursor, claude-code, security-governance
+T2, horizontal-enterprise, prompt-injection-exfiltration, security-compliance-rbac, agent-security-guardrails, supabase, mcp, cursor, anthropic-claude, security-governance
 
 Source: [Bil Harmer](https://supabase.com/blog/defense-in-depth-mcp) · 2025-09-16
 
@@ -16320,7 +16320,7 @@ Instacart built Maple to run millions of LLM prompts in batch mode. Maple handle
 
 ### [How a Bahmni developer chose a display control for migration](https://fdestories.com/stories/research-review-rebuild)
 
-T2, healthcare, legacy-code-modernization, legacy-integration, code-engineering-ai, mcp, anthropic-claude, hl7-fhir, discovery-scoping, prototype-poc
+T2, healthcare, legacy-integration, legacy-code-modernization, code-engineering-ai, mcp, anthropic-claude, hl7-fhir, discovery-scoping, prototype-poc
 
 Source: [Rahul Ramesh](https://www.martinfowler.com/articles/research-review-rebuild.html) · 2025-08-27
 
@@ -16427,7 +16427,7 @@ PagerDuty built an on-demand script that submits questions individually and capt
 
 ### [Shipping an AI Mentor that Hallucinates to Production](https://fdestories.com/stories/shipping-an-ai-mentor-that-hallucinates-to-production)
 
-T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, latency-cost, workflow-orchestration, copilot-assistant, code-engineering-ai, llm-evaluation-harness, openai-gpt-4, bigquery, anthropic-claude, claude-code, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, latency-cost, workflow-orchestration, copilot-assistant, code-engineering-ai, llm-evaluation-harness, openai, bigquery, anthropic-claude, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Miłosz Smółka](https://threedots.tech/post/ai-agent-that-lies/) · 2025-08-06
 
@@ -16559,7 +16559,7 @@ A fine-tuned LLM email auto-responder shipped without a kill switch. A Friday mo
 
 ### [RedactOR: LLM Framework for Clinical Data De-Identification](https://fdestories.com/stories/redactor-llm-framework-for-clinical-data-de-identification)
 
-T2, healthcare, security-compliance-rbac, data-quality-silos, latency-cost, unstructured-documents, document-extraction-idp, llm-evaluation-harness, oracle, openai, openai-gpt-4, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, healthcare, security-compliance-rbac, data-quality-silos, latency-cost, unstructured-documents, document-extraction-idp, llm-evaluation-harness, oracle, openai, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Praphul Singh, Charlotte Dzialo, Jangwon Kim, Sumana Srivatsa, Irfan Bulu, Sri Gadde, Krishnaram Kenthapadi](https://arxiv.org/html/2505.18380) · 2025-07-24
 
@@ -16892,7 +16892,7 @@ ByteDance deployed ODIA to speed LLM function calling in a music application. Th
 
 ### [Prompt Migration for Tursio Enterprise Search Across GPT Upgrades](https://fdestories.com/stories/prompt-migration-for-tursio-enterprise-search-across-gpt)
 
-T2, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, hallucination-reliability, model-capability-gaps, rag-enterprise-search, text-to-sql-analytics, prompt-regression-testing, openai, openai-gpt-4, openai-codex, anthropic-claude, snowflake, databricks-lakehouse, microsoft-fabric, bigquery, azure, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
+T2, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, hallucination-reliability, model-capability-gaps, rag-enterprise-search, text-to-sql-analytics, prompt-regression-testing, openai, openai-codex, anthropic-claude, snowflake, databricks, microsoft-fabric, bigquery, azure, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Shivani Tripathi, Pushpanjali Nema, Aditya Halder, Shi Qiao, Alekh Jindal](https://arxiv.org/abs/2507.05573) · 2025-07-08
 
@@ -17248,7 +17248,7 @@ The work built a measurement layer rather than a repair. An independent Fact-Con
 
 ### [Why Salesforce kept a handoff in its support agent](https://fdestories.com/stories/salesforce-agentforce-500k-lessons)
 
-T2, horizontal-enterprise, user-adoption-change-mgmt, evaluation-measurement, stakeholder-alignment, data-quality-silos, workflow-orchestration, customer-support-automation, agentic-workflow, copilot-assistant, salesforce, salesforce-agentforce, salesforce-data-cloud, discovery-scoping, data-integration, prototype-poc, production-rollout, adoption-training, evaluation-hardening
+T2, horizontal-enterprise, user-adoption-change-mgmt, evaluation-measurement, stakeholder-alignment, data-quality-silos, workflow-orchestration, customer-support-automation, agentic-workflow, copilot-assistant, salesforce, salesforce-data-cloud, discovery-scoping, data-integration, prototype-poc, production-rollout, adoption-training, evaluation-hardening
 
 Source: [Bernard Slowey (SVP, Digital Customer Success), via Salesforce News](https://salesforce.com/news/stories/agentforce-customer-support-lessons-learned/) · 2025-04-22
 
@@ -17293,7 +17293,7 @@ Salesforce News (2025-04-22) interviews Bernard Slowey, SVP of Digital Customer 
 
 ### [Salesforce measures AI provider health with live probes](https://fdestories.com/stories/monitoring-openai-and-ai-providers-with-real-time)
 
-T2, horizontal-enterprise, production-monitoring-drift, latency-cost, sre-incident-investigation, salesforce, salesforce-agentforce, openai, azure-openai, google-gemini, aws-lambda, slack, production-rollout
+T2, horizontal-enterprise, production-monitoring-drift, latency-cost, sre-incident-investigation, salesforce, openai, azure, google-gemini, aws-lambda, slack, production-rollout
 
 Source: [Scott Chang and Indira Iyer](https://engineering.salesforce.com/detecting-openai-ai-provider-issues-in-under-10-minutes-with-a-new-observability-system/) · 2025-04-01
 
@@ -17385,7 +17385,7 @@ ZenML replaced manual review of LLM case studies with an automated classificatio
 
 ### [Salesforce traced Agentforce Data Library latency to redundant retrieval queries](https://fdestories.com/stories/how-agentforce-data-library-powers-rag-with-99-99-uptime)
 
-T2, horizontal-enterprise, latency-cost, hallucination-reliability, enterprise-search-permissions, production-monitoring-drift, rag-enterprise-search, customer-support-automation, salesforce, salesforce-agentforce, salesforce-data-cloud, production-rollout, evaluation-hardening, security-governance
+T2, horizontal-enterprise, latency-cost, hallucination-reliability, enterprise-search-permissions, production-monitoring-drift, rag-enterprise-search, customer-support-automation, salesforce, salesforce-data-cloud, production-rollout, evaluation-hardening, security-governance
 
 Source: [Lily Xiao](https://engineering.salesforce.com/optimizing-ai-retrieval-how-agentforce-data-library-powers-rag-with-99-99-uptime/) · 2025-03-10
 
@@ -17546,7 +17546,7 @@ LinkedIn built SQL Bot to turn natural language questions into SQL inside DARWIN
 
 ### [Automated metrics failed to predict the quality of LLM comments on MUMPS and assembly](https://fdestories.com/stories/leveraging-llms-for-legacy-code-modernization-challenges)
 
-T2, healthcare, horizontal-enterprise, legacy-code-modernization, evaluation-measurement, code-engineering-ai, llm-evaluation-harness, prototype-poc, evaluation-hardening
+T2, healthcare, horizontal-enterprise, evaluation-measurement, code-engineering-ai, legacy-code-modernization, llm-evaluation-harness, prototype-poc, evaluation-hardening
 
 Source: [Colin Diggs et al.](https://arxiv.org/abs/2411.14971) · 2024-11-22
 
@@ -17734,7 +17734,7 @@ Barry McCardel spent almost five years in a forward-deployed role at Palantir (e
 
 ### [Datadog Bits AI postmortem drafts: cost, quality, and safety trade-offs](https://fdestories.com/stories/datadog-bits-ai-postmortem-drafts-cost-quality-and-safety)
 
-T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, latency-cost, data-quality-silos, security-compliance-rbac, sre-incident-investigation, llm-evaluation-harness, model-routing, datadog, datadog-bits-investigation, slack, openai, openai-gpt-4, anthropic-claude, confluence, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, latency-cost, data-quality-silos, security-compliance-rbac, sre-incident-investigation, llm-evaluation-harness, model-routing, datadog, datadog-bits-investigation, slack, openai, anthropic-claude, confluence, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Tran Le, Till Pieper, Gillian McGarvey](https://www.datadoghq.com/blog/engineering/llms-for-postmortems/) · 2024-09-23
 
@@ -17801,7 +17801,7 @@ Datadog built a Bits AI feature to draft postmortems from Incident Management me
 
 ### [Tuning ELSER Hybrid Search for RAG Relevance in Elastic Support Assistant](https://fdestories.com/stories/tuning-elser-hybrid-search-for-rag-relevance-in-elastic)
 
-T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, data-quality-silos, rag-enterprise-search, customer-support-automation, elasticsearch, bm25, openai, github, azure, azure-openai, prototype-poc, data-integration, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, data-quality-silos, rag-enterprise-search, customer-support-automation, elasticsearch, bm25, openai, github, azure, prototype-poc, data-integration, evaluation-hardening, production-rollout
 
 Source: [Antonio Schönmann](https://www.elastic.co/search-labs/blog/elser-rag-search-for-relevance) · 2024-08-22
 
@@ -17863,7 +17863,7 @@ Elastic tuned hybrid search for its customer support RAG assistant. The team com
 
 ### [Coinbase CB-GPT: Multi-cloud, multi-LLM platform lessons](https://fdestories.com/stories/coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons)
 
-T2, financial-services, latency-cost, hallucination-reliability, evaluation-measurement, dependency-lock-in, security-compliance-rbac, rag-enterprise-search, customer-support-automation, copilot-assistant, llm-evaluation-harness, aws-bedrock, vertex-ai, azure-openai, openai-gpt-4, anthropic-claude, google-gemini, openai, azure, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, financial-services, latency-cost, hallucination-reliability, evaluation-measurement, dependency-lock-in, security-compliance-rbac, rag-enterprise-search, customer-support-automation, copilot-assistant, llm-evaluation-harness, aws-bedrock, vertex-ai, azure, openai, anthropic-claude, google-gemini, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Varsha Mahadevan, Rajarshi Gupta](https://www.coinbase.com/blog/lessons-from-launching-enterprise-grade-genAI-solutions-at-Coinbase) · 2024-08-07
 
@@ -18102,7 +18102,7 @@ Comcast standardized internal documents into text, divided them into chunks with
 
 ### [Field Experiment on GitHub Copilot Productivity at Microsoft and Accenture](https://fdestories.com/stories/field-experiment-on-github-copilot-productivity)
 
-T2, horizontal-enterprise, evaluation-measurement, user-adoption-change-mgmt, code-engineering-ai, github, openai-gpt-4, openai, glean, replit, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, evaluation-measurement, user-adoption-change-mgmt, code-engineering-ai, github, openai, glean, replit, evaluation-hardening, production-rollout
 
 Source: [Kevin Zheyuan Cui, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, Tobias Salz](https://doi.org/10.21428/e4baedd9.3ad85f1c) · 2024-03-27
 
@@ -18195,7 +18195,7 @@ Instacart redesigned its Feature Store and added Feature Marketplace, bringing f
 
 ### [MDN AI Explain postmortem: launch, feedback, and rollback](https://fdestories.com/stories/mdn-ai-explain-postmortem-launch-feedback-and-rollback)
 
-T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, user-adoption-change-mgmt, stakeholder-alignment, rag-enterprise-search, copilot-assistant, openai, openai-gpt-4, supabase, github, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, user-adoption-change-mgmt, stakeholder-alignment, rag-enterprise-search, copilot-assistant, openai, supabase, github, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [The MDN Team](https://developer.mozilla.org/en-US/blog/ai-explain-postmortem/) · 2023-07-11
 
@@ -18473,7 +18473,7 @@ Kevin, who worked in developer advocacy, sat with employees and watched them try
 
 ### [AI-Assisted Legacy Modernization in a Brazilian Bank](https://fdestories.com/stories/ai-assisted-legacy-modernization-in-a-brazilian-bank)
 
-T2, financial-services, legacy-integration, legacy-code-modernization, handoff-maintainability, stakeholder-alignment, evaluation-measurement, code-engineering-ai, jira, confluence, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, financial-services, legacy-integration, handoff-maintainability, stakeholder-alignment, evaluation-measurement, legacy-code-modernization, code-engineering-ai, jira, confluence, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Bruno Pereira Soares; Manoel Valerio da Silveira Neto](https://cbsoft.sbc.org.br/2026/data/papers/sbes/AI-Assisted%20Legacy%20Modernization%20in%20a%20Brazilian%20Bank.pdf) · unknown
 
@@ -18796,7 +18796,7 @@ The paper maps six agentic threat categories to US and EU financial regulation o
 
 ### [Training compact models to summarize COBOL migration constraints](https://fdestories.com/stories/costar-data-synthesis-driven-constraint-aware-cobol)
 
-T2, horizontal-enterprise, legacy-code-modernization, model-capability-gaps, fine-tuning-mlops, evaluation-hardening, prototype-poc
+T2, horizontal-enterprise, model-capability-gaps, legacy-code-modernization, fine-tuning-mlops, evaluation-hardening, prototype-poc
 
 Source: [arXiv](https://arxiv.org/abs/2609.11332v1) · unknown
 
@@ -19290,7 +19290,7 @@ The team fine-tuned a larger reference retriever, aligned a smaller encoder's qu
 
 ### [Salesforce migrates Own Archive from Apex to Core Java](https://fdestories.com/stories/how-ai-driven-refactoring-cut-legacy-code-migration-to)
 
-T2, horizontal-enterprise, legacy-code-modernization, handoff-maintainability, code-engineering-ai, salesforce, evaluation-hardening
+T2, horizontal-enterprise, handoff-maintainability, legacy-code-modernization, code-engineering-ai, salesforce, evaluation-hardening
 
 Source: [Lilach Nachmias](https://engineering.salesforce.com/how-ai-driven-refactoring-cut-a-2-year-legacy-code-migration-to-4-months/) · unknown
 
@@ -19319,7 +19319,7 @@ The team tested and translated dependencies first, then used validated lower-lev
 
 ### [Everforth Apex adds a reliability layer around Databricks Genie](https://fdestories.com/stories/how-do-we-make-databricks-genie-reliable-enough-everforth)
 
-T2, energy-utilities, semantic-business-logic, evaluation-measurement, text-to-sql-analytics, databricks-genie, databricks-apps, databricks-unity-catalog, production-rollout
+T2, energy-utilities, semantic-business-logic, evaluation-measurement, text-to-sql-analytics, databricks-genie, databricks-apps, databricks, production-rollout
 
 Source: [Everforth Apex Engineering](https://www.apexsystems.com/insights/article/how-do-we-make-databricks-genie-reliable-enough) · unknown
 
@@ -19551,7 +19551,7 @@ The authors measured incidental protections from some existing framework constra
 
 ### [Modernising Legacy Code using AI: Smals Research Cases](https://fdestories.com/stories/modernising-legacy-code-using-ai-smals-research-cases)
 
-T2, defense-gov, legacy-integration, legacy-code-modernization, evaluation-measurement, handoff-maintainability, semantic-business-logic, rag-enterprise-search, code-engineering-ai, github-copilot-cli, claude-code, microsoft-teams, anthropic-claude, mcp, microsoft-sharepoint, postgres, oracle, kubernetes, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, defense-gov, legacy-integration, evaluation-measurement, handoff-maintainability, semantic-business-logic, legacy-code-modernization, rag-enterprise-search, code-engineering-ai, github-copilot-cli, anthropic-claude, microsoft-teams, mcp, microsoft-sharepoint, postgres, oracle, kubernetes, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Koen Vanderkimpen](https://www.smalsresearch.be/wp-content/uploads/2026/10/devoxx2026-legacy-and-AI-slides.pdf) · unknown
 
@@ -19692,7 +19692,7 @@ The project builds a RAG pipeline for messy, multi-document mortgage loan files.
 
 ### [Oracle 19c to SQL Server 2022 Migration Preprocessing With Claude Code and No Real Data](https://fdestories.com/stories/oracle-19c-to-sql-server-2022-migration-preprocessing)
 
-T2, horizontal-enterprise, legacy-integration, security-compliance-rbac, evaluation-measurement, handoff-maintainability, code-engineering-ai, legacy-code-modernization, claude-code, oracle, anthropic-claude, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T2, horizontal-enterprise, legacy-integration, security-compliance-rbac, evaluation-measurement, handoff-maintainability, code-engineering-ai, legacy-code-modernization, anthropic-claude, oracle, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Hideyuki Chinda](https://bestnetllc.co.jp/en/docs/oracle19c-sqlserver2022-ai-preprocessing-en/) · unknown
 
@@ -19960,7 +19960,7 @@ Shopify fine-tuned open models on improved task trajectories to beat frontier ba
 
 ### [Small fine-tuned Qwen3-4B vs Claude Opus on Banking77 intent routing](https://fdestories.com/stories/small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77)
 
-T2, financial-services, evaluation-measurement, latency-cost, llm-evaluation-harness, model-routing, anthropic-claude, github, claude-code, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+T2, financial-services, evaluation-measurement, latency-cost, llm-evaluation-harness, model-routing, anthropic-claude, github, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Vishal Jadhav](https://github.com/Vc555s/small-vs-frontier) · unknown
 
@@ -20188,7 +20188,7 @@ The research lists 20 MCP failure modes at scale. Tool definitions, schema chang
 
 ### [What breaks when you switch models on 320 production-style items](https://fdestories.com/stories/what-breaks-when-you-switch-models-on-320-production)
 
-T2, horizontal-enterprise, evaluation-measurement, latency-cost, hallucination-reliability, semantic-business-logic, customer-support-automation, document-extraction-idp, llm-evaluation-harness, google-gemini, anthropic-claude, openai, openai-gpt-4, evaluation-hardening, production-rollout
+T2, horizontal-enterprise, evaluation-measurement, latency-cost, hallucination-reliability, semantic-business-logic, customer-support-automation, document-extraction-idp, llm-evaluation-harness, google-gemini, anthropic-claude, openai, evaluation-hardening, production-rollout
 
 Source: [KH Labs](https://www.khlabs.dev/research/model-migration/) · unknown
 
@@ -20727,7 +20727,7 @@ The API returns 202 Accepted at once and runs OCR in a separate process, reporti
 
 ### [Mapping a 35-Million-Line Mainframe in 4 Days with a Code Graph](https://fdestories.com/stories/mapping-a-35-million-line-mainframe-in-4-days-with-a-code)
 
-T3, financial-services, telecom, legacy-integration, legacy-code-modernization, evaluation-measurement, semantic-business-logic, code-engineering-ai, llm-evaluation-harness, google-gemini, mcp, postgres, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+T3, financial-services, telecom, legacy-integration, evaluation-measurement, semantic-business-logic, legacy-code-modernization, code-engineering-ai, llm-evaluation-harness, google-gemini, mcp, postgres, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Stephen Chin, Neeraj Deshmukh](https://ai.engineer/talks/oWqsBuhRRZ4-we-mapped-35-million-line-mainframe) · 2026-11-06
 
@@ -21279,7 +21279,7 @@ Similar wording does not show whether an LLM answer works for an application. RO
 
 ### [Blue Pearl replaced fragile spreadsheet reporting with a reviewed migration](https://fdestories.com/stories/how-blue-pearl-built-a-repeatable-modernization-practice)
 
-T3, financial-services, legacy-code-modernization, legacy-integration, aws-lambda, data-integration, evaluation-hardening
+T3, financial-services, legacy-integration, legacy-code-modernization, aws-lambda, data-integration, evaluation-hardening
 
 Source: [IBM Product Blog](https://www.ibm.com/new/product-blog/how-blue-pearl-built-a-repeatable-modernization-practice-with-ibm-bob) · 2026-10-02
 
@@ -21412,7 +21412,7 @@ redBus runs post-trip feedback campaigns across India to capture passenger ratin
 
 ### [Why Notion replaced its agent’s custom XML with Markdown](https://fdestories.com/stories/simon-last-latent-space)
 
-T3, horizontal-enterprise, model-capability-gaps, workflow-orchestration, agentic-workflow, copilot-assistant, notion-ai, openai-gpt-4, prototype-poc
+T3, horizontal-enterprise, model-capability-gaps, workflow-orchestration, agentic-workflow, copilot-assistant, notion-ai, openai, prototype-poc
 
 Source: [Latent Space](https://latent.space/wiki/simon-last-ab6453c4/) · 2026-09-17
 
@@ -21586,7 +21586,7 @@ SaaStr's Jason Lemkin reports Anique Drumright, Harvey's Chief Product Officer, 
 
 ### [Salesforce Agentic Testing Evolved Through Four Phases](https://fdestories.com/stories/salesforce-agentic-testing-evolved-through-four-phases)
 
-T3, horizontal-enterprise, evaluation-measurement, hallucination-reliability, latency-cost, data-quality-silos, workflow-orchestration, llm-evaluation-harness, customer-support-automation, salesforce, salesforce-agentforce, mcp, playwright, evaluation-hardening, production-rollout, data-integration
+T3, horizontal-enterprise, evaluation-measurement, hallucination-reliability, latency-cost, data-quality-silos, workflow-orchestration, llm-evaluation-harness, customer-support-automation, salesforce, mcp, playwright, evaluation-hardening, production-rollout, data-integration
 
 Source: [John Liang](https://www.testmuai.com/blog/salesforce-agentic-testing-phases/) · 2026-09-05
 
@@ -21695,7 +21695,7 @@ Krafton's company-wide AI transformation (AX) let any employee freely use genera
 
 ### [GSK Scales Databricks Genie Across 37 Manufacturing Sites](https://fdestories.com/stories/gsk-scales-databricks-genie-across-37-manufacturing-sites)
 
-T3, manufacturing, logistics-supply-chain, life-sciences, latency-cost, semantic-business-logic, evaluation-measurement, user-adoption-change-mgmt, production-monitoring-drift, text-to-sql-analytics, llm-evaluation-harness, databricks-genie, databricks-unity-catalog, databricks-lakehouse, openai, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T3, manufacturing, logistics-supply-chain, life-sciences, latency-cost, semantic-business-logic, evaluation-measurement, user-adoption-change-mgmt, production-monitoring-drift, text-to-sql-analytics, llm-evaluation-harness, databricks-genie, databricks, openai, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Virjini](https://answers.databricks.com/scaling-genie-production-gsk-s-enterprise-ai-bi-factory-bhA6leq4BdY) · 2026-08-27
 
@@ -21764,7 +21764,7 @@ GSK Global Supply Chain moved Databricks Genie from proof-of-concept to producti
 
 ### [UniFi cut AI agent costs 95% by consolidating sub-agents and using prompt caching](https://fdestories.com/stories/unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents)
 
-T3, horizontal-enterprise, runaway-cost-loops, latency-cost, llm-as-judge-bias, evaluation-measurement, agentic-workflow, llm-caching, llm-evaluation-harness, langsmith, openai, openai-gpt-4, anthropic-claude, langchain, azure, notion-ai, prototype-poc, evaluation-hardening, production-rollout
+T3, horizontal-enterprise, runaway-cost-loops, latency-cost, llm-as-judge-bias, evaluation-measurement, agentic-workflow, llm-caching, llm-evaluation-harness, langsmith, openai, anthropic-claude, langchain, azure, notion-ai, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Connor Heggie](https://exa.ai/library/podcast/hyr9htrmv6x/episode/q5nr1vrkfjz) · 2026-08-13
 
@@ -21953,7 +21953,7 @@ Release decisions followed the risk of each capability. Maven withheld benefits 
 
 ### [Salesforce restricts Agentforce outbound destinations after ForcedLeak](https://fdestories.com/stories/post-forcedleak-hardening-agentforce-against-prompt)
 
-T3, horizontal-enterprise, prompt-injection-exfiltration, security-compliance-rbac, agent-security-guardrails, salesforce-agentforce, security-governance
+T3, horizontal-enterprise, prompt-injection-exfiltration, security-compliance-rbac, agent-security-guardrails, salesforce, security-governance
 
 Source: [CloudCounsel Engineering](https://www.softwareinsights.dev/posts/salesforce-agentforce-forcedleak-prompt-injection-hardening/) · 2026-07-12
 
@@ -22294,7 +22294,7 @@ Revolut shifted AI governance from individual models to use cases. The company b
 
 ### [Airbnb Agentic AI Adoption Without Mandates](https://fdestories.com/stories/airbnb-agentic-ai-adoption-without-mandates)
 
-T3, horizontal-enterprise, user-adoption-change-mgmt, evaluation-measurement, handoff-maintainability, code-engineering-ai, agentic-workflow, claude-code, jira, openai-codex, slack, discovery-scoping, prototype-poc, production-rollout, adoption-training
+T3, horizontal-enterprise, user-adoption-change-mgmt, evaluation-measurement, handoff-maintainability, code-engineering-ai, agentic-workflow, anthropic-claude, jira, openai-codex, slack, discovery-scoping, prototype-poc, production-rollout, adoption-training
 
 Source: [Christopher Sanson, Madison Capps](https://exa.ai/library/podcast/nkpk6pnzcb8/episode/dplnpxcfn4g) · 2026-06-22
 
@@ -22678,7 +22678,7 @@ DigiKey, a global electronic-components distributor, processes hundreds of thous
 
 ### [Intercom Replaced GPT-4 Summarization With Fine-Tuned Qwen 14B](https://fdestories.com/stories/intercom-replaced-gpt-4-summarization-with-fine-tuned)
 
-T3, horizontal-enterprise, latency-cost, evaluation-measurement, hallucination-reliability, customer-support-automation, rag-enterprise-search, fine-tuning-mlops, openai-gpt-4, intercom, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T3, horizontal-enterprise, latency-cost, evaluation-measurement, hallucination-reliability, customer-support-automation, rag-enterprise-search, fine-tuning-mlops, openai, intercom, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Fergal Reid](https://www.youtube.com/watch?v=M3jIBplHl1w) · 2026-02-26
 
@@ -22980,7 +22980,7 @@ Booking.com built tool-calling intent detection before agent frameworks became c
 
 ### [Why Agentforce Voice tests reported 70-second delays](https://fdestories.com/stories/how-ai-driven-testing-enabled-sub-second-latency-for)
 
-T3, horizontal-enterprise, latency-cost, evaluation-measurement, voice-ai, customer-support-automation, salesforce-agentforce, evaluation-hardening, production-rollout
+T3, horizontal-enterprise, latency-cost, evaluation-measurement, voice-ai, customer-support-automation, salesforce, evaluation-hardening, production-rollout
 
 Source: [Angie Howard](https://engineering.salesforce.com/how-ai-driven-testing-enabled-sub-second-latency-for-agentforce-voice/) · 2025-12-08
 
@@ -23047,7 +23047,7 @@ Tampa General Hospital and Palantir Technologies were honored as Partnership of 
 
 ### [Intercom Fin: 65% Resolution Rate Through Context Engineering and Production A/B Tests](https://fdestories.com/stories/intercom-fin-65-resolution-rate-through-context)
 
-T3, horizontal-enterprise, evaluation-measurement, hallucination-reliability, latency-cost, pilot-scoping-pricing, llm-as-judge-bias, customer-support-automation, llm-evaluation-harness, openai-gpt-4, anthropic-claude, salesforce, intercom, shopify, notion-ai, evaluation-hardening, production-rollout, adoption-training
+T3, horizontal-enterprise, evaluation-measurement, hallucination-reliability, latency-cost, pilot-scoping-pricing, llm-as-judge-bias, customer-support-automation, llm-evaluation-harness, openai, anthropic-claude, salesforce, intercom, shopify, notion-ai, evaluation-hardening, production-rollout, adoption-training
 
 Source: [Nathan Labenz](https://www.cognitiverevolution.ai/the-customer-service-revolution-building-fin-with-eoghan-mccabe-fergal-reid-of-intercom/) · 2025-10-04
 
@@ -23699,7 +23699,7 @@ The team shipped a GKE troubleshooter that passed offline evals but failed in pr
 
 ### [How Atlassian narrowed the tables behind Genie answers](https://fdestories.com/stories/atlassian-s-journey-of-using-ai-bi-genie-from-pilot-to)
 
-T3, horizontal-enterprise, semantic-business-logic, data-quality-silos, text-to-sql-analytics, databricks-genie, databricks-unity-catalog, dbt, confluence, data-integration, evaluation-hardening, production-rollout
+T3, horizontal-enterprise, semantic-business-logic, data-quality-silos, text-to-sql-analytics, databricks-genie, databricks, dbt, confluence, data-integration, evaluation-hardening, production-rollout
 
 Source: [Manav Trivedi and Prakash Reddy](https://www.databricks.com/dataaisummit/session/atlassians-journey-using-aibi-genie-pilot-production-and-whats-next) · unknown
 
@@ -23850,7 +23850,7 @@ StoneGate Specialty Insurance routed too many clean claims to SIU review. Techni
 
 ### [Databricks Genie Accuracy Improved With Metric Views and Testing](https://fdestories.com/stories/databricks-genie-accuracy-improved-with-metric-views)
 
-T3, horizontal-enterprise, data-quality-silos, hallucination-reliability, semantic-business-logic, evaluation-measurement, production-monitoring-drift, text-to-sql-analytics, llm-evaluation-harness, prompt-regression-testing, databricks-genie, databricks-unity-catalog, databricks-lakehouse, discovery-scoping, data-integration, evaluation-hardening, production-rollout
+T3, horizontal-enterprise, data-quality-silos, hallucination-reliability, semantic-business-logic, evaluation-measurement, production-monitoring-drift, text-to-sql-analytics, llm-evaluation-harness, prompt-regression-testing, databricks-genie, databricks, discovery-scoping, data-integration, evaluation-hardening, production-rollout
 
 Source: [Krishna Bhupatiraju](https://www.databricks.com/dataaisummit/session/supercharging-genie-performance-metric-views) · unknown
 
@@ -24156,7 +24156,7 @@ Google Cloud's customer story for Luxia Agro (partner: Nider) describes a struct
 
 ### [How Ironclad kept contract edits small](https://fdestories.com/stories/ironclad-ai-assist-gpt4)
 
-T3, legal, unstructured-documents, hallucination-reliability, user-adoption-change-mgmt, data-quality-silos, contract-review-redlining, document-extraction-idp, agentic-workflow, openai, openai-gpt-4, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout, adoption-training
+T3, legal, unstructured-documents, hallucination-reliability, user-adoption-change-mgmt, data-quality-silos, contract-review-redlining, document-extraction-idp, agentic-workflow, openai, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout, adoption-training
 
 Source: [OpenAI (reporting Cai GoGwilt, Chief Architect, and Jason Boehmig, CEO, Ironclad)](https://openai.com/index/ironclad/) · unknown
 
@@ -24264,7 +24264,7 @@ Lance Martin describes a shift from model training to model orchestration. Teams
 
 ### [LangChain Open Deep Research: Context Engineering at Scale](https://fdestories.com/stories/langchain-open-deep-research-context-engineering-at-scale)
 
-T3, horizontal-enterprise, latency-cost, evaluation-measurement, workflow-orchestration, hallucination-reliability, production-monitoring-drift, agentic-workflow, rag-enterprise-search, llm-caching, langchain, mcp, openai, anthropic-claude, google-gemini, huggingface, claude-code, langgraph, shopify, prototype-poc, data-integration, evaluation-hardening, production-rollout
+T3, horizontal-enterprise, latency-cost, evaluation-measurement, workflow-orchestration, hallucination-reliability, production-monitoring-drift, agentic-workflow, rag-enterprise-search, llm-caching, langchain, mcp, openai, anthropic-claude, google-gemini, huggingface, langgraph, shopify, prototype-poc, data-integration, evaluation-hardening, production-rollout
 
 Source: [Lance Martin](https://www.zenml.io/llmops-database/context-engineering-and-agent-development-at-scale-building-open-deep-research) · unknown
 
@@ -24375,7 +24375,7 @@ MCG's KLAS Points of Light case study documents a payer/provider/HIT-vendor coll
 
 ### [How Morgan Stanley advisors graded summaries](https://fdestories.com/stories/openai-morgan-stanley-evals)
 
-T3, financial-services, evaluation-measurement, hallucination-reliability, security-compliance-rbac, data-quality-silos, user-adoption-change-mgmt, rag-enterprise-search, copilot-assistant, openai, openai-gpt-4, salesforce, evaluation-hardening, production-rollout, adoption-training, handoff-maintenance
+T3, financial-services, evaluation-measurement, hallucination-reliability, security-compliance-rbac, data-quality-silos, user-adoption-change-mgmt, rag-enterprise-search, copilot-assistant, openai, salesforce, evaluation-hardening, production-rollout, adoption-training, handoff-maintenance
 
 Source: [OpenAI (customer story with Morgan Stanley)](https://openai.com/customer-stories/morgan-stanley) · unknown
 
@@ -24505,7 +24505,7 @@ Riskified's case study (2024) for Ring (an Amazon company): Ring wanted generous
 
 ### [First American kept sales reps in charge of outbound messages](https://fdestories.com/stories/salesforce-first-american-agentforce)
 
-T3, financial-services, horizontal-enterprise, crm-data-hygiene, data-quality-silos, stakeholder-alignment, security-compliance-rbac, revops-crm-automation, copilot-assistant, salesforce-agentforce, salesforce, salesforce-data-cloud, discovery-scoping, prototype-poc, data-integration, production-rollout, adoption-training
+T3, financial-services, horizontal-enterprise, crm-data-hygiene, data-quality-silos, stakeholder-alignment, security-compliance-rbac, revops-crm-automation, copilot-assistant, salesforce, salesforce-data-cloud, discovery-scoping, prototype-poc, data-integration, production-rollout, adoption-training
 
 Source: [Salesforce (reporting Julie Trinh and Rob Law, First American)](https://salesforce.com/customer-stories/firstamerican) · unknown
 
@@ -24670,7 +24670,7 @@ Stripe built Kai as an internal company agent. Kai uses projects to set context,
 
 ### [Stripe Minions: AI agents land 1,300 PRs weekly with human review only](https://fdestories.com/stories/stripe-minions-ai-agents-land-1-300-prs-weekly-with-human)
 
-T3, financial-services, workflow-orchestration, evaluation-measurement, user-adoption-change-mgmt, code-engineering-ai, agentic-workflow, slack, jira, claude-code, stripe, anthropic-claude, mcp, sierra-agent-os, playwright, prototype-poc, production-rollout, adoption-training
+T3, financial-services, workflow-orchestration, evaluation-measurement, user-adoption-change-mgmt, code-engineering-ai, agentic-workflow, slack, jira, anthropic-claude, stripe, mcp, sierra-agent-os, playwright, prototype-poc, production-rollout, adoption-training
 
 Source: [Steve Kaliski](https://www.youtube.com/watch?v=o5Mi5SYSDnY) · unknown
 
@@ -25278,7 +25278,7 @@ Outshift's Internet of Cognition team studied multi-agent systems over the past 
 
 ### [Databricks routes coding sessions by cost and task difficulty](https://fdestories.com/stories/how-we-cut-our-coding-agent-costs-by-50-in-production)
 
-T4, horizontal-enterprise, model-routing-cost, evaluation-measurement, model-routing, code-engineering-ai, llm-evaluation-harness, claude-code, openai-codex, mcp, evaluation-hardening
+T4, horizontal-enterprise, model-routing-cost, evaluation-measurement, model-routing, code-engineering-ai, llm-evaluation-harness, anthropic-claude, openai-codex, mcp, evaluation-hardening
 
 Source: [Databricks Engineering](https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router) · 2026-12-09
 
@@ -25420,7 +25420,7 @@ The author reports that every production agent deployment observed had an infini
 
 ### [Catch LLM drift by comparing production sessions before and after a model change](https://fdestories.com/stories/catch-llm-drift-by-comparing-production-sessions-before)
 
-T4, horizontal-enterprise, evaluation-measurement, production-monitoring-drift, llm-as-judge-bias, agentic-workflow, llm-evaluation-harness, prompt-regression-testing, openai, openai-gpt-4, anthropic-claude, evaluation-hardening, production-rollout, handoff-maintenance
+T4, horizontal-enterprise, evaluation-measurement, production-monitoring-drift, llm-as-judge-bias, agentic-workflow, llm-evaluation-harness, prompt-regression-testing, openai, anthropic-claude, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Oodle Engineering](https://www.oodle.ai/articles/llm-drift-after-model-change) · 2026-11-11
 
@@ -25791,7 +25791,7 @@ Thomson Reuters' blog (2026-08-21) traces CoCounsel from Casetext's March 1, 202
 
 ### [Handling long documents and large outputs in Databricks document extraction](https://fdestories.com/stories/databricks-document-intelligence-pushing-the-frontier-for)
 
-T4, horizontal-enterprise, unstructured-documents, model-capability-gaps, latency-cost, document-extraction-idp, agentic-workflow, databricks-lakehouse, data-integration, evaluation-hardening, production-rollout
+T4, horizontal-enterprise, unstructured-documents, model-capability-gaps, latency-cost, document-extraction-idp, agentic-workflow, databricks, data-integration, evaluation-hardening, production-rollout
 
 Source: [Jane Zhang, Arnav Singhvi, Ivan Zhou, Archika Dogra, Matthew Ding, Nihit Desai](https://www.databricks.com/blog/databricks-document-intelligence-pushing-frontier-complex-document-extraction) · 2026-08-18
 
@@ -25988,7 +25988,7 @@ Autonomous Bedrock agents can retry failed tool calls and keep running after use
 
 ### [Routing and Guardrails After a $705 Day of LLM Spend](https://fdestories.com/stories/routing-and-guardrails-after-a-705-day-of-llm-spend)
 
-T4, horizontal-enterprise, runaway-cost-loops, latency-cost, model-routing-cost, evaluation-measurement, model-routing, llm-evaluation-harness, anthropic-claude, claude-code, slack, github, kubernetes, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
+T4, horizontal-enterprise, runaway-cost-loops, latency-cost, model-routing-cost, evaluation-measurement, model-routing, llm-evaluation-harness, anthropic-claude, slack, github, kubernetes, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [ThakiCloud Engineering](https://thakicloud.com/tech-blog/en/llmops/llm-cost-routing-guardrails/) · 2026-06-21
 
@@ -26057,7 +26057,7 @@ A $705 single-day Anthropic bill triggered a one-month cost audit. The audit fou
 
 ### [What Databricks engineers had to move before building AI](https://fdestories.com/stories/databricks-fde-launch)
 
-T4, financial-services, media-entertainment, horizontal-enterprise, telecom, data-quality-silos, legacy-integration, stakeholder-alignment, handoff-maintainability, agentic-workflow, text-to-sql-analytics, copilot-assistant, decision-intelligence-platform, databricks-lakehouse, databricks-genie, databricks-apps, databricks-unity-catalog, discovery-scoping, data-integration, prototype-poc, production-rollout, adoption-training, handoff-maintenance
+T4, financial-services, media-entertainment, horizontal-enterprise, telecom, data-quality-silos, legacy-integration, stakeholder-alignment, handoff-maintainability, agentic-workflow, text-to-sql-analytics, copilot-assistant, decision-intelligence-platform, databricks, databricks-genie, databricks-apps, discovery-scoping, data-integration, prototype-poc, production-rollout, adoption-training, handoff-maintenance
 
 Source: [Jason Martin](https://www.databricks.com/blog/forward-deployed-engineering-delivering-business-outcomes-ai) · 2026-06-11
 
@@ -26101,7 +26101,7 @@ Databricks announces the launch of its Forward Deployed Engineering organization
 
 ### [Thoughtworks mapped a 15-million-line mainframe](https://fdestories.com/stories/thoughtworks-automotive-mainframe-modernization)
 
-T4, manufacturing, legacy-code-modernization, legacy-integration, evaluation-measurement, data-quality-silos, code-engineering-ai, thoughtworks-ai-works, discovery-scoping, prototype-poc, data-integration, evaluation-hardening, production-rollout
+T4, manufacturing, legacy-integration, evaluation-measurement, data-quality-silos, legacy-code-modernization, code-engineering-ai, thoughtworks-ai-works, discovery-scoping, prototype-poc, data-integration, evaluation-hardening, production-rollout
 
 Source: [Thoughtworks](https://www.thoughtworks.com/en-us/clients/mainframe-modernization-ai) · 2026-06-02
 
@@ -26461,7 +26461,7 @@ A DTC apparel returns voice agent refunded $4,200 after a prompt injection. The 
 
 ### [Salesforce Agentforce Debugging Reduced from Two Weeks to One Day with Query-Driven Observability](https://fdestories.com/stories/salesforce-agentforce-debugging-reduced-from-two-weeks)
 
-T4, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, unstructured-documents, security-compliance-rbac, handoff-maintainability, rag-enterprise-search, agent-security-guardrails, salesforce-agentforce, salesforce-data-cloud, salesforce, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
+T4, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, unstructured-documents, security-compliance-rbac, handoff-maintainability, rag-enterprise-search, agent-security-guardrails, salesforce, salesforce-data-cloud, discovery-scoping, evaluation-hardening, production-rollout, handoff-maintenance
 
 Source: [Kishore Chaganti](https://engineering.salesforce.com/reducing-agentforce-ai-debugging-from-two-weeks-to-same-day-with-query-driven-observability/) · 2026-04-13
 
@@ -26528,7 +26528,7 @@ Salesforce engineers built query-driven observability for Agentforce using Einst
 
 ### [Read the COBOL before translating it](https://fdestories.com/stories/aws-cobol-modernization-learnings)
 
-T4, financial-services, defense-gov, manufacturing, horizontal-enterprise, legacy-code-modernization, legacy-integration, evaluation-measurement, security-compliance-rbac, code-engineering-ai, aws-transform, discovery-scoping, prototype-poc, data-integration, evaluation-hardening, production-rollout
+T4, financial-services, defense-gov, manufacturing, horizontal-enterprise, legacy-integration, evaluation-measurement, security-compliance-rbac, legacy-code-modernization, code-engineering-ai, aws-transform, discovery-scoping, prototype-poc, data-integration, evaluation-hardening, production-rollout
 
 Source: [Dr. Asa Kalavade](https://aws.amazon.com/blogs/machine-learning/learnings-from-cobol-modernization-in-the-real-world/) · 2026-02-26
 
@@ -26641,7 +26641,7 @@ Aden built ERP automation for construction PO and invoice reconciliation over fo
 
 ### [AI COBOL to Java Migration Failed on Hidden COPYBOOK Dependency; Knowledge Graph Fix](https://fdestories.com/stories/ai-cobol-to-java-migration-failed-on-hidden-copybook)
 
-T4, financial-services, legacy-integration, legacy-code-modernization, hallucination-reliability, evaluation-measurement, handoff-maintainability, llm-evaluation-harness, openai-gpt-4, anthropic-claude, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T4, financial-services, legacy-integration, hallucination-reliability, evaluation-measurement, handoff-maintainability, legacy-code-modernization, llm-evaluation-harness, openai, anthropic-claude, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Ashutosh Singhal](https://veriprajna.com/blog/ai-cobol-java-migration-knowledge-graphs) · 2026-02-05
 
@@ -26754,7 +26754,7 @@ AWS frames LLM inference as expensive and slow when the same or similar requests
 
 ### [Flexion tested ten models on COBOL explanations](https://fdestories.com/stories/flexion-cobol-ai-explainability)
 
-T4, healthcare, defense-gov, legacy-code-modernization, evaluation-measurement, data-quality-silos, code-engineering-ai, anthropic-claude, discovery-scoping, prototype-poc, evaluation-hardening
+T4, healthcare, defense-gov, evaluation-measurement, data-quality-silos, legacy-code-modernization, code-engineering-ai, anthropic-claude, discovery-scoping, prototype-poc, evaluation-hardening
 
 Source: [Flexion](https://flexion.us/case-study/cobol-ai-modernization/) · 2026-01-26
 
@@ -26933,7 +26933,7 @@ Zingle reviews SQL, dbt, Airflow, and Spark changes in GitHub PRs. It predicts w
 
 ### [LangChain Rebuilt Its Chatbot Using Docs, Knowledge Base, and Codebase Subagents](https://fdestories.com/stories/langchain-rebuilt-its-chatbot-using-docs-knowledge-base)
 
-T4, horizontal-enterprise, enterprise-search-permissions, evaluation-measurement, latency-cost, production-monitoring-drift, rag-enterprise-search, agentic-workflow, copilot-assistant, llm-evaluation-harness, langchain, langgraph, langsmith, anthropic-claude, openai, claude-code, google-gemini, notion-ai, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T4, horizontal-enterprise, enterprise-search-permissions, evaluation-measurement, latency-cost, production-monitoring-drift, rag-enterprise-search, agentic-workflow, copilot-assistant, llm-evaluation-harness, langchain, langgraph, langsmith, anthropic-claude, openai, google-gemini, notion-ai, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Liam Bush](https://www.langchain.com/blog/rebuilding-chat-langchain) · 2025-11-05
 
@@ -27039,7 +27039,7 @@ Illia Pinchuk (founder of Bastivo and CEO of insurtech DICEUS) reports on AI ado
 
 ### [Teaching Databricks Genie Field Jargon for Plant Operators](https://fdestories.com/stories/teaching-databricks-genie-field-jargon-for-plant-operators)
 
-T4, manufacturing, semantic-business-logic, hallucination-reliability, user-adoption-change-mgmt, text-to-sql-analytics, field-service-dispatch, databricks-genie, databricks-apps, databricks-lakehouse, mcp, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+T4, manufacturing, semantic-business-logic, hallucination-reliability, user-adoption-change-mgmt, text-to-sql-analytics, field-service-dispatch, databricks-genie, databricks-apps, databricks, mcp, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
 
 Source: [Roberto Coluccio](https://community.databricks.com/t5/technical-blog/an-example-of-ai-coworker-for-people-who-have-never-queried-data/ba-p/175076) · 2024-10-30
 
@@ -27696,7 +27696,7 @@ Ask a reviewer to grade a held-out example before trusting the score.
 
 ### [CVE-2026-160584: MCP health-check hook ran injected server names as shell commands](https://fdestories.com/stories/x-si_threatledger-2137595947735769292)
 
-T5, horizontal-enterprise, security-compliance-rbac, prompt-injection-exfiltration, agent-security-guardrails, mcp, anthropic-claude, cursor, claude-code, security-governance
+T5, horizontal-enterprise, security-compliance-rbac, prompt-injection-exfiltration, agent-security-guardrails, mcp, anthropic-claude, cursor, security-governance
 
 Source: [@SI_ThreatLedger](https://x.com/si_threatledger/status/2137595947735769292) · 2026-12-28
 
@@ -28185,7 +28185,7 @@ Repeat the request with a read-only identity and inspect the action log.
 
 ### [Claude Code bug report: agent deployed to production on a stale 'deploy once QA passes' approval](https://fdestories.com/stories/x-dmshirochenko-2135787428325560603)
 
-T5, horizontal-enterprise, workflow-orchestration, agentic-workflow, anthropic-claude, claude-code, production-rollout
+T5, horizontal-enterprise, workflow-orchestration, agentic-workflow, anthropic-claude, production-rollout
 
 Source: [@dmshirochenko](https://x.com/dmshirochenko/status/2135787428325560603) · 2026-12-23
 
@@ -28691,7 +28691,7 @@ Give every agent a provable non-human identity, close exposed internal tools, an
 
 ### [Fine-Tuned Small Models Match Frontier LLMs on Fixed-Label Classification at Lower Cost](https://fdestories.com/stories/fine-tuned-small-models-match-frontier-llms-on-fixed)
 
-T5, horizontal-enterprise, latency-cost, evaluation-measurement, model-capability-gaps, llm-evaluation-harness, model-routing, openai, anthropic-claude, google-cloud-run, huggingface, vllm, lmsys-routellm, openai-gpt-4, github, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+T5, horizontal-enterprise, latency-cost, evaluation-measurement, model-capability-gaps, llm-evaluation-harness, model-routing, openai, anthropic-claude, google-cloud-run, huggingface, vllm, lmsys-routellm, github, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
 
 Source: [Surya](https://inferencetribune.com/story/is-an-llm-overkill-for-classification-usually-fine-tuned-small-models-match-it-a) · 2026-11-25
 

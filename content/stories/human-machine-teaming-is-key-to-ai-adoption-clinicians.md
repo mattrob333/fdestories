@@ -2,7 +2,7 @@
 id: "human-machine-teaming-is-key-to-ai-adoption-clinicians"
 title: "Why clinicians adopted the TREWS sepsis alert"
 author: "Katharine E. Henry"
-organization: "NPJ Digital Medicine"
+organization: "npj Digital Medicine"
 date: "2022-07-21"
 url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9304371/"
 source_type: "research-paper"
@@ -42,4 +42,4 @@ TREWS used patient history and clinical presentation to produce a risk score fro
 
 ## Source
 
-[Katharine E. Henry](https://pmc.ncbi.nlm.nih.gov/articles/PMC9304371/) · NPJ Digital Medicine · 2022-07-21
+[Katharine E. Henry](https://pmc.ncbi.nlm.nih.gov/articles/PMC9304371/) · npj Digital Medicine · 2022-07-21

@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "evaluation-measurement"]
 software_types: ["code-engineering-ai", "model-routing", "llm-caching"]
-platforms_used: ["anthropic-claude", "openai-codex", "claude-code", "openai", "mcp", "google-gemini"]
+platforms_used: ["anthropic-claude", "openai-codex", "openai", "mcp", "google-gemini"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "The team measured token cost inside puq code, a production terminal coding agent. The harness, not the model, chose most tokens through fixed optimizations and a small decision model. Optimizations cut a twelve-turn session cost by 51% on Claude Opus 5.5 and 28% on Sonnet 5.5 with tests passing."
 key_takeaways: ["Harness choices drive most token cost in a coding agent.", "Fixed optimizations and decision-model routing both cut session cost.", "Levers must be measured on whole sessions before shipping."]

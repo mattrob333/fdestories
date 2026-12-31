@@ -9,7 +9,7 @@ source_type: "interview-podcast"
 industries: ["horizontal-enterprise"]
 problem_types: ["user-adoption-change-mgmt", "evaluation-measurement", "handoff-maintainability"]
 software_types: ["code-engineering-ai", "agentic-workflow"]
-platforms_used: ["claude-code", "jira", "openai-codex", "slack"]
+platforms_used: ["anthropic-claude", "jira", "openai-codex", "slack"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "production-rollout", "adoption-training"]
 summary: "Airbnb built an internal AI platform called AirChat. Engineers adopted agentic AI without a mandate. Non-developers in finance, design, and operations also started using coding agents. The team now plans asynchronous agents that run in the background."
 key_takeaways: ["Airbnb reached high agentic adoption without mandates.", "Coding speed shifts bottlenecks to review and coordination.", "Quality monitoring must continue as throughput rises."]

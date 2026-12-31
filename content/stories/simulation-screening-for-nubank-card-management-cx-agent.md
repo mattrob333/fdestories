@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["financial-services"]
 problem_types: ["evaluation-measurement", "latency-cost", "hallucination-reliability"]
 software_types: ["customer-support-automation", "agentic-workflow", "llm-evaluation-harness"]
-platforms_used: ["openai", "openai-gpt-4", "google-gemini"]
+platforms_used: ["openai", "google-gemini"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "Nubank used the Snowglobe simulator to screen Card Delivery and Card Management chat agents before live deployment. Synthetic customers and mock tools enabled multi-step tests without production backends. Simulation-guided changes improved live tNPS and self-service rate in A/B tests."
 key_takeaways: ["Simulation screened agents before customers saw failures.", "Mock tools enabled multi-step workflows without production backends.", "Simulation-guided iteration produced measurable live tNPS and SSR gains."]

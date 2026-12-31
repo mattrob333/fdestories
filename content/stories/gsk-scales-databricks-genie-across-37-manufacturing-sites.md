@@ -9,7 +9,7 @@ source_type: "interview-podcast"
 industries: ["manufacturing", "logistics-supply-chain", "life-sciences"]
 problem_types: ["latency-cost", "semantic-business-logic", "evaluation-measurement", "user-adoption-change-mgmt", "production-monitoring-drift"]
 software_types: ["text-to-sql-analytics", "llm-evaluation-harness"]
-platforms_used: ["databricks-genie", "databricks-unity-catalog", "databricks-lakehouse", "openai"]
+platforms_used: ["databricks-genie", "databricks", "openai"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "GSK Global Supply Chain moved Databricks Genie from proof-of-concept to production for 37 manufacturing sites. The team used a managed semantic layer, tiered query routing, semantic caching, request tracing, and CI/CD for Genie spaces. Benchmarking against gold-standard SQL and co-creation with business teams supported adoption."
 key_takeaways: ["Model business logic in data, not only in prompts.", "Use SQL examples to teach logic to the model.", "Cache and route before invoking Genie.", "Benchmark every space change.", "Trace hops to find latency sources."]

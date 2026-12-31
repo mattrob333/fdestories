@@ -7,7 +7,7 @@ date: "unknown"
 url: "https://engineering.salesforce.com/how-ai-driven-refactoring-cut-a-2-year-legacy-code-migration-to-4-months/"
 source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
-problem_types: ["legacy-code-modernization", "handoff-maintainability"]
+problem_types: ["handoff-maintainability"]
 software_types: ["legacy-code-modernization", "code-engineering-ai"]
 platforms_used: ["salesforce"]
 engagement_phases: ["evaluation-hardening"]

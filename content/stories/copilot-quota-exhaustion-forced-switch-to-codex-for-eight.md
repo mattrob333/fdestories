@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "latency-cost", "handoff-maintainability"]
 software_types: ["code-engineering-ai"]
-platforms_used: ["github", "openai-codex", "claude-code", "anthropic-claude", "openai"]
+platforms_used: ["github", "openai-codex", "anthropic-claude", "openai"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "production-rollout", "handoff-maintenance"]
 summary: "Copilot hit its review quota during a bug sprint on Eight.ly OS. The author switched all imogenlabs repos to Codex for pull request review. Codex reviewed and fixed its own findings through the CLI, but one pull request needed seven reviews to merge."
 key_takeaways: ["Review quota can stop all merges under a strict merge rule.", "Reviewer output creates reading and verification work for the operator.", "CLI-based fix retrieval avoids fragile web-page workflows.", "Specific thread IDs and named findings improve agent fix reliability."]

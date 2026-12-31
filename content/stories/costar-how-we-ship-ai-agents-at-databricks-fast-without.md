@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "production-monitoring-drift", "llm-as-judge-bias"]
 software_types: ["agentic-workflow", "code-engineering-ai", "llm-evaluation-harness"]
-platforms_used: ["databricks-genie"]
+platforms_used: ["databricks", "databricks-genie"]
 engagement_phases: ["evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "Manual run-and-review of agents was slow and prone to regressions. Databricks built coSTAR with scenario tests, MLflow traces and expert-aligned LLM judges, cutting change verification from two weeks to hours."
 key_takeaways: ["Turn every production bug into a scenario in the test suite.", "Persist traces so judges can be changed and re-scored without rerunning agents.", "Align judges with human expert scores before letting them drive refinement."]

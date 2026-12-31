@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["financial-services"]
 problem_types: ["latency-cost", "hallucination-reliability", "evaluation-measurement", "dependency-lock-in", "security-compliance-rbac"]
 software_types: ["rag-enterprise-search", "customer-support-automation", "copilot-assistant", "llm-evaluation-harness"]
-platforms_used: ["aws-bedrock", "vertex-ai", "azure-openai", "openai-gpt-4", "anthropic-claude", "google-gemini", "openai", "azure"]
+platforms_used: ["aws-bedrock", "vertex-ai", "azure", "openai", "anthropic-claude", "google-gemini"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Coinbase built CB-GPT as a unified, multi-cloud, multi-LLM interface for enterprise GenAI. The platform adds RAG, guardrails, evaluation, rate limiting, and semantic caching. It serves both engineers via API and non-technical staff via a no-code Studio."
 key_takeaways: ["Enterprise GenAI needs latency and availability controls, not accuracy alone.", "Model choice must be revisitable as leaderboards change.", "RAG and guardrails are launch requirements for customer-facing use.", "A shared platform lets non-ML teams ship use cases faster."]

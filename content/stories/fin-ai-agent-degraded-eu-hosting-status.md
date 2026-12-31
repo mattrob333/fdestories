@@ -2,7 +2,7 @@
 id: "fin-ai-agent-degraded-eu-hosting-status"
 title: "Fin lost response availability after a model dependency changed"
 author: "Fin Engineering"
-organization: "Fin"
+organization: "Fin.ai"
 date: "unknown"
 url: "https://statuspage.incident.io/fin-regions/eu-hosting/incidents/01KPQVXJ31TJH3VH7AK9ZZ4HZ2/write-up"
 source_type: "postmortem"
@@ -46,4 +46,4 @@ Engineers reverted the code change. They introduced the fix at 10:21 UTC and rep
 
 ## Source
 
-[Fin Engineering](https://statuspage.incident.io/fin-regions/eu-hosting/incidents/01KPQVXJ31TJH3VH7AK9ZZ4HZ2/write-up) · Fin · unknown
+[Fin Engineering](https://statuspage.incident.io/fin-regions/eu-hosting/incidents/01KPQVXJ31TJH3VH7AK9ZZ4HZ2/write-up) · Fin.ai · unknown

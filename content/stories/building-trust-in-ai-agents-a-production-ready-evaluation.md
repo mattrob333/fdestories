@@ -2,7 +2,7 @@
 id: "building-trust-in-ai-agents-a-production-ready-evaluation"
 title: "Catching confident wrong numbers in an AWS internal sales agent system"
 author: "Rui Li, Alok Singh, Bharathi Srinivasan, Chandana Srinivas, Mihir Gadgil, Madhu Samhitha Vangara"
-organization: "Amazon Web Services"
+organization: "AWS"
 date: "2026-10-16"
 url: "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/"
 source_type: "engineering-blog"
@@ -43,4 +43,4 @@ The team built a continuous quality loop around Amazon Bedrock AgentCore Evaluat
 
 ## Source
 
-[Rui Li, Alok Singh, Bharathi Srinivasan, Chandana Srinivas, Mihir Gadgil, Madhu Samhitha Vangara](https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/) · Amazon Web Services · 2026-10-16
+[Rui Li, Alok Singh, Bharathi Srinivasan, Chandana Srinivas, Mihir Gadgil, Madhu Samhitha Vangara](https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/) · AWS · 2026-10-16

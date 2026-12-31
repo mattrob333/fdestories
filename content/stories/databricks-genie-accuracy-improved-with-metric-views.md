@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["data-quality-silos", "hallucination-reliability", "semantic-business-logic", "evaluation-measurement", "production-monitoring-drift"]
 software_types: ["text-to-sql-analytics", "llm-evaluation-harness", "prompt-regression-testing"]
-platforms_used: ["databricks-genie", "databricks-unity-catalog", "databricks-lakehouse"]
+platforms_used: ["databricks-genie", "databricks"]
 engagement_phases: ["discovery-scoping", "data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Databricks improved internal Genie accuracy by fixing data and business definitions. Teams cleaned core tables, added descriptions, and used Unity Catalog metric views. A YAML-based metric store and nightly regression tests kept definitions consistent."
 key_takeaways: ["Fix data and context before blaming the model.", "Metric views encode formulas, joins, and slicing dimensions.", "A metric store with CI checks prevents duplicate definitions.", "Nightly regression tests prevent silent accuracy drift."]

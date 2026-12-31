@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "evaluation-measurement", "latency-cost", "handoff-maintainability"]
 software_types: ["agentic-workflow", "sre-incident-investigation", "code-engineering-ai"]
-platforms_used: ["slack", "github", "claude-code", "openai-codex", "anthropic-claude", "docker", "datadog"]
+platforms_used: ["slack", "github", "anthropic-claude", "openai-codex", "docker", "datadog"]
 engagement_phases: ["discovery-scoping", "production-rollout", "handoff-maintenance"]
 summary: "The author hands production incidents to an AI agent with pointers to recent changes, likely causes, and suspect controls. The agent searches logs, messages, and code history, then proposes a fix for human steering. A June outage showed two confident explanations could both be wrong without a measurement."
 key_takeaways: ["Diagnosis quality tracks context quality.", "A measurement settles competing stories better than more digging.", "Read-only, bounded access makes agent data access practical.", "The human job shifts to context, data pipes, and steering."]

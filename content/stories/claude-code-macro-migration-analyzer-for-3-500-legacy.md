@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["legacy-integration", "security-compliance-rbac"]
 software_types: ["legacy-code-modernization"]
-platforms_used: ["claude-code", "microsoft-sharepoint", "power-automate", "anthropic-claude", "azure"]
+platforms_used: ["anthropic-claude", "microsoft-sharepoint", "power-automate", "azure"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "A client had roughly 3,500 macro-enabled Excel files blocking a file-share to SharePoint Online migration. The team built a local Electron Macro Migration Analyzer with Claude Code. The tool extracted VBA, scored each file green to red, flagged blockers, and estimated rework effort."
 key_takeaways: ["Archive first, then rewrite active macro workbooks.", "One database or Win32 finding can make a whole file red.", "Local analysis protects payroll and customer data in spreadsheets."]

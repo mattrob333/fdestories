@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "user-adoption-change-mgmt"]
 software_types: ["code-engineering-ai"]
-platforms_used: ["github", "openai-gpt-4", "openai", "glean", "replit"]
+platforms_used: ["github", "openai", "glean", "replit"]
 engagement_phases: ["evaluation-hardening", "production-rollout"]
 summary: "Researchers ran two randomized field experiments with 1,974 software developers. A random subset received access to GitHub Copilot. Treated developers completed more pull requests per week than controls."
 key_takeaways: ["Copilot access was associated with more pull requests per week in both experiments.", "Low compliance and early control access weakened the Microsoft estimate.", "Preliminary results were suggestive, not precise."]

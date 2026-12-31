@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["model-routing-cost", "latency-cost", "evaluation-measurement"]
 software_types: ["model-routing", "llm-evaluation-harness"]
-platforms_used: ["lmsys-routellm", "openai-gpt-4"]
+platforms_used: ["lmsys-routellm", "openai"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "LMSYS evaluated routers that choose between language models. Sending every request to the most expensive model leaves little room to control cost."
 key_takeaways: ["Compare routing strategies against one strong model on the same questions.", "Measure cost and quality on the team’s own mix of requests."]

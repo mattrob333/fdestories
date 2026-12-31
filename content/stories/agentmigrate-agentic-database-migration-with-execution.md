@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["legacy-integration", "evaluation-measurement", "hallucination-reliability", "semantic-business-logic"]
 software_types: ["legacy-code-modernization"]
-platforms_used: ["mcp", "postgres", "oracle", "anthropic-claude", "claude-code", "aws-bedrock"]
+platforms_used: ["mcp", "postgres", "oracle", "anthropic-claude", "aws-bedrock"]
 engagement_phases: ["prototype-poc", "data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Rule-based transpilers compile DML well but fail on procedural database objects. AgentMigrate uses a closed loop of translate, compile, execute, diff, and repair. The agent checks compilation, executability, and result equivalence against source baselines."
 key_takeaways: ["Procedural code, not DDL or DML, blocks database migration.", "Execution-based diffing is required to verify equivalence.", "Closed-loop repair improves complex objects where single-shot methods fail."]

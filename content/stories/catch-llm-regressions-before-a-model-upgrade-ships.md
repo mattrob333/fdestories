@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "model-capability-gaps", "latency-cost"]
 software_types: ["llm-evaluation-harness", "prompt-regression-testing", "agentic-workflow"]
-platforms_used: ["anthropic-claude", "openai-gpt-4", "oracle"]
+platforms_used: ["anthropic-claude", "openai", "oracle"]
 engagement_phases: ["discovery-scoping", "evaluation-hardening", "production-rollout"]
 summary: "The author replayed production inputs through Sonnet 5 and Sonnet 5.5. Deterministic checks caught silent changes in tool calls, arguments, enums, and JSON format. The team compared pass rates per route and gated the diff in CI."
 key_takeaways: ["Most model-upgrade regressions are silent and structured, not obvious in prose.", "Deterministic checks catch tool, argument, enum, and format changes.", "Per-route diffs in CI surface changes a single average hides.", "Production logs make a better golden set than invented prompts."]

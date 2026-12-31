@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise", "financial-services", "logistics-supply-chain"]
 problem_types: ["data-quality-silos", "evaluation-measurement", "hallucination-reliability", "latency-cost", "unstructured-documents"]
 software_types: ["rag-enterprise-search", "text-to-sql-analytics", "customer-support-automation", "llm-evaluation-harness"]
-platforms_used: ["openai-gpt-4", "openai", "qdrant", "bm25", "slack"]
+platforms_used: ["openai", "qdrant", "bm25", "slack"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "The article reviews seven named RAG deployments from LinkedIn, Uber, Grab, Morgan Stanley, DoorDash, and Pinterest. Most gains came from fixing document parsing, chunking, and metadata. Few teams reported gains from swapping the model. None of four fully read write-ups disclosed eval set size, absolute quality score, and production outcome together."
 key_takeaways: ["Corpus and parsing changes moved quality more than model swaps.", "Golden sets, LLM judges, and human review appear together in mature setups.", "Quality reached 80% of basic experience in month one, then stalled.", "Guardrails and fallbacks kept systems usable in production."]

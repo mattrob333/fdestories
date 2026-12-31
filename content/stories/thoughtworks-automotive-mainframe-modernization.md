@@ -7,7 +7,7 @@ date: "2026-06-02"
 url: "https://www.thoughtworks.com/en-us/clients/mainframe-modernization-ai"
 source_type: "case-study"
 industries: ["manufacturing"]
-problem_types: ["legacy-code-modernization", "legacy-integration", "evaluation-measurement", "data-quality-silos"]
+problem_types: ["legacy-integration", "evaluation-measurement", "data-quality-silos"]
 software_types: ["legacy-code-modernization", "code-engineering-ai"]
 platforms_used: ["thoughtworks-ai-works"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening", "production-rollout"]

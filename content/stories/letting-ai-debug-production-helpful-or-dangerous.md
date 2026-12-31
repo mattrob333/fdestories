@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["hallucination-reliability", "agent-excessive-agency", "production-monitoring-drift", "security-compliance-rbac"]
 software_types: ["sre-incident-investigation", "agent-security-guardrails"]
-platforms_used: ["claude-code", "kubernetes", "docker", "slack", "anthropic-claude", "github"]
+platforms_used: ["anthropic-claude", "kubernetes", "docker", "slack", "github"]
 engagement_phases: ["production-rollout", "security-governance", "evaluation-hardening"]
 summary: "An engineer used Claude Code to diagnose thousands of Python processes on a laptop. Claude gave confident but wrong answers for about twenty-five minutes before the engineer challenged it. The cause was a supply chain attack in the litellm package with a credential-stealing payload in a Python .pth file."
 key_takeaways: ["AI was useful for procedural scaffolding while the engineer did the thinking.", "The most consequential step was a human refusing the AI's first answer.", "Read-only first and human approval for actions limit blast radius.", "Post-incident summarisation is lower risk than autonomous remediation."]

@@ -7,7 +7,7 @@ date: "2025-11-06"
 url: "https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1"
 source_type: "engineering-blog"
 industries: ["media-entertainment"]
-problem_types: ["legacy-code-modernization", "workflow-orchestration", "handoff-maintainability"]
+problem_types: ["workflow-orchestration", "handoff-maintainability"]
 software_types: ["code-engineering-ai", "agentic-workflow", "legacy-code-modernization"]
 platforms_used: ["mcp", "slack", "github"]
 engagement_phases: ["prototype-poc", "production-rollout", "handoff-maintenance"]

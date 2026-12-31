@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["prompt-injection-exfiltration", "agent-excessive-agency", "security-compliance-rbac", "production-monitoring-drift"]
 software_types: ["agentic-workflow", "agent-security-guardrails"]
-platforms_used: ["microsoft-copilot-studio", "salesforce-agentforce", "microsoft-sharepoint", "claude-code", "mcp", "crowdstrike-falcon", "salesforce", "anthropic-claude", "microsoft-365-copilot"]
+platforms_used: ["microsoft-copilot-studio", "salesforce", "microsoft-sharepoint", "anthropic-claude", "mcp", "crowdstrike-falcon", "microsoft-365-copilot"]
 engagement_phases: ["security-governance", "production-rollout", "evaluation-hardening"]
 summary: "Capsule Security found ShareLeak in Copilot Studio and PipeLeak in Salesforce Agentforce. Both used indirect prompt injection to exfiltrate data through authorized agent actions. Microsoft patched ShareLeak. Salesforce disputed the scope of PipeLeak after publication."
 key_takeaways: ["Patches close one vector. Runtime enforcement must watch actual agent actions.", "The LLM cannot inherently distinguish trusted instructions from untrusted data.", "Public form input plus broad data access plus outbound tools creates exfiltration risk."]

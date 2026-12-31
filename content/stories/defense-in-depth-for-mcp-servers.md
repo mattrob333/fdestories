@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["prompt-injection-exfiltration", "security-compliance-rbac"]
 software_types: ["agent-security-guardrails"]
-platforms_used: ["supabase", "mcp", "cursor", "claude-code"]
+platforms_used: ["supabase", "mcp", "cursor", "anthropic-claude"]
 engagement_phases: ["security-governance"]
 summary: "A disclosed demonstration highlighted the risk of agents receiving untrusted text alongside sensitive database access. Supabase described shipped access controls and recommended isolated data."
 key_takeaways: ["Scope MCP tools and projects to the development task.", "Use isolated or anonymized data for agent development."]

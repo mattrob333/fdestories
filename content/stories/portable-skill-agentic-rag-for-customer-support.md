@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["unstructured-documents", "latency-cost", "handoff-maintainability", "evaluation-measurement"]
 software_types: ["rag-enterprise-search", "customer-support-automation", "agentic-workflow"]
-platforms_used: ["claude-code", "bm25", "openai-gpt-4", "anthropic-claude"]
+platforms_used: ["anthropic-claude", "bm25", "openai"]
 engagement_phases: ["prototype-poc", "data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Airbnb built a portable skill for customer support guidance. The skill used a natural-language manual, lightweight retrieval tools, and a structured wiki index. It matched human-approved ground truth on most tested cases without a learned re-ranker or fine-tuning."
 key_takeaways: ["A portable skill can replace a complex RAG stack for latency-tolerant, human-reviewed workflows.", "Editing text and corpus data replaced retraining models for maintenance.", "Evidence sufficiency lagged procedural equivalence at 83.3% versus 99.2%."]

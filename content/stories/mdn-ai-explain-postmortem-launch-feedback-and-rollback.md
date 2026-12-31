@@ -9,7 +9,7 @@ source_type: "postmortem"
 industries: ["horizontal-enterprise"]
 problem_types: ["hallucination-reliability", "evaluation-measurement", "user-adoption-change-mgmt", "stakeholder-alignment"]
 software_types: ["rag-enterprise-search", "copilot-assistant"]
-platforms_used: ["openai", "openai-gpt-4", "supabase", "github"]
+platforms_used: ["openai", "supabase", "github"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "MDN launched AI Explain and AI Help in 2023 to help readers understand code examples. Community feedback showed inaccurate explanations. MDN disabled AI Explain on July 1, 2023 and planned further work for 2024."
 key_takeaways: ["Model version changes can break tested behavior.", "Beginners need higher accuracy because they trust explanations more.", "Controlled rollout and clear experimental labeling reduce harm."]

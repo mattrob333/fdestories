@@ -7,7 +7,7 @@ date: "2024-11-22"
 url: "https://arxiv.org/abs/2411.14971"
 source_type: "research-paper"
 industries: ["healthcare", "horizontal-enterprise"]
-problem_types: ["legacy-code-modernization", "evaluation-measurement"]
+problem_types: ["evaluation-measurement"]
 software_types: ["code-engineering-ai", "legacy-code-modernization", "llm-evaluation-harness"]
 platforms_used: []
 engagement_phases: ["prototype-poc", "evaluation-hardening"]

@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["model-routing-cost", "evaluation-measurement"]
 software_types: ["model-routing", "code-engineering-ai", "llm-evaluation-harness"]
-platforms_used: ["claude-code", "openai-codex", "mcp"]
+platforms_used: ["anthropic-claude", "openai-codex", "mcp"]
 engagement_phases: ["evaluation-hardening"]
 summary: "In a vendor product announcement for Unity Gateway Smart Router, Databricks describes routing coding-agent sessions across models by task difficulty and presents self-reported internal replay and crossover results."
 key_takeaways: ["Compare routing against fixed-model behavior on the same engineering tasks.", "Measure savings by session length and track developer opt-outs."]

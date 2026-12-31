@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "llm-as-judge-bias", "hallucination-reliability"]
 software_types: ["rag-enterprise-search", "llm-evaluation-harness"]
-platforms_used: ["openai", "openai-gpt-4", "azure", "azure-openai"]
+platforms_used: ["openai", "azure"]
 engagement_phases: ["evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "The paper targets multi-turn, case-based enterprise RAG in technical support and IT operations. It proposes a case-aware LLM-as-a-Judge framework with eight metrics and severity-aware scoring. The judge uses deterministic prompting and strict JSON output for batch evaluation, regression testing, and production monitoring."
 key_takeaways: ["Enterprise RAG evaluation must be case-aware and multi-turn, not benchmark-style single-turn.", "Separate retrieval, grounding, utility, precision, and workflow alignment to get actionable diagnostics.", "Deterministic JSON judge output supports regression testing and production monitoring."]

@@ -7,7 +7,7 @@ date: "2026-09-02"
 url: "https://www.linkedin.com/posts/michael-tokar-cissp-9ba678172_github-miketokarferryman-activity-7500909457367822336-iwR9"
 source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
-problem_types: ["legacy-code-modernization", "hallucination-reliability", "evaluation-measurement"]
+problem_types: ["hallucination-reliability", "evaluation-measurement"]
 software_types: ["legacy-code-modernization", "llm-evaluation-harness"]
 platforms_used: ["anthropic-claude", "postgres", "oracle"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout"]

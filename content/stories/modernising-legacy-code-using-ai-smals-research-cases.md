@@ -7,9 +7,9 @@ date: "unknown"
 url: "https://www.smalsresearch.be/wp-content/uploads/2026/10/devoxx2026-legacy-and-AI-slides.pdf"
 source_type: "engineering-blog"
 industries: ["defense-gov"]
-problem_types: ["legacy-integration", "legacy-code-modernization", "evaluation-measurement", "handoff-maintainability", "semantic-business-logic"]
+problem_types: ["legacy-integration", "evaluation-measurement", "handoff-maintainability", "semantic-business-logic"]
 software_types: ["legacy-code-modernization", "rag-enterprise-search", "code-engineering-ai"]
-platforms_used: ["github-copilot-cli", "claude-code", "microsoft-teams", "anthropic-claude", "mcp", "microsoft-sharepoint", "postgres", "oracle", "kubernetes"]
+platforms_used: ["github-copilot-cli", "anthropic-claude", "microsoft-teams", "mcp", "microsoft-sharepoint", "postgres", "oracle", "kubernetes"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Smals Research tested AI on legacy migrations including COBOL, SAS, Word macros, and JavaEE to Jakarta. AI worked best for analysis, documentation, and small translations. Large rewrites and new architecture still required close human supervision. Results improved when teams built a harness with curated context, tools, and tests."
 key_takeaways: ["Small translations work; new architecture still needs close supervision.", "Harness quality drives reliability more than prompt quality.", "AI as archaeologist can extract business logic from legacy code.", "As codebase grows, AI quality and context worsen."]

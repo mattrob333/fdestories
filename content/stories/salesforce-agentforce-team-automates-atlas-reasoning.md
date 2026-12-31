@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["hallucination-reliability", "evaluation-measurement", "data-quality-silos", "handoff-maintainability", "production-monitoring-drift"]
 software_types: ["code-engineering-ai", "llm-evaluation-harness", "rag-enterprise-search"]
-platforms_used: ["salesforce-agentforce", "slack", "salesforce"]
+platforms_used: ["salesforce", "slack"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Salesforce engineers used AI to help build and maintain the Atlas Reasoning Engine. They connected fragmented incident knowledge with semantic retrieval. They used layered AI evaluation and human sign-off to control self-preference bias."
 key_takeaways: ["Semantic retrieval helps engineers rediscover prior fixes across differently worded incidents.", "Trajectory evaluation detects flawed reasoning that final-answer checks miss.", "Separate judge models reduce self-preference bias.", "Risk-based autonomy scales automation without removing human accountability."]

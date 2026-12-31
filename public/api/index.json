@@ -15,7 +15,6 @@
         "media-entertainment"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "workflow-orchestration",
         "handoff-maintainability"
       ],
@@ -226,7 +225,6 @@
         "anthropic-claude",
         "github-copilot-cli",
         "google-gemini",
-        "claude-code",
         "github",
         "docker",
         "kubernetes",
@@ -281,7 +279,7 @@
         "document-extraction-idp"
       ],
       "platforms_used": [
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -378,8 +376,7 @@
       "platforms_used": [
         "anthropic-claude",
         "aws-bedrock",
-        "vertex-ai",
-        "claude-code"
+        "vertex-ai"
       ],
       "engagement_phases": [
         "evaluation-hardening",
@@ -1259,7 +1256,6 @@
         "postgres",
         "oracle",
         "anthropic-claude",
-        "claude-code",
         "aws-bedrock"
       ],
       "engagement_phases": [
@@ -1400,7 +1396,7 @@
       "id": "ai-agent-debugging-four-tips-for-deployments-that-endure",
       "title": "Arize made planning and completion rules code in its Alyx agent",
       "author": "Laurie Voss",
-      "organization": "Arize",
+      "organization": "Arize AI",
       "date": "2026-02-26",
       "url": "https://arize.com/blog/ai-agent-debugging-four-lessons-from-shipping-alyx-to-production/",
       "source_type": "engineering-blog",
@@ -1439,7 +1435,7 @@
       "markdown_url": "https://fdestories.com/stories/ai-agent-debugging-four-tips-for-deployments-that-endure.md",
       "html_url": "https://fdestories.com/stories/ai-agent-debugging-four-tips-for-deployments-that-endure",
       "source_url": "https://arize.com/blog/ai-agent-debugging-four-lessons-from-shipping-alyx-to-production/",
-      "word_count": 305,
+      "word_count": 306,
       "reading_time_min": 2,
       "assumption_vs_reality": ""
     },
@@ -1517,7 +1513,7 @@
         "agentic-workflow"
       ],
       "platforms_used": [
-        "salesforce-agentforce"
+        "salesforce"
       ],
       "engagement_phases": [
         "evaluation-hardening",
@@ -1629,7 +1625,6 @@
       ],
       "platforms_used": [
         "anthropic-claude",
-        "salesforce-agentforce",
         "salesforce",
         "servicenow",
         "sap-ecc",
@@ -1679,7 +1674,6 @@
       ],
       "problem_types": [
         "legacy-integration",
-        "legacy-code-modernization",
         "handoff-maintainability",
         "stakeholder-alignment",
         "evaluation-measurement"
@@ -1731,7 +1725,6 @@
       ],
       "problem_types": [
         "legacy-integration",
-        "legacy-code-modernization",
         "hallucination-reliability",
         "evaluation-measurement",
         "handoff-maintainability"
@@ -1741,7 +1734,7 @@
         "llm-evaluation-harness"
       ],
       "platforms_used": [
-        "openai-gpt-4",
+        "openai",
         "anthropic-claude"
       ],
       "engagement_phases": [
@@ -1793,13 +1786,12 @@
       ],
       "platforms_used": [
         "cursor",
-        "claude-code",
+        "anthropic-claude",
         "openai-codex",
         "google-gemini",
         "replit",
         "github",
         "openai",
-        "anthropic-claude",
         "postgres",
         "git"
       ],
@@ -2268,7 +2260,7 @@
         "agentic-workflow"
       ],
       "platforms_used": [
-        "claude-code",
+        "anthropic-claude",
         "jira",
         "openai-codex",
         "slack"
@@ -2859,7 +2851,7 @@
       ],
       "platforms_used": [
         "epic",
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "evaluation-hardening",
@@ -3724,7 +3716,7 @@
       ],
       "platforms_used": [
         "databricks-genie",
-        "databricks-unity-catalog",
+        "databricks",
         "dbt",
         "confluence"
       ],
@@ -3902,7 +3894,7 @@
       "id": "automatic-speech-recognition-performance-for-digital",
       "title": "Where clinical speech recognition still makes mistakes",
       "author": "Brian D Tran",
-      "organization": "University of California Irvine",
+      "organization": "University of California, Irvine",
       "date": "2023-04-29",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10148344/",
       "source_type": "research-paper",
@@ -4141,7 +4133,6 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "legacy-integration",
         "evaluation-measurement",
         "security-compliance-rbac"
@@ -4251,7 +4242,7 @@
       ],
       "platforms_used": [
         "mcp",
-        "claude-code"
+        "anthropic-claude"
       ],
       "engagement_phases": [
         "prototype-poc",
@@ -4714,8 +4705,7 @@
         "rag-enterprise-search"
       ],
       "platforms_used": [
-        "openai",
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "evaluation-hardening"
@@ -5058,7 +5048,7 @@
       "id": "building-trust-in-ai-agents-a-production-ready-evaluation",
       "title": "Catching confident wrong numbers in an AWS internal sales agent system",
       "author": "Rui Li, Alok Singh, Bharathi Srinivasan, Chandana Srinivas, Mihir Gadgil, Madhu Samhitha Vangara",
-      "organization": "Amazon Web Services",
+      "organization": "AWS",
       "date": "2026-10-16",
       "url": "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/",
       "source_type": "engineering-blog",
@@ -5102,7 +5092,7 @@
       "markdown_url": "https://fdestories.com/stories/building-trust-in-ai-agents-a-production-ready-evaluation.md",
       "html_url": "https://fdestories.com/stories/building-trust-in-ai-agents-a-production-ready-evaluation",
       "source_url": "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/",
-      "word_count": 315,
+      "word_count": 313,
       "reading_time_min": 2,
       "assumption_vs_reality": ""
     },
@@ -5214,9 +5204,7 @@
       ],
       "platforms_used": [
         "openai",
-        "openai-gpt-4",
-        "azure",
-        "azure-openai"
+        "azure"
       ],
       "engagement_phases": [
         "evaluation-hardening",
@@ -5352,7 +5340,6 @@
       ],
       "platforms_used": [
         "openai",
-        "openai-gpt-4",
         "anthropic-claude"
       ],
       "engagement_phases": [
@@ -5404,7 +5391,7 @@
       ],
       "platforms_used": [
         "anthropic-claude",
-        "openai-gpt-4",
+        "openai",
         "oracle"
       ],
       "engagement_phases": [
@@ -5603,7 +5590,6 @@
         "financial-services"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "evaluation-measurement"
       ],
       "software_types": [
@@ -5878,10 +5864,9 @@
         "legacy-code-modernization"
       ],
       "platforms_used": [
-        "claude-code",
+        "anthropic-claude",
         "microsoft-sharepoint",
         "power-automate",
-        "anthropic-claude",
         "azure"
       ],
       "engagement_phases": [
@@ -6060,7 +6045,7 @@
       ],
       "platforms_used": [
         "datadog",
-        "claude-code",
+        "anthropic-claude",
         "openai-codex",
         "kafka"
       ],
@@ -6268,12 +6253,10 @@
       "platforms_used": [
         "aws-bedrock",
         "vertex-ai",
-        "azure-openai",
-        "openai-gpt-4",
-        "anthropic-claude",
-        "google-gemini",
+        "azure",
         "openai",
-        "azure"
+        "anthropic-claude",
+        "google-gemini"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -6439,9 +6422,8 @@
         "agentic-workflow"
       ],
       "platforms_used": [
-        "claude-code",
-        "openai-codex",
         "anthropic-claude",
+        "openai-codex",
         "oracle"
       ],
       "engagement_phases": [
@@ -6491,7 +6473,6 @@
       "platforms_used": [
         "github",
         "openai-codex",
-        "claude-code",
         "anthropic-claude",
         "openai"
       ],
@@ -6580,7 +6561,6 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "model-capability-gaps"
       ],
       "software_types": [
@@ -6633,6 +6613,7 @@
         "llm-evaluation-harness"
       ],
       "platforms_used": [
+        "databricks",
         "databricks-genie"
       ],
       "engagement_phases": [
@@ -6907,7 +6888,7 @@
       ],
       "platforms_used": [
         "mcp",
-        "claude-code"
+        "anthropic-claude"
       ],
       "engagement_phases": [
         "security-governance"
@@ -6954,7 +6935,7 @@
         "llm-evaluation-harness"
       ],
       "platforms_used": [
-        "openai-gpt-4",
+        "openai",
         "google-gemini",
         "pymupdf",
         "aws-bedrock",
@@ -7007,7 +6988,7 @@
         "agentic-workflow"
       ],
       "platforms_used": [
-        "databricks-lakehouse"
+        "databricks"
       ],
       "engagement_phases": [
         "data-integration",
@@ -7061,10 +7042,9 @@
         "decision-intelligence-platform"
       ],
       "platforms_used": [
-        "databricks-lakehouse",
+        "databricks",
         "databricks-genie",
-        "databricks-apps",
-        "databricks-unity-catalog"
+        "databricks-apps"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -7118,8 +7098,7 @@
       ],
       "platforms_used": [
         "databricks-genie",
-        "databricks-unity-catalog",
-        "databricks-lakehouse"
+        "databricks"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -7228,7 +7207,6 @@
         "datadog-bits-investigation",
         "slack",
         "openai",
-        "openai-gpt-4",
         "anthropic-claude",
         "confluence"
       ],
@@ -7390,9 +7368,8 @@
       "platforms_used": [
         "slack",
         "github",
-        "claude-code",
-        "openai-codex",
         "anthropic-claude",
+        "openai-codex",
         "docker",
         "datadog"
       ],
@@ -7492,7 +7469,7 @@
         "supabase",
         "mcp",
         "cursor",
-        "claude-code"
+        "anthropic-claude"
       ],
       "engagement_phases": [
         "security-governance"
@@ -7625,7 +7602,7 @@
         "itsm-case-resolution"
       ],
       "platforms_used": [
-        "databricks-lakehouse"
+        "databricks"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -7757,7 +7734,6 @@
       ],
       "problem_types": [
         "legacy-integration",
-        "legacy-code-modernization",
         "evaluation-measurement"
       ],
       "software_types": [
@@ -9154,8 +9130,7 @@
       "platforms_used": [
         "openai",
         "anthropic-claude",
-        "google-gemini",
-        "claude-code"
+        "google-gemini"
       ],
       "engagement_phases": [
         "production-rollout",
@@ -9231,7 +9206,7 @@
       "id": "enhancing-clinical-documentation-with-voice-processing",
       "title": "Ophthalmic voice documentation passed its viability bar with term and latency limits left",
       "author": "Yupeng Xu et al.",
-      "organization": "NPJ Digital Medicine",
+      "organization": "npj Digital Medicine",
       "date": "2025-11-28",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12753627/",
       "source_type": "research-paper",
@@ -9261,7 +9236,7 @@
         "Check performance outside controlled environments, where the authors report weaker results."
       ],
       "evidence_tier": "T1",
-      "evidence_note": "Peer-reviewed NPJ Digital Medicine study combining text metrics with physician validation. The clinical scale data came from first-year resident ophthalmologists.",
+      "evidence_note": "Peer-reviewed npj Digital Medicine study combining text metrics with physician validation. The clinical scale data came from first-year resident ophthalmologists.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "slug": "enhancing-clinical-documentation-with-voice-processing",
@@ -10386,7 +10361,7 @@
         "llm-evaluation-harness"
       ],
       "platforms_used": [
-        "openai-gpt-4",
+        "openai",
         "anthropic-claude"
       ],
       "engagement_phases": [
@@ -10532,7 +10507,7 @@
       ],
       "platforms_used": [
         "anthropic-claude",
-        "openai-gpt-4",
+        "openai",
         "google-gemini",
         "google-cloud-run",
         "docker"
@@ -10670,7 +10645,6 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "hallucination-reliability",
         "evaluation-measurement"
       ],
@@ -10778,7 +10752,6 @@
       ],
       "platforms_used": [
         "github",
-        "openai-gpt-4",
         "openai",
         "glean",
         "replit"
@@ -10811,7 +10784,7 @@
       "id": "fin-ai-agent-degraded-eu-hosting-status",
       "title": "Fin lost response availability after a model dependency changed",
       "author": "Fin Engineering",
-      "organization": "Fin",
+      "organization": "Fin.ai",
       "date": "unknown",
       "url": "https://statuspage.incident.io/fin-regions/eu-hosting/incidents/01KPQVXJ31TJH3VH7AK9ZZ4HZ2/write-up",
       "source_type": "postmortem",
@@ -11038,7 +11011,6 @@
         "huggingface",
         "vllm",
         "lmsys-routellm",
-        "openai-gpt-4",
         "github"
       ],
       "engagement_phases": [
@@ -11224,7 +11196,6 @@
         "defense-gov"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "evaluation-measurement",
         "data-quality-silos"
       ],
@@ -11572,8 +11543,7 @@
         "openai",
         "weaviate",
         "kafka",
-        "mcp",
-        "openai-gpt-4"
+        "mcp"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -11974,9 +11944,8 @@
       ],
       "platforms_used": [
         "sap-ecc",
-        "claude-code",
-        "openai-codex",
         "anthropic-claude",
+        "openai-codex",
         "sap-s4hana",
         "jira",
         "github",
@@ -12032,11 +12001,10 @@
         "decision-intelligence-platform"
       ],
       "platforms_used": [
-        "databricks-lakehouse",
+        "databricks",
         "databricks-genie",
         "microsoft-fabric",
         "microsoft-365-copilot",
-        "databricks-unity-catalog",
         "snowflake"
       ],
       "engagement_phases": [
@@ -12292,8 +12260,7 @@
       ],
       "platforms_used": [
         "databricks-genie",
-        "databricks-unity-catalog",
-        "databricks-lakehouse",
+        "databricks",
         "openai"
       ],
       "engagement_phases": [
@@ -12436,7 +12403,6 @@
       "platforms_used": [
         "anthropic-claude",
         "openai-codex",
-        "claude-code",
         "openai",
         "mcp",
         "google-gemini"
@@ -12791,7 +12757,6 @@
       ],
       "platforms_used": [
         "salesforce",
-        "salesforce-agentforce",
         "salesforce-data-cloud"
       ],
       "engagement_phases": [
@@ -12831,7 +12796,6 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "handoff-maintainability"
       ],
       "software_types": [
@@ -12883,7 +12847,7 @@
         "customer-support-automation"
       ],
       "platforms_used": [
-        "salesforce-agentforce"
+        "salesforce"
       ],
       "engagement_phases": [
         "evaluation-hardening",
@@ -12960,7 +12924,7 @@
       "id": "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
       "title": "How Arize tests its Alyx agent with production traces and evals",
       "author": "Sally-Ann DeLucia, Chris Cooning, Priyan Jindal, Jack Zhou",
-      "organization": "Arize",
+      "organization": "Arize AI",
       "date": "2026-05-05",
       "url": "https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/",
       "source_type": "engineering-blog",
@@ -12978,7 +12942,7 @@
         "prompt-regression-testing"
       ],
       "platforms_used": [
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "evaluation-hardening",
@@ -13001,7 +12965,7 @@
       "markdown_url": "https://fdestories.com/stories/how-arize-tests-ai-agents-with-traces-evals-and-ci-cd.md",
       "html_url": "https://fdestories.com/stories/how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
       "source_url": "https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/",
-      "word_count": 302,
+      "word_count": 303,
       "reading_time_min": 2,
       "assumption_vs_reality": ""
     },
@@ -13017,7 +12981,6 @@
         "financial-services"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "legacy-integration"
       ],
       "software_types": [
@@ -13070,7 +13033,7 @@
       "platforms_used": [
         "databricks-genie",
         "databricks-apps",
-        "databricks-unity-catalog"
+        "databricks"
       ],
       "engagement_phases": [
         "production-rollout"
@@ -13424,7 +13387,7 @@
       "id": "how-signal-found-two-hidden-retry-loops-in-alyx",
       "title": "An OK trace hid 43 dataset calls in Arize's Alyx agent",
       "author": "Nancy Chauhan",
-      "organization": "Arize",
+      "organization": "Arize AI",
       "date": "2026-08-27",
       "url": "https://arize.com/blog/how-signal-found-two-hidden-retry-loops-in-alyx/",
       "source_type": "engineering-blog",
@@ -13459,7 +13422,7 @@
       "markdown_url": "https://fdestories.com/stories/how-signal-found-two-hidden-retry-loops-in-alyx.md",
       "html_url": "https://fdestories.com/stories/how-signal-found-two-hidden-retry-loops-in-alyx",
       "source_url": "https://arize.com/blog/how-signal-found-two-hidden-retry-loops-in-alyx/",
-      "word_count": 221,
+      "word_count": 222,
       "reading_time_min": 2,
       "assumption_vs_reality": ""
     },
@@ -13622,6 +13585,7 @@
         "agentic-workflow"
       ],
       "platforms_used": [
+        "databricks",
         "databricks-genie"
       ],
       "engagement_phases": [
@@ -13716,8 +13680,7 @@
         "code-engineering-ai"
       ],
       "platforms_used": [
-        "anthropic-claude",
-        "claude-code"
+        "anthropic-claude"
       ],
       "engagement_phases": [
         "security-governance",
@@ -13763,7 +13726,7 @@
         "llm-evaluation-harness"
       ],
       "platforms_used": [
-        "claude-code",
+        "anthropic-claude",
         "openai-codex",
         "mcp"
       ],
@@ -13849,7 +13812,6 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "production-monitoring-drift",
         "workflow-orchestration",
         "legacy-integration"
@@ -13891,7 +13853,7 @@
       "id": "human-machine-teaming-is-key-to-ai-adoption-clinicians",
       "title": "Why clinicians adopted the TREWS sepsis alert",
       "author": "Katharine E. Henry",
-      "organization": "NPJ Digital Medicine",
+      "organization": "npj Digital Medicine",
       "date": "2022-07-21",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9304371/",
       "source_type": "research-paper",
@@ -14498,7 +14460,7 @@
         "llm-evaluation-harness"
       ],
       "platforms_used": [
-        "openai-gpt-4",
+        "openai",
         "anthropic-claude",
         "salesforce",
         "intercom",
@@ -14552,7 +14514,7 @@
         "fine-tuning-mlops"
       ],
       "platforms_used": [
-        "openai-gpt-4",
+        "openai",
         "intercom"
       ],
       "engagement_phases": [
@@ -14740,7 +14702,6 @@
         "logistics-supply-chain"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "security-compliance-rbac",
         "evaluation-measurement",
         "legacy-integration"
@@ -14752,8 +14713,7 @@
       "platforms_used": [
         "ollama",
         "oracle",
-        "anthropic-claude",
-        "claude-code"
+        "anthropic-claude"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -14805,8 +14765,7 @@
         "agentic-workflow"
       ],
       "platforms_used": [
-        "openai",
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -15216,7 +15175,6 @@
         "anthropic-claude",
         "google-gemini",
         "huggingface",
-        "claude-code",
         "langgraph",
         "shopify"
       ],
@@ -15276,7 +15234,6 @@
         "langsmith",
         "anthropic-claude",
         "openai",
-        "claude-code",
         "google-gemini",
         "notion-ai"
       ],
@@ -15584,11 +15541,10 @@
         "agent-security-guardrails"
       ],
       "platforms_used": [
-        "claude-code",
+        "anthropic-claude",
         "kubernetes",
         "docker",
         "slack",
-        "anthropic-claude",
         "github"
       ],
       "engagement_phases": [
@@ -15630,7 +15586,6 @@
         "horizontal-enterprise"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "evaluation-measurement"
       ],
       "software_types": [
@@ -15937,7 +15892,6 @@
         "financial-services"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "hallucination-reliability",
         "evaluation-measurement",
         "handoff-maintainability",
@@ -15990,7 +15944,6 @@
       ],
       "problem_types": [
         "legacy-integration",
-        "legacy-code-modernization",
         "evaluation-measurement"
       ],
       "software_types": [
@@ -16059,7 +16012,6 @@
         "anthropic-claude",
         "mcp",
         "openai",
-        "claude-code",
         "slack"
       ],
       "engagement_phases": [
@@ -16155,7 +16107,7 @@
         "llm-evaluation-harness"
       ],
       "platforms_used": [
-        "openai-gpt-4",
+        "openai",
         "anthropic-claude",
         "cohere-command",
         "github",
@@ -16259,7 +16211,7 @@
       ],
       "platforms_used": [
         "lmsys-routellm",
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "prototype-poc",
@@ -16583,7 +16535,6 @@
       ],
       "problem_types": [
         "legacy-integration",
-        "legacy-code-modernization",
         "evaluation-measurement",
         "semantic-business-logic"
       ],
@@ -16793,7 +16744,6 @@
       ],
       "platforms_used": [
         "openai",
-        "openai-gpt-4",
         "supabase",
         "github"
       ],
@@ -16851,7 +16801,6 @@
         "mcp",
         "github",
         "openai-codex",
-        "openai-gpt-4",
         "anthropic-claude",
         "oracle"
       ],
@@ -17161,6 +17110,7 @@
         "agentic-workflow"
       ],
       "platforms_used": [
+        "databricks",
         "azure-databricks",
         "databricks-genie",
         "microsoft-agent-framework",
@@ -17307,7 +17257,6 @@
       ],
       "problem_types": [
         "legacy-integration",
-        "legacy-code-modernization",
         "evaluation-measurement",
         "handoff-maintainability",
         "semantic-business-logic"
@@ -17319,9 +17268,8 @@
       ],
       "platforms_used": [
         "github-copilot-cli",
-        "claude-code",
-        "microsoft-teams",
         "anthropic-claude",
+        "microsoft-teams",
         "mcp",
         "microsoft-sharepoint",
         "postgres",
@@ -17474,9 +17422,8 @@
       ],
       "platforms_used": [
         "salesforce",
-        "salesforce-agentforce",
         "openai",
-        "azure-openai",
+        "azure",
         "google-gemini",
         "aws-lambda",
         "slack"
@@ -17515,7 +17462,6 @@
         "financial-services"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "evaluation-measurement",
         "stakeholder-alignment"
       ],
@@ -17722,9 +17668,10 @@
         "customer-support-automation"
       ],
       "platforms_used": [
-        "azure-openai",
+        "azure",
         "azure-databricks",
-        "teradata-vantagecloud"
+        "teradata-vantagecloud",
+        "openai"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -18121,7 +18068,6 @@
         "agentic-workflow"
       ],
       "platforms_used": [
-        "salesforce-agentforce",
         "salesforce"
       ],
       "engagement_phases": [
@@ -18604,10 +18550,9 @@
         "llm-evaluation-harness"
       ],
       "platforms_used": [
-        "claude-code",
+        "anthropic-claude",
         "docker",
         "git",
-        "anthropic-claude",
         "stripe"
       ],
       "engagement_phases": [
@@ -18818,8 +18763,7 @@
         "code-engineering-ai"
       ],
       "platforms_used": [
-        "openai",
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "prototype-poc",
@@ -18870,7 +18814,6 @@
       ],
       "platforms_used": [
         "openai",
-        "openai-gpt-4",
         "salesforce"
       ],
       "engagement_phases": [
@@ -18969,9 +18912,8 @@
         "legacy-code-modernization"
       ],
       "platforms_used": [
-        "claude-code",
-        "oracle",
-        "anthropic-claude"
+        "anthropic-claude",
+        "oracle"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -19208,7 +19150,7 @@
       ],
       "platforms_used": [
         "kubernetes",
-        "claude-code",
+        "anthropic-claude",
         "slack"
       ],
       "engagement_phases": [
@@ -19762,10 +19704,9 @@
         "agentic-workflow"
       ],
       "platforms_used": [
-        "claude-code",
+        "anthropic-claude",
         "bm25",
-        "openai-gpt-4",
-        "anthropic-claude"
+        "openai"
       ],
       "engagement_phases": [
         "prototype-poc",
@@ -19812,7 +19753,7 @@
         "agent-security-guardrails"
       ],
       "platforms_used": [
-        "salesforce-agentforce"
+        "salesforce"
       ],
       "engagement_phases": [
         "security-governance"
@@ -20131,7 +20072,6 @@
       ],
       "platforms_used": [
         "openai",
-        "openai-gpt-4",
         "dspy"
       ],
       "engagement_phases": [
@@ -20485,11 +20425,10 @@
       ],
       "platforms_used": [
         "openai",
-        "openai-gpt-4",
         "openai-codex",
         "anthropic-claude",
         "snowflake",
-        "databricks-lakehouse",
+        "databricks",
         "microsoft-fabric",
         "bigquery",
         "azure"
@@ -20676,11 +20615,10 @@
         "rag-enterprise-search"
       ],
       "platforms_used": [
-        "azure-openai",
+        "azure",
         "qdrant",
         "slack",
         "openai",
-        "azure",
         "langgraph",
         "llamaindex",
         "github",
@@ -20734,7 +20672,7 @@
       ],
       "platforms_used": [
         "bm25",
-        "openai-gpt-4",
+        "openai",
         "anthropic-claude",
         "google-gemini"
       ],
@@ -20890,7 +20828,6 @@
         "llm-evaluation-harness"
       ],
       "platforms_used": [
-        "openai-gpt-4",
         "openai",
         "qdrant",
         "bm25",
@@ -20949,8 +20886,7 @@
       "platforms_used": [
         "anthropic-claude",
         "openai",
-        "google-gemini",
-        "openai-gpt-4"
+        "google-gemini"
       ],
       "engagement_phases": [
         "evaluation-hardening",
@@ -21235,7 +21171,6 @@
       ],
       "problem_types": [
         "legacy-integration",
-        "legacy-code-modernization",
         "evaluation-measurement",
         "hallucination-reliability"
       ],
@@ -21297,8 +21232,7 @@
       ],
       "platforms_used": [
         "oracle",
-        "openai",
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -21350,7 +21284,7 @@
         "model-routing"
       ],
       "platforms_used": [
-        "claude-code",
+        "anthropic-claude",
         "openai-codex"
       ],
       "engagement_phases": [
@@ -21442,7 +21376,6 @@
         "healthcare"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "legacy-integration"
       ],
       "software_types": [
@@ -21870,8 +21803,7 @@
       ],
       "platforms_used": [
         "vllm",
-        "openai",
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "prototype-poc",
@@ -21921,7 +21853,6 @@
       ],
       "platforms_used": [
         "anthropic-claude",
-        "claude-code",
         "slack",
         "github",
         "kubernetes"
@@ -22168,7 +22099,6 @@
       ],
       "platforms_used": [
         "salesforce",
-        "salesforce-agentforce",
         "salesforce-data-cloud"
       ],
       "engagement_phases": [
@@ -22221,9 +22151,8 @@
         "agent-security-guardrails"
       ],
       "platforms_used": [
-        "salesforce-agentforce",
-        "salesforce-data-cloud",
-        "salesforce"
+        "salesforce",
+        "salesforce-data-cloud"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -22275,9 +22204,8 @@
         "rag-enterprise-search"
       ],
       "platforms_used": [
-        "salesforce-agentforce",
-        "slack",
-        "salesforce"
+        "salesforce",
+        "slack"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -22330,7 +22258,6 @@
       ],
       "platforms_used": [
         "salesforce",
-        "salesforce-agentforce",
         "mcp",
         "playwright"
       ],
@@ -22383,7 +22310,6 @@
         "copilot-assistant"
       ],
       "platforms_used": [
-        "salesforce-agentforce",
         "salesforce",
         "salesforce-data-cloud"
       ],
@@ -22533,7 +22459,7 @@
       ],
       "platforms_used": [
         "mcp",
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -22584,11 +22510,10 @@
       "platforms_used": [
         "anthropic-claude",
         "openai",
-        "openai-gpt-4",
         "openai-codex",
         "snowflake",
         "snowflake-cortex",
-        "databricks-lakehouse",
+        "databricks",
         "github",
         "dbt"
       ],
@@ -22732,7 +22657,7 @@
         "llm-evaluation-harness"
       ],
       "platforms_used": [
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "evaluation-hardening"
@@ -22779,13 +22704,11 @@
       ],
       "platforms_used": [
         "microsoft-copilot-studio",
-        "salesforce-agentforce",
+        "salesforce",
         "microsoft-sharepoint",
-        "claude-code",
+        "anthropic-claude",
         "mcp",
         "crowdstrike-falcon",
-        "salesforce",
-        "anthropic-claude",
         "microsoft-365-copilot"
       ],
       "engagement_phases": [
@@ -22836,10 +22759,9 @@
         "llm-evaluation-harness"
       ],
       "platforms_used": [
-        "openai-gpt-4",
+        "openai",
         "bigquery",
-        "anthropic-claude",
-        "claude-code"
+        "anthropic-claude"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -23304,7 +23226,7 @@
       ],
       "platforms_used": [
         "notion-ai",
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "prototype-poc"
@@ -23351,7 +23273,6 @@
       ],
       "platforms_used": [
         "openai",
-        "openai-gpt-4",
         "google-gemini"
       ],
       "engagement_phases": [
@@ -23457,8 +23378,7 @@
       ],
       "platforms_used": [
         "anthropic-claude",
-        "github",
-        "claude-code"
+        "github"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -23974,9 +23894,8 @@
       "platforms_used": [
         "slack",
         "jira",
-        "claude-code",
-        "stripe",
         "anthropic-claude",
+        "stripe",
         "mcp",
         "sierra-agent-os",
         "playwright"
@@ -24087,7 +24006,6 @@
         "mcp",
         "stripe",
         "anthropic-claude",
-        "claude-code",
         "slack",
         "notion-ai"
       ],
@@ -24140,9 +24058,8 @@
         "agentic-workflow"
       ],
       "platforms_used": [
-        "claude-code",
-        "stripe",
-        "anthropic-claude"
+        "anthropic-claude",
+        "stripe"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -24487,7 +24404,7 @@
       "platforms_used": [
         "databricks-genie",
         "databricks-apps",
-        "databricks-lakehouse",
+        "databricks",
         "mcp"
       ],
       "engagement_phases": [
@@ -24588,7 +24505,7 @@
         "dbt",
         "snowflake-cortex",
         "snowflake",
-        "databricks-lakehouse",
+        "databricks",
         "airflow",
         "bigquery",
         "azure"
@@ -24829,7 +24746,6 @@
         "manufacturing"
       ],
       "problem_types": [
-        "legacy-code-modernization",
         "legacy-integration",
         "evaluation-measurement",
         "data-quality-silos"
@@ -24966,7 +24882,7 @@
       "id": "three-stage-training-free-routing-over-1-2k-sub-agents",
       "title": "Three-Stage Training-Free Routing Over 1.2K+ Sub-Agents at AWS Support",
       "author": "Yue Zhang, Nhan Nguyen, Radhika Bhargava",
-      "organization": "AWS Support",
+      "organization": "AWS",
       "date": "2026-12-28",
       "url": "https://arxiv.org/abs/2612.45484v1",
       "source_type": "research-paper",
@@ -25007,7 +24923,7 @@
       "markdown_url": "https://fdestories.com/stories/three-stage-training-free-routing-over-1-2k-sub-agents.md",
       "html_url": "https://fdestories.com/stories/three-stage-training-free-routing-over-1-2k-sub-agents",
       "source_url": "https://arxiv.org/abs/2612.45484v1",
-      "word_count": 392,
+      "word_count": 391,
       "reading_time_min": 2
     },
     {
@@ -25180,8 +25096,7 @@
         "bm25",
         "openai",
         "github",
-        "azure",
-        "azure-openai"
+        "azure"
       ],
       "engagement_phases": [
         "prototype-poc",
@@ -25289,7 +25204,7 @@
         "text-to-sql-analytics"
       ],
       "platforms_used": [
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "prototype-poc",
@@ -25388,7 +25303,6 @@
       "platforms_used": [
         "langsmith",
         "openai",
-        "openai-gpt-4",
         "anthropic-claude",
         "langchain",
         "azure",
@@ -25443,12 +25357,11 @@
         "llm-evaluation-harness"
       ],
       "platforms_used": [
-        "openai-gpt-4",
+        "openai",
         "pinecone",
         "datadog",
         "slack",
-        "zendesk",
-        "openai"
+        "zendesk"
       ],
       "engagement_phases": [
         "prototype-poc",
@@ -26119,8 +26032,7 @@
       "platforms_used": [
         "google-gemini",
         "anthropic-claude",
-        "openai",
-        "openai-gpt-4"
+        "openai"
       ],
       "engagement_phases": [
         "evaluation-hardening",
@@ -26357,8 +26269,7 @@
         "anthropic-claude",
         "google-gemini",
         "github",
-        "langchain",
-        "openai-gpt-4"
+        "langchain"
       ],
       "engagement_phases": [
         "discovery-scoping",
@@ -27169,7 +27080,7 @@
       "id": "x-_asimbiswal-2031066994167173290",
       "title": "NL2SQL failures on large DBs stem from data misconceptions, not syntax",
       "author": "Asim Biswal",
-      "organization": "X (@_asimbiswal)",
+      "organization": "X",
       "date": "2026-03-09",
       "url": "https://x.com/_asimbiswal/status/2031066994167173290",
       "source_type": "community-discussion",
@@ -27205,7 +27116,7 @@
       "markdown_url": "https://fdestories.com/stories/x-_asimbiswal-2031066994167173290.md",
       "html_url": "https://fdestories.com/stories/x-_asimbiswal-2031066994167173290",
       "source_url": "https://x.com/_asimbiswal/status/2031066994167173290",
-      "word_count": 325,
+      "word_count": 324,
       "reading_time_min": 2
     },
     {
@@ -27258,7 +27169,7 @@
       "id": "x-_lumenio-2121187952705593780",
       "title": "Support bot passed written tests, then invented a refund policy live",
       "author": "@_lumenio",
-      "organization": "X (@_lumenio)",
+      "organization": "X",
       "date": "2026-11-13",
       "url": "https://x.com/_lumenio/status/2121187952705593780",
       "source_type": "community-discussion",
@@ -27293,7 +27204,7 @@
       "markdown_url": "https://fdestories.com/stories/x-_lumenio-2121187952705593780.md",
       "html_url": "https://fdestories.com/stories/x-_lumenio-2121187952705593780",
       "source_url": "https://x.com/_lumenio/status/2121187952705593780",
-      "word_count": 170,
+      "word_count": 169,
       "reading_time_min": 1
     },
     {
@@ -27386,7 +27297,7 @@
       "id": "x-accidentalai-2130287027786834208",
       "title": "Dental clinic moved policy Q&A from vector RAG to git-tracked markdown wiki",
       "author": "@AcciDentalAI",
-      "organization": "X (@AcciDentalAI)",
+      "organization": "X",
       "date": "2026-12-08",
       "url": "https://x.com/accidentalai/status/2130287027786834208",
       "source_type": "community-discussion",
@@ -27429,7 +27340,7 @@
       "markdown_url": "https://fdestories.com/stories/x-accidentalai-2130287027786834208.md",
       "html_url": "https://fdestories.com/stories/x-accidentalai-2130287027786834208",
       "source_url": "https://x.com/accidentalai/status/2130287027786834208",
-      "word_count": 464,
+      "word_count": 463,
       "reading_time_min": 3
     },
     {
@@ -27476,7 +27387,7 @@
       "id": "x-adlrocha-2111732263360610508",
       "title": "Code-review eval replaced LLM judge with decision model for CI",
       "author": "@adlrocha",
-      "organization": "X (@adlrocha)",
+      "organization": "X",
       "date": "2026-10-18",
       "url": "https://x.com/adlrocha/status/2111732263360610508",
       "source_type": "community-discussion",
@@ -27515,7 +27426,7 @@
       "markdown_url": "https://fdestories.com/stories/x-adlrocha-2111732263360610508.md",
       "html_url": "https://fdestories.com/stories/x-adlrocha-2111732263360610508",
       "source_url": "https://x.com/adlrocha/status/2111732263360610508",
-      "word_count": 380,
+      "word_count": 379,
       "reading_time_min": 2
     },
     {
@@ -27688,7 +27599,7 @@
       "id": "x-ando_w-2075048886972907736",
       "title": "Enterprise RAG permission leak from retrieve-then-filter",
       "author": "@ando_w",
-      "organization": "X (@ando_w)",
+      "organization": "X",
       "date": "2026-07-09",
       "url": "https://x.com/ando_w/status/2075048886972907736",
       "source_type": "community-discussion",
@@ -27724,14 +27635,14 @@
       "markdown_url": "https://fdestories.com/stories/x-ando_w-2075048886972907736.md",
       "html_url": "https://fdestories.com/stories/x-ando_w-2075048886972907736",
       "source_url": "https://x.com/ando_w/status/2075048886972907736",
-      "word_count": 287,
+      "word_count": 286,
       "reading_time_min": 2
     },
     {
       "id": "x-ando_w-2075468963098546520",
       "title": "When not to use agentic RAG; keep permission filters on tools",
       "author": "@ando_w",
-      "organization": "X (@ando_w)",
+      "organization": "X",
       "date": "2026-07-10",
       "url": "https://x.com/ando_w/status/2075468963098546520",
       "source_type": "community-discussion",
@@ -27771,7 +27682,7 @@
       "markdown_url": "https://fdestories.com/stories/x-ando_w-2075468963098546520.md",
       "html_url": "https://fdestories.com/stories/x-ando_w-2075468963098546520",
       "source_url": "https://x.com/ando_w/status/2075468963098546520",
-      "word_count": 301,
+      "word_count": 300,
       "reading_time_min": 2
     },
     {
@@ -27946,7 +27857,7 @@
       "id": "x-booksandbotsai-2109816158727619040",
       "title": "Controller's month-end close skills: teach AI what wrong looks like",
       "author": "@BooksAndBotsAI",
-      "organization": "X (@BooksAndBotsAI)",
+      "organization": "X",
       "date": "2026-10-13",
       "url": "https://x.com/booksandbotsai/status/2109816158727619040",
       "source_type": "engineering-blog",
@@ -27990,14 +27901,14 @@
       "markdown_url": "https://fdestories.com/stories/x-booksandbotsai-2109816158727619040.md",
       "html_url": "https://fdestories.com/stories/x-booksandbotsai-2109816158727619040",
       "source_url": "https://x.com/booksandbotsai/status/2109816158727619040",
-      "word_count": 589,
+      "word_count": 588,
       "reading_time_min": 3
     },
     {
       "id": "x-bytemenderai-2125973328511086939",
       "title": "Support agent invented refund policy without a golden set; 40 real cases became the eval",
       "author": "@bytemenderai",
-      "organization": "X (@bytemenderai)",
+      "organization": "X",
       "date": "2026-11-26",
       "url": "https://x.com/bytemenderai/status/2125973328511086939",
       "source_type": "community-discussion",
@@ -28033,7 +27944,7 @@
       "markdown_url": "https://fdestories.com/stories/x-bytemenderai-2125973328511086939.md",
       "html_url": "https://fdestories.com/stories/x-bytemenderai-2125973328511086939",
       "source_url": "https://x.com/bytemenderai/status/2125973328511086939",
-      "word_count": 293,
+      "word_count": 292,
       "reading_time_min": 2
     },
     {
@@ -28258,7 +28169,7 @@
       "id": "x-colintjarvis-2098453659478581300",
       "title": "OpenAI FDE operating values: exist first, then scale; replace yourself",
       "author": "@colintjarvis",
-      "organization": "X (@colintjarvis)",
+      "organization": "X",
       "date": "2026-09-11",
       "url": "https://x.com/colintjarvis/status/2098453659478581300",
       "source_type": "community-discussion",
@@ -28300,14 +28211,14 @@
       "markdown_url": "https://fdestories.com/stories/x-colintjarvis-2098453659478581300.md",
       "html_url": "https://fdestories.com/stories/x-colintjarvis-2098453659478581300",
       "source_url": "https://x.com/colintjarvis/status/2098453659478581300",
-      "word_count": 222,
+      "word_count": 221,
       "reading_time_min": 2
     },
     {
       "id": "x-colintjarvis-2113264496512762130",
       "title": "OpenAI FDE lesson: make the next customer able to solve it without you",
       "author": "Colin Jarvis",
-      "organization": "X (@colintjarvis)",
+      "organization": "X",
       "date": "2026-10-22",
       "url": "https://x.com/colintjarvis/status/2113264496512762130",
       "source_type": "community-discussion",
@@ -28353,7 +28264,7 @@
       "markdown_url": "https://fdestories.com/stories/x-colintjarvis-2113264496512762130.md",
       "html_url": "https://fdestories.com/stories/x-colintjarvis-2113264496512762130",
       "source_url": "https://x.com/colintjarvis/status/2113264496512762130",
-      "word_count": 414,
+      "word_count": 413,
       "reading_time_min": 2
     },
     {
@@ -28400,7 +28311,7 @@
       "id": "x-danshapiro-2130325035122618787",
       "title": "Agent search smuggling plants guessed prices in queries",
       "author": "Dan Shapiro",
-      "organization": "X (@danshapiro)",
+      "organization": "X",
       "date": "2026-12-08",
       "url": "https://x.com/danshapiro/status/2130325035122618787",
       "source_type": "community-discussion",
@@ -28437,7 +28348,7 @@
       "markdown_url": "https://fdestories.com/stories/x-danshapiro-2130325035122618787.md",
       "html_url": "https://fdestories.com/stories/x-danshapiro-2130325035122618787",
       "source_url": "https://x.com/danshapiro/status/2130325035122618787",
-      "word_count": 387,
+      "word_count": 386,
       "reading_time_min": 2
     },
     {
@@ -28486,7 +28397,7 @@
       "id": "x-deviantecho-2122730626461958265",
       "title": "Multi-column PDFs broke retrieval; routing each PDF to the right extractor recovered layouts",
       "author": "@deviantecho",
-      "organization": "X (@deviantecho)",
+      "organization": "X",
       "date": "2026-11-17",
       "url": "https://x.com/deviantecho/status/2122730626461958265",
       "source_type": "community-discussion",
@@ -28526,7 +28437,7 @@
       "markdown_url": "https://fdestories.com/stories/x-deviantecho-2122730626461958265.md",
       "html_url": "https://fdestories.com/stories/x-deviantecho-2122730626461958265",
       "source_url": "https://x.com/deviantecho/status/2122730626461958265",
-      "word_count": 247,
+      "word_count": 246,
       "reading_time_min": 2
     },
     {
@@ -28547,8 +28458,7 @@
         "agentic-workflow"
       ],
       "platforms_used": [
-        "anthropic-claude",
-        "claude-code"
+        "anthropic-claude"
       ],
       "engagement_phases": [
         "production-rollout"
@@ -28743,7 +28653,7 @@
       "id": "x-eugenalpeza-2104936003282546913",
       "title": "Palantir FDE war story: agents lack executable operating knowledge",
       "author": "@EugenAlpeza",
-      "organization": "X (@EugenAlpeza)",
+      "organization": "X",
       "date": "2026-09-29",
       "url": "https://x.com/eugenalpeza/status/2104936003282546913",
       "source_type": "war-story",
@@ -28787,14 +28697,14 @@
       "markdown_url": "https://fdestories.com/stories/x-eugenalpeza-2104936003282546913.md",
       "html_url": "https://fdestories.com/stories/x-eugenalpeza-2104936003282546913",
       "source_url": "https://x.com/eugenalpeza/status/2104936003282546913",
-      "word_count": 335,
+      "word_count": 334,
       "reading_time_min": 2
     },
     {
       "id": "x-eugeneyan-1804270554033328359",
       "title": "Embeddings-only RAG missed most relevant docs; lexical search found 80%",
       "author": "Eugene Yan",
-      "organization": "X (@eugeneyan)",
+      "organization": "X",
       "date": "2024-06-21",
       "url": "https://x.com/eugeneyan/status/1804270554033328359",
       "source_type": "community-discussion",
@@ -28828,14 +28738,14 @@
       "markdown_url": "https://fdestories.com/stories/x-eugeneyan-1804270554033328359.md",
       "html_url": "https://fdestories.com/stories/x-eugeneyan-1804270554033328359",
       "source_url": "https://x.com/eugeneyan/status/1804270554033328359",
-      "word_count": 219,
+      "word_count": 218,
       "reading_time_min": 1
     },
     {
       "id": "x-eugeneyan-1960148508495020234",
       "title": "Eval harnesses speed first 80% but teams skip output review",
       "author": "Eugene Yan",
-      "organization": "X (@eugeneyan)",
+      "organization": "X",
       "date": "2025-08-26",
       "url": "https://x.com/eugeneyan/status/1960148508495020234",
       "source_type": "community-discussion",
@@ -28869,14 +28779,14 @@
       "markdown_url": "https://fdestories.com/stories/x-eugeneyan-1960148508495020234.md",
       "html_url": "https://fdestories.com/stories/x-eugeneyan-1960148508495020234",
       "source_url": "https://x.com/eugeneyan/status/1960148508495020234",
-      "word_count": 233,
+      "word_count": 232,
       "reading_time_min": 2
     },
     {
       "id": "x-eugeneyan-1964103249230774682",
       "title": "When evals saturate, inspect traces and add new evals",
       "author": "@eugeneyan",
-      "organization": "X (@eugeneyan)",
+      "organization": "X",
       "date": "2025-09-05",
       "url": "https://x.com/eugeneyan/status/1964103249230774682",
       "source_type": "community-discussion",
@@ -28910,14 +28820,14 @@
       "markdown_url": "https://fdestories.com/stories/x-eugeneyan-1964103249230774682.md",
       "html_url": "https://fdestories.com/stories/x-eugeneyan-1964103249230774682",
       "source_url": "https://x.com/eugeneyan/status/1964103249230774682",
-      "word_count": 265,
+      "word_count": 264,
       "reading_time_min": 2
     },
     {
       "id": "x-eugeneyan-1964334356006391882",
       "title": "Generic off-the-shelf evals made teams give up on evaluation",
       "author": "@eugeneyan",
-      "organization": "X (@eugeneyan)",
+      "organization": "X",
       "date": "2025-09-06",
       "url": "https://x.com/eugeneyan/status/1964334356006391882",
       "source_type": "community-discussion",
@@ -28950,14 +28860,14 @@
       "markdown_url": "https://fdestories.com/stories/x-eugeneyan-1964334356006391882.md",
       "html_url": "https://fdestories.com/stories/x-eugeneyan-1964334356006391882",
       "source_url": "https://x.com/eugeneyan/status/1964334356006391882",
-      "word_count": 218,
+      "word_count": 217,
       "reading_time_min": 1
     },
     {
       "id": "x-eugeneyan-2125418696248095188",
       "title": "Public evals fail correct work and measure the easy thing",
       "author": "@eugeneyan",
-      "organization": "X (@eugeneyan)",
+      "organization": "X",
       "date": "2026-11-25",
       "url": "https://x.com/eugeneyan/status/2125418696248095188",
       "source_type": "community-discussion",
@@ -28994,7 +28904,7 @@
       "markdown_url": "https://fdestories.com/stories/x-eugeneyan-2125418696248095188.md",
       "html_url": "https://fdestories.com/stories/x-eugeneyan-2125418696248095188",
       "source_url": "https://x.com/eugeneyan/status/2125418696248095188",
-      "word_count": 304,
+      "word_count": 303,
       "reading_time_min": 2
     },
     {
@@ -29208,7 +29118,7 @@
       "id": "x-goankan-2128541021818786023",
       "title": "Audit engine replaced LLM judge with spaCy and embedding fact comparison",
       "author": "@goankan",
-      "organization": "X (@goankan)",
+      "organization": "X",
       "date": "2026-12-03",
       "url": "https://x.com/goankan/status/2128541021818786023",
       "source_type": "community-discussion",
@@ -29245,7 +29155,7 @@
       "markdown_url": "https://fdestories.com/stories/x-goankan-2128541021818786023.md",
       "html_url": "https://fdestories.com/stories/x-goankan-2128541021818786023",
       "source_url": "https://x.com/goankan/status/2128541021818786023",
-      "word_count": 207,
+      "word_count": 206,
       "reading_time_min": 1
     },
     {
@@ -29335,7 +29245,7 @@
       "id": "x-hamelhusain-1950247467444031828",
       "title": "When Not to Do Evals-Driven Development",
       "author": "Hamel Husain",
-      "organization": "X (@HamelHusain)",
+      "organization": "X",
       "date": "2025-07-29",
       "url": "https://x.com/hamelhusain/status/1950247467444031828",
       "source_type": "community-discussion",
@@ -29369,14 +29279,14 @@
       "markdown_url": "https://fdestories.com/stories/x-hamelhusain-1950247467444031828.md",
       "html_url": "https://fdestories.com/stories/x-hamelhusain-1950247467444031828",
       "source_url": "https://x.com/hamelhusain/status/1950247467444031828",
-      "word_count": 191,
+      "word_count": 190,
       "reading_time_min": 1
     },
     {
       "id": "x-hamelhusain-2107486073987219784",
       "title": "Similarity metrics do not tell you if an LLM answer works",
       "author": "Hamel Husain",
-      "organization": "X (@HamelHusain)",
+      "organization": "X",
       "date": "2026-10-06",
       "url": "https://x.com/hamelhusain/status/2107486073987219784",
       "source_type": "community-discussion",
@@ -29411,14 +29321,14 @@
       "markdown_url": "https://fdestories.com/stories/x-hamelhusain-2107486073987219784.md",
       "html_url": "https://fdestories.com/stories/x-hamelhusain-2107486073987219784",
       "source_url": "https://x.com/hamelhusain/status/2107486073987219784",
-      "word_count": 229,
+      "word_count": 228,
       "reading_time_min": 2
     },
     {
       "id": "x-hamelhusain-2107848442177364155",
       "title": "Ready-to-use eval metrics create false confidence",
       "author": "Hamel Husain",
-      "organization": "X (@HamelHusain)",
+      "organization": "X",
       "date": "2026-10-07",
       "url": "https://x.com/hamelhusain/status/2107848442177364155",
       "source_type": "community-discussion",
@@ -29452,14 +29362,14 @@
       "markdown_url": "https://fdestories.com/stories/x-hamelhusain-2107848442177364155.md",
       "html_url": "https://fdestories.com/stories/x-hamelhusain-2107848442177364155",
       "source_url": "https://x.com/hamelhusain/status/2107848442177364155",
-      "word_count": 301,
+      "word_count": 300,
       "reading_time_min": 2
     },
     {
       "id": "x-hamelhusain-2108573271503380723",
       "title": "How to get a team to invest in evals",
       "author": "Hamel Husain",
-      "organization": "X (@HamelHusain)",
+      "organization": "X",
       "date": "2026-10-09",
       "url": "https://x.com/hamelhusain/status/2108573271503380723",
       "source_type": "playbook",
@@ -29494,7 +29404,7 @@
       "markdown_url": "https://fdestories.com/stories/x-hamelhusain-2108573271503380723.md",
       "html_url": "https://fdestories.com/stories/x-hamelhusain-2108573271503380723",
       "source_url": "https://x.com/hamelhusain/status/2108573271503380723",
-      "word_count": 218,
+      "word_count": 217,
       "reading_time_min": 1
     },
     {
@@ -29522,8 +29432,7 @@
         "stripe",
         "github",
         "git",
-        "obsidian",
-        "claude-code"
+        "obsidian"
       ],
       "engagement_phases": [
         "data-integration",
@@ -29601,7 +29510,7 @@
       "id": "x-hwchase17-2053157547985834227",
       "title": "Agent production lifecycle: test, traces, tool access, HITL",
       "author": "Harrison Chase (@hwchase17)",
-      "organization": "X (@hwchase17)",
+      "organization": "X",
       "date": "2026-05-09",
       "url": "https://x.com/hwchase17/status/2053157547985834227",
       "source_type": "community-discussion",
@@ -29645,7 +29554,7 @@
       "markdown_url": "https://fdestories.com/stories/x-hwchase17-2053157547985834227.md",
       "html_url": "https://fdestories.com/stories/x-hwchase17-2053157547985834227",
       "source_url": "https://x.com/hwchase17/status/2053157547985834227",
-      "word_count": 324,
+      "word_count": 323,
       "reading_time_min": 2
     },
     {
@@ -29954,7 +29863,7 @@
       "id": "x-jxnlco-1963295889121837466",
       "title": "Lab eval practice vs Twitter eval discourse",
       "author": "@jxnlco",
-      "organization": "X (@jxnlco)",
+      "organization": "X",
       "date": "2025-09-03",
       "url": "https://x.com/jxnlco/status/1963295889121837466",
       "source_type": "community-discussion",
@@ -29987,7 +29896,7 @@
       "markdown_url": "https://fdestories.com/stories/x-jxnlco-1963295889121837466.md",
       "html_url": "https://fdestories.com/stories/x-jxnlco-1963295889121837466",
       "source_url": "https://x.com/jxnlco/status/1963295889121837466",
-      "word_count": 162,
+      "word_count": 161,
       "reading_time_min": 1
     },
     {
@@ -30037,7 +29946,7 @@
       "id": "x-kibsoft_mk-2115481132783509605",
       "title": "RAG retrieval accuracy rose from 54% to 81% after chunking, hybrid search, and query-time permissions",
       "author": "@kibsoft_mk",
-      "organization": "X (@kibsoft_mk)",
+      "organization": "X",
       "date": "2026-10-28",
       "url": "https://x.com/kibsoft_mk/status/2115481132783509605",
       "source_type": "engineering-blog",
@@ -30077,7 +29986,7 @@
       "markdown_url": "https://fdestories.com/stories/x-kibsoft_mk-2115481132783509605.md",
       "html_url": "https://fdestories.com/stories/x-kibsoft_mk-2115481132783509605",
       "source_url": "https://x.com/kibsoft_mk/status/2115481132783509605",
-      "word_count": 407,
+      "word_count": 406,
       "reading_time_min": 2
     },
     {
@@ -30124,7 +30033,7 @@
       "id": "x-lintilla369-2125728121974358173",
       "title": "Production agents looped on repeated tool calls in first month",
       "author": "@Lintilla369",
-      "organization": "X (@Lintilla369)",
+      "organization": "X",
       "date": "2026-11-25",
       "url": "https://x.com/lintilla369/status/2125728121974358173",
       "source_type": "community-discussion",
@@ -30159,7 +30068,7 @@
       "markdown_url": "https://fdestories.com/stories/x-lintilla369-2125728121974358173.md",
       "html_url": "https://fdestories.com/stories/x-lintilla369-2125728121974358173",
       "source_url": "https://x.com/lintilla369/status/2125728121974358173",
-      "word_count": 276,
+      "word_count": 275,
       "reading_time_min": 2
     },
     {
@@ -30296,7 +30205,7 @@
       "id": "x-lotte_verheyden-2132553225635336285",
       "title": "Sampling traces for error analysis as traffic grows",
       "author": "@lotte_verheyden",
-      "organization": "X (@lotte_verheyden)",
+      "organization": "X",
       "date": "2026-12-14",
       "url": "https://x.com/lotte_verheyden/status/2132553225635336285",
       "source_type": "community-discussion",
@@ -30331,7 +30240,7 @@
       "markdown_url": "https://fdestories.com/stories/x-lotte_verheyden-2132553225635336285.md",
       "html_url": "https://fdestories.com/stories/x-lotte_verheyden-2132553225635336285",
       "source_url": "https://x.com/lotte_verheyden/status/2132553225635336285",
-      "word_count": 222,
+      "word_count": 221,
       "reading_time_min": 2
     },
     {
@@ -30427,7 +30336,7 @@
       "id": "x-mardehaym-2137098911944970468",
       "title": "Month-end close safe for AI: separate LLM extraction from deterministic accounting code",
       "author": "@mardehaym",
-      "organization": "X (@mardehaym)",
+      "organization": "X",
       "date": "2026-12-27",
       "url": "https://x.com/mardehaym/status/2137098911944970468",
       "source_type": "community-discussion",
@@ -30470,7 +30379,7 @@
       "markdown_url": "https://fdestories.com/stories/x-mardehaym-2137098911944970468.md",
       "html_url": "https://fdestories.com/stories/x-mardehaym-2137098911944970468",
       "source_url": "https://x.com/mardehaym/status/2137098911944970468",
-      "word_count": 435,
+      "word_count": 434,
       "reading_time_min": 2
     },
     {
@@ -30520,7 +30429,7 @@
       "id": "x-michikotech-2137109299377864743",
       "title": "Correlated extraction errors can make a wrong reconciliation tie out",
       "author": "@michikotech",
-      "organization": "X (@michikotech)",
+      "organization": "X",
       "date": "2026-12-27",
       "url": "https://x.com/michikotech/status/2137109299377864743",
       "source_type": "community-discussion",
@@ -30557,7 +30466,7 @@
       "markdown_url": "https://fdestories.com/stories/x-michikotech-2137109299377864743.md",
       "html_url": "https://fdestories.com/stories/x-michikotech-2137109299377864743",
       "source_url": "https://x.com/michikotech/status/2137109299377864743",
-      "word_count": 339,
+      "word_count": 338,
       "reading_time_min": 2
     },
     {
@@ -30604,7 +30513,7 @@
       "id": "x-moeidsaleem-2124865561406427476",
       "title": "Voice agent reply gap cut from 2.1s to 900ms",
       "author": "@moeidsaleem",
-      "organization": "X (@moeidsaleem)",
+      "organization": "X",
       "date": "2026-11-23",
       "url": "https://x.com/moeidsaleem/status/2124865561406427476",
       "source_type": "community-discussion",
@@ -30641,7 +30550,7 @@
       "markdown_url": "https://fdestories.com/stories/x-moeidsaleem-2124865561406427476.md",
       "html_url": "https://fdestories.com/stories/x-moeidsaleem-2124865561406427476",
       "source_url": "https://x.com/moeidsaleem/status/2124865561406427476",
-      "word_count": 405,
+      "word_count": 404,
       "reading_time_min": 2
     },
     {
@@ -30776,7 +30685,7 @@
       "id": "x-pangmadee-2079740046169841799",
       "title": "Enterprise RAG Requires Citation, Version, and Role Controls",
       "author": "@pangmadee",
-      "organization": "X (@pangmadee)",
+      "organization": "X",
       "date": "2026-07-22",
       "url": "https://x.com/pangmadee/status/2079740046169841799",
       "source_type": "engineering-blog",
@@ -30813,7 +30722,7 @@
       "markdown_url": "https://fdestories.com/stories/x-pangmadee-2079740046169841799.md",
       "html_url": "https://fdestories.com/stories/x-pangmadee-2079740046169841799",
       "source_url": "https://x.com/pangmadee/status/2079740046169841799",
-      "word_count": 393,
+      "word_count": 392,
       "reading_time_min": 2
     },
     {
@@ -30902,7 +30811,7 @@
       "id": "x-rarestomaa-2125129659926855695",
       "title": "WhatsApp support agent falsely confirmed ticket creation without tool calls",
       "author": "@rarestomaa",
-      "organization": "X (@rarestomaa)",
+      "organization": "X",
       "date": "2026-11-24",
       "url": "https://x.com/rarestomaa/status/2125129659926855695",
       "source_type": "community-discussion",
@@ -30939,14 +30848,14 @@
       "markdown_url": "https://fdestories.com/stories/x-rarestomaa-2125129659926855695.md",
       "html_url": "https://fdestories.com/stories/x-rarestomaa-2125129659926855695",
       "source_url": "https://x.com/rarestomaa/status/2125129659926855695",
-      "word_count": 219,
+      "word_count": 218,
       "reading_time_min": 1
     },
     {
       "id": "x-rbathula-2135162849878220910",
       "title": "Agent silently archived an active strategy; missing decision traces hid it for 8 days",
       "author": "@rbathula",
-      "organization": "X (@rbathula)",
+      "organization": "X",
       "date": "2026-12-21",
       "url": "https://x.com/rbathula/status/2135162849878220910",
       "source_type": "war-story",
@@ -30987,7 +30896,7 @@
       "markdown_url": "https://fdestories.com/stories/x-rbathula-2135162849878220910.md",
       "html_url": "https://fdestories.com/stories/x-rbathula-2135162849878220910",
       "source_url": "https://x.com/rbathula/status/2135162849878220910",
-      "word_count": 397,
+      "word_count": 396,
       "reading_time_min": 2
     },
     {
@@ -31127,7 +31036,7 @@
       "id": "x-sahkho-2131060524104249508",
       "title": "How an OpenAI product team calibrated LLM judges",
       "author": "@sahkho",
-      "organization": "X (@sahkho)",
+      "organization": "X",
       "date": "2026-12-10",
       "url": "https://x.com/sahkho/status/2131060524104249508",
       "source_type": "community-discussion",
@@ -31164,14 +31073,14 @@
       "markdown_url": "https://fdestories.com/stories/x-sahkho-2131060524104249508.md",
       "html_url": "https://fdestories.com/stories/x-sahkho-2131060524104249508",
       "source_url": "https://x.com/sahkho/status/2131060524104249508",
-      "word_count": 221,
-      "reading_time_min": 2
+      "word_count": 220,
+      "reading_time_min": 1
     },
     {
       "id": "x-sahkho-2131060530592829854",
       "title": "Production eval loop: read traces, fix harness, then write evals",
       "author": "@sahkho",
-      "organization": "X (@sahkho)",
+      "organization": "X",
       "date": "2026-12-10",
       "url": "https://x.com/sahkho/status/2131060530592829854",
       "source_type": "community-discussion",
@@ -31207,7 +31116,7 @@
       "markdown_url": "https://fdestories.com/stories/x-sahkho-2131060530592829854.md",
       "html_url": "https://fdestories.com/stories/x-sahkho-2131060530592829854",
       "source_url": "https://x.com/sahkho/status/2131060530592829854",
-      "word_count": 218,
+      "word_count": 217,
       "reading_time_min": 1
     },
     {
@@ -31301,7 +31210,7 @@
       "id": "x-sh_reya-2126787127123857482",
       "title": "Agent traces as the business record of knowledge work",
       "author": "Shreya Shankar",
-      "organization": "X (@sh_reya)",
+      "organization": "X",
       "date": "2026-11-28",
       "url": "https://x.com/sh_reya/status/2126787127123857482",
       "source_type": "community-discussion",
@@ -31336,14 +31245,14 @@
       "markdown_url": "https://fdestories.com/stories/x-sh_reya-2126787127123857482.md",
       "html_url": "https://fdestories.com/stories/x-sh_reya-2126787127123857482",
       "source_url": "https://x.com/sh_reya/status/2126787127123857482",
-      "word_count": 237,
+      "word_count": 236,
       "reading_time_min": 2
     },
     {
       "id": "x-sh_reya-2128318167797637121",
       "title": "Trace analytics bottleneck: AI functions cannot be indexed up front",
       "author": "Shreya Shankar",
-      "organization": "X (@sh_reya)",
+      "organization": "X",
       "date": "2026-12-03",
       "url": "https://x.com/sh_reya/status/2128318167797637121",
       "source_type": "community-discussion",
@@ -31380,14 +31289,14 @@
       "markdown_url": "https://fdestories.com/stories/x-sh_reya-2128318167797637121.md",
       "html_url": "https://fdestories.com/stories/x-sh_reya-2128318167797637121",
       "source_url": "https://x.com/sh_reya/status/2128318167797637121",
-      "word_count": 281,
+      "word_count": 280,
       "reading_time_min": 2
     },
     {
       "id": "x-shantinaimilti-2125466285756792860",
       "title": "Thread-local flag in finally broke nested RAG permission checks",
       "author": "@shantinaimilti",
-      "organization": "X (@shantinaimilti)",
+      "organization": "X",
       "date": "2026-11-25",
       "url": "https://x.com/shantinaimilti/status/2125466285756792860",
       "source_type": "community-discussion",
@@ -31422,7 +31331,7 @@
       "markdown_url": "https://fdestories.com/stories/x-shantinaimilti-2125466285756792860.md",
       "html_url": "https://fdestories.com/stories/x-shantinaimilti-2125466285756792860",
       "source_url": "https://x.com/shantinaimilti/status/2125466285756792860",
-      "word_count": 240,
+      "word_count": 239,
       "reading_time_min": 2
     },
     {
@@ -31446,8 +31355,7 @@
       "platforms_used": [
         "mcp",
         "anthropic-claude",
-        "cursor",
-        "claude-code"
+        "cursor"
       ],
       "engagement_phases": [
         "security-governance"
@@ -31518,7 +31426,7 @@
       "id": "x-simonw-1804263008878887034",
       "title": "Production RAG systems already rely on BM25 full-text search",
       "author": "Simon Willison",
-      "organization": "X (@simonw)",
+      "organization": "X",
       "date": "2024-06-21",
       "url": "https://x.com/simonw/status/1804263008878887034",
       "source_type": "community-discussion",
@@ -31558,14 +31466,14 @@
       "markdown_url": "https://fdestories.com/stories/x-simonw-1804263008878887034.md",
       "html_url": "https://fdestories.com/stories/x-simonw-1804263008878887034",
       "source_url": "https://x.com/simonw/status/1804263008878887034",
-      "word_count": 214,
+      "word_count": 213,
       "reading_time_min": 1
     },
     {
       "id": "x-simonw-1934602159984984235",
       "title": "Lethal trifecta: private data, untrusted content, and exfiltration in agents",
       "author": "Simon Willison",
-      "organization": "X (@simonw)",
+      "organization": "X",
       "date": "2025-06-16",
       "url": "https://x.com/simonw/status/1934602159984984235",
       "source_type": "community-discussion",
@@ -31603,14 +31511,14 @@
       "markdown_url": "https://fdestories.com/stories/x-simonw-1934602159984984235.md",
       "html_url": "https://fdestories.com/stories/x-simonw-1934602159984984235",
       "source_url": "https://x.com/simonw/status/1934602159984984235",
-      "word_count": 229,
+      "word_count": 228,
       "reading_time_min": 2
     },
     {
       "id": "x-simonw-1941708248064950687",
       "title": "Supabase MCP lethal trifecta and prompt injection risk",
       "author": "@simonw",
-      "organization": "X (@simonw)",
+      "organization": "X",
       "date": "2025-07-06",
       "url": "https://x.com/simonw/status/1941708248064950687",
       "source_type": "community-discussion",
@@ -31652,14 +31560,14 @@
       "markdown_url": "https://fdestories.com/stories/x-simonw-1941708248064950687.md",
       "html_url": "https://fdestories.com/stories/x-simonw-1941708248064950687",
       "source_url": "https://x.com/simonw/status/1941708248064950687",
-      "word_count": 317,
+      "word_count": 316,
       "reading_time_min": 2
     },
     {
       "id": "x-simonw-2113484746999411051",
       "title": "Prompt injection may be weaker on frontier models, still real on cheaper ones",
       "author": "Simon Willison",
-      "organization": "X (@simonw)",
+      "organization": "X",
       "date": "2026-10-23",
       "url": "https://x.com/simonw/status/2113484746999411051",
       "source_type": "community-discussion",
@@ -31694,14 +31602,14 @@
       "markdown_url": "https://fdestories.com/stories/x-simonw-2113484746999411051.md",
       "html_url": "https://fdestories.com/stories/x-simonw-2113484746999411051",
       "source_url": "https://x.com/simonw/status/2113484746999411051",
-      "word_count": 252,
+      "word_count": 251,
       "reading_time_min": 2
     },
     {
       "id": "x-simonw-2113484950460870846",
       "title": "Proving prompt injection is solved for agents",
       "author": "Simon Willison",
-      "organization": "X (@simonw)",
+      "organization": "X",
       "date": "2026-10-23",
       "url": "https://x.com/simonw/status/2113484950460870846",
       "source_type": "community-discussion",
@@ -31737,14 +31645,14 @@
       "markdown_url": "https://fdestories.com/stories/x-simonw-2113484950460870846.md",
       "html_url": "https://fdestories.com/stories/x-simonw-2113484950460870846",
       "source_url": "https://x.com/simonw/status/2113484950460870846",
-      "word_count": 182,
+      "word_count": 181,
       "reading_time_min": 1
     },
     {
       "id": "x-simonw-2131033941788524745",
       "title": "Agent transparency is required to catch biased search",
       "author": "Simon Willison",
-      "organization": "X (@simonw)",
+      "organization": "X",
       "date": "2026-12-10",
       "url": "https://x.com/simonw/status/2131033941788524745",
       "source_type": "community-discussion",
@@ -31779,7 +31687,7 @@
       "markdown_url": "https://fdestories.com/stories/x-simonw-2131033941788524745.md",
       "html_url": "https://fdestories.com/stories/x-simonw-2131033941788524745",
       "source_url": "https://x.com/simonw/status/2131033941788524745",
-      "word_count": 226,
+      "word_count": 225,
       "reading_time_min": 2
     },
     {
@@ -31950,7 +31858,7 @@
       "id": "x-thmslj-2131907047390409112",
       "title": "30-point gate before agents write to ERP, ticketing, or contract systems",
       "author": "@thmslj",
-      "organization": "X (@thmslj)",
+      "organization": "X",
       "date": "2026-12-13",
       "url": "https://x.com/thmslj/status/2131907047390409112",
       "source_type": "playbook",
@@ -31997,7 +31905,7 @@
       "markdown_url": "https://fdestories.com/stories/x-thmslj-2131907047390409112.md",
       "html_url": "https://fdestories.com/stories/x-thmslj-2131907047390409112",
       "source_url": "https://x.com/thmslj/status/2131907047390409112",
-      "word_count": 418,
+      "word_count": 417,
       "reading_time_min": 2
     },
     {
@@ -32087,7 +31995,7 @@
       "id": "x-trq212-2027463795355095314",
       "title": "Claude Code replaced RAG with agentic grep",
       "author": "@trq212",
-      "organization": "X (@trq212)",
+      "organization": "X",
       "date": "2026-02-27",
       "url": "https://x.com/trq212/status/2027463795355095314",
       "source_type": "community-discussion",
@@ -32103,7 +32011,6 @@
         "rag-enterprise-search"
       ],
       "platforms_used": [
-        "claude-code",
         "anthropic-claude"
       ],
       "engagement_phases": [
@@ -32128,7 +32035,7 @@
       "markdown_url": "https://fdestories.com/stories/x-trq212-2027463795355095314.md",
       "html_url": "https://fdestories.com/stories/x-trq212-2027463795355095314",
       "source_url": "https://x.com/trq212/status/2027463795355095314",
-      "word_count": 394,
+      "word_count": 393,
       "reading_time_min": 2
     },
     {
@@ -33209,7 +33116,7 @@
     "stories": 674,
     "playbooks": 5,
     "templates": 10,
-    "platforms": 163,
+    "platforms": 158,
     "industries": 13
   },
   "license": {
@@ -34021,30 +33928,6 @@
       ]
     },
     "problem_types": {
-      "legacy-code-modernization": [
-        "1-500-prs-later-spotify-s-journey-with-our-background",
-        "ai-assisted-legacy-modernization-in-a-brazilian-bank",
-        "ai-cobol-to-java-migration-failed-on-hidden-copybook",
-        "aws-cobol-modernization-learnings",
-        "certifying-repeatable-entry-replay-witnessesfor-cobol-to",
-        "costar-data-synthesis-driven-constraint-aware-cobol",
-        "depwaretrans-dependency-aware-incremental-repository",
-        "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
-        "flexion-cobol-ai-explainability",
-        "how-ai-driven-refactoring-cut-legacy-code-migration-to",
-        "how-blue-pearl-built-a-repeatable-modernization-practice",
-        "how-we-used-ai-agents-to-migrate-gitlab-rate-limiting",
-        "ip-preserving-enterprise-system-modernization-via-llm",
-        "leveraging-llms-for-legacy-code-modernization-challenges",
-        "llm-assisted-retro-documentation-for-legacy-cobol",
-        "llm-augmented-reverse-engineering-of-business",
-        "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
-        "modernising-legacy-code-using-ai-smals-research-cases",
-        "morgan-stanley-devgen-ai",
-        "recast-pre-registered-test-of-agent-built-cobol",
-        "research-review-rebuild",
-        "thoughtworks-automotive-mainframe-modernization"
-      ],
       "workflow-orchestration": [
         "1-500-prs-later-spotify-s-journey-with-our-background",
         "12-mistakes-we-made-building-an-agent-platform-for-100",
@@ -37794,20 +37677,25 @@
         "ai-coding-agents-deleted-production-data-in-18-reported",
         "ai-engagement-came-in-at-94-of-budget-after-pre-quote",
         "aig-underwriter-assistance",
+        "airbnb-agentic-ai-adoption-without-mandates",
         "anthropic-fde-13-step-playbook",
         "anthropic-multi-agent-research-system",
         "auditing-and-repairing-llm-as-judge-failures",
+        "background-coding-agents-predictable-results-through",
         "catch-llm-drift-by-comparing-production-sessions-before",
         "catch-llm-regressions-before-a-model-upgrade-ships",
         "cdp-language-model-quality-review-of-executed",
         "claude-code-macro-migration-analyzer-for-3-500-legacy",
+        "closing-the-verification-loop-observability-driven",
         "coinbase-built-an-llm-risk-agent-for-onramp-fraud-review",
         "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
         "continuous-process-level-evaluation-for-evolving",
         "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
         "cutting-our-inference-bill-by-68-by-being-obsessive-about",
+        "cve-2026-75612-path-traversal-in-the-add-attachment-mcp",
         "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
         "debugging-production-with-ai-agents-context-evidence",
+        "defense-in-depth-for-mcp-servers",
         "deterministic-orchestration-replaced-llm-agent-loop",
         "dlthub-debugging-docs-rag",
         "document-ai-in-production-why-pdf-demos-lie",
@@ -37833,6 +37721,7 @@
         "harper-foley-ten-agents-destroyed-production",
         "harvey-legal-engineers-180",
         "how-we-contain-claude-across-products-anthropic",
+        "how-we-cut-our-coding-agent-costs-by-50-in-production",
         "how-we-migrated-a-live-routing-system-using-ai-assisted",
         "how-we-used-ai-agents-to-migrate-gitlab-rate-limiting",
         "incident-commander-closed-loop-ai-sre-agent",
@@ -37855,6 +37744,7 @@
         "modernising-legacy-code-using-ai-smals-research-cases",
         "one-agent-vs-six-subagents-measured-speed-cost",
         "oracle-19c-to-sql-server-2022-migration-preprocessing",
+        "palana-part-1-why-grab-built-a-secure-platform-for",
         "part-2-3-owning-intelligence-series-how-coinbase-built",
         "performance-drift-from-model-switching-in-multi-turn-llm",
         "portable-skill-agentic-rag-for-customer-support",
@@ -37865,6 +37755,7 @@
         "rag-docs-assistant-returned-v3-answers-for-v4-questions",
         "ramp-financial-llm-benchmarks-for-ocr-policy-and-routing",
         "ramp-second-order-automation-multi-agent-system-for",
+        "replacing-coordinator-model-calls-with-plain-code-michael",
         "research-review-rebuild",
         "retry-after-stream-start-timeout-re-bills-full",
         "routing-and-guardrails-after-a-705-day-of-llm-spend",
@@ -37966,48 +37857,6 @@
         "x-hualulinyun-2137141450416828826",
         "x-simonw-1804263008878887034"
       ],
-      "claude-code": [
-        "30-cves-in-60-days-mcp-attack-surface-analysis",
-        "a-postmortem-of-three-recent-issues-anthropic",
-        "agentmigrate-agentic-database-migration-with-execution",
-        "ai-coding-agents-deleted-production-data-in-18-reported",
-        "airbnb-agentic-ai-adoption-without-mandates",
-        "background-coding-agents-predictable-results-through",
-        "claude-code-macro-migration-analyzer-for-3-500-legacy",
-        "closing-the-verification-loop-observability-driven",
-        "continuous-process-level-evaluation-for-evolving",
-        "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
-        "cve-2026-75612-path-traversal-in-the-add-attachment-mcp",
-        "debugging-production-with-ai-agents-context-evidence",
-        "defense-in-depth-for-mcp-servers",
-        "em-dash-in-http-header-caused-24-hour-chat-outage",
-        "governed-ai-agentic-platform-on-legacy-sap-ecc",
-        "harness-optimizations-cut-production-coding-agent-session",
-        "how-we-contain-claude-across-products-anthropic",
-        "how-we-cut-our-coding-agent-costs-by-50-in-production",
-        "ip-preserving-enterprise-system-modernization-via-llm",
-        "langchain-open-deep-research-context-engineering-at-scale",
-        "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
-        "letting-ai-debug-production-helpful-or-dangerous",
-        "llm-features-in-multi-tenant-saas-capacity-schema-drift",
-        "modernising-legacy-code-using-ai-smals-research-cases",
-        "one-agent-vs-six-subagents-measured-speed-cost",
-        "oracle-19c-to-sql-server-2022-migration-preprocessing",
-        "palana-part-1-why-grab-built-a-secure-platform-for",
-        "portable-skill-agentic-rag-for-customer-support",
-        "replacing-coordinator-model-calls-with-plain-code-michael",
-        "routing-and-guardrails-after-a-705-day-of-llm-spend",
-        "shareleak-and-pipeleak-prompt-injections-exfiltrated-data",
-        "shipping-an-ai-mentor-that-hallucinates-to-production",
-        "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77",
-        "stripe-minions-ai-agents-land-1-300-prs-weekly-with-human",
-        "stripe-minions-part-2-devboxes-blueprints-and-unattended",
-        "stripe-payment-method-factory-reusable-agent-prompts",
-        "x-dmshirochenko-2135787428325560603",
-        "x-hannes_2p-2137920567869116528",
-        "x-si_threatledger-2137595947735769292",
-        "x-trq212-2027463795355095314"
-      ],
       "docker": [
         "30-cves-in-60-days-mcp-attack-surface-analysis",
         "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
@@ -38069,51 +37918,125 @@
         "x-accidentalai-2130287027786834208",
         "x-hannes_2p-2137920567869116528"
       ],
-      "openai-gpt-4": [
+      "openai": [
         "80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch",
+        "adr-agentic-detection-system-for-enterprise-mcp-agent",
+        "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
+        "ai-agent-evaluation-pipeline-with-braintrust-and-github",
+        "ai-agents-funded-separately-from-sap-and-servicenow",
         "ai-cobol-to-java-migration-failed-on-hidden-copybook",
+        "ai-coding-agents-deleted-production-data-in-18-reported",
+        "ai-engagement-came-in-at-94-of-budget-after-pre-quote",
+        "ai-incident-response-playbook-diagnosing-llm-degradation",
+        "air-gapped-ai-deploying-enterprise-llms-in-defense",
         "an-ai-powered-strategy-for-managing-patient-messaging",
+        "automated-clinical-summary-generation-from-interrai",
+        "automating-evaluation-of-ai-text-generation-in-healthcare",
+        "booking-com-scaled-modular-agentic-ai-with-small",
         "building-a-production-llm-evaluation-pipeline-that-caught",
         "case-aware-llm-as-a-judge-evaluation-for-enterprise-multi",
         "catch-llm-drift-by-comparing-production-sessions-before",
         "catch-llm-regressions-before-a-model-upgrade-ships",
         "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
+        "compound-ai-reliability-23-failure-modes-and-resilience",
+        "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
         "d-rac-pdf-normalization-and-multimodal-markdown",
         "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
+        "deterministic-orchestration-replaced-llm-agent-loop",
+        "dlthub-debugging-docs-rag",
+        "doordash-company-wide-genai-platform-with-gateways-and",
+        "doordash-decoupled-search-grounding-cut-search-costs-over",
+        "dropbox-dash-production-ai-search-with-knowledge-graphs",
+        "edge-hosted-llm-assisted-nicu-discharge-summary",
+        "elevated-error-rates-openai-status",
+        "em-dash-in-http-header-caused-24-hour-chat-outage",
+        "expanding-on-what-we-missed-with-sycophancy",
         "experimental-assessment-of-ai-systems-for-contract",
         "faro-os-failure-analysis-restart-losses-and-supervision",
+        "fiddler-llm-as-judge-production",
         "field-experiment-on-github-copilot-productivity",
+        "fin-ai-code-review-agent-approves-over-78-of-prs",
+        "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
         "fine-tuned-small-models-match-frontier-llms-on-fixed",
+        "gemini-kv-cache-and-multi-agent-cost-postmortem-after-2",
         "genai-agent-for-partner-guest-messaging-at-booking-com",
+        "gitlab-warns-that-ai-agent-sandboxes-are-only-as-secure",
+        "gsk-scales-databricks-genie-across-37-manufacturing-sites",
+        "harness-optimizations-cut-production-coding-agent-session",
+        "harvey-legal-engineers-180",
         "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
+        "incident-commander-closed-loop-ai-sre-agent",
         "intercom-fin-65-resolution-rate-through-context",
         "intercom-replaced-gpt-4-summarization-with-fine-tuned",
         "ironclad-ai-assist-gpt4",
+        "klarna-ai-humans-return",
+        "langchain-engineering-principles-for-production-llm",
+        "langchain-open-deep-research-context-engineering-at-scale",
+        "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
+        "leboncoin-building-and-sunsetting-ada-an-internal-llm",
+        "llm-augmented-reverse-engineering-of-business",
+        "llm-features-in-multi-tenant-saas-capacity-schema-drift",
         "llm-human-collaboration-for-search-clarification",
+        "llm-upgrade-regression-testing-detecting-task-level",
         "lmsys-routellm-routing",
         "mdn-ai-explain-postmortem-launch-feedback-and-rollback",
         "mechanically-enforced-specs-for-agentic-app-rebuilds",
+        "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
+        "monitoring-openai-and-ai-providers-with-real-time",
+        "morgan-stanley-devgen-ai",
+        "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
+        "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
+        "nationwide-azure-openai-customer-letters",
+        "netflix-consolidated-ml-inference-onto-one-platform",
+        "on-prem-llm-deployment-for-air-gapped-federal-environments",
+        "openai-fde-what-fde-means",
+        "openai-in-house-data-agent-with-six-context-layers",
         "openai-jarvis-morgan-stanley-adoption",
         "openai-morgan-stanley-evals",
+        "orderguard-refund-agent-silently-approved-refunds-sentry",
+        "part-2-3-owning-intelligence-series-how-coinbase-built",
+        "performance-drift-from-model-switching-in-multi-turn-llm",
         "portable-skill-agentic-rag-for-customer-support",
         "prism-continuous-simulation-and-monitoring-for-enterprise",
+        "production-llm-engineering-cost-retry-latency-and-output",
+        "production-rag-cost-cut-60-with-cache-routing",
+        "prompt-injection-drained-152-483-from-customer-support-bot",
+        "prompt-injection-leaked-customer-data-for-72-hours",
         "prompt-migration-for-tursio-enterprise-search-across-gpt",
+        "rag-assistant-hallucinated-on-one-in-three-queries-due-to",
         "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
         "rag-production-case-studies-corpus-fixes-and-evaluation",
         "ramp-financial-llm-benchmarks-for-ocr-policy-and-routing",
         "redactor-llm-framework-for-clinical-data-de-identification",
+        "retry-after-stream-start-timeout-re-bills-full",
         "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
+        "safety-and-alignment-in-an-era-of-long-horizon-models",
+        "safety-of-a-large-language-model-based-clinical-decision",
         "semantic-attacks-on-tool-augmented-llms-via-mcp",
         "semantic-layer-document-improves-text-to-sql-accuracy",
         "seven-failure-points-when-engineering-a-retrieval",
         "shipping-an-ai-mentor-that-hallucinates-to-production",
+        "shopify-fine-tuning-and-inference-perf-capacity-planning",
+        "silent-instruction-overrides-across-15-enterprise",
+        "silent-retrieval-degradation-seven-failure-modes-that",
         "simon-last-latent-space",
         "simulation-screening-for-nubank-card-management-cx-agent",
+        "stop-means-stop-enforcement-gap-in-agent-framework",
+        "stripe-productionised-llms-for-support-agents",
+        "thoughtbot-ai-discovery-lessons",
+        "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
         "uber-querygpt-multi-agent-text-to-sql-system",
         "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
         "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
         "what-breaks-when-you-switch-models-on-320-production",
-        "when-the-model-retires-llm-migration-in-open-source"
+        "when-the-model-retires-llm-migration-in-open-source",
+        "who-checks-the-citations-benchmarking-legal-hallucination",
+        "x-adlrocha-2111732263360610508",
+        "x-colintjarvis-2098453659478581300",
+        "x-colintjarvis-2113264496512762130",
+        "x-frontiercheck-2138005952670630016",
+        "x-sahkho-2131060524104249508",
+        "x-simonw-1804263008878887034"
       ],
       "aws-bedrock": [
         "a-postmortem-of-three-recent-issues-anthropic",
@@ -38181,106 +38104,6 @@
         "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
         "rag-production-case-studies-corpus-fixes-and-evaluation",
         "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
-        "x-simonw-1804263008878887034"
-      ],
-      "openai": [
-        "adr-agentic-detection-system-for-enterprise-mcp-agent",
-        "agent-loop-cost-50-000-in-under-an-hour-after-corrupted",
-        "ai-agent-evaluation-pipeline-with-braintrust-and-github",
-        "ai-agents-funded-separately-from-sap-and-servicenow",
-        "ai-coding-agents-deleted-production-data-in-18-reported",
-        "ai-engagement-came-in-at-94-of-budget-after-pre-quote",
-        "ai-incident-response-playbook-diagnosing-llm-degradation",
-        "air-gapped-ai-deploying-enterprise-llms-in-defense",
-        "automated-clinical-summary-generation-from-interrai",
-        "automating-evaluation-of-ai-text-generation-in-healthcare",
-        "booking-com-scaled-modular-agentic-ai-with-small",
-        "building-a-production-llm-evaluation-pipeline-that-caught",
-        "case-aware-llm-as-a-judge-evaluation-for-enterprise-multi",
-        "catch-llm-drift-by-comparing-production-sessions-before",
-        "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
-        "compound-ai-reliability-23-failure-modes-and-resilience",
-        "copilot-quota-exhaustion-forced-switch-to-codex-for-eight",
-        "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
-        "deterministic-orchestration-replaced-llm-agent-loop",
-        "dlthub-debugging-docs-rag",
-        "doordash-company-wide-genai-platform-with-gateways-and",
-        "doordash-decoupled-search-grounding-cut-search-costs-over",
-        "dropbox-dash-production-ai-search-with-knowledge-graphs",
-        "edge-hosted-llm-assisted-nicu-discharge-summary",
-        "elevated-error-rates-openai-status",
-        "em-dash-in-http-header-caused-24-hour-chat-outage",
-        "expanding-on-what-we-missed-with-sycophancy",
-        "fiddler-llm-as-judge-production",
-        "field-experiment-on-github-copilot-productivity",
-        "fin-ai-code-review-agent-approves-over-78-of-prs",
-        "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
-        "fine-tuned-small-models-match-frontier-llms-on-fixed",
-        "gemini-kv-cache-and-multi-agent-cost-postmortem-after-2",
-        "genai-agent-for-partner-guest-messaging-at-booking-com",
-        "gitlab-warns-that-ai-agent-sandboxes-are-only-as-secure",
-        "gsk-scales-databricks-genie-across-37-manufacturing-sites",
-        "harness-optimizations-cut-production-coding-agent-session",
-        "harvey-legal-engineers-180",
-        "incident-commander-closed-loop-ai-sre-agent",
-        "ironclad-ai-assist-gpt4",
-        "klarna-ai-humans-return",
-        "langchain-engineering-principles-for-production-llm",
-        "langchain-open-deep-research-context-engineering-at-scale",
-        "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
-        "leboncoin-building-and-sunsetting-ada-an-internal-llm",
-        "llm-augmented-reverse-engineering-of-business",
-        "llm-features-in-multi-tenant-saas-capacity-schema-drift",
-        "llm-upgrade-regression-testing-detecting-task-level",
-        "mdn-ai-explain-postmortem-launch-feedback-and-rollback",
-        "mechanically-enforced-specs-for-agentic-app-rebuilds",
-        "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
-        "monitoring-openai-and-ai-providers-with-real-time",
-        "morgan-stanley-devgen-ai",
-        "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
-        "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
-        "netflix-consolidated-ml-inference-onto-one-platform",
-        "on-prem-llm-deployment-for-air-gapped-federal-environments",
-        "openai-fde-what-fde-means",
-        "openai-in-house-data-agent-with-six-context-layers",
-        "openai-jarvis-morgan-stanley-adoption",
-        "openai-morgan-stanley-evals",
-        "orderguard-refund-agent-silently-approved-refunds-sentry",
-        "part-2-3-owning-intelligence-series-how-coinbase-built",
-        "performance-drift-from-model-switching-in-multi-turn-llm",
-        "prism-continuous-simulation-and-monitoring-for-enterprise",
-        "production-llm-engineering-cost-retry-latency-and-output",
-        "production-rag-cost-cut-60-with-cache-routing",
-        "prompt-injection-drained-152-483-from-customer-support-bot",
-        "prompt-injection-leaked-customer-data-for-72-hours",
-        "prompt-migration-for-tursio-enterprise-search-across-gpt",
-        "rag-assistant-hallucinated-on-one-in-three-queries-due-to",
-        "rag-production-case-studies-corpus-fixes-and-evaluation",
-        "ramp-financial-llm-benchmarks-for-ocr-policy-and-routing",
-        "redactor-llm-framework-for-clinical-data-de-identification",
-        "retry-after-stream-start-timeout-re-bills-full",
-        "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
-        "safety-and-alignment-in-an-era-of-long-horizon-models",
-        "safety-of-a-large-language-model-based-clinical-decision",
-        "semantic-layer-document-improves-text-to-sql-accuracy",
-        "shopify-fine-tuning-and-inference-perf-capacity-planning",
-        "silent-instruction-overrides-across-15-enterprise",
-        "silent-retrieval-degradation-seven-failure-modes-that",
-        "simulation-screening-for-nubank-card-management-cx-agent",
-        "stop-means-stop-enforcement-gap-in-agent-framework",
-        "stripe-productionised-llms-for-support-agents",
-        "thoughtbot-ai-discovery-lessons",
-        "tuning-elser-hybrid-search-for-rag-relevance-in-elastic",
-        "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
-        "unplanned-gpt-4-migration-caused-42-000-retry-loop-and",
-        "what-breaks-when-you-switch-models-on-320-production",
-        "when-the-model-retires-llm-migration-in-open-source",
-        "who-checks-the-citations-benchmarking-legal-hallucination",
-        "x-adlrocha-2111732263360610508",
-        "x-colintjarvis-2098453659478581300",
-        "x-colintjarvis-2113264496512762130",
-        "x-frontiercheck-2138005952670630016",
-        "x-sahkho-2131060524104249508",
         "x-simonw-1804263008878887034"
       ],
       "cursor": [
@@ -38436,22 +38259,8 @@
         "show-hn-forge-guardrails-take-an-8b-model-from-53-to-99",
         "verimig-verification-gated-llm-translation-from-sybase"
       ],
-      "salesforce-agentforce": [
-        "ai-agent-observability-detecting-silent-ai-failures",
-        "ai-agents-funded-separately-from-sap-and-servicenow",
-        "how-agentforce-data-library-powers-rag-with-99-99-uptime",
-        "how-ai-driven-testing-enabled-sub-second-latency-for",
-        "monitoring-openai-and-ai-providers-with-real-time",
-        "noma-forcedleak-agentforce-prompt-injection",
-        "post-forcedleak-hardening-agentforce-against-prompt",
-        "salesforce-agentforce-500k-lessons",
-        "salesforce-agentforce-debugging-reduced-from-two-weeks",
-        "salesforce-agentforce-team-automates-atlas-reasoning",
-        "salesforce-agentic-testing-evolved-through-four-phases",
-        "salesforce-first-american-agentforce",
-        "shareleak-and-pipeleak-prompt-injections-exfiltrated-data"
-      ],
       "salesforce": [
+        "ai-agent-observability-detecting-silent-ai-failures",
         "ai-agents-break-human-identity-permission-action",
         "ai-agents-funded-separately-from-sap-and-servicenow",
         "bridging-natural-language-and-sql-with-generative-ai",
@@ -38460,10 +38269,12 @@
         "glean-enterprise-ai-assistant-lessons",
         "how-agentforce-data-library-powers-rag-with-99-99-uptime",
         "how-ai-driven-refactoring-cut-legacy-code-migration-to",
+        "how-ai-driven-testing-enabled-sub-second-latency-for",
         "intercom-fin-65-resolution-rate-through-context",
         "monitoring-openai-and-ai-providers-with-real-time",
         "noma-forcedleak-agentforce-prompt-injection",
         "openai-morgan-stanley-evals",
+        "post-forcedleak-hardening-agentforce-against-prompt",
         "rippling-built-multi-agent-ai-across-hr-it-payroll",
         "salesforce-agentforce-500k-lessons",
         "salesforce-agentforce-debugging-reduced-from-two-weeks",
@@ -38683,13 +38494,22 @@
         "microsoft-text-to-sql-frontier",
         "teaching-databricks-genie-field-jargon-for-plant-operators"
       ],
-      "databricks-unity-catalog": [
+      "databricks": [
         "atlassian-s-journey-of-using-ai-bi-genie-from-pilot-to",
+        "costar-how-we-ship-ai-agents-at-databricks-fast-without",
+        "databricks-document-intelligence-pushing-the-frontier-for",
         "databricks-fde-launch",
         "databricks-genie-accuracy-improved-with-metric-views",
+        "deploying-automated-ticket-router-across-ibm-enterprise",
         "governed-semantic-layer-at-36-billion-rows",
         "gsk-scales-databricks-genie-across-37-manufacturing-sites",
-        "how-do-we-make-databricks-genie-reliable-enough-everforth"
+        "how-do-we-make-databricks-genie-reliable-enough-everforth",
+        "how-we-built-agent-mode-for-genie-databricks",
+        "microsoft-text-to-sql-frontier",
+        "prompt-migration-for-tursio-enterprise-search-across-gpt",
+        "semantic-layer-document-improves-text-to-sql-accuracy",
+        "teaching-databricks-genie-field-jargon-for-plant-operators",
+        "text-to-sql-in-production-semantic-layer-and-compiler"
       ],
       "dbt": [
         "atlassian-s-journey-of-using-ai-bi-genie-from-pilot-to",
@@ -38724,6 +38544,8 @@
         "langchain-schneider-llmops",
         "microservice-architecture-for-ocr-and-llm-document",
         "microsoft-text-to-sql-frontier",
+        "monitoring-openai-and-ai-providers-with-real-time",
+        "nationwide-azure-openai-customer-letters",
         "notion-ai-search-on-billion-scale-vector-search",
         "prompt-migration-for-tursio-enterprise-search-across-gpt",
         "rag-assistant-hallucinated-on-one-in-three-queries-due-to",
@@ -38766,14 +38588,6 @@
       ],
       "redshift": [
         "building-trust-in-ai-agents-a-production-ready-evaluation"
-      ],
-      "azure-openai": [
-        "case-aware-llm-as-a-judge-evaluation-for-enterprise-multi",
-        "coinbase-cb-gpt-multi-cloud-multi-llm-platform-lessons",
-        "monitoring-openai-and-ai-providers-with-real-time",
-        "nationwide-azure-openai-customer-letters",
-        "rag-assistant-hallucinated-on-one-in-three-queries-due-to",
-        "tuning-elser-hybrid-search-for-rag-relevance-in-elastic"
       ],
       "playwright": [
         "closing-the-loop-evaluating-and-improving-replit-agent-at",
@@ -38846,18 +38660,6 @@
       "pdfminer": [
         "d-rac-pdf-normalization-and-multimodal-markdown",
         "x-deviantecho-2122730626461958265"
-      ],
-      "databricks-lakehouse": [
-        "databricks-document-intelligence-pushing-the-frontier-for",
-        "databricks-fde-launch",
-        "databricks-genie-accuracy-improved-with-metric-views",
-        "deploying-automated-ticket-router-across-ibm-enterprise",
-        "governed-semantic-layer-at-36-billion-rows",
-        "gsk-scales-databricks-genie-across-37-manufacturing-sites",
-        "prompt-migration-for-tursio-enterprise-search-across-gpt",
-        "semantic-layer-document-improves-text-to-sql-accuracy",
-        "teaching-databricks-genie-field-jargon-for-plant-operators",
-        "text-to-sql-in-production-semantic-layer-and-compiler"
       ],
       "databricks-apps": [
         "databricks-fde-launch",
@@ -42554,7 +42356,6 @@
       "legal": 11
     },
     "problem_types": {
-      "legacy-code-modernization": 22,
       "workflow-orchestration": 128,
       "handoff-maintainability": 54,
       "user-adoption-change-mgmt": 98,
@@ -42639,20 +42440,18 @@
       "github": 65,
       "postgres": 29,
       "datadog": 13,
-      "anthropic-claude": 126,
+      "anthropic-claude": 134,
       "github-copilot-cli": 4,
       "google-gemini": 50,
-      "claude-code": 40,
       "docker": 18,
       "kubernetes": 22,
       "git": 15,
-      "openai-gpt-4": 44,
+      "openai": 118,
       "aws-bedrock": 22,
       "vertex-ai": 5,
       "epic": 17,
       "actiumhealth": 1,
       "bm25": 13,
-      "openai": 98,
       "cursor": 9,
       "servicenow": 8,
       "glean": 4,
@@ -42666,8 +42465,7 @@
       "braintrust": 3,
       "langchain": 26,
       "ollama": 7,
-      "salesforce-agentforce": 13,
-      "salesforce": 24,
+      "salesforce": 27,
       "sap-ecc": 2,
       "palantir-foundry": 9,
       "microsoft-copilot-studio": 3,
@@ -42693,17 +42491,16 @@
       "bitbucket": 1,
       "atlassian-rovo": 3,
       "databricks-genie": 10,
-      "databricks-unity-catalog": 6,
+      "databricks": 15,
       "dbt": 9,
       "aws-transform": 1,
       "amazon-opensearch-serverless": 1,
-      "azure": 22,
+      "azure": 24,
       "snowflake": 11,
       "snowflake-cortex": 4,
       "aws-bedrock-agentcore": 5,
       "aws-lambda": 4,
       "redshift": 1,
-      "azure-openai": 6,
       "playwright": 3,
       "kafka": 4,
       "cohere-north": 3,
@@ -42718,7 +42515,6 @@
       "crowdstrike-charlotte-ai": 1,
       "pymupdf": 5,
       "pdfminer": 2,
-      "databricks-lakehouse": 10,
       "databricks-apps": 3,
       "datadog-bits-investigation": 4,
       "dataiku": 1,
@@ -42826,5 +42622,5 @@
       "T3": 105
     }
   },
-  "generated_at": "2026-12-31T12:48:38+00:00"
+  "generated_at": "2026-12-31T12:51:35+00:00"
 }

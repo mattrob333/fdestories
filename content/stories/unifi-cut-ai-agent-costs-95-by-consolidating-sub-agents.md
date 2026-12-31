@@ -9,7 +9,7 @@ source_type: "interview-podcast"
 industries: ["horizontal-enterprise"]
 problem_types: ["runaway-cost-loops", "latency-cost", "llm-as-judge-bias", "evaluation-measurement"]
 software_types: ["agentic-workflow", "llm-caching", "llm-evaluation-harness"]
-platforms_used: ["langsmith", "openai", "openai-gpt-4", "anthropic-claude", "langchain", "azure", "notion-ai"]
+platforms_used: ["langsmith", "openai", "anthropic-claude", "langchain", "azure", "notion-ai"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "UniFi built web research agents for go-to-market search. The team replaced many expensive sub-agents with one smarter main agent. The team reached about a 95% cache hit rate and cut costs by 90 to 95% in two weeks before launch."
 key_takeaways: ["Sub-agent count drives cost more than single-call price.", "Prompt caching needs application-level control of forks and response IDs.", "Judge models should be adversarial, not similar to the agent."]

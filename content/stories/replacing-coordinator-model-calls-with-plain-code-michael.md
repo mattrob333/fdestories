@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "runaway-cost-loops", "workflow-orchestration", "model-routing-cost"]
 software_types: ["agentic-workflow", "code-engineering-ai", "model-routing"]
-platforms_used: ["claude-code", "openai-codex"]
+platforms_used: ["anthropic-claude", "openai-codex"]
 engagement_phases: ["production-rollout", "handoff-maintenance"]
 summary: "An orchestrator model consumed 54% of an agent fleet's tokens over seven days, largely on turns that decided nothing. Plain code now advances cards on stored evidence, and coordination fell to 3% of daily notional spend."
 key_takeaways: ["Let code own any transition whose evidence is already stored.", "Stop an orchestrator from waking on its own writes.", "A deterministic executor is only as sound as the review and verification records it reads."]

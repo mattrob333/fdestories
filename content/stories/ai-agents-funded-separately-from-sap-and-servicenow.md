@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["financial-services", "healthcare", "insurance", "defense-gov"]
 problem_types: ["legacy-integration", "dependency-lock-in", "stakeholder-alignment", "semantic-business-logic", "runaway-cost-loops"]
 software_types: ["agentic-workflow", "finance-ap-automation", "payment-reconciliation", "prior-authorization-automation"]
-platforms_used: ["anthropic-claude", "salesforce-agentforce", "salesforce", "servicenow", "sap-ecc", "sap-s4hana", "mcp", "palantir-foundry", "openai", "microsoft-copilot-studio"]
+platforms_used: ["anthropic-claude", "salesforce", "servicenow", "sap-ecc", "sap-s4hana", "mcp", "palantir-foundry", "openai", "microsoft-copilot-studio"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "AI agent pilots often receive funding while the SAP and ServiceNow platform work they depend on does not. Agents then stall on custom code, duplicated integrations, fragmented business definitions, and opaque unit costs. The fix is to fund platform remediation, shared services, governed definitions, and cost attribution with each agent."
 key_takeaways: ["Agent funding without platform funding creates a hidden dependency.", "Shared plumbing and governed definitions pay back across agents.", "Unit economics must use completed work, not tokens.", "Platform-level controls scale better than per-agent compliance builds."]

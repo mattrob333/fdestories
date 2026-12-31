@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["hallucination-reliability", "evaluation-measurement", "latency-cost", "workflow-orchestration"]
 software_types: ["copilot-assistant", "code-engineering-ai", "llm-evaluation-harness"]
-platforms_used: ["openai-gpt-4", "bigquery", "anthropic-claude", "claude-code"]
+platforms_used: ["openai", "bigquery", "anthropic-claude"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "The team added an AI Mentor to a Go learning platform to help stuck students. They shipped an MVP with a single Help button, then added conversations and a second course. The Mentor hallucinated in production and misled paying users."
 key_takeaways: ["Building the demo is easy; making responses reliable in production is hard.", "Evals need cost, speed, and cache controls before they are usable.", "Event-driven design hides LLM delays and retries from users.", "Production monitoring caught a hallucination that misled users."]

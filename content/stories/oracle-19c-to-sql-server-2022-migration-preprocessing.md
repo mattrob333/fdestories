@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["legacy-integration", "security-compliance-rbac", "evaluation-measurement", "handoff-maintainability"]
 software_types: ["code-engineering-ai", "legacy-code-modernization"]
-platforms_used: ["claude-code", "oracle", "anthropic-claude"]
+platforms_used: ["anthropic-claude", "oracle"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "The team used Claude Code to prepare an Oracle 19c to SQL Server 2022 migration without handing over real data. The AI received only DDL, error logs, and execution metadata. The team verified conversions on the target machine with synthetic data and human approval gates."
 key_takeaways: ["DDL and synthetic data can support migration preprocessing without real data.", "Explicit type mappings prevent Unicode, time, and precision loss.", "Expected values should be fixed before tool output is reviewed.", "Human approval gates and guardrails remain necessary."]

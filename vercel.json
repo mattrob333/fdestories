@@ -18,7 +18,14 @@
     { "source": "/stories/how-anthropic-built-claudes-multi-agent-research-system", "destination": "/stories/anthropic-multi-agent-research-system", "permanent": true },
     { "source": "/stories/netflix-adds-ai-error-extraction-to-diagnose-failed", "destination": "/stories/netflix-pensive-ai-adds-bounded-llm-extraction", "permanent": true },
     { "source": "/stories/x-chevonphillip-2138321051687743825", "destination": "/stories/x-si_threatledger-2137595947735769292", "permanent": true },
-    { "source": "/stories/x-kanaiuk-2137761974981373983", "destination": "/stories/x-respirdoc-2134313914443661385", "permanent": true }
+    { "source": "/stories/x-kanaiuk-2137761974981373983", "destination": "/stories/x-respirdoc-2134313914443661385", "permanent": true },
+    { "source": "/software/openai-gpt-4", "destination": "/software/openai", "permanent": true },
+    { "source": "/software/azure-openai", "destination": "/software/azure", "permanent": true },
+    { "source": "/software/salesforce-agentforce", "destination": "/software/salesforce", "permanent": true },
+    { "source": "/software/databricks-unity-catalog", "destination": "/software/databricks", "permanent": true },
+    { "source": "/software/databricks-lakehouse", "destination": "/software/databricks", "permanent": true },
+    { "source": "/software/claude-code", "destination": "/software/anthropic-claude", "permanent": true },
+    { "source": "/problems/legacy-code-modernization", "destination": "/software/legacy-code-modernization", "permanent": true }
   ],
   "headers": [
     {

@@ -7,7 +7,7 @@ date: "2026-01-01"
 url: "https://doi.org/10.18653/v1/2026.acl-industry.4"
 source_type: "research-paper"
 industries: ["financial-services"]
-problem_types: ["legacy-integration", "legacy-code-modernization", "evaluation-measurement"]
+problem_types: ["legacy-integration", "evaluation-measurement"]
 software_types: ["legacy-code-modernization"]
 platforms_used: ["openai"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]

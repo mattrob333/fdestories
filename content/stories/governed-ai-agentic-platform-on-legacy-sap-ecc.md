@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise", "manufacturing"]
 problem_types: ["legacy-integration", "data-quality-silos", "security-compliance-rbac", "semantic-business-logic", "evaluation-measurement"]
 software_types: ["agentic-workflow", "copilot-assistant", "decision-intelligence-platform", "fpa-forecasting"]
-platforms_used: ["sap-ecc", "claude-code", "openai-codex", "anthropic-claude", "sap-s4hana", "jira", "github", "workday"]
+platforms_used: ["sap-ecc", "anthropic-claude", "openai-codex", "sap-s4hana", "jira", "github", "workday"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "The author built a daily-used BizOps platform on SAP ECC 6.0 with no API. He used manual SAP exports and an ETL workflow to feed dashboards and AI tools. Claude models power a governed copilot and agents over a shared semantic layer."
 key_takeaways: ["A governed tool layer can make legacy SAP data usable for AI without an API.", "One semantic definition should serve dashboards, explanations, and AI tools.", "Reconciliation gates protect live data from bad manual exports.", "Server-side permissions matter more than UI filtering."]

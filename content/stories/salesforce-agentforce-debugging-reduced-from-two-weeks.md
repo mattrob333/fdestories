@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "evaluation-measurement", "unstructured-documents", "security-compliance-rbac", "handoff-maintainability"]
 software_types: ["rag-enterprise-search", "agent-security-guardrails"]
-platforms_used: ["salesforce-agentforce", "salesforce-data-cloud", "salesforce"]
+platforms_used: ["salesforce", "salesforce-data-cloud"]
 engagement_phases: ["discovery-scoping", "evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "Salesforce engineers built query-driven observability for Agentforce using Einstein Notebooking. Engineers query production chunks, embeddings, and session data directly. The team reports investigation time fell from two weeks to one day."
 key_takeaways: ["Query-driven access exposes agent inputs that logs hide.", "Production data access shortens the debug loop for RAG failures.", "Tenant-scoped notebooks allow investigation without bypassing compliance controls."]

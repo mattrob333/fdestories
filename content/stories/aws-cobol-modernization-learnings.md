@@ -7,7 +7,7 @@ date: "2026-02-26"
 url: "https://aws.amazon.com/blogs/machine-learning/learnings-from-cobol-modernization-in-the-real-world/"
 source_type: "engineering-blog"
 industries: ["financial-services", "defense-gov", "manufacturing", "horizontal-enterprise"]
-problem_types: ["legacy-code-modernization", "legacy-integration", "evaluation-measurement", "security-compliance-rbac"]
+problem_types: ["legacy-integration", "evaluation-measurement", "security-compliance-rbac"]
 software_types: ["legacy-code-modernization", "code-engineering-ai"]
 platforms_used: ["aws-transform"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening", "production-rollout"]

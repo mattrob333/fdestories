@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["prompt-injection-exfiltration", "security-compliance-rbac"]
 software_types: ["agent-security-guardrails"]
-platforms_used: ["salesforce-agentforce"]
+platforms_used: ["salesforce"]
 engagement_phases: ["security-governance"]
 summary: "Software Insights describes a critical vulnerability disclosed by security researchers in Salesforce Agentforce."
 key_takeaways: ["Review whether approved destinations are still in use and under known ownership.", "Limit the CRM records and fields the agent can read."]

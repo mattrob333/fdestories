@@ -58,7 +58,6 @@ const PLATFORM_ALIASES: { slug: string; label: string; re: RegExp }[] = [
   { slug: 'zendesk', label: 'Zendesk', re: /\bzendesk\b/i },
   { slug: 'hubspot', label: 'HubSpot', re: /\bhubspot\b/i },
   { slug: 'confluence', label: 'Confluence', re: /\bconfluence\b/i },
-  { slug: 'claude-code', label: 'Claude Code', re: /\bclaude code\b/i },
   { slug: 'claude', label: 'Claude', re: /\bclaude\b|\banthropic\b/i },
   { slug: 'cursor', label: 'Cursor', re: /\bcursor\b/i },
   { slug: 'openai', label: 'OpenAI', re: /\bopenai\b|\bgpt-?[345o]\b|\bchatgpt\b/i },

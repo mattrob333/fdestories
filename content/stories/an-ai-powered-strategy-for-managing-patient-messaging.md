@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["healthcare"]
 problem_types: ["evaluation-measurement", "user-adoption-change-mgmt"]
 software_types: ["clinical-workflow-automation", "copilot-assistant"]
-platforms_used: ["epic", "openai-gpt-4"]
+platforms_used: ["epic", "openai"]
 engagement_phases: ["evaluation-hardening", "production-rollout"]
 summary: "Clinicians used drafts more frequently than scheduling staff, yet support staff saw the largest reduction in reply time."
 key_takeaways: ["Compare reply times by role alongside the share of drafts people use.", "Account for changes in eligibility as proxy messages and attachments enter the pilot."]

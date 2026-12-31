@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["workflow-orchestration", "hallucination-reliability", "semantic-business-logic", "latency-cost"]
 software_types: ["text-to-sql-analytics", "agentic-workflow"]
-platforms_used: ["databricks-genie"]
+platforms_used: ["databricks", "databricks-genie"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "The first Genie agent split work across SQL sub-agents that lost shared context and repeated discovery. The team rebuilt it as one agent with SQL tools, upfront definitions, a dynamic checklist and visible error recovery."
 key_takeaways: ["Use a single agent when steps depend closely on what earlier steps found.", "State metric and variable definitions before running queries.", "Expose SQL errors to the agent so it can adjust and retry."]

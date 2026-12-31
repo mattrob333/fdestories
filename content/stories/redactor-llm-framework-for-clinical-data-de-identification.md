@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["healthcare"]
 problem_types: ["security-compliance-rbac", "data-quality-silos", "latency-cost", "unstructured-documents"]
 software_types: ["document-extraction-idp", "llm-evaluation-harness"]
-platforms_used: ["oracle", "openai", "openai-gpt-4"]
+platforms_used: ["oracle", "openai"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "RedactOR de-identifies structured and unstructured electronic health records and clinical audio. The framework combines rule-based handling for structured data with LLM processing for unstructured text. It adds intelligent routing, token optimization, and retrieval-based relexicalization for consistent substitutions."
 key_takeaways: ["Hybrid rule and LLM processing fits structured and unstructured clinical data.", "Intelligent routing and token optimization address LLM cost.", "Retrieval-based relexicalization preserves coherence after de-identification.", "Text-based extraction can support audio redaction without audio-specific models."]

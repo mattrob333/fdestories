@@ -7,7 +7,7 @@ date: "unknown"
 url: "https://cbsoft.sbc.org.br/2026/data/papers/sbes/AI-Assisted%20Legacy%20Modernization%20in%20a%20Brazilian%20Bank.pdf"
 source_type: "research-paper"
 industries: ["financial-services"]
-problem_types: ["legacy-integration", "legacy-code-modernization", "handoff-maintainability", "stakeholder-alignment", "evaluation-measurement"]
+problem_types: ["legacy-integration", "handoff-maintainability", "stakeholder-alignment", "evaluation-measurement"]
 software_types: ["legacy-code-modernization", "code-engineering-ai"]
 platforms_used: ["jira", "confluence"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]

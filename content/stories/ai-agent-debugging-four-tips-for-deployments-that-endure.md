@@ -2,7 +2,7 @@
 id: "ai-agent-debugging-four-tips-for-deployments-that-endure"
 title: "Arize made planning and completion rules code in its Alyx agent"
 author: "Laurie Voss"
-organization: "Arize"
+organization: "Arize AI"
 date: "2026-02-26"
 url: "https://arize.com/blog/ai-agent-debugging-four-lessons-from-shipping-alyx-to-production/"
 source_type: "engineering-blog"
@@ -43,4 +43,4 @@ The team added tools to write, update and read a plan with four statuses: pendin
 
 ## Source
 
-[Laurie Voss](https://arize.com/blog/ai-agent-debugging-four-lessons-from-shipping-alyx-to-production/) · Arize · 2026-02-26
+[Laurie Voss](https://arize.com/blog/ai-agent-debugging-four-lessons-from-shipping-alyx-to-production/) · Arize AI · 2026-02-26

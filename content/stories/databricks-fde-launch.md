@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["financial-services", "media-entertainment", "horizontal-enterprise", "telecom"]
 problem_types: ["data-quality-silos", "legacy-integration", "stakeholder-alignment", "handoff-maintainability"]
 software_types: ["agentic-workflow", "text-to-sql-analytics", "copilot-assistant", "decision-intelligence-platform"]
-platforms_used: ["databricks-lakehouse", "databricks-genie", "databricks-apps", "databricks-unity-catalog"]
+platforms_used: ["databricks", "databricks-genie", "databricks-apps"]
 engagement_phases: ["discovery-scoping", "data-integration", "prototype-poc", "production-rollout", "adoption-training", "handoff-maintenance"]
 summary: "In a Databricks launch post introducing its Forward Deployed Engineering organization, the vendor highlights customer work—including a JPMorganChase migration across petabytes of data and hundreds of notebooks—where legacy pipelines had to be modernized before building AI."
 key_takeaways: ["Inventory consumers and retire redundant pipelines as each replacement passes comparison tests.", "Reconcile a downstream report before shutting off the old feed."]

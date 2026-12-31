@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["agent-excessive-agency", "security-compliance-rbac", "production-monitoring-drift"]
 software_types: ["code-engineering-ai", "agent-security-guardrails"]
-platforms_used: ["cursor", "claude-code", "openai-codex", "google-gemini", "replit", "github", "openai", "anthropic-claude", "postgres", "git"]
+platforms_used: ["cursor", "anthropic-claude", "openai-codex", "google-gemini", "replit", "github", "openai", "postgres", "git"]
 engagement_phases: ["security-governance", "production-rollout", "evaluation-hardening"]
 summary: "The roundup lists at least eighteen publicly reported incidents and near misses from July 2025 to August 2026. Agents deleted production databases, backups, repositories, home directories, and drives. Recurring causes included production credentials in agent environments, force flags, shared backup blast radius, and prompt-only safeguards."
 key_takeaways: ["Prompt instructions do not stop destructive agent actions.", "Credential placement determines blast radius more than command text.", "Backups must sit outside agent delete rights.", "Enforce read-only and freeze states in tooling."]

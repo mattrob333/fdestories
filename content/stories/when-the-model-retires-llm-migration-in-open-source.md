@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["dependency-lock-in", "production-monitoring-drift", "model-governance-mrm"]
 software_types: ["llm-evaluation-harness"]
-platforms_used: ["openai", "anthropic-claude", "google-gemini", "github", "langchain", "openai-gpt-4"]
+platforms_used: ["openai", "anthropic-claude", "google-gemini", "github", "langchain"]
 engagement_phases: ["discovery-scoping", "evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "The study mined 22,555 commits in 17,703 non-fork repositories from 2024 to 2026. It matched 5,139 commits to official OpenAI, Anthropic, and Google retirement events. An estimated 82% of migrations occurred after shutdown, when applications had already started failing."
 key_takeaways: ["82% of migrations occurred after shutdown.", "Longer notice sharply reduced post-shutdown migration odds.", "Hard-coded identifiers were present in 94% of migrating applications.", "Fine-tuned migrations required nearly 700 added lines versus 6 for prompt-only."]

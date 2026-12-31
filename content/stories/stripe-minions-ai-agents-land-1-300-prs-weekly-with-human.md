@@ -9,7 +9,7 @@ source_type: "interview-podcast"
 industries: ["financial-services"]
 problem_types: ["workflow-orchestration", "evaluation-measurement", "user-adoption-change-mgmt"]
 software_types: ["code-engineering-ai", "agentic-workflow"]
-platforms_used: ["slack", "jira", "claude-code", "stripe", "anthropic-claude", "mcp", "sierra-agent-os", "playwright"]
+platforms_used: ["slack", "jira", "anthropic-claude", "stripe", "mcp", "sierra-agent-os", "playwright"]
 engagement_phases: ["prototype-poc", "production-rollout", "adoption-training"]
 summary: "Stripe engineer Steve Kaliski describes Minions, AI agents triggered from Slack, Jira tickets, or planning docs. Agents run in parallel isolated cloud environments and open pull requests. Humans retain review, CI checks, and blue-green deployment control."
 key_takeaways: ["Start agents from existing work entry points, not only from an editor.", "Use isolated cloud environments for parallel agent work.", "Keep CI, human review, and blue-green deployment independent of author type.", "Expect the bottleneck to shift from coding to review and idea generation."]

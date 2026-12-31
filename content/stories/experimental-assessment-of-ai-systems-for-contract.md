@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["legal"]
 problem_types: ["hallucination-reliability", "evaluation-measurement", "unstructured-documents", "latency-cost", "model-capability-gaps"]
 software_types: ["contract-review-redlining", "clm-contract-intelligence", "llm-evaluation-harness"]
-platforms_used: ["openai-gpt-4", "anthropic-claude"]
+platforms_used: ["openai", "anthropic-claude"]
 engagement_phases: ["discovery-scoping", "evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "The study benchmarked rule-based, XGBoost, Legal-BERT, and LLM systems on 5,247 contracts. Fine-tuned Legal-BERT scored highest on clause classification but dropped sharply across jurisdictions. All systems missed more high-severity risks than low-severity risks. A three-tier human-in-the-loop framework reduced attorney review time by 64% while maintaining 99.7% risk coverage."
 key_takeaways: ["Fine-tuned domain models can beat LLMs on cost and clause F1.", "High-severity risks are the hardest to detect.", "Human-in-the-loop tiers preserve coverage while cutting review time.", "Legal evaluation needs severity-weighted metrics."]

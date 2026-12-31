@@ -7,7 +7,7 @@ date: "2026-10-19"
 url: "https://arxiv.org/html/2610.27272"
 source_type: "research-paper"
 industries: ["financial-services"]
-problem_types: ["legacy-code-modernization", "evaluation-measurement"]
+problem_types: ["evaluation-measurement"]
 software_types: ["legacy-code-modernization"]
 platforms_used: []
 engagement_phases: ["evaluation-hardening"]

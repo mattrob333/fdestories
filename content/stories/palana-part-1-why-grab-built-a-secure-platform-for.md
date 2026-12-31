@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["security-compliance-rbac", "agent-excessive-agency", "prompt-injection-exfiltration"]
 software_types: ["agent-security-guardrails", "agentic-workflow"]
-platforms_used: ["kubernetes", "claude-code", "slack"]
+platforms_used: ["kubernetes", "anthropic-claude", "slack"]
 engagement_phases: ["security-governance", "production-rollout"]
 summary: "Grab found that long-running agents with tools, credentials and network access outgrew developer laptops and plain containers. Its Kubernetes platform, Palana, isolates each agent and keeps sensitive credentials in a proxy."
 key_takeaways: ["Containers package a runtime but do not decide identity, egress or who can stop an agent.", "Give the agent placeholder tokens and let a proxy insert real credentials.", "Place kill switches in the control plane so stopping does not rely on the agent cooperating."]

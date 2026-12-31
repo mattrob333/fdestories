@@ -22,7 +22,6 @@ export const PROBLEMS: Record<string, { label: string; definition: string }> = {
   'prompt-injection-exfiltration': { label: 'Prompt injection and data exfiltration', definition: 'Hostile text in the input makes an AI system leak data or take unwanted actions.' },
   'agent-excessive-agency': { label: 'Excessive agent permissions', definition: 'An agent has more access than its task needs, and uses it.' },
   'runaway-cost-loops': { label: 'Runaway cost loops', definition: 'Agents repeat calls without a limit, and the bill grows.' },
-  'legacy-code-modernization': { label: 'Legacy code modernization', definition: 'Teams use AI to understand or convert old code without losing its behavior.' },
   'returns-policy-abuse': { label: 'Returns and policy abuse', definition: 'Customers exploit return rules, and strict checks can hurt honest buyers.' },
   'field-safety-offline': { label: 'Field safety and offline work', definition: 'Crews need correct guidance on site, often with no connection.' },
   'soc-alert-triage': { label: 'Security alert triage', definition: 'Analysts receive more alerts than they can investigate.' },

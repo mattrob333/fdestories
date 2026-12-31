@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise", "financial-services", "legal"]
 problem_types: ["latency-cost", "evaluation-measurement", "model-routing-cost"]
 software_types: ["model-routing"]
-platforms_used: ["vllm", "openai", "openai-gpt-4"]
+platforms_used: ["vllm", "openai"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "RouteNLP routes queries across a tiered model portfolio. It uses a difficulty-aware router, conformal cascading, and distillation-routing co-optimization. An 8-week pilot processed about 5K queries per day and reduced inference costs by 58%."
 key_takeaways: ["Routing gains depend on matching query difficulty to model tier.", "Closing the loop between routing failures and distillation improves cheaper models.", "Conformal thresholds need production monitoring after initialization."]

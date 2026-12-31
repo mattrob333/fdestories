@@ -9,7 +9,7 @@ source_type: "case-study"
 industries: ["financial-services", "horizontal-enterprise"]
 problem_types: ["crm-data-hygiene", "data-quality-silos", "stakeholder-alignment", "security-compliance-rbac"]
 software_types: ["revops-crm-automation", "copilot-assistant"]
-platforms_used: ["salesforce-agentforce", "salesforce", "salesforce-data-cloud"]
+platforms_used: ["salesforce", "salesforce-data-cloud"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "production-rollout", "adoption-training"]
 summary: "Salesforce describes five use cases developed with First American in eight weeks. An inaccurate message could reach a customer under a representative’s name."
 key_takeaways: ["Show the generated draft to the rep and require approval before sending.", "Measure how often reps change a material fact."]

@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "evaluation-measurement"]
 software_types: ["agentic-workflow"]
-platforms_used: ["salesforce-agentforce"]
+platforms_used: ["salesforce"]
 engagement_phases: ["evaluation-hardening", "production-rollout"]
 summary: "Salesforce combined session signals to detect unanswered requests and reduced the time from a threshold breach to an alert from about 20 minutes to several minutes."
 key_takeaways: ["Measure alert delay from the triggering event to administrator receipt.", "Track investigation time separately from notification time."]

@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["hallucination-reliability", "evaluation-measurement", "latency-cost", "data-quality-silos", "security-compliance-rbac"]
 software_types: ["sre-incident-investigation", "llm-evaluation-harness", "model-routing"]
-platforms_used: ["datadog", "datadog-bits-investigation", "slack", "openai", "openai-gpt-4", "anthropic-claude", "confluence"]
+platforms_used: ["datadog", "datadog-bits-investigation", "slack", "openai", "anthropic-claude", "confluence"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Datadog built a Bits AI feature to draft postmortems from Incident Management metadata and Slack discussions. The team used an ensemble of LLM models to produce a first draft for human authors. The team spent more than 100 hours iterating on section structure and instructions to control non-determinism, hallucinations, cost, and trust."
 key_takeaways: ["LLMs can analyze extensive unstructured incident data and give authors a head start.", "LLMs do not replace human postmortem authors.", "Evaluation must combine qualitative author surveys with quantitative checks.", "Transparency and editability increase trust in AI-assisted writing."]

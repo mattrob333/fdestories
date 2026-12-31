@@ -9,7 +9,7 @@ source_type: "interview-podcast"
 industries: ["financial-services"]
 problem_types: ["user-adoption-change-mgmt", "evaluation-measurement", "stakeholder-alignment"]
 software_types: ["rag-enterprise-search", "copilot-assistant", "code-engineering-ai"]
-platforms_used: ["openai", "openai-gpt-4"]
+platforms_used: ["openai"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout", "adoption-training"]
 summary: "An OpenAI executive describes a six-to-eight-week build followed by months of user testing. A working prototype still needed advisors to check answers against their daily work."
 key_takeaways: ["Run repeated pilots and bring disputed answers back to the people who use them.", "Reserve expert time beyond the planned build date."]

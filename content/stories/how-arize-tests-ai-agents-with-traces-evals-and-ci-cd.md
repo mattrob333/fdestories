@@ -2,14 +2,14 @@
 id: "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd"
 title: "How Arize tests its Alyx agent with production traces and evals"
 author: "Sally-Ann DeLucia, Chris Cooning, Priyan Jindal, Jack Zhou"
-organization: "Arize"
+organization: "Arize AI"
 date: "2026-05-05"
 url: "https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/"
 source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "production-monitoring-drift", "hallucination-reliability"]
 software_types: ["agentic-workflow", "llm-evaluation-harness", "prompt-regression-testing"]
-platforms_used: ["openai-gpt-4"]
+platforms_used: ["openai"]
 engagement_phases: ["evaluation-hardening", "production-rollout", "handoff-maintenance"]
 summary: "Prompt and tool description edits caused cascading failures in the Alyx agent, and a model upgrade brought regressions that customers found first. Arize built golden datasets from production traces and runs them as experiments and CI/CD gates."
 key_takeaways: ["Turn each production failure trace into a test case that fails before the fix.", "Run the full suite before any model upgrade and compare experiments side by side.", "Use deterministic checks for exact data and tool order, and judges for behavior."]
@@ -43,4 +43,4 @@ The team built golden datasets from real production traces, each with the input 
 
 ## Source
 
-[Sally-Ann DeLucia, Chris Cooning, Priyan Jindal, Jack Zhou](https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/) · Arize · 2026-05-05
+[Sally-Ann DeLucia, Chris Cooning, Priyan Jindal, Jack Zhou](https://arize.com/blog/why-testing-ai-agents-is-non-negotiable/) · Arize AI · 2026-05-05

@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "hallucination-reliability"]
 software_types: ["rag-enterprise-search", "llm-evaluation-harness"]
-platforms_used: ["openai-gpt-4"]
+platforms_used: ["openai"]
 engagement_phases: ["evaluation-hardening"]
 summary: "Deakin University researchers studied failure points in retrieval-augmented generation across research, education and biomedical applications."
 key_takeaways: ["Inspect retrieved evidence alongside the generated answer.", "Sample correct labels as well as grading disagreements."]

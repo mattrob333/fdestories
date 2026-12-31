@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["retail-ecommerce"]
 problem_types: ["semantic-business-logic", "hallucination-reliability", "evaluation-measurement"]
 software_types: ["text-to-sql-analytics", "llm-evaluation-harness"]
-platforms_used: ["anthropic-claude", "openai", "openai-gpt-4", "openai-codex", "snowflake", "snowflake-cortex", "databricks-lakehouse", "github", "dbt"]
+platforms_used: ["anthropic-claude", "openai", "openai-codex", "snowflake", "snowflake-cortex", "databricks", "github", "dbt"]
 engagement_phases: ["prototype-poc", "evaluation-hardening"]
 summary: "The authors tested three frontier LLMs on 100 natural-language questions over a retail dataset in ClickHouse. Each model ran once with schema only and once with schema plus a 4 KB semantic-layer document. The document raised accuracy by 17 to 23 percentage points for all three models."
 key_takeaways: ["A 4 KB semantic-layer document raised accuracy more than model choice mattered in this test.", "Explicit business semantics suppress schema-linking and business-logic errors.", "Paired evaluation isolates context effects from model capability."]

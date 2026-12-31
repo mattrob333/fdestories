@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "latency-cost", "hallucination-reliability", "semantic-business-logic"]
 software_types: ["customer-support-automation", "document-extraction-idp", "llm-evaluation-harness"]
-platforms_used: ["google-gemini", "anthropic-claude", "openai", "openai-gpt-4"]
+platforms_used: ["google-gemini", "anthropic-claude", "openai"]
 engagement_phases: ["evaluation-hardening", "production-rollout"]
 summary: "KH Labs ran one old model and seven replacements on the same 320 production-style items at temperature 0. Newer models scored better on average. Every replacement still broke cases the old model handled correctly. Net scores hid this churn."
 key_takeaways: ["Every replacement broke some prior cases.", "Item-level fixed versus broke counts reveal migration risk.", "Policy-dependent support answers need deeper testing than extraction.", "Hidden reasoning tokens can multiply measured cost."]

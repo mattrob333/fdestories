@@ -9,7 +9,7 @@ source_type: "interview-podcast"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "evaluation-measurement"]
 software_types: ["voice-ai", "customer-support-automation"]
-platforms_used: ["salesforce-agentforce"]
+platforms_used: ["salesforce"]
 engagement_phases: ["evaluation-hardening", "production-rollout"]
 summary: "Salesforce traced inflated voice latency readings to a timer that ran until speech ended. The team built repeatable audio tests and measured the first audible response separately."
 key_takeaways: ["Check the event that stops the latency timer before tuning services.", "Test pauses within an utterance alongside genuinely completed turns."]

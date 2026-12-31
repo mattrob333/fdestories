@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["hallucination-reliability", "evaluation-measurement", "data-quality-silos"]
 software_types: ["rag-enterprise-search", "customer-support-automation"]
-platforms_used: ["elasticsearch", "bm25", "openai", "github", "azure", "azure-openai"]
+platforms_used: ["elasticsearch", "bm25", "openai", "github", "azure"]
 engagement_phases: ["prototype-poc", "data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Elastic tuned hybrid search for its customer support RAG assistant. The team combined BM25 keyword search with ELSER semantic search. Tuning improved top-3 relevance and reduced uninformed LLM answers."
 key_takeaways: ["Hybrid search needs query-specific tuning, not default settings.", "Phrase boosts help exact-term queries.", "Retrieval quality controls LLM trust and hallucination risk."]

@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "latency-cost"]
 software_types: ["sre-incident-investigation"]
-platforms_used: ["salesforce", "salesforce-agentforce", "openai", "azure-openai", "google-gemini", "aws-lambda", "slack"]
+platforms_used: ["salesforce", "openai", "azure", "google-gemini", "aws-lambda", "slack"]
 engagement_phases: ["production-rollout"]
 summary: "Salesforce centralized provider status and direct model probes to detect degradation affecting its AI services before vendor notices or customer reports."
 key_takeaways: ["Combine vendor status with real service probes.", "Break down availability by region and model when investigating failures."]

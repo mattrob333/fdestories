@@ -2,7 +2,7 @@
 id: "three-stage-training-free-routing-over-1-2k-sub-agents"
 title: "Three-Stage Training-Free Routing Over 1.2K+ Sub-Agents at AWS Support"
 author: "Yue Zhang, Nhan Nguyen, Radhika Bhargava"
-organization: "AWS Support"
+organization: "AWS"
 date: "2026-12-28"
 url: "https://arxiv.org/abs/2612.45484v1"
 source_type: "research-paper"
@@ -69,4 +69,4 @@ Listing all sub-agents in prompts or function-calling fails at scale. The paper 
 
 ## Source
 
-[Yue Zhang, Nhan Nguyen, Radhika Bhargava](https://arxiv.org/abs/2612.45484v1) · AWS Support · 2026-12-28
+[Yue Zhang, Nhan Nguyen, Radhika Bhargava](https://arxiv.org/abs/2612.45484v1) · AWS · 2026-12-28

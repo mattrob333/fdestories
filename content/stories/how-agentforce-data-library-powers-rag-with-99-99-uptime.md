@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "hallucination-reliability", "enterprise-search-permissions", "production-monitoring-drift"]
 software_types: ["rag-enterprise-search", "customer-support-automation"]
-platforms_used: ["salesforce", "salesforce-agentforce", "salesforce-data-cloud"]
+platforms_used: ["salesforce", "salesforce-data-cloud"]
 engagement_phases: ["production-rollout", "evaluation-hardening", "security-governance"]
 summary: "After general availability, Agentforce Data Library showed uneven retrieval latency, especially under heavy load. Tracing found redundant Data Cloud queries and sequential steps that could run in parallel. The team changed filtering, execution and retriever scoring."
 key_takeaways: ["Trace each retrieval stage before tuning latency.", "Filter queries early to remove redundant lookups.", "Carry user permissions and field-level security into cross-org retrieval."]

@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["semantic-business-logic", "evaluation-measurement", "latency-cost", "hallucination-reliability", "data-quality-silos"]
 software_types: ["text-to-sql-analytics"]
-platforms_used: ["dbt", "snowflake-cortex", "snowflake", "databricks-lakehouse", "airflow", "bigquery", "azure"]
+platforms_used: ["dbt", "snowflake-cortex", "snowflake", "databricks", "airflow", "bigquery", "azure"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "The author shipped text-to-SQL twice. The first version generated SQL directly against the warehouse and failed after six weeks. The second version used a semantic layer and a deterministic compiler and ran for over a year."
 key_takeaways: ["The difference between deployments was not the model; it was removing table access from the model.", "Execution accuracy on a golden set is the launch metric; syntactic validity is table stakes.", "Budget cost per question, not cost per token.", "Refused questions form a prioritized backlog of metrics the business wants."]

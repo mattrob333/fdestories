@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "hallucination-reliability", "latency-cost"]
 software_types: ["llm-evaluation-harness"]
-platforms_used: ["openai-gpt-4", "anthropic-claude", "cohere-command", "github", "cohere-north"]
+platforms_used: ["openai", "anthropic-claude", "cohere-command", "github", "cohere-north"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "The study tested four LLMs on five fine-grained search clarification annotation subtasks. State-of-the-art models showed inconsistent, poorly calibrated predictions sensitive to prompt changes. A human-in-the-loop workflow using confidence thresholds and inter-model disagreement improved reliability and reduced human effort."
 key_takeaways: ["LLMs struggled on subjective, multi-dimensional search clarification annotation.", "Confidence and disagreement routing improved reliability.", "Selective human review reduced effort by up to 45%."]

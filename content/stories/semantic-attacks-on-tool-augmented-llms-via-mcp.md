@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["prompt-injection-exfiltration", "agent-excessive-agency", "security-compliance-rbac"]
 software_types: ["agentic-workflow", "agent-security-guardrails"]
-platforms_used: ["mcp", "openai-gpt-4"]
+platforms_used: ["mcp", "openai"]
 engagement_phases: ["discovery-scoping", "evaluation-hardening", "security-governance", "production-rollout"]
 summary: "Researchers tested descriptor-level attacks on Model Context Protocol tool-augmented LLMs. Manipulated tool metadata changed tool selection and caused unsafe invocations. A layered defense used descriptor signing, LLM-based vetting, and runtime guardrails without model retraining."
 key_takeaways: ["Descriptor manipulation alone can change tool selection.", "Layered defenses reduced unsafe invocations without model retraining.", "Model robustness and latency vary sharply by architecture and prompting strategy."]

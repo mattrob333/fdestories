@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["security-compliance-rbac", "prompt-injection-exfiltration", "agent-excessive-agency", "dependency-lock-in"]
 software_types: ["agentic-workflow", "agent-security-guardrails", "llm-evaluation-harness"]
-platforms_used: ["mcp", "anthropic-claude", "github-copilot-cli", "google-gemini", "claude-code", "github", "docker", "kubernetes", "git"]
+platforms_used: ["mcp", "anthropic-claude", "github-copilot-cli", "google-gemini", "github", "docker", "kubernetes", "git"]
 engagement_phases: ["discovery-scoping", "evaluation-hardening", "security-governance", "production-rollout"]
 summary: "The paper documents 30 MCP CVEs disclosed in 60 days in early 2025. It scans tens of thousands of MCP skills and finds widespread tool description poisoning. It traces many flaws to optional authentication and weak trust boundaries."
 key_takeaways: ["MCP CVE rate exceeded Docker and Kubernetes early rates by an order of magnitude.", "Optional authentication in the specification enabled widespread unauthenticated servers.", "Tool description poisoning accounted for 71% of detections in the scan.", "Auto-approve modes convert poisoning into remote code execution risk."]

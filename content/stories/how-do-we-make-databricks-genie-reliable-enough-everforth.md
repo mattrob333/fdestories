@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["energy-utilities"]
 problem_types: ["semantic-business-logic", "evaluation-measurement"]
 software_types: ["text-to-sql-analytics"]
-platforms_used: ["databricks-genie", "databricks-apps", "databricks-unity-catalog"]
+platforms_used: ["databricks-genie", "databricks-apps", "databricks"]
 engagement_phases: ["production-rollout"]
 summary: "Everforth Apex narrowed Genie spaces and separated SQL generation from execution after deployed apps returned inconsistent answers."
 key_takeaways: ["Keep generated SQL inspectable and reproducible.", "Measure answer correctness separately from request success."]

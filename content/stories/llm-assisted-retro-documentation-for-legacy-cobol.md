@@ -7,7 +7,7 @@ date: "2026-04-12"
 url: "https://dl.acm.org/doi/full/10.1145/3786170.3788390"
 source_type: "research-paper"
 industries: ["financial-services"]
-problem_types: ["legacy-code-modernization", "hallucination-reliability", "evaluation-measurement", "handoff-maintainability", "model-governance-mrm"]
+problem_types: ["hallucination-reliability", "evaluation-measurement", "handoff-maintainability", "model-governance-mrm"]
 software_types: ["legacy-code-modernization", "llm-evaluation-harness"]
 platforms_used: ["github"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "security-governance"]

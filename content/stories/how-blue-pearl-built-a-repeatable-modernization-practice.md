@@ -7,7 +7,7 @@ date: "2026-10-02"
 url: "https://www.ibm.com/new/product-blog/how-blue-pearl-built-a-repeatable-modernization-practice-with-ibm-bob"
 source_type: "case-study"
 industries: ["financial-services"]
-problem_types: ["legacy-code-modernization", "legacy-integration"]
+problem_types: ["legacy-integration"]
 software_types: ["legacy-code-modernization"]
 platforms_used: ["aws-lambda"]
 engagement_phases: ["data-integration", "evaluation-hardening"]

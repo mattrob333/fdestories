@@ -7,7 +7,7 @@ date: "2026-01-26"
 url: "https://flexion.us/case-study/cobol-ai-modernization/"
 source_type: "case-study"
 industries: ["healthcare", "defense-gov"]
-problem_types: ["legacy-code-modernization", "evaluation-measurement", "data-quality-silos"]
+problem_types: ["evaluation-measurement", "data-quality-silos"]
 software_types: ["legacy-code-modernization", "code-engineering-ai"]
 platforms_used: ["anthropic-claude"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening"]

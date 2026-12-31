@@ -9,7 +9,7 @@ source_type: "interview-podcast"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "hallucination-reliability", "latency-cost", "pilot-scoping-pricing", "llm-as-judge-bias"]
 software_types: ["customer-support-automation", "llm-evaluation-harness"]
-platforms_used: ["openai-gpt-4", "anthropic-claude", "salesforce", "intercom", "shopify", "notion-ai"]
+platforms_used: ["openai", "anthropic-claude", "salesforce", "intercom", "shopify", "notion-ai"]
 engagement_phases: ["evaluation-hardening", "production-rollout", "adoption-training"]
 summary: "Intercom built Fin as an AI customer service agent. The team reports a 65% resolution rate. Gains came mainly from context engineering, retrieval, re-ranking, prompting, and workflow design. The team tests changes in production with large A/B tests."
 key_takeaways: ["Context engineering drove most Fin gains, not base model changes.", "Production A/B testing revealed small but real resolution differences.", "Intercom charges $0.99 per resolution."]

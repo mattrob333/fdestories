@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["unstructured-documents", "data-quality-silos", "latency-cost", "hallucination-reliability", "evaluation-measurement"]
 software_types: ["rag-enterprise-search", "llm-evaluation-harness"]
-platforms_used: ["openai-gpt-4", "google-gemini", "pymupdf", "aws-bedrock", "pdfminer"]
+platforms_used: ["openai", "google-gemini", "pymupdf", "aws-bedrock", "pdfminer"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "D-RAC normalizes DOCX, PPTX, XLSX, HTML, scans, and PDFs into rendered PDF pages. A single multimodal LLM pass converts pages to retrieval-optimized Markdown. Chunk planning then uses identifiers, not regenerated text. The method processed 236 documents and 795 pages in 72 minutes with zero errors."
 key_takeaways: ["Use PDF as the universal visual interchange format for heterogeneous documents.", "Use the multimodal LLM once for conversion, then plan chunks over identifiers.", "Convert tables to self-contained prose before embedding."]

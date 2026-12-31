@@ -7,7 +7,7 @@ date: "2026-11-03"
 url: "https://doi.org/10.5281/zenodo.24223974"
 source_type: "research-paper"
 industries: ["financial-services"]
-problem_types: ["legacy-integration", "legacy-code-modernization", "evaluation-measurement", "hallucination-reliability"]
+problem_types: ["legacy-integration", "evaluation-measurement", "hallucination-reliability"]
 software_types: ["legacy-code-modernization", "llm-evaluation-harness"]
 platforms_used: ["mcp", "oracle"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]

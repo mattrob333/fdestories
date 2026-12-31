@@ -7,7 +7,7 @@ date: "unknown"
 url: "https://arxiv.org/abs/2609.11332v1"
 source_type: "research-paper"
 industries: ["horizontal-enterprise"]
-problem_types: ["legacy-code-modernization", "model-capability-gaps"]
+problem_types: ["model-capability-gaps"]
 software_types: ["legacy-code-modernization", "fine-tuning-mlops"]
 platforms_used: []
 engagement_phases: ["evaluation-hardening", "prototype-poc"]

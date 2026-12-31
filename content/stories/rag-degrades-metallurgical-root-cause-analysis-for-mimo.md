@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["manufacturing"]
 problem_types: ["evaluation-measurement", "model-capability-gaps", "data-quality-silos"]
 software_types: ["rag-enterprise-search", "llm-evaluation-harness"]
-platforms_used: ["bm25", "openai-gpt-4", "anthropic-claude", "google-gemini"]
+platforms_used: ["bm25", "openai", "anthropic-claude", "google-gemini"]
 engagement_phases: ["discovery-scoping", "evaluation-hardening"]
 summary: "The study tested LLMs on 195 metallurgical failure cases across nine categories. Non-RAG MiMo-v2.5 reached 76.4% CORRECT verdicts. All RAG variants scored lower, with filtered dense RAG at 64.1%."
 key_takeaways: ["Non-RAG beat all tested RAG variants for MiMo-v2.5.", "RAG effect was model-dependent and not significant for DeepSeek models.", "Retrieval configuration can outweigh retrieval benefits in domain reasoning."]

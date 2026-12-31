@@ -9,7 +9,7 @@ source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "evaluation-measurement", "data-quality-silos", "workflow-orchestration"]
 software_types: ["itsm-case-resolution"]
-platforms_used: ["databricks-lakehouse"]
+platforms_used: ["databricks"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "IBM used NLP to route live client tickets to support personnel across 67 support missions. A centralized team provided common machine learning infrastructure and practices. The paper reports processes, quality, and drift monitoring, with detail from the z/OS mission."
 key_takeaways: ["Central infrastructure can support many missions with different technical content.", "Ticket text favors TF-IDF over semantic embeddings in this case.", "Drift monitoring is required after deployment.", "Local skill-label definitions remain mission-specific."]

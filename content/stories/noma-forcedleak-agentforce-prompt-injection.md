@@ -9,7 +9,7 @@ source_type: "postmortem"
 industries: ["horizontal-enterprise"]
 problem_types: ["prompt-injection-exfiltration", "security-compliance-rbac", "agent-excessive-agency"]
 software_types: ["agent-security-guardrails", "agentic-workflow"]
-platforms_used: ["salesforce-agentforce", "salesforce"]
+platforms_used: ["salesforce"]
 engagement_phases: ["security-governance", "production-rollout", "evaluation-hardening"]
 summary: "Noma documented a risk involving untrusted text in a lead description. An assistant with access to internal records could treat outside text as instructions."
 key_takeaways: ["Separate incoming text from trusted instructions and restrict where the assistant can send data.", "Use harmless test records to verify that external transfers require approval."]

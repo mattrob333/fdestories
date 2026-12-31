@@ -9,7 +9,7 @@ source_type: "interview-podcast"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "evaluation-measurement", "workflow-orchestration", "hallucination-reliability", "production-monitoring-drift"]
 software_types: ["agentic-workflow", "rag-enterprise-search", "llm-caching"]
-platforms_used: ["langchain", "mcp", "openai", "anthropic-claude", "google-gemini", "huggingface", "claude-code", "langgraph", "shopify"]
+platforms_used: ["langchain", "mcp", "openai", "anthropic-claude", "google-gemini", "huggingface", "langgraph", "shopify"]
 engagement_phases: ["prototype-poc", "data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Lance Martin built Open Deep Research over a year at LangChain. The agent runs dozens to hundreds of tool calls and must manage large flowing context. Early naive history accumulation caused high token use and cost. Martin used offloading, summarization, pruning, and multi-agent isolation to control context."
 key_takeaways: ["Context engineering manages flowing tool results, not just the initial prompt.", "Offloading preserves raw data better than irreversible pruning.", "Structure helps early, then blocks model improvements.", "Caching cuts cost and latency but does not fix context rot."]

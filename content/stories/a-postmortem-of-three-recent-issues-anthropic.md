@@ -9,7 +9,7 @@ source_type: "postmortem"
 industries: ["horizontal-enterprise"]
 problem_types: ["production-monitoring-drift", "hallucination-reliability"]
 software_types: ["copilot-assistant"]
-platforms_used: ["anthropic-claude", "aws-bedrock", "vertex-ai", "claude-code"]
+platforms_used: ["anthropic-claude", "aws-bedrock", "vertex-ai"]
 engagement_phases: ["evaluation-hardening", "production-rollout"]
 summary: "Anthropic traced inconsistent Claude responses to incorrect routing, a runtime optimization and a compiler problem during token selection."
 key_takeaways: ["Check follow-up requests when routing persists across a conversation.", "Separate output checks by hardware and model when reports conflict."]

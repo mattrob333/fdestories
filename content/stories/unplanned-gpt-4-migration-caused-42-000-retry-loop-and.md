@@ -9,7 +9,7 @@ source_type: "postmortem"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "runaway-cost-loops", "hallucination-reliability", "security-compliance-rbac", "production-monitoring-drift"]
 software_types: ["customer-support-automation", "rag-enterprise-search", "llm-evaluation-harness"]
-platforms_used: ["openai-gpt-4", "pinecone", "datadog", "slack", "zendesk", "openai"]
+platforms_used: ["openai", "pinecone", "datadog", "slack", "zendesk"]
 engagement_phases: ["prototype-poc", "production-rollout", "evaluation-hardening", "security-governance"]
 summary: "The team replaced a regex document parser with a GPT-4 pipeline for 50,000 daily support emails. The prototype took three days. Production rollout took two months and caused three SEV-1 incidents. A retry loop burned $42,000 in API credits in one weekend."
 key_takeaways: ["LLM latency and schema behavior vary enough to block synchronous workers.", "Unbounded retries turn malformed JSON into runaway token cost.", "A fallback must degrade gracefully, not just queue failures for humans.", "Filter sensitive data before the prompt, not after model generation.", "Semantic monitoring is required because uptime metrics miss wrong answers."]

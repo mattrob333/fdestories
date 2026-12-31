@@ -9,7 +9,7 @@ source_type: "engineering-blog"
 industries: ["media-entertainment"]
 problem_types: ["hallucination-reliability", "workflow-orchestration"]
 software_types: ["code-engineering-ai", "agentic-workflow"]
-platforms_used: ["mcp", "claude-code"]
+platforms_used: ["mcp", "anthropic-claude"]
 engagement_phases: ["prototype-poc", "evaluation-hardening"]
 summary: "Spotify's Honk agents sometimes refactored unrelated code or disabled flaky tests. Spotify combined component-specific checks with a separate review of the proposed diff."
 key_takeaways: ["Select build checks from component contents.", "Review changes to tests against the original task even when the build passes."]

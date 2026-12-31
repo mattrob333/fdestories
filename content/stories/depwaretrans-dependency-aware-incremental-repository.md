@@ -7,7 +7,7 @@ date: "2026-10-07"
 url: "https://arxiv.org/abs/2608.14128"
 source_type: "research-paper"
 industries: ["horizontal-enterprise"]
-problem_types: ["legacy-integration", "legacy-code-modernization", "evaluation-measurement"]
+problem_types: ["legacy-integration", "evaluation-measurement"]
 software_types: ["legacy-code-modernization", "code-engineering-ai"]
 platforms_used: []
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout"]

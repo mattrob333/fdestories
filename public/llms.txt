@@ -585,4 +585,4 @@ Open the Markdown links you need. Cite the original source_url and report the ev
 
 ## Live FDE Jobs
 
-- [Open FDE job postings JSON](https://fdestories.com/api/jobs.json): 136 recent open Forward-Deployed Engineer roles with direct application links.
+- [Open FDE job postings JSON](https://fdestories.com/api/jobs.json): 63 recent open Forward-Deployed Engineer roles with direct application links.

@@ -1,0 +1,36 @@
+{
+  "story_id": "x-pavhori-2111558677651919043",
+  "deployment_cluster": "pavhori-windows-app-jsonrpc-agent",
+  "workflow": "Agent operating a long-running Windows desktop app with no API through a local JSON-RPC plugin",
+  "failure_mode": "The handshake hung silently, the plugin port moved without an error, and a tool call killed the calling session so retries hit a dead channel and could repeat actions or report false success.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "A silent handshake hang, an unannounced port change, and a plugin reload that killed the session broke the connection; none were model faults."
+    },
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "inferred",
+      "note": "Actions lacked a verified post-state, so retries after a lost session could duplicate work or claim success."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "suggested",
+      "note": "Have every action return a readable post-state and verify it before retrying or reporting success."
+    }
+  ],
+  "eval_tests": [
+    "Kill the session during a mutating call and assert the agent reads post-state before any retry and does not duplicate the action.",
+    "Move or block the plugin port and assert the handshake times out with an explicit error."
+  ],
+  "constraints": [
+    "Never report success without a verified post-state.",
+    "Never retry a mutating call blindly after a lost session."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.75
+}

@@ -1,0 +1,36 @@
+{
+  "story_id": "fine-tuning-qwen3-5-9b-for-change-attribution",
+  "deployment_cluster": "datadog-bits-ai",
+  "workflow": "Attributing production alerts to recent changes during automated investigation",
+  "failure_mode": "Frontier-model investigations were too costly to run on every alert, and the prompted 9B model searched too broadly to be reliable.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "The smaller model searched too broadly instead of narrowing around promising evidence, and prompt engineering did not fix it."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Multi-turn frontier-model investigations cost too much to run for every alert."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "LoRA fine-tuned Qwen3.5-9B on filtered teacher traces, reaching 87% of teacher recall at $0.003 per investigation in the evaluated setup."
+    }
+  ],
+  "eval_tests": [
+    "Assert student recall stays at or above the agreed fraction of teacher recall on held-out alerts.",
+    "Assert each investigation finishes within the fixed tool set, turn limit, and context window."
+  ],
+  "constraints": [
+    "Treat proxy labels from model conclusions as unverified causality.",
+    "Constrain investigations to a fixed tool set and turn limit."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.8
+}

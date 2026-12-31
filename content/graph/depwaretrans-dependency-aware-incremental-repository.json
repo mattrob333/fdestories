@@ -1,0 +1,36 @@
+{
+  "story_id": "depwaretrans-dependency-aware-incremental-repository",
+  "deployment_cluster": "depwaretrans",
+  "workflow": "LLM-driven repository migration from Java to Kotlin",
+  "failure_mode": "File-by-file LLM translation produced fragmented code that failed compilation and tests, and compile and test feedback alone did not repair the repository-level errors.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Translating one file at a time left the model without the cross-file dependency context needed to keep intermediate states compatible."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Built a dependency graph and translated interdependent files together in dependency-consistent batches."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Validated each translated batch with compile and test feedback while preserving the original test suite."
+    }
+  ],
+  "eval_tests": [
+    "Translate a set of interdependent files and assert the mixed-language build compiles after every batch.",
+    "Assert the original test suite passes after each migrated batch, including batches with cyclic dependencies."
+  ],
+  "constraints": [
+    "Files in the same dependency cycle or tightly coupled subgraph must be migrated in one batch.",
+    "No batch is accepted until the build compiles and the original tests pass."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.82
+}

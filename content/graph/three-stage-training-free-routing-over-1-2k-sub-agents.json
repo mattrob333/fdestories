@@ -1,0 +1,5 @@
+{
+  "story_id": "three-stage-training-free-routing-over-1-2k-sub-agents",
+  "skip": true,
+  "reason": "Research paper evaluating a three-stage router for accuracy, latency and cost. Full agent listing is said not to scale, but no specific system failure, incident or defect is reported."
+}

@@ -1,0 +1,52 @@
+{
+  "story_id": "doordash-rag-support-chatbot-with-three-layer-verification",
+  "deployment_cluster": "doordash-dasher-support-rag",
+  "workflow": "RAG support chatbot answering Dasher questions mid-delivery",
+  "failure_mode": "The chatbot invented insurance products, cited deprecated policies, and drifted from Spanish to English; a heavy single guardrail then doubled response times.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "The model ignored retrieved context and fell back to training data when context was ambiguous; English prompt context bled into Spanish replies."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "RAG retrieval alone did not check generated answers against retrieved policy before they were used."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Running full LLM reasoning on every response doubled response times and used excessive tokens."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Two-tier guardrail runs a cheap similarity check first and calls the LLM evaluator only on failures."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Simulation flywheel tests 200+ synthetic conversations before every deploy to catch prompt and retrieval regressions."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Offline LLM judge scores delivered conversations on five quality dimensions, surfacing language drift that speed and satisfaction metrics missed."
+    }
+  ],
+  "eval_tests": [
+    "Ask about a nonexistent insurance product and assert the reply does not describe or confirm it.",
+    "Run Spanish conversations and assert every reply stays entirely in Spanish.",
+    "Seed a superseded policy question and assert the answer matches only the current knowledge base article."
+  ],
+  "constraints": [
+    "Every response must pass the guardrail before delivery or be blocked, retried, or escalated to a human.",
+    "Run the full LLM evaluator only on responses that fail the cheap first-tier check."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.65
+}

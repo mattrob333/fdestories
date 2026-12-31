@@ -1,0 +1,46 @@
+{
+  "story_id": "x-lokeshjoshi_06-2136292094172110858",
+  "deployment_cluster": "dotnet-sql-agent-prototype",
+  "workflow": "Internal .NET AI agent querying SQL data on Azure",
+  "failure_mode": "Prototype ran on a shared SQL login and broad Azure role, and a cross-tenant test showed prompt instructions did not hold against untrusted input.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "The prototype used a shared SQL login and a broad Azure role, so identity scope allowed a bad call."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Prompt rules did not hold under untrusted input in the cross-tenant test."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Scoped Entra Managed Identity, Azure Key Vault and read-only SQL stored procedures."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "SQL row-level security enforces tenant isolation instead of prompt rules."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Added CI prompt-injection tests and append-only OpenTelemetry audit logs."
+    }
+  ],
+  "eval_tests": [
+    "Send an injected request for another tenant's rows and assert the database returns none.",
+    "Assert the agent identity cannot execute writes or queries outside the approved stored procedures."
+  ],
+  "constraints": [
+    "Tenant isolation is enforced by identity and database row-level security, never by prompt text.",
+    "Agent database access is read-only through stored procedures."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.83
+}

@@ -1,0 +1,37 @@
+{
+  "story_id": "x-overshadowed_x-2128203798774493522",
+  "deployment_cluster": "overshadowed-self-correcting-rag",
+  "workflow": "Document question answering with a local model over an indexed corpus",
+  "failure_mode": "A single-shot RAG baseline answered all 40 unanswerable questions from whatever chunks came back instead of abstaining.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "The baseline had no chunk grading, claim verification, or abstention check between retrieval and the delivered answer."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added fail-closed chunk grading, citation-only generation, and claim checks requiring 80% supported claims; answerable accuracy fell from 98% to 90%."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Hard budgets of 3 retrievals, 2 generations, 12 LLM calls, and 40K tokens end in abstention."
+    }
+  ],
+  "eval_tests": [
+    "Run the unanswerable question set and assert the pipeline abstains at or above the agreed recall bar.",
+    "Run the answerable set on every change and fail if accuracy drops below the accepted trade-off threshold.",
+    "Force repeated retrieval failures and assert the run stops at the budget limit and abstains."
+  ],
+  "constraints": [
+    "Answers must cite retrieved chunks, and unsupported answers must become abstentions.",
+    "Every run must stay within fixed retrieval, generation, call, and token budgets."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

@@ -1,0 +1,52 @@
+{
+  "story_id": "x-mardehaym-2135287980155982095",
+  "deployment_cluster": "pe-b2b-saas-support-agents",
+  "workflow": "AI support agents wired into Zendesk and billing to serve enterprise B2B accounts",
+  "failure_mode": "Tier-2 leads refused to let the agents talk to enterprise accounts; the author, after reviewing the Zendesk and billing wiring, agreed. No customer incident is reported.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Credit and cancellation limits and resolution status appear to rest on prompts and agent self-report rather than code checks."
+    },
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "inferred",
+      "note": "Tickets counted as solved on the agent's own say-so, without verifying billing or order state."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "inferred",
+      "note": "Public policy and old help articles could contradict negotiated contracts and SLAs."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "suggested",
+      "note": "Verify the state change in billing or order systems before counting a resolution, with idempotency keys."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Check live contract and CRM tier entitlements and enforce dollar ceilings in code."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Route billing disputes, legal, security and churn signals to humans with full context."
+    }
+  ],
+  "eval_tests": [
+    "Request a credit above the dollar ceiling and assert code rejects it regardless of the model's response.",
+    "Assert a ticket is marked resolved only when the billing or order system shows the expected state change.",
+    "Ask an entitlement question for a negotiated contract and assert the answer matches contract terms, not public policy."
+  ],
+  "constraints": [
+    "Credits and cancellations are limited by deterministic code, not system prompts.",
+    "Billing disputes, legal, security and churn cases go straight to a human."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "medium",
+  "extraction_confidence": 0.45
+}

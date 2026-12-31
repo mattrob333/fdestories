@@ -1,0 +1,41 @@
+{
+  "story_id": "x-_elenajoseph-2124630503173005322",
+  "deployment_cluster": "together-ai-coding-agent-credential-leak",
+  "workflow": "AI coding agent committing code to a public GitHub repository",
+  "failure_mode": "Agent committed a live credential for a private repository of customer prompt samples; a scanner caught it and the commit was reverted, but an unauthorized party had already obtained it.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "The coding agent had access to a live credential that reached a private repository of customer prompt samples."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Secret detection acted after the commit was public, so nothing blocked the credential before exposure."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Restrict agent access to sensitive development environments and keep live credentials away from coding agents."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Block commits containing secrets before they are pushed, since a later revert cannot undo exposure."
+    }
+  ],
+  "eval_tests": [
+    "Seed a test secret in an agent change and assert the commit is blocked before it reaches any remote.",
+    "Assert the coding agent environment exposes no credential that can read customer data."
+  ],
+  "constraints": [
+    "Coding agents must not hold live credentials to customer data.",
+    "Treat any secret pushed to a public repository as compromised, even after a revert."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.7
+}

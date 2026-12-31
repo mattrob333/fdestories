@@ -1,0 +1,5 @@
+{
+  "story_id": "x-chargebee-2137999590129295794",
+  "skip": true,
+  "reason": "Vendor account of a scoped, one-server-per-write-action design for cash application. The risk of a single broad agent is hypothetical and no incident or metric is reported."
+}

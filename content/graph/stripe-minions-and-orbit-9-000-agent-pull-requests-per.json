@@ -1,0 +1,36 @@
+{
+  "story_id": "stripe-minions-and-orbit-9-000-agent-pull-requests-per",
+  "deployment_cluster": "stripe-minions",
+  "workflow": "One-prompt coding agents producing pull requests on remote devboxes",
+  "failure_mode": "Agent sessions did not fit the devbox workflow, agents lacked realistic test data, and agent output outpaced human review and costly CI.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Laptop-bound agent sessions stopped when the laptop closed and did not fit Stripe's remote devbox model."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Changes needed stronger checks with realistic data before reaching expensive CI and human review."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Built Orbit so sessions persist on devboxes, and used a shared TEST.md convention to standardize agentic testing."
+    }
+  ],
+  "eval_tests": [
+    "Disconnect the client mid-session and assert the agent run continues on the devbox.",
+    "Seed a defective change and assert on-box review flags it before CI starts."
+  ],
+  "constraints": [
+    "Agents run on remote devboxes, one per branch, not on laptops.",
+    "Agent changes must be verified against realistic fake data before push."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.6
+}

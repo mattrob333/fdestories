@@ -1,0 +1,51 @@
+{
+  "story_id": "x-realjpgalvao-2136885739891667076",
+  "deployment_cluster": "realjpgalvao-restaurant-group-agents",
+  "workflow": "Multi-agent audits and bank reconciliation for a six-store restaurant group, with WhatsApp handoff",
+  "failure_mode": "Single-pass AI audits hallucinated savings, a naive date comparison produced a phantom +116.9% year-over-year spike, and frontline staff ignored dashboards.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Single-pass audit findings and period comparisons apparently reached reports without code checks or challenge."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Comparing Dec 24 with the same weekday last year ignored the calendar meaning of the date."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Alerts sat in dashboards that frontline staff did not use."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Python anomaly brake halts reports when a store is more than 20% off its 8-week median, with send-gates outside the model."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Eight domain auditors feed a three-agent adversarial council that the author says killed over 60% of fake savings."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Live WhatsApp human handoff reaches staff where they already work."
+    }
+  ],
+  "eval_tests": [
+    "Inject a store figure more than 20% off its 8-week median and assert the report is held by code.",
+    "Replay a holiday-date comparison and assert it is not reported as a genuine year-over-year spike.",
+    "Seed a false savings claim and assert the review council rejects it before delivery."
+  ],
+  "constraints": [
+    "Anomaly brakes and send-gates must run in code outside the model."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.65
+}

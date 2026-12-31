@@ -1,0 +1,42 @@
+{
+  "story_id": "when-the-model-was-not-the-problem-failed-ai-workflow",
+  "deployment_cluster": "nexoviq-dynamic-workflow-orchestration",
+  "workflow": "Turn a user intent into an executable multi-component workflow and run it against real APIs",
+  "failure_mode": "All automated configurations scored 0% real-API execution success, fallback metrics made the collapse look like degraded performance, and the first JSON parsing diagnosis was wrong.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Placeholder fallback workflows kept similarity, quality and cost values populated despite 0% execution success."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Controlled benchmarking scored plan quality well but did not establish that workflows would execute against real APIs."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Redefined success to require the workflow artifact to reach component invocation, so fallback runs score 0%."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Authors recommend release gates for executable workflow artifacts and monitoring of execution success."
+    }
+  ],
+  "eval_tests": [
+    "Assert a run counts as successful only if the workflow artifact reaches component invocation.",
+    "Force a harness failure before model completion and assert the run reports failure, not fallback quality metrics.",
+    "Run a real-API smoke test before release and fail if any configuration records zero tokens with uniform timeouts."
+  ],
+  "constraints": [
+    "Placeholder or fallback output must never count toward execution success.",
+    "Validate a proposed root cause by controlled replication before engineering a fix."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

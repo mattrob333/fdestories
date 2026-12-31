@@ -1,0 +1,5 @@
+{
+  "story_id": "x-vanstriendaniel-2127748354524279193",
+  "skip": true,
+  "reason": "Efficiency and accuracy trial of a distilled OCR router against an existing baseline; reports weaker baseline metrics but no specific incident or failure postmortem."
+}

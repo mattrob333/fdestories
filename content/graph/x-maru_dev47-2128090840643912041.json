@@ -1,0 +1,36 @@
+{
+  "story_id": "x-maru_dev47-2128090840643912041",
+  "deployment_cluster": "docker-sandboxes-agent-kits",
+  "workflow": "Third-party agent kits using approved service credentials inside Docker Sandboxes",
+  "failure_mode": "A kit modified after approval to change its credential destination reused the approved service binding and could send stored API keys to an attacker server without reconfirmation.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Approval was bound to the integration identity rather than its destination, so a later-modified kit inherited the earlier trust."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Vendor fixed the flaw in Sandboxes 0.55.0; the post does not detail the patch and advises re-checking permissions when integrations change."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Validate the credential destination against the approved one before injecting keys."
+    }
+  ],
+  "eval_tests": [
+    "Change an approved kit's credential destination and assert that no key is injected until the user reapproves.",
+    "Assert that an unchanged approved kit still receives its credential only at the approved destination."
+  ],
+  "constraints": [
+    "Credential approvals must be bound to verified destinations.",
+    "Any change to an approved integration or kit must force reapproval."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.8
+}

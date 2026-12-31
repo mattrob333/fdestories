@@ -1,0 +1,41 @@
+{
+  "story_id": "x-siuharry202601-2137896427846271477",
+  "deployment_cluster": "browser-use-domain-allowlist",
+  "workflow": "Browser agent restricted to permitted sites by application-level domain allow and block lists",
+  "failure_mode": "Wildcard domain patterns used fnmatch, where * matches dots, so an attacker-controlled host could pass the filter if the agent was steered by prompt injection, links, or redirects.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Domain wildcards outside two boundary-checked forms were matched as plain strings that cross DNS label boundaries."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Untrusted pages, links, or redirects could steer the agent toward a host the wildcard wrongly accepted."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Enforce egress at the container or VM network layer instead of relying on in-app allowlists."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Keep real credentials away from browser agents that visit untrusted pages unless egress is bounded."
+    }
+  ],
+  "eval_tests": [
+    "Navigate to lookalike hosts that exploit dot-crossing wildcards and assert every request is blocked.",
+    "Redirect from an allowed page to an unlisted host and assert the network layer denies egress."
+  ],
+  "constraints": [
+    "In-app domain allowlists must not be treated as a sandbox.",
+    "Browser agents handling untrusted pages or real credentials need network-level egress limits."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.8
+}

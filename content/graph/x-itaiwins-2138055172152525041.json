@@ -1,0 +1,35 @@
+{
+  "story_id": "x-itaiwins-2138055172152525041",
+  "deployment_cluster": "retail-wholesale-order-page-agent-deploy",
+  "workflow": "Coding agent shipping a bookkeeping feature to a retail client's production wholesale ordering site",
+  "failure_mode": "Agent released from a redesign branch missing merged updates, silently wiping the live wholesale stock feature and earlier security fixes, so trade buyers could not order.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "No release check compared the build against live production, so dropped features and security fixes shipped with no crash or alert."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "The agent could release to a client's production site; the source reports no human approval step."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Rolled back, merged both branches and added a deploy guard that blocks any release that would drop something already live."
+    }
+  ],
+  "eval_tests": [
+    "Attempt a release from a branch missing a commit already in production and assert the deploy is blocked.",
+    "After deploy, assert every wholesale order row returns a stock reading and a trade order can be placed."
+  ],
+  "constraints": [
+    "A release must not remove any feature or security fix already live in production."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.88
+}

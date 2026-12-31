@@ -1,0 +1,42 @@
+{
+  "story_id": "on-device-receipt-matching-with-apple-intelligence-at-ramp",
+  "deployment_cluster": "ramp-ios-receipt-matching",
+  "workflow": "Matching photos on a user's iPhone to card transaction receipts",
+  "failure_mode": "A single prompt to the on-device model hallucinated matches and scored 35% precision and 7% recall in evals.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "The small on-device model with limited context took shortcuts and imagined text when asked to check everything at once."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Early tests used only a couple of the author's receipts and looked perfect until real evals were built."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built an eval harness from hundreds of employee transactions, testing correct and unrelated transaction pairs."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Split matching into merchant, date, and amount prompts with reasoning before each answer, reaching 83% eval precision."
+    }
+  ],
+  "eval_tests": [
+    "Pair each receipt with an unrelated transaction and assert the model reports no match.",
+    "Assert precision and recall on the real-receipt eval set do not fall below the shipped baseline.",
+    "Include abbreviated merchant names and alternate date and amount formats and assert correct matches."
+  ],
+  "constraints": [
+    "Photos and OCR text must stay on the device.",
+    "Track precision and recall separately in evals and production."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.88
+}

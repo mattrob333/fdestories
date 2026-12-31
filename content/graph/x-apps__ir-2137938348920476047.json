@@ -1,0 +1,41 @@
+{
+  "story_id": "x-apps__ir-2137938348920476047",
+  "deployment_cluster": "ai-assisted-threat-hunting-harness",
+  "workflow": "AI-assisted threat hunting that generates queries and checks them before execution",
+  "failure_mode": "LLM prose self-review did not reliably detect silent mechanical defects in generated queries, and longer prompt checklists added bloat without fixing it.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Mechanical query checks were left to LLM self-review and prompt checklists instead of code."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Generated queries lacked a code-based check for silent defects before execution."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Added a pre-execution linter that catches silent query defects."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Linter field rules are parsed from a single source-of-truth schema reference to stay consistent."
+    }
+  ],
+  "eval_tests": [
+    "Submit queries with known silent field defects and assert the linter blocks each before execution.",
+    "Change a field rule in the schema reference and assert the linter enforces the new rule."
+  ],
+  "constraints": [
+    "Generated queries must pass the deterministic linter before execution.",
+    "Field rules must come from one source-of-truth schema reference."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.75
+}

@@ -1,0 +1,31 @@
+{
+  "story_id": "fine-tuning-a-4b-llm-for-stripe-risk-assessment",
+  "deployment_cluster": "stripe-llm-risk-assessment",
+  "workflow": "LLM fraud risk scoring of accounts selected for human review",
+  "failure_mode": "Prompted LLMs trailed human reviewers, with precision of 0.487 zero-shot and 0.706 with domain guidance versus 0.790 for humans at the same recall.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Pretraining distribution differed from Stripe's risk distribution, and base representations carried little signal about legitimate businesses."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Fine-tuned a 4B open-weight model on serialized account records with labels-only supervision, raising average precision about 24% over guided prompting."
+    }
+  ],
+  "eval_tests": [
+    "Compare model precision with human review at the same recall on a held-out labeled account set.",
+    "Assert the fine-tuned model beats domain-guided prompting on average precision before adoption."
+  ],
+  "constraints": [
+    "Do not treat precision on the review-selected cohort as performance across all businesses.",
+    "Do not use verbalized probabilities from prompted models for high-stakes risk ranking."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

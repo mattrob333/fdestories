@@ -1,0 +1,40 @@
+{
+  "story_id": "x-chargebee-2138367042818384343",
+  "deployment_cluster": "x-chargebee-2138367042818384343",
+  "workflow": "Cash application: matching bank transactions to invoices with rules, an AI-assisted workbook, and human review",
+  "failure_mode": "The bank feed dropped the invoice references that customers supplied, so automated matching would have failed regardless of agent quality.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Remittance and invoice references were lost in the bank feed upstream of matching."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Fixed the bank feed with the bank before building, then applied explicit matching rules that apply invoices sequentially."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Approvals and exceptions, including the unmatched share of about 10 percent, go to human review."
+    }
+  ],
+  "eval_tests": [
+    "Compare invoice references in source remittances against the ingested bank feed and fail if any are dropped.",
+    "Run sample payments through the matching rules and assert invoices are applied in the expected sequence.",
+    "Verify unmatched or ambiguous transactions are queued for human review and not auto-applied."
+  ],
+  "constraints": [
+    "Upstream bank-feed metadata must be intact before an agent is layered on the process.",
+    "Human approval is required for approvals and exceptions."
+  ],
+  "custom_glue_built": [
+    "Excel and Claude workflow that extracts bank statement data and applies explicit invoice matching rules"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.75
+}

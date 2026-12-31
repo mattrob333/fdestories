@@ -1,0 +1,37 @@
+{
+  "story_id": "x-drneethujoy-2138294762830762406",
+  "deployment_cluster": "x-drneethujoy-2138294762830762406",
+  "workflow": "Voice agent collecting phone numbers and similar recalled data from callers",
+  "failure_mode": "The voice agent cuts callers off partway through reading phone numbers, addresses, or account numbers.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "A conversational endpointing delay does not account for how callers pause while recalling and reading digits."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Raise the minimum endpointing delay only during number collection and restore it in a finally block."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Calibrate on production calls by tracking re-ask rate and latency on other turns."
+    }
+  ],
+  "eval_tests": [
+    "Play a phone number with mid-sequence pauses and verify the agent waits for all digits before responding.",
+    "Verify the endpointing delay returns to its normal value after number collection, including when the task raises an error.",
+    "Measure turn latency on ordinary conversational turns and fail if the longer delay leaks into them."
+  ],
+  "constraints": [
+    "Raising the endpointing delay globally adds latency to every turn.",
+    "Prebuilt phone number collection tasks inherit the session's endpointing delay."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.75
+}

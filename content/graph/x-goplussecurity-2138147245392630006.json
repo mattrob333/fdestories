@@ -1,0 +1,47 @@
+{
+  "story_id": "x-goplussecurity-2138147245392630006",
+  "deployment_cluster": "x-goplussecurity-2138147245392630006",
+  "workflow": "Running MCP tool servers from UI-TARS-desktop packages in HTTP mode",
+  "failure_mode": "Published MCP servers listen on all interfaces without authentication, letting attackers call tools such as command execution; exploit attempts were observed.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Command-execution tools are reachable by any network caller with no authentication or scoping."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "The source fix was never published to the package registry and the repository was later archived."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Use the default stdio mode or bind explicitly to the loopback address."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Remove or replace the archived packages so unauthenticated command tools are not exposed."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Assign ownership for verifying deployed package versions and do not assume a source fix reached the registry."
+    }
+  ],
+  "eval_tests": [
+    "Start each MCP server in HTTP mode without a host argument and fail if it listens on a non-loopback interface.",
+    "Send an unauthenticated tool call from another host and verify it is refused.",
+    "Audit installed package versions and fail if any affected archived package is present."
+  ],
+  "constraints": [
+    "The fix exists only in the source repository, so published npm versions cannot be relied on.",
+    "Unauthenticated HTTP MCP servers must never be exposed on all interfaces."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.8
+}

@@ -1,0 +1,57 @@
+{
+  "story_id": "x-hannes_2p-2137920567869116528",
+  "deployment_cluster": "x-hannes_2p-2137920567869116528",
+  "workflow": "Shared company knowledge vault synced from business tools and read by coding and chat agents",
+  "failure_mode": "Design hazards in a shared agent knowledge store: agent writes can turn a wrong assumption into accepted fact, and an expired token looks like no new data.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Letting every agent write lets one wrong assumption become a fact for all later agents."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Without health checks, a source with nothing new and a source with an expired token are indistinguishable."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "A sync job is the only writer and agents read through a read-only MCP server."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "A health check runs before each sync, with per-source watermarks."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Git-backed Markdown vault with dated snapshots recording source and time for every number."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Coworkers get filtered per-company copies; the author says scaling permissions remains unsolved."
+    }
+  ],
+  "eval_tests": [
+    "Attempt a write through the agent-facing server and verify it is rejected.",
+    "Expire a source token and verify the health check reports an authentication failure instead of an empty sync.",
+    "Verify every synced number carries its source and timestamp.",
+    "Verify a filtered company copy contains no records belonging to other companies."
+  ],
+  "constraints": [
+    "Only the sync job may write to the shared store.",
+    "Per-team permissions are hard to scale with Markdown files and git."
+  ],
+  "custom_glue_built": [
+    "Daily and weekly sync job writing business-tool data into a git-backed Markdown vault",
+    "Read-only MCP server exposing the vault to multiple agents"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.65
+}

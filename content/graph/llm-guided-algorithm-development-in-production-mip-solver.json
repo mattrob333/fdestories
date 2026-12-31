@@ -1,0 +1,5 @@
+{
+  "story_id": "llm-guided-algorithm-development-in-production-mip-solver",
+  "skip": true,
+  "reason": "Research preprint on LLM-evolved search rules improving HiGHS solver performance; an efficiency study with no AI system failure, incident, or defect."
+}

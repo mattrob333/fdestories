@@ -1,0 +1,47 @@
+{
+  "story_id": "x-vidit_shrimali-2138256344641855679",
+  "deployment_cluster": "x-vidit_shrimali-2138256344641855679",
+  "workflow": "Streaming Claude agent runs to client applications through an AG-UI protocol adapter",
+  "failure_mode": "A rate-limited run returned a success subtype with an error flag set; the adapter ignored the flag, showed the raw error as a reply, and reported the run finished.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "The adapter never checked the explicit error flag and relied on the outer success status."
+    },
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "A failed run was signalled as finished, so client retries and error alerts never fired."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Counting failed calls as completed runs would hide rate limiting from run-level monitoring."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Merged fix checks the error flag, suppresses the raw result text, and throws before the finished event so the client gets one safe run error."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Test the failure path asserting exactly one run error event and zero run finished events."
+    }
+  ],
+  "eval_tests": [
+    "Simulate a success subtype with the error flag set and assert exactly one run error event and zero run finished events.",
+    "Assert raw provider error text never appears as an assistant message.",
+    "Verify client retry and alert handlers fire on a rate-limited run."
+  ],
+  "constraints": [
+    "Outer provider status names cannot be trusted without checking explicit error flags.",
+    "Errors surfaced to users must carry a safe message rather than raw provider text."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

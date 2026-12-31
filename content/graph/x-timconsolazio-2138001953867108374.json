@@ -1,0 +1,5 @@
+{
+  "story_id": "x-timconsolazio-2138001953867108374",
+  "skip": true,
+  "reason": "Efficiency comparison: sending lab-test PDFs directly to the model was faster and slightly more accurate than async OCR first. No AI system failure, incident, or defect is described."
+}

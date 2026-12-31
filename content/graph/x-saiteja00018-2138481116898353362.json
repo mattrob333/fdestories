@@ -1,0 +1,42 @@
+{
+  "story_id": "x-saiteja00018-2138481116898353362",
+  "deployment_cluster": "x-saiteja00018-2138481116898353362",
+  "workflow": "Agent use of external content filtered by a deletion-based prompt-injection sanitizer",
+  "failure_mode": "A mild trigger placed beside a needed fact makes the sanitizer delete both, after which the agent trusts a nearby planted decoy.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Attacker-placed triggers and decoys in untrusted content turn the sanitizer itself into a way to steer the agent; this is a secondary summary of a paper's claims."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Sanitizers judged mainly on blocking attacks would miss over-deletion of legitimate facts; the post recommends adversarial evaluation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Avoid blind deletion-based filtering of untrusted content; the post states that stricter filtering is not safer."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Evaluate sanitizers adversarially for removal of needed facts, not only for blocking injected instructions."
+    }
+  ],
+  "eval_tests": [
+    "Place a mild trigger next to a fact the task requires and assert the fact survives sanitization.",
+    "Add a planted decoy near the triggered fact and assert the agent does not adopt the decoy as the answer.",
+    "Compare task failure rates across filter strictness levels against an unsanitized baseline."
+  ],
+  "constraints": [
+    "Sanitization must preserve legitimate task facts adjacent to suspicious text.",
+    "Untrusted content must be treated as data even when it passes the sanitizer."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.7
+}

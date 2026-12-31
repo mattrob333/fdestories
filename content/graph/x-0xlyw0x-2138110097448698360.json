@@ -1,0 +1,42 @@
+{
+  "story_id": "x-0xlyw0x-2138110097448698360",
+  "deployment_cluster": "x-0xlyw0x-2138110097448698360",
+  "workflow": "Forward-deployed discovery and scoping for an agentic workflow inside a customer enterprise environment",
+  "failure_mode": "Solution-architect-led discovery missed network, permission, security, and data-access constraints, so implementation timelines blew up after commitment.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "Author frames it as a discovery failure: technical discovery often misses implementation constraints such as the customer's internet access process."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "Customer environment differences in network and access can turn a 30-minute task into a three-week one."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Run a paid discovery phase that gets a Hello World working inside the customer environment before assessing scope, timeline, and budget."
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Commit to scope, timeline, and budget only after environment constraints are validated."
+    }
+  ],
+  "eval_tests": [
+    "Run a Hello World inside the customer environment and verify outbound network connectivity works.",
+    "Verify the service identity has the required permissions and can read the target data before any timeline is quoted.",
+    "Confirm security requirements and access approval processes are listed with owners and expected lead times."
+  ],
+  "constraints": [
+    "Do not quote scope or timeline until network, permissions, security, and data access are validated in the customer environment.",
+    "Enterprise access processes can take weeks and must be planned for."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

@@ -1,0 +1,52 @@
+{
+  "story_id": "x-zjemmaa-2138336238201450908",
+  "deployment_cluster": "x-zjemmaa-2138336238201450908",
+  "workflow": "LLM-as-a-judge evaluation of a returns support agent on synthetic traces",
+  "failure_mode": "A generic 1-5 judge scored failing traces highly, including a reply claiming a return label and refund when no tool was called.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "A generic judge tuned by reading a couple dozen results missed real failures and gave eight failing traces the top score."
+    },
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "A synthetic trace's reply claimed an emailed label and a refund with no tool call."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "The recommended product-expert failure notes imply the generic rubric was not grounded in expert-labeled failures."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Group failures into four or five named modes, give each its own judge, and calibrate judges against labeled failures."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "suggested",
+      "note": "Have a product expert note failures in their own words."
+    },
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "suggested",
+      "note": "Require a matching tool result before a reply states that a label was sent or a refund issued."
+    }
+  ],
+  "eval_tests": [
+    "Fail any trace where the reply claims a refund or email without a matching successful tool call.",
+    "Run each failure-mode judge against expert-labeled traces and report missed failures and false alarms.",
+    "Audit top-scored traces for known failure modes and fail if any contain one."
+  ],
+  "constraints": [
+    "Traces in the reported study were synthetic, so judge performance needs confirmation on real traffic.",
+    "Judges must be calibrated against labeled failures before their scores are relied on."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.82
+}

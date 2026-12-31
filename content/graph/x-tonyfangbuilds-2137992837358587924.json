@@ -1,0 +1,52 @@
+{
+  "story_id": "x-tonyfangbuilds-2137992837358587924",
+  "deployment_cluster": "x-tonyfangbuilds-2137992837358587924",
+  "workflow": "AI-assisted analysis of order and production data across a sporting goods company's departments in two countries",
+  "failure_mode": "Project scoped as production-data analysis stalled on fragmented order data with conflicting department statuses, stretching delivery to six months.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "The project was scoped as analysis before it was known that order state lived in spreadsheets, a separate system, chat apps, and two people's tacit knowledge."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "The same order could show different statuses depending on the department."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Purchasing spreadsheets, a separate production system, and chat-based delivery confirmations were disconnected."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "suggested",
+      "note": "In hindsight, build per-department plugins around existing workflows."
+    },
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "suggested",
+      "note": "Gradually connect departments around shared business objects such as order, customer, materials, and production schedule."
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Scope and price cross-department data discovery separately before committing to analytics delivery."
+    }
+  ],
+  "eval_tests": [
+    "Trace a sample of orders through every department source and assert one reconciled status per order.",
+    "Before delivery commitment, verify each required field has a named system of record and accessible data.",
+    "Check that delivery dates confirmed over chat are reflected in the shared order record."
+  ],
+  "constraints": [
+    "Departments keep their own tools and data, including spreadsheets, a production system, and chat apps.",
+    "Cross-border communication between headquarters and factory ran through two people."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.75
+}

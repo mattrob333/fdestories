@@ -13,7 +13,7 @@ platforms_used: ["sierra-agent-os"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "production-rollout", "adoption-training", "handoff-maintenance"]
 summary: "A Sierra engineer describes how field teams select agent workflows. An easy demonstration may cover very little of the customer’s hard work."
 key_takeaways: ["Find a frequent, costly case where the team can observe the result directly.", "Agree on one end-to-end test with the people who handle the case."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "Sierra’s engineering lead explains how the team chooses projects. The account gives no comparative success rate."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -57,7 +57,7 @@ Latent Space interviews Natalie Meurer, Head of Agent Engineering at Sierra, who
 
 ## Evidence
 
-**T2** — Sierra’s engineering lead explains how the team chooses projects. The account gives no comparative success rate.
+**T3** — Sierra’s engineering lead explains how the team chooses projects. The account gives no comparative success rate.
 
 ## Source
 

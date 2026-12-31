@@ -13,7 +13,7 @@ platforms_used: ["salesforce", "salesforce-agentforce", "mcp", "playwright"]
 engagement_phases: ["evaluation-hardening", "production-rollout", "data-integration"]
 summary: "Salesforce rebuilt Service Cloud agent testing in four phases. The team moved from step validation to representative customer scenarios, agent-to-agent voice tests, and packaged tooling. Deterministic tests remained in use alongside LLM judges and trace checks."
 key_takeaways: ["Validate steps and outcomes, not responses alone.", "Make the test environment representative from the start.", "Use AI test agents to expand scenarios beyond manual testing.", "Put evaluations in CI/CD because accuracy fluctuates during development."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "Named Salesforce engineering leader speaking first-hand at TestMu Conf 2026."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -77,7 +77,7 @@ Salesforce rebuilt Service Cloud agent testing in four phases. The team moved fr
 
 ## Evidence
 
-**T2** — Named Salesforce engineering leader speaking first-hand at TestMu Conf 2026.
+**T3** — Named Salesforce engineering leader speaking first-hand at TestMu Conf 2026.
 
 ## Source
 

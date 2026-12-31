@@ -6147,55 +6147,6 @@ Salesforce engineers used AI to help build and maintain the Atlas Reasoning Engi
 
 ---
 
-### [Who belongs in a Palantir bootcamp?](https://fdestories.com/stories/palantir-bootcamps-qualifying-out)
-
-T2, manufacturing, logistics-supply-chain, life-sciences, horizontal-enterprise, stakeholder-alignment, scope-creep, security-compliance-rbac, data-quality-silos, user-adoption-change-mgmt, decision-intelligence-platform, agentic-workflow, palantir-foundry, palantir-aip, discovery-scoping, prototype-poc, security-governance, production-rollout
-
-Source: [Ecosystems (reporting Siddhant Ekale, Senior Architect, Palantir)](https://www.ecosystems.io/blog/forward-deployed-engineers-palantir) · 2026-11-05
-
-T2 — A Palantir architect describes workshops lasting several days. The interview concerns selection and prototyping.
-
-
-
-#### Context
-
-Ecosystems reports a conversation at ELEVATE 2026 with Siddhant Ekale, a Palantir Senior Architect who spent seven years at the company, starting as a forward deployed engineer in post-sales and now working in pre-sales. Ekale describes Palantir's current bootcamp model, its qualification discipline, and how field work becomes product "primitives" (reusable building blocks for commercial and defense customers).
-
-#### What went wrong
-
-- **Customers do not know what they need.** Discovery is part of the work; the contract follows from what the bootcamp finds, not the reverse.
-- **Wrong stakeholders.** The CFO matters for signing the deal, but the subject matter experts who own the workflow matter for the work; often "you're connected to the wrong stakeholders entirely."
-- **Security review as a momentum killer.** Standard compliance documents do not get past a discerning technical eye; full review must be sequenced without stalling the bootcamp.
-- **Chatbot gravity.** Another chatbot usually is not worth a bootcamp; FDEs must qualify out and aim at problems that change the customer's bottom line (e.g., order-to-cash, where mundane parts can be automated).
-- **Gravel roads vs. highways.** Custom work for one customer is fine if built to last, but paving it into the product for every customer is a product manager's call, not an FDE's.
-
-#### How they fixed it
-
-- **Bootcamp format: three groups in the room.** (1) A change leader who knows a process is broken. (2) The people who will use what gets built — a manufacturing shop-floor worker, an inventory manager, a drug-discovery scientist. (3) The customer's IT team or an AI transformation team embedded in the business. A bootcamp puts FDEs at the customer's site for a few days to a week to find a problem worth solving and show progress on it.
-- **Qualify out jointly.** Sales and FDEs decide together whether a bootcamp is worth running. Early bootcamps were mostly free; now Palantir sometimes asks for "skin in the game" to qualify the opportunity — payment signals the customer is invested in seeing the process through, otherwise "I'm going to come in and do a sales cycle for you."
-- **Process decomposition to fit a week.** A supply-chain goal like improving OTIF (on-time-in-full) touches distribution, supply, and manufacturing. A person close to the business breaks the goal down, the engineer states what is technically feasible in a week, and together they pick a slice that is consequential and valuable to the SMEs.
-- **De-risk the first security step.** Bring a technical architect; make sure code will not break the customer's systems; work from data extracts, even a CSV file, before connecting to source systems; use stand-in data when there is PII the customer does not trust yet. The full review comes immediately post-bootcamp, once talk has turned to procurement and a pilot.
-- **Prove value in days to a week at most.** Anything longer is pilot work. A successful bootcamp usually leads to a pilot — in many cases customers now go straight from bootcamp to an enterprise deal. The test for a three-month pilot: it ends with a production-ready operational application; if it does not, "it was another longer bootcamp."
-- **Carry field learnings back to the PM.** FDEs make the case for paving a gravel road into the product because "the PM isn't going to listen to a salesperson." A feature unlocking three hundred future customers gets built; one applying to five usually stays a one-off.
-
-#### Playbook steps
-
-1. Start from one question: "What's the biggest problem that I can solve" that changes the customer's bottom line.
-2. Staff the room with a change leader, real users, and IT/AI transformation — not just executives.
-3. Decompose big goals into a one-week slice that is consequential, technically feasible, and valuable to the SMEs.
-4. Qualify out early and jointly (sales + FDE); use skin-in-the-game when the program is mature.
-5. Lower the first step's risk: CSV extracts before source-system connections, stand-in data for PII, rigorous code safety, a technical architect in the room.
-6. Judge a pilot by whether it ends production-ready; treat anything else as extended discovery.
-
-#### Key takeaways
-
-- Palantir hires FDEs and product engineers through the exact same process; the difference is temperament — building specific things for a specific customer in the field.
-- The bootcamp is "an R&D scouting engine dressed in sales clothes" — more engineering-heavy than a sales cycle.
-- Adoption is "somewhat of a flaky metric," but if value is driving for the SMEs during the bootcamp, the monetary part follows.
-- Relabelling solutions architects as FDEs, or configuration as development, misses the point: configuration builds nothing compounding for the enterprise.
-
----
-
 ### [How Splunk decides which security tasks to delegate](https://fdestories.com/stories/splunk-soc-delegate-guide-bound)
 
 T2, horizontal-enterprise, soc-alert-triage, security-compliance-rbac, evaluation-measurement, user-adoption-change-mgmt, soc-triage-automation, agentic-workflow, splunk-enterprise-security, splunk-soar, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout, adoption-training, handoff-maintenance
@@ -6239,35 +6190,6 @@ Splunk's Global Security Organization (GSO) runs the SOC that protects Splunk an
 - Speed only matters if verdicts hold up: the triage claim pairs 15.4 → 5.6 minutes with zero benign misclassifications and explicit abstention on insufficient evidence.
 - Agents lower the skill floor, so more of the SOC can build connectors and automation.
 - Better response plans produce better verdicts — procedure and context quality is the leverage point.
-
----
-
-### [Why NatWest checked Cora’s scores against human reviews](https://fdestories.com/stories/building-the-ai-agent-is-easy-proving-it-s-safe-isn-t)
-
-T2, financial-services, evaluation-measurement, llm-as-judge-bias, security-compliance-rbac, customer-support-automation, agentic-workflow, evaluation-hardening, production-rollout
-
-Source: [Jonathan Osborne](https://www.youtube.com/watch?v=5UgnatzpZ9E) · 2026-11-04
-
-T2 — Osborne describes the routing stages in his talk. The session description reports the review gap without identifying the groups behind it.
-
-
-
-#### Context
-
-Cora handles about 100,000 assistant conversations a day. When NatWest began moving beyond scripted replies, the bank had years of regression tests for paths it could enumerate. A customer asking the same question twice could now get different answers, each requiring a judgment about whether it actually helped.
-
-#### What went wrong
-
-The automated judge gave substantially higher scores than human reviewers and its ratings barely correlated with theirs. Even the human results were easy to misread. An overall pass rate of 83% concealed a 54-point gap. A reply could follow bank policy and still send a customer in circles without resolving the question.
-
-#### How they fixed it
-
-NatWest used several quality measures and made human feedback part of the release decision. The bank also limited which conversations reached a model. A contextual filter removed events such as button clicks, then rules routed requests using the message and its metadata. An intent classifier selected a destination for remaining requests, subject to a final policy check. Shadow deployments and feature flags supported gradual rollout.
-
-#### Key takeaways
-
-- Check agreement on individual conversations as well as the average score.
-- Grade usefulness separately from compliance with bank policy.
 
 ---
 
@@ -8875,47 +8797,6 @@ One limit remains: a review pass stored against the wrong head can move a card t
 
 ---
 
-### [Which definition of a trade does the team use?](https://fdestories.com/stories/latent-space-vinoo-fde-nouns-verbs)
-
-T2, financial-services, horizontal-enterprise, stakeholder-alignment, pilot-scoping-pricing, handoff-maintainability, dependency-lock-in, data-quality-silos, agentic-workflow, copilot-assistant, discovery-scoping, prototype-poc, data-integration, handoff-maintenance
-
-Source: [Vinoo Ganesh](https://latent.space/p/forward-deployed-engineer-best-practices) · 2026-09-12
-
-T2 — Vinoo Ganesh draws on work at Palantir and Citadel. The trade example illustrates a discovery technique.
-
-
-
-#### Context
-
-Ganesh describes building the forward-deployed function three times: at Palantir (product development, then deployed as an FDE across commercial, DoD/NatSec, healthcare and oil and gas; led Project Frontline, the rotation that turned software engineers into FDEs — ~250 people through it), at Citadel (business engineering, customers = portfolio managers), and at Kepler (forward-deployed function inside product, where a plausible wrong answer is worse than no answer). His opening complaint: at an a16z fellowship dinner, FDEs from Snowflake, Anthropic and startups were using the same two words for jobs with almost nothing in common — sales engineer on the second call, quota-carrying Python writer, consultant with a statement of work.
-
-#### What went wrong
-
-- **Secondhand discovery.** Palantir's Phoenix transaction store was designed cleanly from relayed use cases and behaved exactly as specified in controlled environments — then hit real financial data with holes test data never had: a blank timestamp fell through to the epoch, retention logic requested a ten-minute bucket for every window since January 1, 1970, producing 2.3 million keyspaces and an out-of-memory server needing ~14 TB of RAM. Nobody owned the gap between design and daily reality.
-- **Unwritable operating models.** Sales says "customer," ops says "client," finance books a billing entity, engineering writes org_id — each seam hides a translation that breaks when definitions change.
-- **Local fixes that never generalize.** A retention hack ("vinoo.groovy") shipped for one customer was still running a year later across a customer of nearly 100,000 people — maintained for years because it was never turned into a product.
-
-#### How to respond
-
-- **Collect nouns and verbs.** Nouns are what people treat as real (position, trade, counterparty — defined per team, not by textbooks); verbs are how nouns move (how a trade is booked, what must be true before books close, who signs off on an exception at 11pm and what happens when that person is on vacation). It lives in the heads of six people and in a spreadsheet someone built four years ago.
-- **Watch, don't interview.** The Parquet blocker was never a data-quality argument: she was pulling CSVs from S3 onto a Windows laptop, double-clicking and eyeballing rows — the only data-quality instrument she had. A Parquet viewer built that night got approval in two days; pipeline execution went from ~17 hours to 2.
-- **Output must be a product.** At Kepler, FDEs sit inside product; provenance is a correctness requirement (every number traceable to source) and the mechanism that makes field work compound: misunderstandings surface as failures, not plausible wrong answers. Reporting line matters — pointed at sales, incentives become closing the account in front of you; pointed at product, every deployment produces something the next can start from.
-
-#### Playbook steps
-
-1. Embed and observe the work before proposing; the stated reason ("a parquet is worse") is rarely the real constraint.
-2. Write down nouns and verbs per team; treat definition mismatches as the product specification.
-3. Require a provenance trail for every number in correctness-sensitive domains — no improvisation around bad encodings.
-4. Decide for each field fix: generalize into the platform, or throw it away on purpose once it has done its job. Every shortcut shipped becomes something you own.
-
-#### Key takeaways
-
-- First-hand practitioner account: the Phoenix epoch failure and the Parquet viewer story are the two examples Ganesh describes; the ~17h → 2h figure is as told by Ganesh.
-- "An FDE engagement that ends with one delighted account and nothing changed upstream has failed at the only thing the role exists for."
-- The moat is accumulated, current, verified understanding of how firms in a vertical actually operate — held in a platform that keeps it current and can prove it.
-
----
-
 ### [Replacing a support email model with identifier checks](https://fdestories.com/stories/we-replaced-an-llm-feature-with-a-regex-and-nobody)
 
 T2, retail-ecommerce, latency-cost, hallucination-reliability, customer-support-automation, prototype-poc, evaluation-hardening, production-rollout
@@ -9135,119 +9016,6 @@ Salesforce worked backward from incorrect answers. The team checked whether the 
 
 - Trace a missing table heading back through retrieval and ingestion.
 - Keep staged parsing results separate from the full enterprise benchmark.
-
----
-
-### [Why Harvey sends a lawyer to each deployment](https://fdestories.com/stories/harvey-legal-engineers-180)
-
-T2, legal, stakeholder-alignment, user-adoption-change-mgmt, security-compliance-rbac, data-quality-silos, handoff-maintainability, agentic-workflow, copilot-assistant, document-extraction-idp, anthropic-claude, openai, discovery-scoping, prototype-poc, adoption-training, production-rollout, handoff-maintenance
-
-Source: [Jason Lemkin (reporting Anique Drumright, CPO, Harvey)](https://www.saastr.com/harvey-puts-a-former-practicing-lawyer-in-every-deployment-about-180-of-them-heres-how-that-model-works) · 2026-09-08
-
-T2 — Harvey described a team of about 180 legal engineers in the interview. Staffing numbers alone cannot establish review quality.
-
-
-
-#### Context
-
-SaaStr's Jason Lemkin reports Anique Drumright, Harvey's Chief Product Officer, walking through Harvey's forward-deployed model on stage at SaaStr AI. Harvey sells into more than 60% of the Am Law 100, with 1,400+ customers in 60 countries and over 100,000 lawyers on the platform. The article's central claim: Harvey runs two versions of FDEs, and the interesting one is not the classic technical pod — it is the lawyers.
-
-#### What went wrong
-
-- **Domain credibility cannot be learned in six to nine months.** A litigation partner can tell in one meeting whether the person across the table has ever run a matter. The standard FDE — a strong engineer who learns the domain on the job — does not work when the domain is legal practice.
-- **Workflow knowledge is tacit.** Legal engineers surface workflows a software person would not know to ask about, and adoption barriers a customer would not volunteer to a vendor.
-- **Blurry roles hide cost.** Most companies bundle pre-sales, onboarding, and expansion into one "solutions" role and then cannot explain gross margin.
-- **Rationing the wrong resource.** Most agent companies ration domain expertise and scale generic implementation, then wonder why adoption stalls at the pilot.
-
-#### How they fixed it
-
-- **A legal engineer in every deployment.** Harvey has roughly 180 legal engineers working with law firms and in-house teams — former practicing attorneys, 8 to 10 years of practice for most (posted bar: JD or equivalent plus at least three years at a top-tier firm, in-house, or advising a corporate legal team). The person in the room practiced the customer's job for a decade.
-- **FDE pods rationed; legal engineers never rationed.** Forward deployed pods — a product manager, one or two actual lawyers, and software engineers, working bespoke — are for customers that need them. Every deployment gets a legal engineer, because Harvey's position is that a subject matter expert is what lets a customer get full value.
-- **Three-way split with attributable cost.** Legal Engineers (pre-sales) lead discovery and demos alongside AEs — "solutions architects secure the technical win, legal engineers secure the legal win." Legal Engineers, Product Specialists (post-sales) handle onboarding, enablement, adoption, utilization, and support for renewal and expansion. Legal Engineers, Custom Solutions (pre- and post-sales) do bespoke build work: meet practice group heads and general counsel, learn how a process runs today, then design agents and playbooks themselves using natural language prompting — a lawyer builds it, no engineer writes code for it.
-- **Roadmap feedback loop.** Legal engineers shape the product roadmap, grounded in what the profession actually needs. More than 25,000 custom agents run on Harvey across M&A, due diligence, contract drafting, and document review. Adoption across law firms and legal departments went from 14% to 43% in two years (Harvey's number).
-- **Certification to scale beyond headcount.** Harvey Academy runs a Certified Legal Engineer path so the buyer’s own staff can earn the credential — turning the constraint from Harvey's headcount into a trained population.
-
-#### Playbook steps
-
-1. Staff the account with someone who practiced the customer's job; in domains where credibility is instant, hiring a domain expert beats training a generalist.
-2. Ration bespoke engineering pods; never ration domain expertise.
-3. Split the function explicitly into pre-sales, post-sales, and custom-solutions roles so cost and incentives are attributable.
-4. Put domain experts on the roadmap loop — 180 practitioners inside real matters is a product-research operation that bills.
-5. Publish realistic economics: legal engineers are $220,000–$320,000 OTE (75/25 split) plus equity; run the gross-margin math before copying the model.
-
-#### Key takeaways
-
-- The trust layer across the customer lifecycle — from first pilot to the most complex custom workflow — is the domain expert, not the demo.
-- "Who is the person your customer would trust to redesign their workflow, and are they on your payroll or your customer's?" If adoption depends on whoever the customer happens to assign, the adoption rate is set by that lottery.
-- Harvey's $11B March raise's stated use of proceeds included expanding embedded legal engineering teams globally — treating headcount most B2B companies would call services as core investment.
-- Copying this model requires a hiring pool of experts willing to leave lucrative practice, realistic comp parity with associates, and management that can direct former partners.
-
----
-
-### [Salesforce Agentic Testing Evolved Through Four Phases](https://fdestories.com/stories/salesforce-agentic-testing-evolved-through-four-phases)
-
-T2, horizontal-enterprise, evaluation-measurement, hallucination-reliability, latency-cost, data-quality-silos, workflow-orchestration, llm-evaluation-harness, customer-support-automation, salesforce, salesforce-agentforce, mcp, playwright, evaluation-hardening, production-rollout, data-integration
-
-Source: [John Liang](https://www.testmuai.com/blog/salesforce-agentic-testing-phases/) · 2026-09-05
-
-T2 — Named Salesforce engineering leader speaking first-hand at TestMu Conf 2026.
-
-The team expected internal lab scenarios to cover customer use. Real deployments exposed industry terms and multi-question inquiries the lab had not modelled.
-
-#### Context
-
-Salesforce rebuilt Service Cloud agent testing in four phases. The team moved from step validation to representative customer scenarios, agent-to-agent voice tests, and packaged tooling. Deterministic tests remained in use alongside LLM judges and trace checks.
-
-
-
-- **Other tools mentioned:** TestMu AI, LambdaTest
-
-#### What went wrong
-
-- **Agents reported success without completing the underlying task.** — *Root cause:* Output-only checks did not confirm state changes or retrieved metrics.
-- **Internal tests missed airline customer patterns.** — *Root cause:* Lab scenarios lacked industry terminology and multi-question emails.
-- **Single-turn tests passed while full journeys failed.** — *Root cause:* A later turn could fail after an earlier turn succeeded.
-- **Agents retrieved the wrong similar knowledge article.** — *Root cause:* Retrieval among similar documents remained weak despite grounding and prompts.
-
-#### How they fixed it
-
-- **Validated each step, traces, retrieved metrics, and actual goal completion.** — Tests confirmed work was done, not only reported as done. Trade-off: Testing work doubled because task completion and conversation quality needed separate checks.
-- **Built an agent-to-agent framework to generate dynamic voice scenarios and handoffs.** — Test agents followed developing intent and changed actions mid-conversation. Trade-off: Programmatic scenario generation could not cover accents, noise, frustration, and interruptions.
-- **Simulated call volume and evaluated a sample in depth.** — The team could test scale without placing real phone calls. Trade-off: Sample evaluation did not replace full-volume checks.
-
-#### Measured outcomes and stack
-
-- **Calls sampled for in-depth evaluation**: 50 to 60 *(first-hand)*
-- **Simulated call volume example**: 5,000 *(first-hand)*
-- **Stack:** models=n/a | orchestration/RAG=agent-to-agent testing framework | enterprise=Salesforce Service Cloud, Salesforce Agentforce
-
-#### Playbook steps
-
-- Keep deterministic assertions and add evaluations and agentic tests.
-- Confirm state changes and retrieved metrics, not only agent responses.
-- Build test scenarios from real customer deployments and industry language.
-- Test full journeys across turns, not single turns.
-- Use test agents to create voice variation and agent handoffs.
-- Simulate load and compare accuracy and latency under pressure.
-- **Trap / anti-pattern:** Treat a successful-sounding response as proof of success.
-- **Trap / anti-pattern:** Replace deterministic assertions with an LLM judge.
-- **Trap / anti-pattern:** Test only internally built scenarios before customer deployment.
-- **Trap / anti-pattern:** Judge a journey by individual successful turns.
-- **Ask on scoping call:** Which customer industries and terms will the agent face?
-- **Ask on scoping call:** Can tests confirm the underlying record or booking changed?
-- **Ask on scoping call:** Does the journey require handoffs between agents?
-- **Ask on scoping call:** What voice variables must tests cover?
-- **Ask on scoping call:** How many calls must run concurrently under load?
-
-#### Key takeaways
-
-- Validate steps and outcomes, not responses alone.
-
-- Make the test environment representative from the start.
-
-- Use AI test agents to expand scenarios beyond manual testing.
-
-- Put evaluations in CI/CD because accuracy fluctuates during development.
 
 ---
 
@@ -11023,47 +10791,6 @@ Chen timed the gap between detecting speech and draining the client output buffe
 
 ---
 
-### [Why Maven Clinic accepted nine passes in ten for many tool calls and withheld benefits answers](https://fdestories.com/stories/maven-clinic-assistant-healthcare-agent-evals)
-
-T2, healthcare, evaluation-measurement, hallucination-reliability, workflow-orchestration, copilot-assistant, agentic-workflow, llm-evaluation-harness, evaluation-hardening, security-governance, production-rollout
-
-Source: [William Horton (via Hugo Bowne-Anderson)](https://hugobowne.substack.com/p/building-an-enterprise-ai-agent-for) · 2026-07-17
-
-T2 — This entry relies on host Hugo Bowne-Anderson’s published episode notes from an interview with Maven Clinic staff AI engineer William Horton, not a full transcript. The account is self-reported and has no independent verification of clinical or operational outcomes.
-
-
-
-#### Context
-
-On the day Maven Assistant reached its first external users, staff AI engineer William Horton spent much of his time reading chat traces. By the following day, he could describe how unexpected replies were already changing the product and its tests. The episode notes were published on July 17, 2026 and do not give the launch date.
-
-The assistant helped Maven Clinic members find providers, manage appointments, navigate the platform and get basic health information. A lead agent routed requests to four specialists with a combined set of 15 to 20 tools.
-
-#### What went wrong
-
-In one response, the assistant claimed it was “made by Google.” The team had a specific statement it could look for the next time it ran a test.
-
-Other mistakes were harder to evaluate. A tool call could be checked against an expected action. Assessing the clinical accuracy of an answer required judgment. Early conversations also exposed weaknesses in the models Maven used to judge responses.
-
-The consequences varied just as much. Horton was willing to accept nine successful runs out of ten for many tool-call evaluations where a failure cost little. A wrong answer about fertility benefits could influence a member’s decision involving tens of thousands of dollars.
-
-#### How they fixed it
-
-Maven turned the false attribution into a simple string check and verified tool calls in code. For clinical accuracy and other questions without a single exact answer, the team used language models as judges and calibrated them against human labels.
-
-The team converted unexpected conversations into regression cases and reused real opening messages to make simulated users more realistic.
-
-Release decisions followed the risk of each capability. Maven withheld benefits answers. Hard guardrails ran before requests were routed to specialists. Language about self-harm went directly to human support.
-
-#### Key takeaways
-
-- Set a release threshold for each capability based on the consequences of failure.
-- Use code to check exact claims and tool calls wherever possible.
-- Calibrate model judges against human labels for qualitative evaluations.
-- Turn unexpected production conversations into regression cases.
-
----
-
 ### [Cascaded Generative Merchandising for Instacart Storefronts](https://fdestories.com/stories/cascaded-generative-merchandising-for-instacart)
 
 T2, retail-ecommerce, latency-cost, evaluation-measurement, stakeholder-alignment, agentic-workflow, prototype-poc, evaluation-hardening, production-rollout
@@ -11579,54 +11306,6 @@ DoorDash built an evaluation harness for Ask DoorDash, an agentic ordering exper
 - Failure clustering turns eval scores into prioritized fixes.
 
 - Fast regression tests make large changes such as model migration practical.
-
----
-
-### [How Sierra chooses the customer problem to tackle first](https://fdestories.com/stories/sierra-agent-engineering-latent-space)
-
-T2, financial-services, healthcare, retail-ecommerce, telecom, horizontal-enterprise, workflow-orchestration, legacy-integration, stakeholder-alignment, production-monitoring-drift, handoff-maintainability, latency-cost, agentic-workflow, customer-support-automation, voice-ai, sierra-agent-os, discovery-scoping, prototype-poc, data-integration, production-rollout, adoption-training, handoff-maintenance
-
-Source: [Richard MacManus (interviewing Natalie Meurer)](https://latent.space/p/forward-deployed-engineers-aiewf) · 2026-06-30
-
-T2 — Sierra’s engineering lead explains how the team chooses projects. The account gives no comparative success rate.
-
-
-
-#### Context
-
-Latent Space interviews Natalie Meurer, Head of Agent Engineering at Sierra, who leads a global team of more than 120 engineers building conversational AI agents for enterprise customer service, after five years at Palantir. Meurer argues the FDE title now covers such a wide range of roles that it is "defined more by accountability to customers than by the shape of the role," which is why Sierra deliberately calls its field engineers "agent engineers" — to capture the technical shape of the work (systems integration plus agent development plus customer operations, product, and end-user experience), not only customer obsession.
-
-#### What went wrong
-
-- **Undefined role label.** "Forward deployed engineering" can mean so many things that it can almost become nonsensical as a definition.
-- **Work above the model layer.** Most customer-specific work takes place at the orchestration layer rather than in the models themselves — integrations with customer systems, low-latency voice and chat, and email agents.
-- **Custom vs. reusable tension.** Every customer is building an agent intentionally specific to its organization — brand, APIs, systems, SOPs, tone — which resists pure productization.
-- **Enterprise agent ecosystems need governance.** "Agent" can mean the phone-answering entity, a sub-agent, or a prompt with tools. Enterprises need to manage integrations, coordinate teams, and follow discrete release processes — a change-management problem as much as a technical one.
-- **Voice craft.** Designing a voice agent requires taste: what sounds good and feels human, not just what is technically correct.
-
-#### How to respond
-
-- **Discovery toward difficult, high-impact intersections.** Engagements begin with discovery to find problems that are genuinely difficult (Sierra is good at difficult problems) and have meaningful business impact — e.g., financial-services dispute processing, complex and correctness-critical but also high-emotional-intelligence when someone sees a fraudulent charge.
-- **Orchestrated constellation of models.** Sierra constantly evaluates the best model for a particular job internally and brings that work to customers; in practice customer work is orchestration, integration, and applying internal knowledge and context. Sierra also integrates customers' own models at times and helps customers build agents themselves on the platform.
-- **Reusable patterns under custom shells.** Capabilities like answering from a knowledge base are fairly universal; industry experts cover financial services, healthcare, travel and hospitality, and retail. Agents are still customized around each customer's APIs, systems, SOPs, brand, and tone.
-- **One agent, many journeys.** Sierra models a single agent as owning an entire customer interaction, composed of subtasks called "journeys" — giving enterprises a unit for managing integrations, teams, and release processes.
-- **Encode process, do not let the model improvise it.** Even with AGI-like reasoning, customer service needs encoded, consistent process: you do not want the system independently figuring out how to handle an order return for the 100,000th time that week.
-
-#### Playbook steps
-
-1. Define the role by accountability to the customer outcome, and name the technical shape explicitly (agent engineer).
-2. Discover for the intersection of "difficult" and "material business impact," not for the easiest demo.
-3. Put most engineering effort into orchestration and integrations; evaluate models centrally per task.
-4. Keep one agent per interaction, decomposed into named journeys, so governance and releases have a stable unit.
-5. Encode SOPs and process deterministically; use model judgment at the edges, not for repetitive core handling.
-6. Teach customers to build on the platform, not only to consume vendor-built agents.
-
-#### Key takeaways
-
-- Large organizations have reached production in as little as 40 to 60 days with Sierra, despite customizing agents to each environment.
-- Product engineering and forward deployed engineering are converging: product engineers should talk to customers; FDEs should build the product.
-- Generalists may become more valuable as code gets cheap to author, because the scarce skill is combining engineering with customer-facing judgment.
-- Customer service is not a coding-agent problem: it solves essentially the same problem, framed slightly differently, 100,000 times a week — so consistency and encoded process matter more than novelty.
 
 ---
 
@@ -13348,80 +13027,6 @@ Qover, an embedded-insurance provider, explored AI in 2024 starting from frontli
 
 ---
 
-### [Stripe Security Agents: Threat Modeling and Routing in Production](https://fdestories.com/stories/stripe-security-agents-threat-modeling-and-routing)
-
-T2, financial-services, hallucination-reliability, evaluation-measurement, latency-cost, agent-excessive-agency, unstructured-documents, agentic-workflow, llm-evaluation-harness, agent-security-guardrails, slack, stripe, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
-
-Source: [Jeffrey Zhang, Siddh Shah](https://talksintel.ai/cybersecurity/conferences/unprompted-2026/ai-security-agents-production-stripe-guardrails-playbook/) · 2026-04-27
-
-T2 — Named Stripe speakers describe first-hand production systems.
-
-The team expected open-ended orchestration and prompt evolution to improve results. Instead, the orchestrator skipped required specialists and AlphaEvolve made no meaningful gains on open-ended prompts.
-
-#### Context
-
-Stripe shipped a threat modeling agent and a security routing agent. The threat modeling agent runs input, parallel specialist, and output layers in sequence. The routing agent uses only two research tools after iterative trimming. Human-authored golden cases and LLM-as-judge scoring guide evaluation.
-
-
-
-- **Other tools mentioned:** Google Docs, AlphaEvolve, MITRE framework
-
-#### What went wrong
-
-- **Routing agent hallucinated on internal tooling and terminology.** — *Root cause:* Single LLM call had no tools and only team descriptions in the prompt.
-- **Routing agent took around 10 minutes after research tools were added.** — *Root cause:* Excess tools increased runtime without proportional accuracy gain.
-- **Orchestrator skipped relevant specialized agents.** — *Root cause:* Open-ended orchestration gave the orchestrator too much agency.
-- **Deterministic and keyword matching failed for threat categories.** — *Root cause:* Agent identified correct risks but used different category labels across runs.
-- **Agent hallucinated encryption and rotation details on vague tickets.** — *Root cause:* Agent filled missing information instead of flagging gaps.
-
-#### How they fixed it
-
-- **Removed routing tools one by one and re-checked accuracy against a baseline question set.** — Two tools remained and runtime fell while accuracy held. Trade-off: Required repeated evaluation for each removal.
-- **Used sequential ordering for threat modeling instead of open-ended orchestration.** — Required specialists ran in a predictable order. Trade-off: Less flexible routing between specialists.
-- **Built LLM-as-judge scoring against human-authored golden test cases.** — Semantic comparison handled label variation and caught regressions. Trade-off: Required security engineers to author golden cases from past reviews.
-- **Ran the threat modeling agent in shadow mode on a narrow subcategory until accuracy hit 80%.** — Human confirmation before action allowed a lower threshold than direct sending. Trade-off: Slower initial rollout.
-- **Taught the agent to mark missing information as unknown and pass incomplete tickets to a conversational agent.** — Reduced invented details on vague tickets. Trade-off: More handoffs for incomplete inputs.
-
-#### Measured outcomes and stack
-
-- **Routing agent runtime**: ~10 minutes → ~30 seconds *(first-hand)*
-- **Threat modeling shadow-mode accuracy threshold**: 80% *(first-hand)*
-- **Accuracy after adding authorization and SSO domains**: +10% *(first-hand)*
-- **Accuracy after benchmarking on duplicated test cases**: +10% *(first-hand)*
-- **Accuracy impact of JSON formatting instruction**: -10% *(first-hand)*
-- **Stack:** models=n/a | orchestration/RAG=sequential modular agents, parallel specialized security agents, LLM-as-judge evaluation | enterprise=Google Docs, Slack, internal threat tracking tool
-
-#### Playbook steps
-
-- Define a narrow review subcategory with consistent risk patterns.
-- Build a human-authored golden test set before tuning prompts.
-- Use sequential orchestration when required specialists must all run.
-- Trim agent tools one at a time against a fixed accuracy baseline.
-- Run in shadow mode until the agreed accuracy threshold is met.
-- Keep human confirmation before threats reach engineering teams.
-- **Trap / anti-pattern:** Giving an orchestrator open-ended agency over required specialists.
-- **Trap / anti-pattern:** Adding research tools without measuring runtime and accuracy tradeoffs.
-- **Trap / anti-pattern:** Using deterministic or keyword matching for variable category labels.
-- **Trap / anti-pattern:** Letting output format instructions override security reasoning.
-- **Trap / anti-pattern:** Applying evolutionary prompt optimization to open-ended language prompts.
-- **Ask on scoping call:** Which review subcategory has consistent risk patterns for a first rollout?
-- **Ask on scoping call:** Who will author golden cases from past reviews?
-- **Ask on scoping call:** What accuracy threshold is acceptable with human confirmation?
-- **Ask on scoping call:** Which two or fewer tools are required for routing accuracy?
-- **Ask on scoping call:** What should the agent do when ticket information is missing?
-
-#### Key takeaways
-
-- Build evaluation before prompt tuning to catch isolated-looking regressions.
-
-- Match orchestration structure to task structure.
-
-- Treat explicit unknown status as a safety feature.
-
-- Keep humans in the loop for threat confirmation.
-
----
-
 ### [RouteNLP: Closed-Loop LLM Routing Cuts Pilot Inference Cost 58%](https://fdestories.com/stories/routenlp-closed-loop-llm-routing-cuts-pilot-inference)
 
 T2, horizontal-enterprise, financial-services, legal, latency-cost, evaluation-measurement, model-routing-cost, model-routing, vllm, openai, openai-gpt-4, prototype-poc, evaluation-hardening, production-rollout
@@ -14890,67 +14495,6 @@ Dropbox Dash uses retrieval-augmented generation for enterprise search. A traine
 
 ---
 
-### [Intercom Replaced GPT-4 Summarization With Fine-Tuned Qwen 14B](https://fdestories.com/stories/intercom-replaced-gpt-4-summarization-with-fine-tuned)
-
-T2, horizontal-enterprise, latency-cost, evaluation-measurement, hallucination-reliability, customer-support-automation, rag-enterprise-search, fine-tuning-mlops, openai-gpt-4, intercom, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
-
-Source: [Fergal Reid](https://www.youtube.com/watch?v=M3jIBplHl1w) · 2026-02-26
-
-T2 — Named Intercom Chief AI Officer gives first-hand account in podcast transcript.
-
-Intercom expected frontier models to improve fast enough to skip fine-tuning. Cost and control needs pushed the team to fine-tune open-weight models in production.
-
-#### Context
-
-Intercom spent $250K per month on GPT for one query summarization task. The team replaced it with a fine-tuned 14B parameter Qwen model. Fin resolution rose from 30% to nearly 70%. Most gains came from retrieval and reranking systems, not the core model.
-
-
-
-- **Other tools mentioned:** Qwen 14B, ModernBERT, H200, LoRA, GRPO, Cohere reranker
-
-#### What went wrong
-
-- **High cost for query summarization and canonicalization** — *Root cause:* GPT API use for a high-volume pre-retrieval task
-- **Early GPT models hallucinated and followed instructions poorly** — *Root cause:* Model capability limits for constrained RAG answers
-- **Benchmark results did not prove production quality** — *Root cause:* Possible benchmark contamination and over-optimization
-
-#### How they fixed it
-
-- **Fine-tuned a 14B Qwen model for query canonicalization** — Replaced expensive GPT calls for a narrow, repeatable task Trade-off: Requires training infrastructure and evaluation work
-- **Built a custom ModernBERT re-ranker** — Outperformed Cohere in the team's tests Trade-off: Custom model maintenance versus vendor reranker
-- **Ran prompts on the smallest, cheapest, lowest latency model that met quality needs** — Improved end-user experience and cost control Trade-off: More model selection work per task
-
-#### Measured outcomes and stack
-
-- **Monthly GPT spend on single summarization task**: $250K/month → Saved almost all of it after Qwen replacement *(first-hand)*
-- **Fin resolution rate**: 30% → nearly 70% *(first-hand)*
-- **Stack:** models=GPT-4, GPT-3.5, Qwen 14B, ModernBERT | orchestration/RAG=Query canonicalization before retrieval, Custom re-ranker, Retrieval models | enterprise=Fin customer service agent
-
-#### Playbook steps
-
-- Use an LLM to summarize and canonicalize user queries before retrieval.
-- Test benchmark-leading open models on your own eval sets before production use.
-- Fine-tune a small open model for narrow, high-volume tasks.
-- Build custom rerankers and retrieval improvements around the core model.
-- A/B test AI changes in production with soft and hard resolution measures.
-- **Trap / anti-pattern:** Trusting public benchmarks without local evaluation.
-- **Trap / anti-pattern:** Assuming frontier model gains remove the need for fine-tuning.
-- **Trap / anti-pattern:** Using per-customer prompt branching, described as technical debt.
-- **Ask on scoping call:** Which high-volume task drives most model spend?
-- **Ask on scoping call:** Can a small fine-tuned model match frontier quality on that narrow task?
-- **Ask on scoping call:** What local eval set proves quality before rollout?
-- **Ask on scoping call:** Where do retrieval and reranking gains exceed core model gains?
-
-#### Key takeaways
-
-- Fine-tune open models for narrow, high-volume tasks when API cost dominates.
-
-- Retrieval and reranking systems drove most Fin resolution gains.
-
-- Validate benchmark leaders with your own production-like evals.
-
----
-
 ### [Case-Aware LLM-as-a-Judge Evaluation for Enterprise Multi-Turn RAG](https://fdestories.com/stories/case-aware-llm-as-a-judge-evaluation-for-enterprise-multi)
 
 T2, horizontal-enterprise, evaluation-measurement, llm-as-judge-bias, hallucination-reliability, rag-enterprise-search, llm-evaluation-harness, openai, openai-gpt-4, azure, azure-openai, evaluation-hardening, production-rollout, handoff-maintenance
@@ -15796,35 +15340,6 @@ Spotify gave the agent a single verification tool through MCP. Independent verif
 
 - Select build checks from component contents.
 - Review changes to tests against the original task even when the build passes.
-
----
-
-### [Why Agentforce Voice tests reported 70-second delays](https://fdestories.com/stories/how-ai-driven-testing-enabled-sub-second-latency-for)
-
-T2, horizontal-enterprise, latency-cost, evaluation-measurement, voice-ai, customer-support-automation, salesforce-agentforce, evaluation-hardening, production-rollout
-
-Source: [Angie Howard](https://engineering.salesforce.com/how-ai-driven-testing-enabled-sub-second-latency-for-agentforce-voice/) · 2025-12-08
-
-T2 — Angie Howard describes the measurement error and the replacement test pipeline in a Salesforce interview. The 70-second figure came from early performance tests.
-
-
-
-#### Context
-
-The Flash Reasoning Engine had a tight deadline. A caller waiting even a second and a half could lose the thread of a conversation or wonder whether the system was working. Salesforce wanted the first sound of a response to arrive in under a second while still letting callers finish speaking.
-
-#### What went wrong
-
-Early tests reported delays of up to 70 seconds per turn. The team investigated Flash, the test harness and the audio subsystem. The timer stopped when the agent finished speaking. A long answer could therefore look like a long wait even when the first words arrived promptly.
-
-#### How they fixed it
-
-Engineers built synthetic callers that used speech synthesis to generate controlled utterances. Replaying those recordings gave teams repeatable inputs across speech recognition, reasoning and audio generation. They tracked time to first audio separately from end-to-end latency. They also used the meaning of partial utterances to distinguish a pause in a card number from the end of a complete answer.
-
-#### Key takeaways
-
-- Check the event that stops the latency timer before tuning services.
-- Test pauses within an utterance alongside genuinely completed turns.
 
 ---
 
@@ -17776,35 +17291,6 @@ Salesforce News (2025-04-22) interviews Bernard Slowey, SVP of Digital Customer 
 
 ---
 
-### [How Salesforce checks Horizon Agent for SQL regressions](https://fdestories.com/stories/bridging-natural-language-and-sql-with-generative-ai)
-
-T2, horizontal-enterprise, hallucination-reliability, evaluation-measurement, text-to-sql-analytics, slack, salesforce, prototype-poc, evaluation-hardening, production-rollout
-
-Source: [Nick Gibson](https://engineering.salesforce.com/bridging-natural-language-and-sql-with-generative-ai/) · 2025-04-21
-
-T2 — Nick Gibson reports that the share of responses rated 4 or 5 out of 5 rose from 50% at launch to 80%. That measure reflects ratings rather than exact SQL agreement.
-
-
-
-#### Context
-
-Horizon Agent translates Slack questions into SQL over Salesforce’s internal infrastructure data. Capacity planners, finance teams and service owners needed answers about cost, usage and readiness across dozens of connected tables. Questions beyond the existing dashboards could otherwise require an engineer to write a query or create another view.
-
-#### What went wrong
-
-Repeated requests produced different SQL even when the agent could access the correct data. This made it difficult for users to rely on the answers. Changes to the knowledge base introduced a separate problem. A small edit that improved one answer sometimes changed responses to questions that appeared unrelated.
-
-#### How they fixed it
-
-Salesforce generated ten candidate queries per prompt and compared them using cosine similarity and Levenshtein distance. A scoring pipeline filtered outliers before selecting a response. For knowledge changes, engineers built a separate preproduction benchmark pairing natural-language questions with expected SQL. A second model checked table coverage, filters and column selection. Updates had to clear the benchmark threshold before release.
-
-#### Key takeaways
-
-- Replay unrelated questions when changing an explanation in the knowledge base.
-- Inspect filters and selected columns even when candidates look similar.
-
----
-
 ### [Salesforce measures AI provider health with live probes](https://fdestories.com/stories/monitoring-openai-and-ai-providers-with-real-time)
 
 T2, horizontal-enterprise, production-monitoring-drift, latency-cost, sre-incident-investigation, salesforce, salesforce-agentforce, openai, azure-openai, google-gemini, aws-lambda, slack, production-rollout
@@ -18704,70 +18190,6 @@ Instacart redesigned its Feature Store and added Feature Marketplace, bringing f
 - Team-by-team ML infrastructure leaves no common path to production.
 - Give ML engineers ready development environments so hardware access does not wait on infrastructure changes.
 - Moving model serving off a slow runtime can cut tail latency sharply.
-
----
-
-### [Stripe Productionised LLMs for Support Agents](https://fdestories.com/stories/stripe-productionised-llms-for-support-agents)
-
-T2, financial-services, hallucination-reliability, evaluation-measurement, user-adoption-change-mgmt, production-monitoring-drift, data-quality-silos, customer-support-automation, fine-tuning-mlops, llm-evaluation-harness, openai, snorkel, stripe, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
-
-Source: [Sophie Daly](https://mlopstalks.com/talks/lessons-learned-productionising-llms-for-stripe-support) · 2023-07-28
-
-T2 — Named Stripe speaker describes first-hand production work in a recorded talk.
-
-Stripe expected strong offline evaluation to predict agent use and accuracy. Agents used prompts far less than expected, and online accuracy had no direct labels.
-
-#### Context
-
-Stripe built an LLM system that suggested responses to support agents. It did not answer customers directly. The team split answering into classification, topic identification, response generation, and tone adjustment. Offline results looked strong, but agents used the prompts less than expected. Stripe added online proxy metrics and planned simpler classification models with better maintained data.
-
-#### What went wrong
-
-- **Out-of-the-box GPT gave plausible but incorrect answers.** — *Root cause:* Pre-training was outdated, incomplete, or mixed with instructions from another payments company.
-- **Agents used generated prompts far less than expected after launch.** — *Root cause:* Agents were accustomed to their existing way of solving cases and UX work was insufficient.
-- **Stripe lacked direct online accuracy labels at scale.** — *Root cause:* Labeling online cases at the required scale was not feasible.
-- **Generative fine-tuning label collection added substantial complexity.** — *Root cause:* Generative output required extensive labeled data for a broad support domain.
-
-#### How they fixed it
-
-- **Split support answering into sequential fine-tuned stages.** — Classification stages filtered questions before response generation and gave more control. Trade-off: More components to build and debug than one model.
-- **Built a match-rate heuristic comparing generated responses with responses agents sent.** — It gave directional production signal when direct labels were unavailable. Trade-off: Crude lower-bound measure, not a complete evaluation.
-- **Planned to replace generative output with simpler classification, weak supervision, and expert-maintained data.** — Label quality produced larger gains than newer GPT engines. Trade-off: Less generative flexibility than the first iteration.
-- **Recommended shipping each stage in shadow mode before full launch.** — Teams can debug components and validate expectations one step at a time. Trade-off: Requires staged rollout discipline.
-
-#### Measured outcomes and stack
-
-- **Labels required per class for fine-tuned classification**: about 500 labels per class *(first-hand)*
-- **Stack:** models=DaVinci GPT, GPT engines | orchestration/RAG=Sequential classification, topic identification, generation, and tone adjustment, Weak supervision and embedding classification planned | enterprise=Stripe support workflow
-
-#### Playbook steps
-
-- Split a broad LLM task into classification, topic, generation, and tone stages.
-- Ship each stage in shadow mode as soon as it is ready.
-- Build online proxy metrics when direct production labels are not feasible.
-- Involve UX and agents before launch to test adoption.
-- Require full monitoring in a dashboard before calling a model shipped.
-- Invest in label quality and expert-maintained data before newer models.
-- **Trap / anti-pattern:** Trusting plausible LLM answers without domain checks.
-- **Trap / anti-pattern:** Relying on prompt engineering alone for a broad, complex domain.
-- **Trap / anti-pattern:** Treating offline evaluation as proof of adoption or online accuracy.
-- **Trap / anti-pattern:** Deferring monitoring until after launch.
-- **Trap / anti-pattern:** Waiting for one large end-to-end launch to debug a multi-step system.
-- **Ask on scoping call:** Will the system answer customers directly or prompt internal agents?
-- **Ask on scoping call:** What production labels exist, and what proxy metric can replace them?
-- **Ask on scoping call:** How many expert labels per class are available for the pilot?
-- **Ask on scoping call:** What agent workflow will change, and who owns UX adoption work?
-- **Ask on scoping call:** Which stages can ship in shadow mode first?
-
-#### Key takeaways
-
-- Data quality mattered more than newer GPT engines.
-
-- Offline quality did not predict agent adoption.
-
-- Proxy metrics are better than no production signal.
-
-- Simpler classification replaced generative output in the next iteration.
 
 ---
 
@@ -20604,77 +20026,6 @@ The author fine-tuned Qwen3-4B with LoRA on Banking77 intent data. With 9,993 la
 
 ---
 
-### [Stripe Minions and Orbit: 9,000 agent pull requests per week](https://fdestories.com/stories/stripe-minions-and-orbit-9-000-agent-pull-requests-per)
-
-T2, financial-services, legacy-integration, evaluation-measurement, production-monitoring-drift, handoff-maintainability, code-engineering-ai, agentic-workflow, anthropic-claude, openai-codex, stripe, slack, github, prototype-poc, data-integration, evaluation-hardening, production-rollout
-
-Source: [Stripe Developers](https://www.youtube.com/watch?v=Yuo2V3f0ltY) · unknown
-
-T2 — First-hand Stripe developer productivity engineering talk on the official Stripe Developers channel.
-
-Stripe expected Minions to handle only small tasks such as dead code removal or log lines. In practice, Minions now handle larger multi-pull-request stacks and about 20% of all Stripe pull requests.
-
-#### Context
-
-Stripe built Minions, a one-prompt to pull request coding agent, and Orbit, a web interface for agent sessions. Minions handle testing setup and realistic fake data so engineers focus on the code change. Stripe added Gru, an on-box adversarial review agent, to check changes before expensive CI runs.
-
-
-
-- **Other tools mentioned:** Minions, Orbit, Gru, devboxes
-
-#### What went wrong
-
-- **Agents stopped when a laptop closed and did not fit Stripe devbox workflow.** — *Root cause:* Stripe writes code on remote VMs, not laptops, for security and codebase size reasons.
-- **CI runs are expensive at Stripe scale.** — *Root cause:* Stripe runs millions of unit tests in CI.
-- **Human review became the bottleneck as code generation increased.** — *Root cause:* Agents generate far more code than humans can review efficiently.
-- **Agents lacked realistic test data for apps such as the Stripe Dashboard.** — *Root cause:* Testing needs fake payments, customers, and products to represent real use.
-
-#### How they fixed it
-
-- **Built Orbit as a web app for agent sessions on devboxes.** — Sessions continue on VMs and fit the one-devbox-per-branch model. Trade-off: Stripe maintains its own interface instead of using lab desktop apps.
-- **Kept Minions model-agnostic.** — Stripe can switch when a better model appears from Anthropic or another lab. Trade-off: Stripe abstracts model choice instead of locking to one lab.
-- **Added Gru as an adversarial on-box review agent before CI.** — Gru catches missed items and errors before expensive CI runs. Trade-off: Developers must opt in and agents debate changes before push.
-- **Used TEST.md to standardize agentic testing across the company.** — Agents can verify changes with realistic data at scale. Trade-off: Teams must document test approach in a shared file format.
-
-#### Measured outcomes and stack
-
-- **Minion pull requests per week**: about 1,000 → 9,000 *(first-hand)*
-- **Share of all Stripe pull requests through Orbit**: 50% *(first-hand)*
-- **Share of all Stripe pull requests from Minions**: 20% *(first-hand)*
-- **Engineers on developer productivity**: 5% *(first-hand)*
-- **Time since Orbit launch to reported adoption**: four months *(first-hand)*
-- **Stack:** models=Claude, Codex | orchestration/RAG=Minions one-prompt harness, Orbit web app, Gru on-box review agent, TEST.md | enterprise=Stripe devboxes, one per branch, Stripe CI
-
-#### Playbook steps
-
-- Run agents on remote devboxes, one per branch, not on laptops.
-- Use a one-prompt harness that always ends in a pull request.
-- Bake test data and test setup into the agent workflow.
-- Add an adversarial review agent before CI to reduce wasted runs.
-- Keep the harness model-agnostic to allow model switching.
-- Centralize agent conversations in one web app for security and visibility.
-- **Trap / anti-pattern:** Do not trust agent output without verification; use agentic testing and review.
-- **Trap / anti-pattern:** Do not run expensive CI on every agent attempt.
-- **Trap / anti-pattern:** Do not lock the workflow to one lab model.
-- **Trap / anti-pattern:** Do not assume human review scales with agent-generated code volume.
-- **Ask on scoping call:** Do engineers already work on remote devboxes or laptops?
-- **Ask on scoping call:** What realistic test data does the target app need?
-- **Ask on scoping call:** How expensive is CI, and can review happen before CI?
-- **Ask on scoping call:** Which models are allowed, and is model switching required?
-- **Ask on scoping call:** Where must agent conversations live for security and audit?
-
-#### Key takeaways
-
-- Minions move from prompt to pull request without conversation.
-
-- Orbit provides a central web interface for agent work on devboxes.
-
-- Gru reviews agent changes adversarially before CI.
-
-- Human review, not code creation, is now the main bottleneck.
-
----
-
 ### [Arize trained a smaller model for Alyx trace filters](https://fdestories.com/stories/traces-are-the-new-oil-here-s-how-we-refined-ours-into-a)
 
 T2, horizontal-enterprise, latency-cost, model-capability-gaps, fine-tuning-mlops, agentic-workflow, production-rollout, evaluation-hardening
@@ -20701,71 +20052,6 @@ Arize exported thirty days of search-bar turns from its own traces and used thos
 
 - Use the same evaluator for the specialized model and the existing production baseline.
 - Measure savings on the specific interaction being moved to the smaller model.
-
----
-
-### [Uber Dev Platform: Agentic Shift for Engineering Productivity](https://fdestories.com/stories/uber-dev-platform-agentic-shift-for-engineering)
-
-T2, horizontal-enterprise, user-adoption-change-mgmt, legacy-integration, latency-cost, evaluation-measurement, workflow-orchestration, code-engineering-ai, agentic-workflow, anthropic-claude, mcp, slack, cursor, openai-codex, langchain, jira, github, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
-
-Source: [Anshu Chada and Ty Smith](https://www.youtube.com/watch?v=i1tZN41VKcE) · unknown
-
-T2 — Named Uber Dev Platform leaders speaking first-hand at Pragmatic Summit.
-
-The team expected faster adoption of a new agent workflow. Adoption was slower than expected because engineers were used to writing code from scratch in an IDE.
-
-#### Context
-
-Uber Dev Platform used agentic AI to shift engineers from toil to creative work. The team built an agentic system called Minions and integrated MCP endpoints across legacy systems. Adoption grew faster through peer-shared wins than through top-down directives.
-
-- **Other tools mentioned:** Minions, JetBrains AI, Warp, Code Inbox
-
-#### What went wrong
-
-- **Legacy code from 10 to 15 years was hard for AI to reach.** — *Root cause:* Some sophisticated and some archaic code existed, and MCP endpoints were difficult to set up across the ecosystem.
-- **Developer adoption of agent workflow was slower than expected.** — *Root cause:* Engineers were used to generating code from scratch in their IDE and were asked to take a risk with a different way of working.
-- **AI cost moved from self-funded budget to CFO approval.** — *Root cause:* GPU and memory costs were high, and token use needed control.
-- **Code review notifications created noise.** — *Root cause:* Reviews needed attention only when relevant, with the right owner and availability.
-
-#### How they fixed it
-
-- **Built Minions to plan with a stronger model and execute with lower-cost models.** — It separated planning from execution and matched model cost to task. Trade-off: The infrastructure must decide model choice to reduce friction while controlling cost.
-- **Used peer promoters to share wins between engineers.** — Engineers trust other engineers more than directors. Trade-off: Top-down directives raised tracked metrics but were less successful than peer sharing.
-- **Built Code Inbox with smart assignment and batched Slack notifications.** — It surfaced only actionable reviews and reduced notification noise. Trade-off: Assignment must consider ownership, compliance, history, time zone, and calendar availability.
-
-#### Measured outcomes and stack
-
-- **VPs landing code in demo**: 4 VPs in 24 minutes *(first-hand)*
-- **Developer experience net promoter score**: never been higher *(first-hand)*
-- **Power user usage threshold**: at least 20 days a week *(first-hand)*
-- **Stack:** models=anthropic-claude | orchestration/RAG=Minions, mcp | enterprise=slack, cursor
-
-#### Playbook steps
-
-- Target toil first: upgrades, migrations, and bug fixes.
-- Expose legacy systems through MCP endpoints before expecting agent use.
-- Use a stronger model for planning and a lower-cost model for execution.
-- Assign code reviews by ownership, compliance, history, time zone, and calendar.
-- Batch Slack notifications and respect focus time.
-- Drive adoption through peer promoters sharing concrete wins.
-- **Trap / anti-pattern:** Do not rely only on top-down adoption directives.
-- **Trap / anti-pattern:** Do not let developers choose models without cost guidance.
-- **Trap / anti-pattern:** Do not assume AI will reach legacy code without MCP integration work.
-- **Ask on scoping call:** Which toil tasks should agents handle first?
-- **Ask on scoping call:** Which legacy systems need MCP endpoints?
-- **Ask on scoping call:** Which model should plan and which should execute?
-- **Ask on scoping call:** How will review assignment handle ownership and compliance?
-- **Ask on scoping call:** How will cost be tracked by team and model?
-
-#### Key takeaways
-
-- Peer-shared wins drove adoption more than directives.
-
-- Model routing by planning versus execution controls cost.
-
-- Legacy integration is a prerequisite for agentic reach.
-
-- Review triage and notification batching protect developer focus.
 
 ---
 
@@ -21501,6 +20787,55 @@ Speakers mapped a 35-million-line mainframe in 4 days by building a knowledge gr
 
 ---
 
+### [Who belongs in a Palantir bootcamp?](https://fdestories.com/stories/palantir-bootcamps-qualifying-out)
+
+T3, manufacturing, logistics-supply-chain, life-sciences, horizontal-enterprise, stakeholder-alignment, scope-creep, security-compliance-rbac, data-quality-silos, user-adoption-change-mgmt, decision-intelligence-platform, agentic-workflow, palantir-foundry, palantir-aip, discovery-scoping, prototype-poc, security-governance, production-rollout
+
+Source: [Ecosystems (reporting Siddhant Ekale, Senior Architect, Palantir)](https://www.ecosystems.io/blog/forward-deployed-engineers-palantir) · 2026-11-05
+
+T3 — A Palantir architect describes workshops lasting several days. The interview concerns selection and prototyping.
+
+
+
+#### Context
+
+Ecosystems reports a conversation at ELEVATE 2026 with Siddhant Ekale, a Palantir Senior Architect who spent seven years at the company, starting as a forward deployed engineer in post-sales and now working in pre-sales. Ekale describes Palantir's current bootcamp model, its qualification discipline, and how field work becomes product "primitives" (reusable building blocks for commercial and defense customers).
+
+#### What went wrong
+
+- **Customers do not know what they need.** Discovery is part of the work; the contract follows from what the bootcamp finds, not the reverse.
+- **Wrong stakeholders.** The CFO matters for signing the deal, but the subject matter experts who own the workflow matter for the work; often "you're connected to the wrong stakeholders entirely."
+- **Security review as a momentum killer.** Standard compliance documents do not get past a discerning technical eye; full review must be sequenced without stalling the bootcamp.
+- **Chatbot gravity.** Another chatbot usually is not worth a bootcamp; FDEs must qualify out and aim at problems that change the customer's bottom line (e.g., order-to-cash, where mundane parts can be automated).
+- **Gravel roads vs. highways.** Custom work for one customer is fine if built to last, but paving it into the product for every customer is a product manager's call, not an FDE's.
+
+#### How they fixed it
+
+- **Bootcamp format: three groups in the room.** (1) A change leader who knows a process is broken. (2) The people who will use what gets built — a manufacturing shop-floor worker, an inventory manager, a drug-discovery scientist. (3) The customer's IT team or an AI transformation team embedded in the business. A bootcamp puts FDEs at the customer's site for a few days to a week to find a problem worth solving and show progress on it.
+- **Qualify out jointly.** Sales and FDEs decide together whether a bootcamp is worth running. Early bootcamps were mostly free; now Palantir sometimes asks for "skin in the game" to qualify the opportunity — payment signals the customer is invested in seeing the process through, otherwise "I'm going to come in and do a sales cycle for you."
+- **Process decomposition to fit a week.** A supply-chain goal like improving OTIF (on-time-in-full) touches distribution, supply, and manufacturing. A person close to the business breaks the goal down, the engineer states what is technically feasible in a week, and together they pick a slice that is consequential and valuable to the SMEs.
+- **De-risk the first security step.** Bring a technical architect; make sure code will not break the customer's systems; work from data extracts, even a CSV file, before connecting to source systems; use stand-in data when there is PII the customer does not trust yet. The full review comes immediately post-bootcamp, once talk has turned to procurement and a pilot.
+- **Prove value in days to a week at most.** Anything longer is pilot work. A successful bootcamp usually leads to a pilot — in many cases customers now go straight from bootcamp to an enterprise deal. The test for a three-month pilot: it ends with a production-ready operational application; if it does not, "it was another longer bootcamp."
+- **Carry field learnings back to the PM.** FDEs make the case for paving a gravel road into the product because "the PM isn't going to listen to a salesperson." A feature unlocking three hundred future customers gets built; one applying to five usually stays a one-off.
+
+#### Playbook steps
+
+1. Start from one question: "What's the biggest problem that I can solve" that changes the customer's bottom line.
+2. Staff the room with a change leader, real users, and IT/AI transformation — not just executives.
+3. Decompose big goals into a one-week slice that is consequential, technically feasible, and valuable to the SMEs.
+4. Qualify out early and jointly (sales + FDE); use skin-in-the-game when the program is mature.
+5. Lower the first step's risk: CSV extracts before source-system connections, stand-in data for PII, rigorous code safety, a technical architect in the room.
+6. Judge a pilot by whether it ends production-ready; treat anything else as extended discovery.
+
+#### Key takeaways
+
+- Palantir hires FDEs and product engineers through the exact same process; the difference is temperament — building specific things for a specific customer in the field.
+- The bootcamp is "an R&D scouting engine dressed in sales clothes" — more engineering-heavy than a sales cycle.
+- Adoption is "somewhat of a flaky metric," but if value is driving for the SMEs during the bootcamp, the monetary part follows.
+- Relabelling solutions architects as FDEs, or configuration as development, misses the point: configuration builds nothing compounding for the enterprise.
+
+---
+
 ### [WISeR authorization requests stalled when submitters were away](https://fdestories.com/stories/prior-authorization-ai-lessons-from-cms-wiser)
 
 T3, healthcare, workflow-orchestration, security-compliance-rbac, prior-authorization-automation, discovery-scoping, production-rollout
@@ -21531,6 +20866,35 @@ The authors recommend role-based access and team queues so authorized colleagues
 
 - Rehearse a request handoff while the original submitter is unavailable.
 - Separate portal access delays from time spent on clinical review.
+
+---
+
+### [Why NatWest checked Cora’s scores against human reviews](https://fdestories.com/stories/building-the-ai-agent-is-easy-proving-it-s-safe-isn-t)
+
+T3, financial-services, evaluation-measurement, llm-as-judge-bias, security-compliance-rbac, customer-support-automation, agentic-workflow, evaluation-hardening, production-rollout
+
+Source: [Jonathan Osborne](https://www.youtube.com/watch?v=5UgnatzpZ9E) · 2026-11-04
+
+T3 — Osborne describes the routing stages in his talk. The session description reports the review gap without identifying the groups behind it.
+
+
+
+#### Context
+
+Cora handles about 100,000 assistant conversations a day. When NatWest began moving beyond scripted replies, the bank had years of regression tests for paths it could enumerate. A customer asking the same question twice could now get different answers, each requiring a judgment about whether it actually helped.
+
+#### What went wrong
+
+The automated judge gave substantially higher scores than human reviewers and its ratings barely correlated with theirs. Even the human results were easy to misread. An overall pass rate of 83% concealed a 54-point gap. A reply could follow bank policy and still send a customer in circles without resolving the question.
+
+#### How they fixed it
+
+NatWest used several quality measures and made human feedback part of the release decision. The bank also limited which conversations reached a model. A contextual filter removed events such as button clicks, then rules routed requests using the message and its metadata. An intent classifier selected a destination for remaining requests, subject to a final policy check. Shadow deployments and feature flags supported gradual rollout.
+
+#### Key takeaways
+
+- Check agreement on individual conversations as well as the average score.
+- Grade usefulness separately from compliance with bank policy.
 
 ---
 
@@ -22075,6 +21439,47 @@ The team moved to a Notion-specific form of Markdown and accepted that a convers
 
 ---
 
+### [Which definition of a trade does the team use?](https://fdestories.com/stories/latent-space-vinoo-fde-nouns-verbs)
+
+T3, financial-services, horizontal-enterprise, stakeholder-alignment, pilot-scoping-pricing, handoff-maintainability, dependency-lock-in, data-quality-silos, agentic-workflow, copilot-assistant, discovery-scoping, prototype-poc, data-integration, handoff-maintenance
+
+Source: [Vinoo Ganesh](https://latent.space/p/forward-deployed-engineer-best-practices) · 2026-09-12
+
+T3 — Vinoo Ganesh draws on work at Palantir and Citadel. The trade example illustrates a discovery technique.
+
+
+
+#### Context
+
+Ganesh describes building the forward-deployed function three times: at Palantir (product development, then deployed as an FDE across commercial, DoD/NatSec, healthcare and oil and gas; led Project Frontline, the rotation that turned software engineers into FDEs — ~250 people through it), at Citadel (business engineering, customers = portfolio managers), and at Kepler (forward-deployed function inside product, where a plausible wrong answer is worse than no answer). His opening complaint: at an a16z fellowship dinner, FDEs from Snowflake, Anthropic and startups were using the same two words for jobs with almost nothing in common — sales engineer on the second call, quota-carrying Python writer, consultant with a statement of work.
+
+#### What went wrong
+
+- **Secondhand discovery.** Palantir's Phoenix transaction store was designed cleanly from relayed use cases and behaved exactly as specified in controlled environments — then hit real financial data with holes test data never had: a blank timestamp fell through to the epoch, retention logic requested a ten-minute bucket for every window since January 1, 1970, producing 2.3 million keyspaces and an out-of-memory server needing ~14 TB of RAM. Nobody owned the gap between design and daily reality.
+- **Unwritable operating models.** Sales says "customer," ops says "client," finance books a billing entity, engineering writes org_id — each seam hides a translation that breaks when definitions change.
+- **Local fixes that never generalize.** A retention hack ("vinoo.groovy") shipped for one customer was still running a year later across a customer of nearly 100,000 people — maintained for years because it was never turned into a product.
+
+#### How to respond
+
+- **Collect nouns and verbs.** Nouns are what people treat as real (position, trade, counterparty — defined per team, not by textbooks); verbs are how nouns move (how a trade is booked, what must be true before books close, who signs off on an exception at 11pm and what happens when that person is on vacation). It lives in the heads of six people and in a spreadsheet someone built four years ago.
+- **Watch, don't interview.** The Parquet blocker was never a data-quality argument: she was pulling CSVs from S3 onto a Windows laptop, double-clicking and eyeballing rows — the only data-quality instrument she had. A Parquet viewer built that night got approval in two days; pipeline execution went from ~17 hours to 2.
+- **Output must be a product.** At Kepler, FDEs sit inside product; provenance is a correctness requirement (every number traceable to source) and the mechanism that makes field work compound: misunderstandings surface as failures, not plausible wrong answers. Reporting line matters — pointed at sales, incentives become closing the account in front of you; pointed at product, every deployment produces something the next can start from.
+
+#### Playbook steps
+
+1. Embed and observe the work before proposing; the stated reason ("a parquet is worse") is rarely the real constraint.
+2. Write down nouns and verbs per team; treat definition mismatches as the product specification.
+3. Require a provenance trail for every number in correctness-sensitive domains — no improvisation around bad encodings.
+4. Decide for each field fix: generalize into the platform, or throw it away on purpose once it has done its job. Every shortcut shipped becomes something you own.
+
+#### Key takeaways
+
+- First-hand practitioner account: the Phoenix epoch failure and the Parquet viewer story are the two examples Ganesh describes; the ~17h → 2h figure is as told by Ganesh.
+- "An FDE engagement that ends with one delighted account and nothing changed upstream has failed at the only thing the role exists for."
+- The moat is accumulated, current, verified understanding of how firms in a vertical actually operate — held in a platform that keeps it current and can prove it.
+
+---
+
 ### [PagerDuty ties production agent feedback to traces and on-call alerts](https://fdestories.com/stories/how-pagerduty-monitors-production-ai-agents-arize-ai)
 
 T3, horizontal-enterprise, production-monitoring-drift, evaluation-measurement, sre-incident-investigation, llm-evaluation-harness, slack, jira, production-rollout
@@ -22130,6 +21535,119 @@ InfoQ discusses reducing network access to what the task requires, giving evalua
 
 - Treat permitted network services as part of the isolation boundary.
 - Keep evaluation identity and service access separate from production.
+
+---
+
+### [Why Harvey sends a lawyer to each deployment](https://fdestories.com/stories/harvey-legal-engineers-180)
+
+T3, legal, stakeholder-alignment, user-adoption-change-mgmt, security-compliance-rbac, data-quality-silos, handoff-maintainability, agentic-workflow, copilot-assistant, document-extraction-idp, anthropic-claude, openai, discovery-scoping, prototype-poc, adoption-training, production-rollout, handoff-maintenance
+
+Source: [Jason Lemkin (reporting Anique Drumright, CPO, Harvey)](https://www.saastr.com/harvey-puts-a-former-practicing-lawyer-in-every-deployment-about-180-of-them-heres-how-that-model-works) · 2026-09-08
+
+T3 — Harvey described a team of about 180 legal engineers in the interview. Staffing numbers alone cannot establish review quality.
+
+
+
+#### Context
+
+SaaStr's Jason Lemkin reports Anique Drumright, Harvey's Chief Product Officer, walking through Harvey's forward-deployed model on stage at SaaStr AI. Harvey sells into more than 60% of the Am Law 100, with 1,400+ customers in 60 countries and over 100,000 lawyers on the platform. The article's central claim: Harvey runs two versions of FDEs, and the interesting one is not the classic technical pod — it is the lawyers.
+
+#### What went wrong
+
+- **Domain credibility cannot be learned in six to nine months.** A litigation partner can tell in one meeting whether the person across the table has ever run a matter. The standard FDE — a strong engineer who learns the domain on the job — does not work when the domain is legal practice.
+- **Workflow knowledge is tacit.** Legal engineers surface workflows a software person would not know to ask about, and adoption barriers a customer would not volunteer to a vendor.
+- **Blurry roles hide cost.** Most companies bundle pre-sales, onboarding, and expansion into one "solutions" role and then cannot explain gross margin.
+- **Rationing the wrong resource.** Most agent companies ration domain expertise and scale generic implementation, then wonder why adoption stalls at the pilot.
+
+#### How they fixed it
+
+- **A legal engineer in every deployment.** Harvey has roughly 180 legal engineers working with law firms and in-house teams — former practicing attorneys, 8 to 10 years of practice for most (posted bar: JD or equivalent plus at least three years at a top-tier firm, in-house, or advising a corporate legal team). The person in the room practiced the customer's job for a decade.
+- **FDE pods rationed; legal engineers never rationed.** Forward deployed pods — a product manager, one or two actual lawyers, and software engineers, working bespoke — are for customers that need them. Every deployment gets a legal engineer, because Harvey's position is that a subject matter expert is what lets a customer get full value.
+- **Three-way split with attributable cost.** Legal Engineers (pre-sales) lead discovery and demos alongside AEs — "solutions architects secure the technical win, legal engineers secure the legal win." Legal Engineers, Product Specialists (post-sales) handle onboarding, enablement, adoption, utilization, and support for renewal and expansion. Legal Engineers, Custom Solutions (pre- and post-sales) do bespoke build work: meet practice group heads and general counsel, learn how a process runs today, then design agents and playbooks themselves using natural language prompting — a lawyer builds it, no engineer writes code for it.
+- **Roadmap feedback loop.** Legal engineers shape the product roadmap, grounded in what the profession actually needs. More than 25,000 custom agents run on Harvey across M&A, due diligence, contract drafting, and document review. Adoption across law firms and legal departments went from 14% to 43% in two years (Harvey's number).
+- **Certification to scale beyond headcount.** Harvey Academy runs a Certified Legal Engineer path so the buyer’s own staff can earn the credential — turning the constraint from Harvey's headcount into a trained population.
+
+#### Playbook steps
+
+1. Staff the account with someone who practiced the customer's job; in domains where credibility is instant, hiring a domain expert beats training a generalist.
+2. Ration bespoke engineering pods; never ration domain expertise.
+3. Split the function explicitly into pre-sales, post-sales, and custom-solutions roles so cost and incentives are attributable.
+4. Put domain experts on the roadmap loop — 180 practitioners inside real matters is a product-research operation that bills.
+5. Publish realistic economics: legal engineers are $220,000–$320,000 OTE (75/25 split) plus equity; run the gross-margin math before copying the model.
+
+#### Key takeaways
+
+- The trust layer across the customer lifecycle — from first pilot to the most complex custom workflow — is the domain expert, not the demo.
+- "Who is the person your customer would trust to redesign their workflow, and are they on your payroll or your customer's?" If adoption depends on whoever the customer happens to assign, the adoption rate is set by that lottery.
+- Harvey's $11B March raise's stated use of proceeds included expanding embedded legal engineering teams globally — treating headcount most B2B companies would call services as core investment.
+- Copying this model requires a hiring pool of experts willing to leave lucrative practice, realistic comp parity with associates, and management that can direct former partners.
+
+---
+
+### [Salesforce Agentic Testing Evolved Through Four Phases](https://fdestories.com/stories/salesforce-agentic-testing-evolved-through-four-phases)
+
+T3, horizontal-enterprise, evaluation-measurement, hallucination-reliability, latency-cost, data-quality-silos, workflow-orchestration, llm-evaluation-harness, customer-support-automation, salesforce, salesforce-agentforce, mcp, playwright, evaluation-hardening, production-rollout, data-integration
+
+Source: [John Liang](https://www.testmuai.com/blog/salesforce-agentic-testing-phases/) · 2026-09-05
+
+T3 — Named Salesforce engineering leader speaking first-hand at TestMu Conf 2026.
+
+The team expected internal lab scenarios to cover customer use. Real deployments exposed industry terms and multi-question inquiries the lab had not modelled.
+
+#### Context
+
+Salesforce rebuilt Service Cloud agent testing in four phases. The team moved from step validation to representative customer scenarios, agent-to-agent voice tests, and packaged tooling. Deterministic tests remained in use alongside LLM judges and trace checks.
+
+
+
+- **Other tools mentioned:** TestMu AI, LambdaTest
+
+#### What went wrong
+
+- **Agents reported success without completing the underlying task.** — *Root cause:* Output-only checks did not confirm state changes or retrieved metrics.
+- **Internal tests missed airline customer patterns.** — *Root cause:* Lab scenarios lacked industry terminology and multi-question emails.
+- **Single-turn tests passed while full journeys failed.** — *Root cause:* A later turn could fail after an earlier turn succeeded.
+- **Agents retrieved the wrong similar knowledge article.** — *Root cause:* Retrieval among similar documents remained weak despite grounding and prompts.
+
+#### How they fixed it
+
+- **Validated each step, traces, retrieved metrics, and actual goal completion.** — Tests confirmed work was done, not only reported as done. Trade-off: Testing work doubled because task completion and conversation quality needed separate checks.
+- **Built an agent-to-agent framework to generate dynamic voice scenarios and handoffs.** — Test agents followed developing intent and changed actions mid-conversation. Trade-off: Programmatic scenario generation could not cover accents, noise, frustration, and interruptions.
+- **Simulated call volume and evaluated a sample in depth.** — The team could test scale without placing real phone calls. Trade-off: Sample evaluation did not replace full-volume checks.
+
+#### Measured outcomes and stack
+
+- **Calls sampled for in-depth evaluation**: 50 to 60 *(first-hand)*
+- **Simulated call volume example**: 5,000 *(first-hand)*
+- **Stack:** models=n/a | orchestration/RAG=agent-to-agent testing framework | enterprise=Salesforce Service Cloud, Salesforce Agentforce
+
+#### Playbook steps
+
+- Keep deterministic assertions and add evaluations and agentic tests.
+- Confirm state changes and retrieved metrics, not only agent responses.
+- Build test scenarios from real customer deployments and industry language.
+- Test full journeys across turns, not single turns.
+- Use test agents to create voice variation and agent handoffs.
+- Simulate load and compare accuracy and latency under pressure.
+- **Trap / anti-pattern:** Treat a successful-sounding response as proof of success.
+- **Trap / anti-pattern:** Replace deterministic assertions with an LLM judge.
+- **Trap / anti-pattern:** Test only internally built scenarios before customer deployment.
+- **Trap / anti-pattern:** Judge a journey by individual successful turns.
+- **Ask on scoping call:** Which customer industries and terms will the agent face?
+- **Ask on scoping call:** Can tests confirm the underlying record or booking changed?
+- **Ask on scoping call:** Does the journey require handoffs between agents?
+- **Ask on scoping call:** What voice variables must tests cover?
+- **Ask on scoping call:** How many calls must run concurrently under load?
+
+#### Key takeaways
+
+- Validate steps and outcomes, not responses alone.
+
+- Make the test environment representative from the start.
+
+- Use AI test agents to expand scenarios beyond manual testing.
+
+- Put evaluations in CI/CD because accuracy fluctuates during development.
 
 ---
 
@@ -22392,6 +21910,47 @@ Cavanagh Construction ran 15 to 20 software systems for daily project operations
 
 ---
 
+### [Why Maven Clinic accepted nine passes in ten for many tool calls and withheld benefits answers](https://fdestories.com/stories/maven-clinic-assistant-healthcare-agent-evals)
+
+T3, healthcare, evaluation-measurement, hallucination-reliability, workflow-orchestration, copilot-assistant, agentic-workflow, llm-evaluation-harness, evaluation-hardening, security-governance, production-rollout
+
+Source: [William Horton (via Hugo Bowne-Anderson)](https://hugobowne.substack.com/p/building-an-enterprise-ai-agent-for) · 2026-07-17
+
+T3 — This entry relies on host Hugo Bowne-Anderson’s published episode notes from an interview with Maven Clinic staff AI engineer William Horton, not a full transcript. The account is self-reported and has no independent verification of clinical or operational outcomes.
+
+
+
+#### Context
+
+On the day Maven Assistant reached its first external users, staff AI engineer William Horton spent much of his time reading chat traces. By the following day, he could describe how unexpected replies were already changing the product and its tests. The episode notes were published on July 17, 2026 and do not give the launch date.
+
+The assistant helped Maven Clinic members find providers, manage appointments, navigate the platform and get basic health information. A lead agent routed requests to four specialists with a combined set of 15 to 20 tools.
+
+#### What went wrong
+
+In one response, the assistant claimed it was “made by Google.” The team had a specific statement it could look for the next time it ran a test.
+
+Other mistakes were harder to evaluate. A tool call could be checked against an expected action. Assessing the clinical accuracy of an answer required judgment. Early conversations also exposed weaknesses in the models Maven used to judge responses.
+
+The consequences varied just as much. Horton was willing to accept nine successful runs out of ten for many tool-call evaluations where a failure cost little. A wrong answer about fertility benefits could influence a member’s decision involving tens of thousands of dollars.
+
+#### How they fixed it
+
+Maven turned the false attribution into a simple string check and verified tool calls in code. For clinical accuracy and other questions without a single exact answer, the team used language models as judges and calibrated them against human labels.
+
+The team converted unexpected conversations into regression cases and reused real opening messages to make simulated users more realistic.
+
+Release decisions followed the risk of each capability. Maven withheld benefits answers. Hard guardrails ran before requests were routed to specialists. Language about self-harm went directly to human support.
+
+#### Key takeaways
+
+- Set a release threshold for each capability based on the consequences of failure.
+- Use code to check exact claims and tool calls wherever possible.
+- Calibrate model judges against human labels for qualitative evaluations.
+- Turn unexpected production conversations into regression cases.
+
+---
+
 ### [Salesforce restricts Agentforce outbound destinations after ForcedLeak](https://fdestories.com/stories/post-forcedleak-hardening-agentforce-against-prompt)
 
 T3, horizontal-enterprise, prompt-injection-exfiltration, security-compliance-rbac, agent-security-guardrails, salesforce-agentforce, security-governance
@@ -22610,6 +22169,54 @@ Schneider Electric, a global energy technology leader with 160,000 employees and
 - Self-hosting works but costs operational effort; if the context allows SaaS, go for it.
 - Adoption depends on the organization, not the tech — aligning multiple teams on shared practices, standards, and workflows is the differentiator.
 - Results: 60+ AI products in development or production on the LangChain ecosystem, ~200 active LangSmith users across engineering and SME communities.
+
+---
+
+### [How Sierra chooses the customer problem to tackle first](https://fdestories.com/stories/sierra-agent-engineering-latent-space)
+
+T3, financial-services, healthcare, retail-ecommerce, telecom, horizontal-enterprise, workflow-orchestration, legacy-integration, stakeholder-alignment, production-monitoring-drift, handoff-maintainability, latency-cost, agentic-workflow, customer-support-automation, voice-ai, sierra-agent-os, discovery-scoping, prototype-poc, data-integration, production-rollout, adoption-training, handoff-maintenance
+
+Source: [Richard MacManus (interviewing Natalie Meurer)](https://latent.space/p/forward-deployed-engineers-aiewf) · 2026-06-30
+
+T3 — Sierra’s engineering lead explains how the team chooses projects. The account gives no comparative success rate.
+
+
+
+#### Context
+
+Latent Space interviews Natalie Meurer, Head of Agent Engineering at Sierra, who leads a global team of more than 120 engineers building conversational AI agents for enterprise customer service, after five years at Palantir. Meurer argues the FDE title now covers such a wide range of roles that it is "defined more by accountability to customers than by the shape of the role," which is why Sierra deliberately calls its field engineers "agent engineers" — to capture the technical shape of the work (systems integration plus agent development plus customer operations, product, and end-user experience), not only customer obsession.
+
+#### What went wrong
+
+- **Undefined role label.** "Forward deployed engineering" can mean so many things that it can almost become nonsensical as a definition.
+- **Work above the model layer.** Most customer-specific work takes place at the orchestration layer rather than in the models themselves — integrations with customer systems, low-latency voice and chat, and email agents.
+- **Custom vs. reusable tension.** Every customer is building an agent intentionally specific to its organization — brand, APIs, systems, SOPs, tone — which resists pure productization.
+- **Enterprise agent ecosystems need governance.** "Agent" can mean the phone-answering entity, a sub-agent, or a prompt with tools. Enterprises need to manage integrations, coordinate teams, and follow discrete release processes — a change-management problem as much as a technical one.
+- **Voice craft.** Designing a voice agent requires taste: what sounds good and feels human, not just what is technically correct.
+
+#### How to respond
+
+- **Discovery toward difficult, high-impact intersections.** Engagements begin with discovery to find problems that are genuinely difficult (Sierra is good at difficult problems) and have meaningful business impact — e.g., financial-services dispute processing, complex and correctness-critical but also high-emotional-intelligence when someone sees a fraudulent charge.
+- **Orchestrated constellation of models.** Sierra constantly evaluates the best model for a particular job internally and brings that work to customers; in practice customer work is orchestration, integration, and applying internal knowledge and context. Sierra also integrates customers' own models at times and helps customers build agents themselves on the platform.
+- **Reusable patterns under custom shells.** Capabilities like answering from a knowledge base are fairly universal; industry experts cover financial services, healthcare, travel and hospitality, and retail. Agents are still customized around each customer's APIs, systems, SOPs, brand, and tone.
+- **One agent, many journeys.** Sierra models a single agent as owning an entire customer interaction, composed of subtasks called "journeys" — giving enterprises a unit for managing integrations, teams, and release processes.
+- **Encode process, do not let the model improvise it.** Even with AGI-like reasoning, customer service needs encoded, consistent process: you do not want the system independently figuring out how to handle an order return for the 100,000th time that week.
+
+#### Playbook steps
+
+1. Define the role by accountability to the customer outcome, and name the technical shape explicitly (agent engineer).
+2. Discover for the intersection of "difficult" and "material business impact," not for the easiest demo.
+3. Put most engineering effort into orchestration and integrations; evaluate models centrally per task.
+4. Keep one agent per interaction, decomposed into named journeys, so governance and releases have a stable unit.
+5. Encode SOPs and process deterministically; use model judgment at the edges, not for repetitive core handling.
+6. Teach customers to build on the platform, not only to consume vendor-built agents.
+
+#### Key takeaways
+
+- Large organizations have reached production in as little as 40 to 60 days with Sierra, despite customizing agents to each environment.
+- Product engineering and forward deployed engineering are converging: product engineers should talk to customers; FDEs should build the product.
+- Generalists may become more valuable as code gets cheap to author, because the scarce skill is combining engineering with customer-facing judgment.
+- Customer service is not a coding-agent problem: it solves essentially the same problem, framed slightly differently, 100,000 times a week — so consistency and encoded process matter more than novelty.
 
 ---
 
@@ -22913,6 +22520,80 @@ The team rolled back the alarm update at 02:14. It also exposed classification r
 
 ---
 
+### [Stripe Security Agents: Threat Modeling and Routing in Production](https://fdestories.com/stories/stripe-security-agents-threat-modeling-and-routing)
+
+T3, financial-services, hallucination-reliability, evaluation-measurement, latency-cost, agent-excessive-agency, unstructured-documents, agentic-workflow, llm-evaluation-harness, agent-security-guardrails, slack, stripe, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+
+Source: [Jeffrey Zhang, Siddh Shah](https://talksintel.ai/cybersecurity/conferences/unprompted-2026/ai-security-agents-production-stripe-guardrails-playbook/) · 2026-04-27
+
+T3 — Named Stripe speakers describe first-hand production systems.
+
+The team expected open-ended orchestration and prompt evolution to improve results. Instead, the orchestrator skipped required specialists and AlphaEvolve made no meaningful gains on open-ended prompts.
+
+#### Context
+
+Stripe shipped a threat modeling agent and a security routing agent. The threat modeling agent runs input, parallel specialist, and output layers in sequence. The routing agent uses only two research tools after iterative trimming. Human-authored golden cases and LLM-as-judge scoring guide evaluation.
+
+
+
+- **Other tools mentioned:** Google Docs, AlphaEvolve, MITRE framework
+
+#### What went wrong
+
+- **Routing agent hallucinated on internal tooling and terminology.** — *Root cause:* Single LLM call had no tools and only team descriptions in the prompt.
+- **Routing agent took around 10 minutes after research tools were added.** — *Root cause:* Excess tools increased runtime without proportional accuracy gain.
+- **Orchestrator skipped relevant specialized agents.** — *Root cause:* Open-ended orchestration gave the orchestrator too much agency.
+- **Deterministic and keyword matching failed for threat categories.** — *Root cause:* Agent identified correct risks but used different category labels across runs.
+- **Agent hallucinated encryption and rotation details on vague tickets.** — *Root cause:* Agent filled missing information instead of flagging gaps.
+
+#### How they fixed it
+
+- **Removed routing tools one by one and re-checked accuracy against a baseline question set.** — Two tools remained and runtime fell while accuracy held. Trade-off: Required repeated evaluation for each removal.
+- **Used sequential ordering for threat modeling instead of open-ended orchestration.** — Required specialists ran in a predictable order. Trade-off: Less flexible routing between specialists.
+- **Built LLM-as-judge scoring against human-authored golden test cases.** — Semantic comparison handled label variation and caught regressions. Trade-off: Required security engineers to author golden cases from past reviews.
+- **Ran the threat modeling agent in shadow mode on a narrow subcategory until accuracy hit 80%.** — Human confirmation before action allowed a lower threshold than direct sending. Trade-off: Slower initial rollout.
+- **Taught the agent to mark missing information as unknown and pass incomplete tickets to a conversational agent.** — Reduced invented details on vague tickets. Trade-off: More handoffs for incomplete inputs.
+
+#### Measured outcomes and stack
+
+- **Routing agent runtime**: ~10 minutes → ~30 seconds *(first-hand)*
+- **Threat modeling shadow-mode accuracy threshold**: 80% *(first-hand)*
+- **Accuracy after adding authorization and SSO domains**: +10% *(first-hand)*
+- **Accuracy after benchmarking on duplicated test cases**: +10% *(first-hand)*
+- **Accuracy impact of JSON formatting instruction**: -10% *(first-hand)*
+- **Stack:** models=n/a | orchestration/RAG=sequential modular agents, parallel specialized security agents, LLM-as-judge evaluation | enterprise=Google Docs, Slack, internal threat tracking tool
+
+#### Playbook steps
+
+- Define a narrow review subcategory with consistent risk patterns.
+- Build a human-authored golden test set before tuning prompts.
+- Use sequential orchestration when required specialists must all run.
+- Trim agent tools one at a time against a fixed accuracy baseline.
+- Run in shadow mode until the agreed accuracy threshold is met.
+- Keep human confirmation before threats reach engineering teams.
+- **Trap / anti-pattern:** Giving an orchestrator open-ended agency over required specialists.
+- **Trap / anti-pattern:** Adding research tools without measuring runtime and accuracy tradeoffs.
+- **Trap / anti-pattern:** Using deterministic or keyword matching for variable category labels.
+- **Trap / anti-pattern:** Letting output format instructions override security reasoning.
+- **Trap / anti-pattern:** Applying evolutionary prompt optimization to open-ended language prompts.
+- **Ask on scoping call:** Which review subcategory has consistent risk patterns for a first rollout?
+- **Ask on scoping call:** Who will author golden cases from past reviews?
+- **Ask on scoping call:** What accuracy threshold is acceptable with human confirmation?
+- **Ask on scoping call:** Which two or fewer tools are required for routing accuracy?
+- **Ask on scoping call:** What should the agent do when ticket information is missing?
+
+#### Key takeaways
+
+- Build evaluation before prompt tuning to catch isolated-looking regressions.
+
+- Match orchestration structure to task structure.
+
+- Treat explicit unknown status as a safety feature.
+
+- Keep humans in the loop for threat confirmation.
+
+---
+
 ### [How Everlane checks suspicious returns](https://fdestories.com/stories/happyreturns-everlane-return-fraud)
 
 T3, retail-ecommerce, returns-policy-abuse, evaluation-measurement, data-quality-silos, returns-fraud-detection, computer-vision-inspection, happy-returns, discovery-scoping, production-rollout, evaluation-hardening
@@ -22992,6 +22673,67 @@ DigiKey, a global electronic-components distributor, processes hundreds of thous
 - Vendor/customer-reported split: 92% AI-assisted, 62% auto-applied with no human review, 11% routed to correct account, 19% verification. The story does not publish an auto-apply error rate — do not infer one.
 - Headcount avoided (20–30 hires) is a planning figure reported in the story, not a measured saving.
 - The design is a confidence-routed pipeline, the same pattern as KYC thresholds and IDP confidence gates elsewhere in the KB.
+
+---
+
+### [Intercom Replaced GPT-4 Summarization With Fine-Tuned Qwen 14B](https://fdestories.com/stories/intercom-replaced-gpt-4-summarization-with-fine-tuned)
+
+T3, horizontal-enterprise, latency-cost, evaluation-measurement, hallucination-reliability, customer-support-automation, rag-enterprise-search, fine-tuning-mlops, openai-gpt-4, intercom, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+
+Source: [Fergal Reid](https://www.youtube.com/watch?v=M3jIBplHl1w) · 2026-02-26
+
+T3 — Named Intercom Chief AI Officer gives first-hand account in podcast transcript.
+
+Intercom expected frontier models to improve fast enough to skip fine-tuning. Cost and control needs pushed the team to fine-tune open-weight models in production.
+
+#### Context
+
+Intercom spent $250K per month on GPT for one query summarization task. The team replaced it with a fine-tuned 14B parameter Qwen model. Fin resolution rose from 30% to nearly 70%. Most gains came from retrieval and reranking systems, not the core model.
+
+
+
+- **Other tools mentioned:** Qwen 14B, ModernBERT, H200, LoRA, GRPO, Cohere reranker
+
+#### What went wrong
+
+- **High cost for query summarization and canonicalization** — *Root cause:* GPT API use for a high-volume pre-retrieval task
+- **Early GPT models hallucinated and followed instructions poorly** — *Root cause:* Model capability limits for constrained RAG answers
+- **Benchmark results did not prove production quality** — *Root cause:* Possible benchmark contamination and over-optimization
+
+#### How they fixed it
+
+- **Fine-tuned a 14B Qwen model for query canonicalization** — Replaced expensive GPT calls for a narrow, repeatable task Trade-off: Requires training infrastructure and evaluation work
+- **Built a custom ModernBERT re-ranker** — Outperformed Cohere in the team's tests Trade-off: Custom model maintenance versus vendor reranker
+- **Ran prompts on the smallest, cheapest, lowest latency model that met quality needs** — Improved end-user experience and cost control Trade-off: More model selection work per task
+
+#### Measured outcomes and stack
+
+- **Monthly GPT spend on single summarization task**: $250K/month → Saved almost all of it after Qwen replacement *(first-hand)*
+- **Fin resolution rate**: 30% → nearly 70% *(first-hand)*
+- **Stack:** models=GPT-4, GPT-3.5, Qwen 14B, ModernBERT | orchestration/RAG=Query canonicalization before retrieval, Custom re-ranker, Retrieval models | enterprise=Fin customer service agent
+
+#### Playbook steps
+
+- Use an LLM to summarize and canonicalize user queries before retrieval.
+- Test benchmark-leading open models on your own eval sets before production use.
+- Fine-tune a small open model for narrow, high-volume tasks.
+- Build custom rerankers and retrieval improvements around the core model.
+- A/B test AI changes in production with soft and hard resolution measures.
+- **Trap / anti-pattern:** Trusting public benchmarks without local evaluation.
+- **Trap / anti-pattern:** Assuming frontier model gains remove the need for fine-tuning.
+- **Trap / anti-pattern:** Using per-customer prompt branching, described as technical debt.
+- **Ask on scoping call:** Which high-volume task drives most model spend?
+- **Ask on scoping call:** Can a small fine-tuned model match frontier quality on that narrow task?
+- **Ask on scoping call:** What local eval set proves quality before rollout?
+- **Ask on scoping call:** Where do retrieval and reranking gains exceed core model gains?
+
+#### Key takeaways
+
+- Fine-tune open models for narrow, high-volume tasks when API cost dominates.
+
+- Retrieval and reranking systems drove most Fin resolution gains.
+
+- Validate benchmark leaders with your own production-like evals.
 
 ---
 
@@ -23233,6 +22975,35 @@ Booking.com built tool-calling intent detection before agent frameworks became c
 - Free-text input revealed customer needs hidden by fixed filters.
 
 - Memory governance matters as much as memory technology.
+
+---
+
+### [Why Agentforce Voice tests reported 70-second delays](https://fdestories.com/stories/how-ai-driven-testing-enabled-sub-second-latency-for)
+
+T3, horizontal-enterprise, latency-cost, evaluation-measurement, voice-ai, customer-support-automation, salesforce-agentforce, evaluation-hardening, production-rollout
+
+Source: [Angie Howard](https://engineering.salesforce.com/how-ai-driven-testing-enabled-sub-second-latency-for-agentforce-voice/) · 2025-12-08
+
+T3 — Angie Howard describes the measurement error and the replacement test pipeline in a Salesforce interview. The 70-second figure came from early performance tests.
+
+
+
+#### Context
+
+The Flash Reasoning Engine had a tight deadline. A caller waiting even a second and a half could lose the thread of a conversation or wonder whether the system was working. Salesforce wanted the first sound of a response to arrive in under a second while still letting callers finish speaking.
+
+#### What went wrong
+
+Early tests reported delays of up to 70 seconds per turn. The team investigated Flash, the test harness and the audio subsystem. The timer stopped when the agent finished speaking. A long answer could therefore look like a long wait even when the first words arrived promptly.
+
+#### How they fixed it
+
+Engineers built synthetic callers that used speech synthesis to generate controlled utterances. Replaying those recordings gave teams repeatable inputs across speech recognition, reasoning and audio generation. They tracked time to first audio separately from end-to-end latency. They also used the meaning of partial utterances to distinguish a pause in a card number from the end of a complete answer.
+
+#### Key takeaways
+
+- Check the event that stops the latency timer before tuning services.
+- Test pauses within an utterance alongside genuinely completed turns.
 
 ---
 
@@ -23645,6 +23416,35 @@ OpenAI changed the system prompt late on Sunday to limit the immediate impact an
 
 ---
 
+### [How Salesforce checks Horizon Agent for SQL regressions](https://fdestories.com/stories/bridging-natural-language-and-sql-with-generative-ai)
+
+T3, horizontal-enterprise, hallucination-reliability, evaluation-measurement, text-to-sql-analytics, slack, salesforce, prototype-poc, evaluation-hardening, production-rollout
+
+Source: [Nick Gibson](https://engineering.salesforce.com/bridging-natural-language-and-sql-with-generative-ai/) · 2025-04-21
+
+T3 — Nick Gibson reports that the share of responses rated 4 or 5 out of 5 rose from 50% at launch to 80%. That measure reflects ratings rather than exact SQL agreement.
+
+
+
+#### Context
+
+Horizon Agent translates Slack questions into SQL over Salesforce’s internal infrastructure data. Capacity planners, finance teams and service owners needed answers about cost, usage and readiness across dozens of connected tables. Questions beyond the existing dashboards could otherwise require an engineer to write a query or create another view.
+
+#### What went wrong
+
+Repeated requests produced different SQL even when the agent could access the correct data. This made it difficult for users to rely on the answers. Changes to the knowledge base introduced a separate problem. A small edit that improved one answer sometimes changed responses to questions that appeared unrelated.
+
+#### How they fixed it
+
+Salesforce generated ten candidate queries per prompt and compared them using cosine similarity and Levenshtein distance. A scoring pipeline filtered outliers before selecting a response. For knowledge changes, engineers built a separate preproduction benchmark pairing natural-language questions with expected SQL. A second model checked table coverage, filters and column selection. Updates had to clear the benchmark threshold before release.
+
+#### Key takeaways
+
+- Replay unrelated questions when changing an explanation in the knowledge base.
+- Inspect filters and selected columns even when candidates look similar.
+
+---
+
 ### [Three failed RAG projects, from framework lock-in to an overbuilt rewrite](https://fdestories.com/stories/hyperplane-five-failed-rag-pocs-langchain-custom)
 
 T3, horizontal-enterprise, dependency-lock-in, data-quality-silos, hallucination-reliability, latency-cost, security-compliance-rbac, handoff-maintainability, rag-enterprise-search, langchain, qdrant, prototype-poc, data-integration, production-rollout
@@ -23767,6 +23567,70 @@ WNS (August 14, 2023) describes a co-created customs digitization engagement. Me
 - The integration point was the client's own CuDoS API (EU-CDM-based) for the CHIEF-to-CDS transition, with go-live on January 1, 2021 — the AI work was ingestion into an existing target, not a new declaration system.
 - WNS reports that the team handled a 25% increase in volume with fewer resources. The exact reduction is unclear.
 - The platform pattern is ingest (Malkom) + AI extraction/contextualization (SKENSE) + rule/reference validation + champion-challenger retraining, with pay-per-use and contractually guaranteed performance.
+
+---
+
+### [Stripe Productionised LLMs for Support Agents](https://fdestories.com/stories/stripe-productionised-llms-for-support-agents)
+
+T3, financial-services, hallucination-reliability, evaluation-measurement, user-adoption-change-mgmt, production-monitoring-drift, data-quality-silos, customer-support-automation, fine-tuning-mlops, llm-evaluation-harness, openai, snorkel, stripe, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout
+
+Source: [Sophie Daly](https://mlopstalks.com/talks/lessons-learned-productionising-llms-for-stripe-support) · 2023-07-28
+
+T3 — Named Stripe speaker describes first-hand production work in a recorded talk.
+
+Stripe expected strong offline evaluation to predict agent use and accuracy. Agents used prompts far less than expected, and online accuracy had no direct labels.
+
+#### Context
+
+Stripe built an LLM system that suggested responses to support agents. It did not answer customers directly. The team split answering into classification, topic identification, response generation, and tone adjustment. Offline results looked strong, but agents used the prompts less than expected. Stripe added online proxy metrics and planned simpler classification models with better maintained data.
+
+#### What went wrong
+
+- **Out-of-the-box GPT gave plausible but incorrect answers.** — *Root cause:* Pre-training was outdated, incomplete, or mixed with instructions from another payments company.
+- **Agents used generated prompts far less than expected after launch.** — *Root cause:* Agents were accustomed to their existing way of solving cases and UX work was insufficient.
+- **Stripe lacked direct online accuracy labels at scale.** — *Root cause:* Labeling online cases at the required scale was not feasible.
+- **Generative fine-tuning label collection added substantial complexity.** — *Root cause:* Generative output required extensive labeled data for a broad support domain.
+
+#### How they fixed it
+
+- **Split support answering into sequential fine-tuned stages.** — Classification stages filtered questions before response generation and gave more control. Trade-off: More components to build and debug than one model.
+- **Built a match-rate heuristic comparing generated responses with responses agents sent.** — It gave directional production signal when direct labels were unavailable. Trade-off: Crude lower-bound measure, not a complete evaluation.
+- **Planned to replace generative output with simpler classification, weak supervision, and expert-maintained data.** — Label quality produced larger gains than newer GPT engines. Trade-off: Less generative flexibility than the first iteration.
+- **Recommended shipping each stage in shadow mode before full launch.** — Teams can debug components and validate expectations one step at a time. Trade-off: Requires staged rollout discipline.
+
+#### Measured outcomes and stack
+
+- **Labels required per class for fine-tuned classification**: about 500 labels per class *(first-hand)*
+- **Stack:** models=DaVinci GPT, GPT engines | orchestration/RAG=Sequential classification, topic identification, generation, and tone adjustment, Weak supervision and embedding classification planned | enterprise=Stripe support workflow
+
+#### Playbook steps
+
+- Split a broad LLM task into classification, topic, generation, and tone stages.
+- Ship each stage in shadow mode as soon as it is ready.
+- Build online proxy metrics when direct production labels are not feasible.
+- Involve UX and agents before launch to test adoption.
+- Require full monitoring in a dashboard before calling a model shipped.
+- Invest in label quality and expert-maintained data before newer models.
+- **Trap / anti-pattern:** Trusting plausible LLM answers without domain checks.
+- **Trap / anti-pattern:** Relying on prompt engineering alone for a broad, complex domain.
+- **Trap / anti-pattern:** Treating offline evaluation as proof of adoption or online accuracy.
+- **Trap / anti-pattern:** Deferring monitoring until after launch.
+- **Trap / anti-pattern:** Waiting for one large end-to-end launch to debug a multi-step system.
+- **Ask on scoping call:** Will the system answer customers directly or prompt internal agents?
+- **Ask on scoping call:** What production labels exist, and what proxy metric can replace them?
+- **Ask on scoping call:** How many expert labels per class are available for the pilot?
+- **Ask on scoping call:** What agent workflow will change, and who owns UX adoption work?
+- **Ask on scoping call:** Which stages can ship in shadow mode first?
+
+#### Key takeaways
+
+- Data quality mattered more than newer GPT engines.
+
+- Offline quality did not predict agent adoption.
+
+- Proxy metrics are better than no production signal.
+
+- Simpler classification replaced generative output in the next iteration.
 
 ---
 
@@ -24867,6 +24731,77 @@ Stripe engineer Steve Kaliski describes Minions, AI agents triggered from Slack,
 
 ---
 
+### [Stripe Minions and Orbit: 9,000 agent pull requests per week](https://fdestories.com/stories/stripe-minions-and-orbit-9-000-agent-pull-requests-per)
+
+T3, financial-services, legacy-integration, evaluation-measurement, production-monitoring-drift, handoff-maintainability, code-engineering-ai, agentic-workflow, anthropic-claude, openai-codex, stripe, slack, github, prototype-poc, data-integration, evaluation-hardening, production-rollout
+
+Source: [Stripe Developers](https://www.youtube.com/watch?v=Yuo2V3f0ltY) · unknown
+
+T3 — First-hand Stripe developer productivity engineering talk on the official Stripe Developers channel.
+
+Stripe expected Minions to handle only small tasks such as dead code removal or log lines. In practice, Minions now handle larger multi-pull-request stacks and about 20% of all Stripe pull requests.
+
+#### Context
+
+Stripe built Minions, a one-prompt to pull request coding agent, and Orbit, a web interface for agent sessions. Minions handle testing setup and realistic fake data so engineers focus on the code change. Stripe added Gru, an on-box adversarial review agent, to check changes before expensive CI runs.
+
+
+
+- **Other tools mentioned:** Minions, Orbit, Gru, devboxes
+
+#### What went wrong
+
+- **Agents stopped when a laptop closed and did not fit Stripe devbox workflow.** — *Root cause:* Stripe writes code on remote VMs, not laptops, for security and codebase size reasons.
+- **CI runs are expensive at Stripe scale.** — *Root cause:* Stripe runs millions of unit tests in CI.
+- **Human review became the bottleneck as code generation increased.** — *Root cause:* Agents generate far more code than humans can review efficiently.
+- **Agents lacked realistic test data for apps such as the Stripe Dashboard.** — *Root cause:* Testing needs fake payments, customers, and products to represent real use.
+
+#### How they fixed it
+
+- **Built Orbit as a web app for agent sessions on devboxes.** — Sessions continue on VMs and fit the one-devbox-per-branch model. Trade-off: Stripe maintains its own interface instead of using lab desktop apps.
+- **Kept Minions model-agnostic.** — Stripe can switch when a better model appears from Anthropic or another lab. Trade-off: Stripe abstracts model choice instead of locking to one lab.
+- **Added Gru as an adversarial on-box review agent before CI.** — Gru catches missed items and errors before expensive CI runs. Trade-off: Developers must opt in and agents debate changes before push.
+- **Used TEST.md to standardize agentic testing across the company.** — Agents can verify changes with realistic data at scale. Trade-off: Teams must document test approach in a shared file format.
+
+#### Measured outcomes and stack
+
+- **Minion pull requests per week**: about 1,000 → 9,000 *(first-hand)*
+- **Share of all Stripe pull requests through Orbit**: 50% *(first-hand)*
+- **Share of all Stripe pull requests from Minions**: 20% *(first-hand)*
+- **Engineers on developer productivity**: 5% *(first-hand)*
+- **Time since Orbit launch to reported adoption**: four months *(first-hand)*
+- **Stack:** models=Claude, Codex | orchestration/RAG=Minions one-prompt harness, Orbit web app, Gru on-box review agent, TEST.md | enterprise=Stripe devboxes, one per branch, Stripe CI
+
+#### Playbook steps
+
+- Run agents on remote devboxes, one per branch, not on laptops.
+- Use a one-prompt harness that always ends in a pull request.
+- Bake test data and test setup into the agent workflow.
+- Add an adversarial review agent before CI to reduce wasted runs.
+- Keep the harness model-agnostic to allow model switching.
+- Centralize agent conversations in one web app for security and visibility.
+- **Trap / anti-pattern:** Do not trust agent output without verification; use agentic testing and review.
+- **Trap / anti-pattern:** Do not run expensive CI on every agent attempt.
+- **Trap / anti-pattern:** Do not lock the workflow to one lab model.
+- **Trap / anti-pattern:** Do not assume human review scales with agent-generated code volume.
+- **Ask on scoping call:** Do engineers already work on remote devboxes or laptops?
+- **Ask on scoping call:** What realistic test data does the target app need?
+- **Ask on scoping call:** How expensive is CI, and can review happen before CI?
+- **Ask on scoping call:** Which models are allowed, and is model switching required?
+- **Ask on scoping call:** Where must agent conversations live for security and audit?
+
+#### Key takeaways
+
+- Minions move from prompt to pull request without conversation.
+
+- Orbit provides a central web interface for agent work on devboxes.
+
+- Gru reviews agent changes adversarially before CI.
+
+- Human review, not code creation, is now the main bottleneck.
+
+---
+
 ### [Why procurement requests started in Slack and Teams](https://fdestories.com/stories/tonkean-coupa-procurement-intake)
 
 T3, horizontal-enterprise, data-quality-silos, workflow-orchestration, user-adoption-change-mgmt, legacy-integration, procurement-intake-orchestration, agentic-workflow, copilot-assistant, coupa, tonkean-procurementworks, slack, discovery-scoping, prototype-poc, data-integration, production-rollout, adoption-training
@@ -24906,6 +24841,71 @@ Tonkean's customer showcase (first appearing in the July edition of Procurement 
 - Vendor-reported results: some Coupa customers cut cycle times from 13 to just 7 days and increased spend under management by 40%; Semrush (Alejandro Fernandez, Head of Global Procurement) reported 19 days to 10, with less time sifting orders from email, Slack and web forms.
 - The solution keeps Coupa as the approver/system of record: Tonkean guides intake in Slack, Teams, email or portals, handles FAQs, and routes requests to the right approvers in Coupa.
 - Coupa certified Tonkean for Coupa Business Spend Management and listed it on the Coupa App Marketplace — certification as the adoption mechanism.
+
+---
+
+### [Uber Dev Platform: Agentic Shift for Engineering Productivity](https://fdestories.com/stories/uber-dev-platform-agentic-shift-for-engineering)
+
+T3, horizontal-enterprise, user-adoption-change-mgmt, legacy-integration, latency-cost, evaluation-measurement, workflow-orchestration, code-engineering-ai, agentic-workflow, anthropic-claude, mcp, slack, cursor, openai-codex, langchain, jira, github, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+
+Source: [Anshu Chada and Ty Smith](https://www.youtube.com/watch?v=i1tZN41VKcE) · unknown
+
+T3 — Named Uber Dev Platform leaders speaking first-hand at Pragmatic Summit.
+
+The team expected faster adoption of a new agent workflow. Adoption was slower than expected because engineers were used to writing code from scratch in an IDE.
+
+#### Context
+
+Uber Dev Platform used agentic AI to shift engineers from toil to creative work. The team built an agentic system called Minions and integrated MCP endpoints across legacy systems. Adoption grew faster through peer-shared wins than through top-down directives.
+
+- **Other tools mentioned:** Minions, JetBrains AI, Warp, Code Inbox
+
+#### What went wrong
+
+- **Legacy code from 10 to 15 years was hard for AI to reach.** — *Root cause:* Some sophisticated and some archaic code existed, and MCP endpoints were difficult to set up across the ecosystem.
+- **Developer adoption of agent workflow was slower than expected.** — *Root cause:* Engineers were used to generating code from scratch in their IDE and were asked to take a risk with a different way of working.
+- **AI cost moved from self-funded budget to CFO approval.** — *Root cause:* GPU and memory costs were high, and token use needed control.
+- **Code review notifications created noise.** — *Root cause:* Reviews needed attention only when relevant, with the right owner and availability.
+
+#### How they fixed it
+
+- **Built Minions to plan with a stronger model and execute with lower-cost models.** — It separated planning from execution and matched model cost to task. Trade-off: The infrastructure must decide model choice to reduce friction while controlling cost.
+- **Used peer promoters to share wins between engineers.** — Engineers trust other engineers more than directors. Trade-off: Top-down directives raised tracked metrics but were less successful than peer sharing.
+- **Built Code Inbox with smart assignment and batched Slack notifications.** — It surfaced only actionable reviews and reduced notification noise. Trade-off: Assignment must consider ownership, compliance, history, time zone, and calendar availability.
+
+#### Measured outcomes and stack
+
+- **VPs landing code in demo**: 4 VPs in 24 minutes *(first-hand)*
+- **Developer experience net promoter score**: never been higher *(first-hand)*
+- **Power user usage threshold**: at least 20 days a week *(first-hand)*
+- **Stack:** models=anthropic-claude | orchestration/RAG=Minions, mcp | enterprise=slack, cursor
+
+#### Playbook steps
+
+- Target toil first: upgrades, migrations, and bug fixes.
+- Expose legacy systems through MCP endpoints before expecting agent use.
+- Use a stronger model for planning and a lower-cost model for execution.
+- Assign code reviews by ownership, compliance, history, time zone, and calendar.
+- Batch Slack notifications and respect focus time.
+- Drive adoption through peer promoters sharing concrete wins.
+- **Trap / anti-pattern:** Do not rely only on top-down adoption directives.
+- **Trap / anti-pattern:** Do not let developers choose models without cost guidance.
+- **Trap / anti-pattern:** Do not assume AI will reach legacy code without MCP integration work.
+- **Ask on scoping call:** Which toil tasks should agents handle first?
+- **Ask on scoping call:** Which legacy systems need MCP endpoints?
+- **Ask on scoping call:** Which model should plan and which should execute?
+- **Ask on scoping call:** How will review assignment handle ownership and compliance?
+- **Ask on scoping call:** How will cost be tracked by team and model?
+
+#### Key takeaways
+
+- Peer-shared wins drove adoption more than directives.
+
+- Model routing by planning versus execution controls cost.
+
+- Legacy integration is a prerequisite for agentic reach.
+
+- Review triage and notification batching protect developer focus.
 
 ---
 

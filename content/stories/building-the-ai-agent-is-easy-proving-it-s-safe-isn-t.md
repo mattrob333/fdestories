@@ -13,7 +13,7 @@ platforms_used: []
 engagement_phases: ["evaluation-hardening", "production-rollout"]
 summary: "NatWest found that an automated judge scored Cora more generously than people did. Human reviews also exposed a large gap behind the overall pass rate."
 key_takeaways: ["Check agreement on individual conversations as well as the average score.", "Grade usefulness separately from compliance with bank policy."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "Osborne describes the routing stages in his talk. The session description reports the review gap without identifying the groups behind it."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -38,7 +38,7 @@ NatWest used several quality measures and made human feedback part of the releas
 
 ## Evidence
 
-**T2** Osborne describes the routing stages in his talk. The session description reports the review gap without identifying the groups behind it.
+**T3** Osborne describes the routing stages in his talk. The session description reports the review gap without identifying the groups behind it.
 
 ## Source
 

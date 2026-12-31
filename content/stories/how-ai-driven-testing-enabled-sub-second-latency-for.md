@@ -13,7 +13,7 @@ platforms_used: ["salesforce-agentforce"]
 engagement_phases: ["evaluation-hardening", "production-rollout"]
 summary: "Salesforce traced inflated voice latency readings to a timer that ran until speech ended. The team built repeatable audio tests and measured the first audible response separately."
 key_takeaways: ["Check the event that stops the latency timer before tuning services.", "Test pauses within an utterance alongside genuinely completed turns."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "Angie Howard describes the measurement error and the replacement test pipeline in a Salesforce interview. The 70-second figure came from early performance tests."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -38,7 +38,7 @@ Engineers built synthetic callers that used speech synthesis to generate control
 
 ## Evidence
 
-**T2** Angie Howard describes the measurement error and the replacement test pipeline in a Salesforce interview. The 70-second figure came from early performance tests.
+**T3** Angie Howard describes the measurement error and the replacement test pipeline in a Salesforce interview. The 70-second figure came from early performance tests.
 
 ## Source
 

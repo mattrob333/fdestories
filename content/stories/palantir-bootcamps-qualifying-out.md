@@ -13,7 +13,7 @@ platforms_used: ["palantir-foundry", "palantir-aip"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "security-governance", "production-rollout"]
 summary: "Palantir describes selecting problems for short deployment workshops. A room full of sponsors can agree on a demo that nobody can put into service."
 key_takeaways: ["Bring a change leader, a working user and an IT owner together to solve one problem.", "Ask the user to complete a real task before the workshop ends."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "A Palantir architect describes workshops lasting several days. The interview concerns selection and prototyping."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -58,7 +58,7 @@ Ecosystems reports a conversation at ELEVATE 2026 with Siddhant Ekale, a Palanti
 
 ## Evidence
 
-**T2** — A Palantir architect describes workshops lasting several days. The interview concerns selection and prototyping.
+**T3** — A Palantir architect describes workshops lasting several days. The interview concerns selection and prototyping.
 
 ## Source
 

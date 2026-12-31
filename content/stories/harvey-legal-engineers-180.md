@@ -13,7 +13,7 @@ platforms_used: ["anthropic-claude", "openai"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "adoption-training", "production-rollout", "handoff-maintenance"]
 summary: "Harvey describes pairing former practicing lawyers with deployment teams. Engineers can miss the legal significance of a small change in contract language."
 key_takeaways: ["Have a practitioner select hard examples and review proposed edits with the team.", "Keep the reason each edit was accepted or rejected."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "Harvey described a team of about 180 legal engineers in the interview. Staffing numbers alone cannot establish review quality."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -55,7 +55,7 @@ SaaStr's Jason Lemkin reports Anique Drumright, Harvey's Chief Product Officer, 
 
 ## Evidence
 
-**T2** — Harvey described a team of about 180 legal engineers in the interview. Staffing numbers alone cannot establish review quality.
+**T3** — Harvey described a team of about 180 legal engineers in the interview. Staffing numbers alone cannot establish review quality.
 
 ## Source
 

@@ -297,7 +297,7 @@
         "description": "Teams shipped or tuned prompts and models without a curated, real-case evaluation dataset or CI regression suite.",
         "story_count": 105,
         "deployment_count": 105,
-        "strong_t1_t2_count": 77,
+        "strong_t1_t2_count": 75,
         "reported_count": 49,
         "inferred_count": 56,
         "industries": [
@@ -519,7 +519,7 @@
         "description": "Probabilistic model outputs bypassed schema, math, policy, or business-rule checks before downstream use or customer delivery.",
         "story_count": 131,
         "deployment_count": 131,
-        "strong_t1_t2_count": 88,
+        "strong_t1_t2_count": 87,
         "reported_count": 78,
         "inferred_count": 53,
         "industries": [
@@ -773,7 +773,7 @@
         "description": "Agents claimed an action succeeded or stated policy outcomes without verifying the actual API return, record ID, or system state.",
         "story_count": 18,
         "deployment_count": 18,
-        "strong_t1_t2_count": 13,
+        "strong_t1_t2_count": 12,
         "reported_count": 13,
         "inferred_count": 5,
         "industries": [
@@ -1102,7 +1102,7 @@
         "description": "RAG indices and knowledge bases mixed superseded policies, outdated rules, or conflicting duplicates without effective-date filtering.",
         "story_count": 41,
         "deployment_count": 41,
-        "strong_t1_t2_count": 30,
+        "strong_t1_t2_count": 29,
         "reported_count": 34,
         "inferred_count": 7,
         "industries": [
@@ -1347,7 +1347,7 @@
         "description": "Core metrics, statuses, entities, or SQL filter definitions differed across teams or lived implicitly in tribal knowledge.",
         "story_count": 72,
         "deployment_count": 72,
-        "strong_t1_t2_count": 42,
+        "strong_t1_t2_count": 41,
         "reported_count": 56,
         "inferred_count": 16,
         "industries": [
@@ -1533,7 +1533,7 @@
         "description": "Solution was designed from slides or executive assumptions instead of observing actual operator steps, exceptions, and workarounds.",
         "story_count": 47,
         "deployment_count": 47,
-        "strong_t1_t2_count": 26,
+        "strong_t1_t2_count": 22,
         "reported_count": 17,
         "inferred_count": 30,
         "industries": [
@@ -1680,7 +1680,7 @@
         "description": "Projects began without a signed baseline, decision owner, ROI bar, or agreed Go/Iterate/Kill threshold.",
         "story_count": 15,
         "deployment_count": 15,
-        "strong_t1_t2_count": 7,
+        "strong_t1_t2_count": 6,
         "reported_count": 7,
         "inferred_count": 8,
         "industries": [
@@ -1745,7 +1745,7 @@
         "description": "Engineers iterated without regular domain-expert grading, exception walkthroughs, or representative operator feedback.",
         "story_count": 31,
         "deployment_count": 30,
-        "strong_t1_t2_count": 18,
+        "strong_t1_t2_count": 17,
         "reported_count": 11,
         "inferred_count": 20,
         "industries": [
@@ -1856,7 +1856,7 @@
         "description": "Missing loop breakers, spend caps, or excessive model calls/routing drove runaway token costs or severe latency spikes.",
         "story_count": 107,
         "deployment_count": 103,
-        "strong_t1_t2_count": 69,
+        "strong_t1_t2_count": 66,
         "reported_count": 86,
         "inferred_count": 21,
         "industries": [
@@ -2072,7 +2072,7 @@
         "description": "Dashboards timed internal events, proxy metrics, or incomplete cohorts instead of real end-to-end user experience and outcomes.",
         "story_count": 98,
         "deployment_count": 97,
-        "strong_t1_t2_count": 70,
+        "strong_t1_t2_count": 68,
         "reported_count": 73,
         "inferred_count": 25,
         "industries": [
@@ -2285,7 +2285,7 @@
         "description": "Automated judges, test leakage, synthetic benchmarks, or position bias masked real-world failures and regressions.",
         "story_count": 106,
         "deployment_count": 105,
-        "strong_t1_t2_count": 82,
+        "strong_t1_t2_count": 79,
         "reported_count": 88,
         "inferred_count": 18,
         "industries": [
@@ -2735,7 +2735,7 @@
         "description": "Deployments lacked a named internal owner, runbook, tested rollback path, or kill switch after initial delivery.",
         "story_count": 32,
         "deployment_count": 32,
-        "strong_t1_t2_count": 20,
+        "strong_t1_t2_count": 19,
         "reported_count": 20,
         "inferred_count": 12,
         "industries": [
@@ -2849,7 +2849,7 @@
         "description": "Brittle APIs, missing schemas, rate limits, undocumented ERP behaviors, or environment mismatches broke production workflows.",
         "story_count": 74,
         "deployment_count": 74,
-        "strong_t1_t2_count": 49,
+        "strong_t1_t2_count": 47,
         "reported_count": 59,
         "inferred_count": 15,
         "industries": [
@@ -3042,7 +3042,7 @@
         "description": "Base model struggled with domain complexity, long-context needle loss, multi-hop reasoning, or instruction adherence.",
         "story_count": 153,
         "deployment_count": 150,
-        "strong_t1_t2_count": 114,
+        "strong_t1_t2_count": 109,
         "reported_count": 98,
         "inferred_count": 55,
         "industries": [
@@ -3472,7 +3472,7 @@
         "related_template_slug": "golden-eval-and-guardrail-kit",
         "story_count": 158,
         "deployment_count": 156,
-        "strong_t1_t2_count": 113,
+        "strong_t1_t2_count": 108,
         "implemented_count": 92,
         "suggested_count": 66,
         "industries": [
@@ -3999,7 +3999,7 @@
         "related_template_slug": "autonomy-ladder-hitl-signoff",
         "story_count": 15,
         "deployment_count": 15,
-        "strong_t1_t2_count": 13,
+        "strong_t1_t2_count": 12,
         "implemented_count": 11,
         "suggested_count": 4,
         "industries": [
@@ -4073,7 +4073,7 @@
         "related_template_slug": "autonomy-ladder-hitl-signoff",
         "story_count": 78,
         "deployment_count": 77,
-        "strong_t1_t2_count": 37,
+        "strong_t1_t2_count": 36,
         "implemented_count": 42,
         "suggested_count": 36,
         "industries": [
@@ -4577,7 +4577,7 @@
         "related_template_slug": "day-1-access-and-data-checklist",
         "story_count": 57,
         "deployment_count": 57,
-        "strong_t1_t2_count": 35,
+        "strong_t1_t2_count": 34,
         "implemented_count": 47,
         "suggested_count": 10,
         "industries": [
@@ -4736,7 +4736,7 @@
         "related_template_slug": "pilot-charter-and-decision-brief",
         "story_count": 22,
         "deployment_count": 22,
-        "strong_t1_t2_count": 13,
+        "strong_t1_t2_count": 11,
         "implemented_count": 13,
         "suggested_count": 9,
         "industries": [
@@ -4829,7 +4829,7 @@
         "related_template_slug": "pilot-charter-and-decision-brief",
         "story_count": 22,
         "deployment_count": 22,
-        "strong_t1_t2_count": 11,
+        "strong_t1_t2_count": 10,
         "implemented_count": 6,
         "suggested_count": 16,
         "industries": [
@@ -5014,7 +5014,7 @@
         "related_template_slug": "production-readiness-checklist",
         "story_count": 90,
         "deployment_count": 90,
-        "strong_t1_t2_count": 58,
+        "strong_t1_t2_count": 55,
         "implemented_count": 67,
         "suggested_count": 23,
         "industries": [
@@ -5206,7 +5206,7 @@
         "related_template_slug": "production-readiness-checklist",
         "story_count": 94,
         "deployment_count": 93,
-        "strong_t1_t2_count": 66,
+        "strong_t1_t2_count": 64,
         "implemented_count": 50,
         "suggested_count": 44,
         "industries": [
@@ -5406,7 +5406,7 @@
         "related_template_slug": "golden-eval-and-guardrail-kit",
         "story_count": 101,
         "deployment_count": 100,
-        "strong_t1_t2_count": 83,
+        "strong_t1_t2_count": 80,
         "implemented_count": 67,
         "suggested_count": 34,
         "industries": [
@@ -5994,7 +5994,7 @@
         "related_template_slug": "production-readiness-checklist",
         "story_count": 42,
         "deployment_count": 42,
-        "strong_t1_t2_count": 26,
+        "strong_t1_t2_count": 25,
         "implemented_count": 27,
         "suggested_count": 15,
         "industries": [
@@ -6132,7 +6132,7 @@
         "related_template_slug": "production-readiness-checklist",
         "story_count": 114,
         "deployment_count": 111,
-        "strong_t1_t2_count": 88,
+        "strong_t1_t2_count": 85,
         "implemented_count": 111,
         "suggested_count": 3,
         "industries": [
@@ -6359,7 +6359,7 @@
         "related_template_slug": "no-go-qualification-memo",
         "story_count": 94,
         "deployment_count": 94,
-        "strong_t1_t2_count": 64,
+        "strong_t1_t2_count": 61,
         "implemented_count": 83,
         "suggested_count": 11,
         "industries": [
@@ -6568,7 +6568,7 @@
         "related_template_slug": "autonomy-ladder-hitl-signoff",
         "story_count": 73,
         "deployment_count": 73,
-        "strong_t1_t2_count": 44,
+        "strong_t1_t2_count": 41,
         "implemented_count": 49,
         "suggested_count": 24,
         "industries": [
@@ -34897,76 +34897,6 @@
       "extraction_confidence": 0.92
     },
     {
-      "id": "palantir-bootcamps-qualifying-out",
-      "title": "Who belongs in a Palantir bootcamp?",
-      "org": "Ecosystems / Palantir",
-      "tier": "T2",
-      "date": "2026-11-05",
-      "deployment_cluster": "palantir-bootcamps-qualifying-out",
-      "workflow": "Enterprise AI bootcamp scoping, prototyping, and pilot qualification",
-      "failure_mode": "Sponsor-only scoping produced unusable demos and generic chatbots stalled by security reviews instead of production apps.",
-      "industries": [
-        "manufacturing",
-        "logistics-supply-chain",
-        "life-sciences",
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "palantir-foundry",
-        "palantir-aip"
-      ],
-      "software_types": [
-        "decision-intelligence-platform",
-        "agentic-workflow"
-      ],
-      "root_causes": [
-        {
-          "id": "missing-workflow-discovery",
-          "provenance": "reported",
-          "note": "Teams were connected to executive buyers instead of workflow SMEs and pursued generic chatbots rather than operational bottlenecks."
-        },
-        {
-          "id": "missing-sponsor-or-kill-criteria",
-          "provenance": "reported",
-          "note": "Unqualified free pilots without skin-in-the-game or production exit bars dragged into prolonged discovery."
-        },
-        {
-          "id": "missing-sme-feedback-loop",
-          "provenance": "inferred",
-          "note": "Without frontline operators in the room, sponsor-aligned demos failed to reach operational service."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "frontline-workflow-rehearsal",
-          "fix_status": "implemented",
-          "note": "Brought change leaders, shop-floor or SME users, and IT together to slice a consequential one-week workflow."
-        },
-        {
-          "id": "signed-charter-and-baseline",
-          "fix_status": "implemented",
-          "note": "Qualified opportunities jointly with sales, used paid skin-in-the-game, and judged pilots by production readiness."
-        },
-        {
-          "id": "least-privilege-task-scoping",
-          "fix_status": "implemented",
-          "note": "De-risked initial security review using CSV extracts and stand-in PII data before connecting source systems."
-        }
-      ],
-      "eval_tests": [
-        "Workshop deliverable lets a frontline operator complete a real consequential task before the week ends.",
-        "Three-month pilot exit review verifies a production-ready operational app rather than extended discovery."
-      ],
-      "constraints": [
-        "Include a change leader, frontline workflow users, and IT or AI transformation in every bootcamp.",
-        "Use CSV extracts and stand-in PII data before requesting full source-system integration."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "discovery-scoping",
-      "severity": "high",
-      "extraction_confidence": 0.89
-    },
-    {
       "id": "splunk-soc-delegate-guide-bound",
       "title": "How Splunk decides which security tasks to delegate",
       "org": "Splunk",
@@ -35029,50 +34959,6 @@
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.9
-    },
-    {
-      "id": "building-the-ai-agent-is-easy-proving-it-s-safe-isn-t",
-      "title": "Why NatWest checked Cora’s scores against human reviews",
-      "org": "NatWest",
-      "tier": "T2",
-      "date": "2026-11-04",
-      "deployment_cluster": "natwest-cora",
-      "workflow": "Banking assistant routing and release evaluation",
-      "failure_mode": "The automated judge gave substantially higher scores than human reviewers and its ratings barely correlated with theirs.",
-      "industries": [
-        "financial-services"
-      ],
-      "platforms": [],
-      "software_types": [
-        "customer-support-automation",
-        "agentic-workflow"
-      ],
-      "root_causes": [
-        {
-          "id": "llm-judge-or-eval-bias",
-          "provenance": "reported",
-          "note": "Automated ratings poorly reflected human judgments of conversation quality."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "human-calibrated-eval-audits",
-          "fix_status": "implemented",
-          "note": "Human review informed rollout decisions alongside multiple quality scores."
-        }
-      ],
-      "eval_tests": [
-        "Compare judge and reviewer scores on the same conversations and measure agreement."
-      ],
-      "constraints": [
-        "Each routing decision must be reproducible and carry an audit code."
-      ],
-      "custom_glue_built": [
-        "Cora routing funnel with contextual filters, intent classification and policy checks"
-      ],
-      "earliest_detection_phase": "evaluation-hardening",
-      "severity": "high",
-      "extraction_confidence": 0.93
     },
     {
       "id": "recast-pre-registered-test-of-agent-built-cobol",
@@ -38082,73 +37968,6 @@
       "extraction_confidence": 0.93
     },
     {
-      "id": "latent-space-vinoo-fde-nouns-verbs",
-      "title": "Which definition of a trade does the team use?",
-      "org": "Latent Space / Kepler",
-      "tier": "T2",
-      "date": "2026-09-12",
-      "deployment_cluster": "latent-space-vinoo-fde-nouns-verbs",
-      "workflow": "Forward-deployed enterprise data and AI workflow scoping and integration",
-      "failure_mode": "Secondhand discovery and mismatched team semantics caused an epoch-timestamp OOM crash and unmaintained field hacks.",
-      "industries": [
-        "financial-services",
-        "horizontal-enterprise"
-      ],
-      "platforms": [],
-      "software_types": [
-        "agentic-workflow",
-        "copilot-assistant"
-      ],
-      "root_causes": [
-        {
-          "id": "missing-workflow-discovery",
-          "provenance": "reported",
-          "note": "Phoenix store was designed from relayed use cases; the Parquet blocker was only found by watching the operator eyeball CSVs."
-        },
-        {
-          "id": "undefined-business-semantics",
-          "provenance": "reported",
-          "note": "Sales, ops, finance, and engineering used incompatible terms like customer, client, and org_id, and desks defined trade differently."
-        },
-        {
-          "id": "missing-day2-ownership-and-rollback",
-          "provenance": "reported",
-          "note": "Nobody owned the gap between design and daily reality, leaving field hack vinoo.groovy running unproductively for years."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "frontline-workflow-rehearsal",
-          "fix_status": "implemented",
-          "note": "Observing the operator pull CSVs revealed the real constraint, and a Parquet viewer cut pipeline execution from about 17 hours to 2."
-        },
-        {
-          "id": "conventional-code-or-process-fix",
-          "fix_status": "implemented",
-          "note": "Built a lightweight Parquet viewer in one night instead of debating data quality, speeding up approval in two days."
-        },
-        {
-          "id": "verified-semantic-layer-and-rules",
-          "fix_status": "suggested",
-          "note": "Playbook recommends documenting per-team nouns and verbs as product specs and enforcing provenance trails for every number."
-        }
-      ],
-      "eval_tests": [
-        "Replay production inputs with blank timestamps and verify epoch fallback does not generate unbounded retention buckets.",
-        "Walk one real transaction across sales, ops, and finance teams to verify entity and state definitions align before coding.",
-        "Verify every output number in correctness-sensitive workflows carries a traceable provenance link to its source."
-      ],
-      "constraints": [
-        "Observe actual operator work directly rather than scoping solely from relayed requirements.",
-        "Treat cross-team noun and verb definition mismatches as core product specifications.",
-        "Generalize field shortcuts into the platform or explicitly throw them away once finished."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "discovery-scoping",
-      "severity": "high",
-      "extraction_confidence": 0.85
-    },
-    {
       "id": "we-replaced-an-llm-feature-with-a-regex-and-nobody",
       "title": "Replacing a support email model with identifier checks",
       "org": "Dynamo Geeks",
@@ -38365,76 +38184,6 @@
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.97
-    },
-    {
-      "id": "salesforce-agentic-testing-evolved-through-four-phases",
-      "title": "Salesforce Agentic Testing Evolved Through Four Phases",
-      "org": "Salesforce / TestMu AI",
-      "tier": "T2",
-      "date": "2026-09-05",
-      "deployment_cluster": "salesforce-agentic-testing-evolved-through-four-phases",
-      "workflow": "Service Cloud agent testing across multi-turn customer journeys and voice handoffs",
-      "failure_mode": "Agents reported success without changing records, single-turn lab tests missed multi-turn and airline-domain failures, and retrieval picked wrong similar KB articles.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "salesforce",
-        "salesforce-agentforce",
-        "mcp",
-        "playwright"
-      ],
-      "software_types": [
-        "llm-evaluation-harness",
-        "customer-support-automation"
-      ],
-      "root_causes": [
-        {
-          "id": "ungrounded-action-confirmation",
-          "provenance": "reported",
-          "note": "Agents reported task success without confirming underlying state changes or retrieved metrics."
-        },
-        {
-          "id": "missing-offline-evals",
-          "provenance": "reported",
-          "note": "Internal lab scenarios lacked customer industry terminology, multi-question emails, and full multi-turn journey coverage."
-        },
-        {
-          "id": "model-reasoning-or-context-limit",
-          "provenance": "inferred",
-          "note": "Agents struggled to disambiguate similar knowledge articles and maintain intent across later conversation turns."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "verified-tool-return-and-idempotency",
-          "fix_status": "implemented",
-          "note": "Validated step traces, retrieved metrics, and underlying record state changes so tests confirm task completion rather than response text."
-        },
-        {
-          "id": "golden-eval-ci-gate",
-          "fix_status": "implemented",
-          "note": "Built multi-turn and agent-to-agent voice test scenarios modeled on customer deployments alongside deterministic assertions and 5,000-call load tests."
-        },
-        {
-          "id": "human-calibrated-eval-audits",
-          "fix_status": "implemented",
-          "note": "Sampled 50 to 60 simulated calls for in-depth evaluation alongside LLM judges and trace checks."
-        }
-      ],
-      "eval_tests": [
-        "Assert the underlying CRM record or booking actually changed rather than accepting a success message.",
-        "Run full multi-turn customer journeys with industry terminology and multi-question inputs instead of single-turn prompts.",
-        "Verify retrieval selects the exact target knowledge article when near-duplicate articles exist."
-      ],
-      "constraints": [
-        "Never replace deterministic state-change assertions with an LLM judge alone.",
-        "Include real customer domain terms and multi-turn handoffs in pre-release evaluation suites."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "evaluation-hardening",
-      "severity": "high",
-      "extraction_confidence": 0.9
     },
     {
       "id": "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
@@ -40656,73 +40405,6 @@
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.97
-    },
-    {
-      "id": "maven-clinic-assistant-healthcare-agent-evals",
-      "title": "Why Maven Clinic accepted nine passes in ten for many tool calls and withheld benefits answers",
-      "org": "Maven Clinic",
-      "tier": "T2",
-      "date": "2026-07-17",
-      "deployment_cluster": "healthcare-member-assistant",
-      "workflow": "Help healthcare members find providers, manage appointments, navigate the platform and get basic health information",
-      "failure_mode": "The agent claimed it was 'made by Google', and early chats exposed weaknesses in LLM judges. Wrong benefits answers and self-harm language were treated as high-consequence risks.",
-      "industries": [
-        "healthcare"
-      ],
-      "platforms": [],
-      "software_types": [
-        "copilot-assistant",
-        "agentic-workflow",
-        "llm-evaluation-harness"
-      ],
-      "root_causes": [
-        {
-          "id": "llm-judge-or-eval-bias",
-          "provenance": "reported",
-          "note": "Early production chats exposed weaknesses in the judges; the specific weaknesses are not described."
-        },
-        {
-          "id": "model-reasoning-or-context-limit",
-          "provenance": "inferred",
-          "note": "The source calls the 'made by Google' reply a model-provider slip turned into a string check; only the ontology ID mapping is inferred."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "golden-eval-ci-gate",
-          "fix_status": "implemented",
-          "note": "Production failure traces become regression cases, with consequence-based release bars. CI integration is not stated."
-        },
-        {
-          "id": "human-calibrated-eval-audits",
-          "fix_status": "implemented",
-          "note": "Human labels calibrate LLM judges used for clinical accuracy and other qualitative behavior."
-        },
-        {
-          "id": "human-exception-routing",
-          "fix_status": "implemented",
-          "note": "Self-harm language is routed directly to human support."
-        },
-        {
-          "id": "task-decomposition-and-model-distillation",
-          "fix_status": "implemented",
-          "note": "A lead agent routes to four specialists that divide 15 to 20 tools. No distillation is reported."
-        }
-      ],
-      "eval_tests": [
-        "Verify tool calls in code over repeated runs, and string-check that no response claims the assistant was made by Google.",
-        "Compare LLM judge verdicts on clinical accuracy with human labels.",
-        "Self-harm language routes directly to human support; benefits questions get no agent-generated answer while that capability is withheld."
-      ],
-      "constraints": [
-        "Healthcare setting: women's and family health members",
-        "Benefits answers could influence tens of thousands of dollars",
-        "Each capability needs its own evidence and release bar"
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "production-rollout",
-      "severity": "medium",
-      "extraction_confidence": 0.7
     },
     {
       "id": "cascaded-generative-merchandising-for-instacart",
@@ -43374,76 +43056,6 @@
       "extraction_confidence": 0.9
     },
     {
-      "id": "stripe-security-agents-threat-modeling-and-routing",
-      "title": "Stripe Security Agents: Threat Modeling and Routing in Production",
-      "org": "Stripe via TalksIntel AI",
-      "tier": "T2",
-      "date": "2026-04-27",
-      "deployment_cluster": "stripe-security-agents-threat-modeling-and-routing",
-      "workflow": "Security ticket routing and automated threat modeling",
-      "failure_mode": "Security agents hallucinated internal tools and missing ticket details, skipped required specialists under open orchestration, and took ten minutes with excess tools.",
-      "industries": [
-        "financial-services"
-      ],
-      "platforms": [
-        "slack",
-        "stripe"
-      ],
-      "software_types": [
-        "agentic-workflow",
-        "llm-evaluation-harness",
-        "agent-security-guardrails"
-      ],
-      "root_causes": [
-        {
-          "id": "unbounded-agent-loops-or-routing",
-          "provenance": "reported",
-          "note": "Excess research tools drove routing runtime to ten minutes and open-ended orchestration skipped required specialists."
-        },
-        {
-          "id": "missing-offline-evals",
-          "provenance": "inferred",
-          "note": "Lacking human-authored golden cases early risked missing regressions such as JSON formatting dropping accuracy by 10 percent."
-        },
-        {
-          "id": "model-reasoning-or-context-limit",
-          "provenance": "inferred",
-          "note": "Without lookup tools or abstention rules, agents hallucinated internal tooling names and invented missing encryption details."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "budget-caps-loop-breakers-and-routing",
-          "fix_status": "implemented",
-          "note": "Trimmed routing research tools iteratively against baseline questions to two tools, cutting latency from ten minutes to thirty seconds."
-        },
-        {
-          "id": "golden-eval-ci-gate",
-          "fix_status": "implemented",
-          "note": "Evaluated changes against human-authored golden cases from past reviews using LLM-as-judge semantic scoring."
-        },
-        {
-          "id": "human-exception-routing",
-          "fix_status": "implemented",
-          "note": "Trained the agent to mark missing ticket details as unknown and route incomplete tickets to a conversational agent."
-        }
-      ],
-      "eval_tests": [
-        "Verify routing agent completes within target latency using at most two trimmed research tools without losing baseline accuracy.",
-        "Confirm sequential threat-modeling orchestration invokes every required specialist layer without skipping domains.",
-        "Test vague tickets with missing encryption details and verify the agent outputs unknown rather than fabricating values."
-      ],
-      "constraints": [
-        "Build human-authored golden test cases before prompt tuning to detect isolated regressions like JSON format drops.",
-        "Use fixed sequential orchestration when all specialist security checks must execute on every ticket.",
-        "Require explicit unknown abstention on incomplete inputs and keep human confirmation before sending threats."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "evaluation-hardening",
-      "severity": "high",
-      "extraction_confidence": 0.93
-    },
-    {
       "id": "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
       "title": "RouteNLP: Closed-Loop LLM Routing Cuts Pilot Inference Cost 58%",
       "org": "The University of Hong Kong / Stellaris AI Limited",
@@ -45282,75 +44894,6 @@
       "extraction_confidence": 0.9
     },
     {
-      "id": "intercom-replaced-gpt-4-summarization-with-fine-tuned",
-      "title": "Intercom Replaced GPT-4 Summarization With Fine-Tuned Qwen 14B",
-      "org": "Intercom",
-      "tier": "T2",
-      "date": "2026-02-26",
-      "deployment_cluster": "intercom-fin",
-      "workflow": "Pre-retrieval query summarization and RAG re-ranking for Fin",
-      "failure_mode": "High-volume GPT query summarization cost $250K per month while early models hallucinated and public benchmarks failed to predict quality.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "openai-gpt-4",
-        "intercom"
-      ],
-      "software_types": [
-        "customer-support-automation",
-        "rag-enterprise-search",
-        "fine-tuning-mlops"
-      ],
-      "root_causes": [
-        {
-          "id": "unbounded-agent-loops-or-routing",
-          "provenance": "reported",
-          "note": "Routing a high-volume pre-retrieval query summarization task to GPT APIs drove $250K in monthly spend."
-        },
-        {
-          "id": "model-reasoning-or-context-limit",
-          "provenance": "reported",
-          "note": "Early GPT models hallucinated and followed instructions poorly on constrained RAG responses."
-        },
-        {
-          "id": "llm-judge-or-eval-bias",
-          "provenance": "reported",
-          "note": "Public benchmark contamination and over-optimization meant benchmark leaders did not guarantee production quality."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "task-decomposition-and-model-distillation",
-          "fix_status": "implemented",
-          "note": "Fine-tuned Qwen 14B for query canonicalization and built a custom ModernBERT re-ranker that outperformed Cohere."
-        },
-        {
-          "id": "budget-caps-loop-breakers-and-routing",
-          "fix_status": "implemented",
-          "note": "Routed prompts to the smallest, cheapest, lowest-latency model meeting quality needs, saving nearly all $250K monthly GPT spend."
-        },
-        {
-          "id": "golden-eval-ci-gate",
-          "fix_status": "suggested",
-          "note": "Playbook recommends validating benchmark-leading open models on local production-like eval sets before deployment."
-        }
-      ],
-      "eval_tests": [
-        "Evaluate candidate open-weight models on held-out local production queries before replacing frontier models.",
-        "Verify fine-tuned Qwen 14B matches frontier query canonicalization quality while cutting inference cost.",
-        "Measure hard and soft customer resolution rates via production A/B tests on retrieval and re-ranking changes."
-      ],
-      "constraints": [
-        "Route narrow high-volume tasks to the smallest, cheapest model that passes local quality evals.",
-        "Avoid per-customer prompt branching to prevent maintenance technical debt."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "evaluation-hardening",
-      "severity": "high",
-      "extraction_confidence": 0.9
-    },
-    {
       "id": "case-aware-llm-as-a-judge-evaluation-for-enterprise-multi",
       "title": "Case-Aware LLM-as-a-Judge Evaluation for Enterprise Multi-Turn RAG",
       "org": "Dell Technologies",
@@ -46487,53 +46030,6 @@
       "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.95
-    },
-    {
-      "id": "how-ai-driven-testing-enabled-sub-second-latency-for",
-      "title": "Why Agentforce Voice tests reported 70-second delays",
-      "org": "Salesforce",
-      "tier": "T2",
-      "date": "2025-12-08",
-      "deployment_cluster": "salesforce-agentforce-voice",
-      "workflow": "Measuring caller wait time across a voice agent pipeline",
-      "failure_mode": "Timing the end of a spoken reply inflated apparent response delays to as much as 70 seconds.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "salesforce-agentforce"
-      ],
-      "software_types": [
-        "voice-ai",
-        "customer-support-automation"
-      ],
-      "root_causes": [
-        {
-          "id": "wrong-latency-or-metric-instrumentation",
-          "provenance": "reported",
-          "note": "The harness used completion of spoken output as the response event."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "end-to-end-user-telemetry",
-          "fix_status": "implemented",
-          "note": "Salesforce tracked first audio and full latency independently with controlled speech inputs."
-        }
-      ],
-      "eval_tests": [
-        "Replay a caller utterance and verify that the first audio timestamp precedes the end of a long answer."
-      ],
-      "constraints": [
-        "Preserve pauses within a spoken number when detecting the end of a turn."
-      ],
-      "custom_glue_built": [
-        "Synthetic customer audio harness spanning speech recognition, Flash and speech synthesis",
-        "Semantic end-of-turn detector for partial utterances"
-      ],
-      "earliest_detection_phase": "evaluation-hardening",
-      "severity": "medium",
-      "extraction_confidence": 0.98
     },
     {
       "id": "semantic-attacks-on-tool-augmented-llms-via-mcp",
@@ -48948,53 +48444,6 @@
       "extraction_confidence": 0.88
     },
     {
-      "id": "bridging-natural-language-and-sql-with-generative-ai",
-      "title": "How Salesforce checks Horizon Agent for SQL regressions",
-      "org": "Salesforce",
-      "tier": "T2",
-      "date": "2025-04-21",
-      "deployment_cluster": "salesforce-horizon-agent",
-      "workflow": "Horizon Agent translates Slack questions into SQL over Salesforce’s internal infrastructure data",
-      "failure_mode": "Repeated questions produced inconsistent SQL, and small knowledge edits caused unrelated regressions.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "slack",
-        "salesforce"
-      ],
-      "software_types": [
-        "text-to-sql-analytics"
-      ],
-      "root_causes": [
-        {
-          "id": "model-reasoning-or-context-limit",
-          "provenance": "reported",
-          "note": "Repeated prompts yielded varying SQL despite access to the correct data."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "golden-eval-ci-gate",
-          "fix_status": "implemented",
-          "note": "The team gates knowledge updates on a question-to-SQL benchmark scored by another model."
-        }
-      ],
-      "eval_tests": [
-        "Repeat cost questions before and after a knowledge change and compare filters, schema coverage and selected columns to expected SQL."
-      ],
-      "constraints": [
-        "The benchmark must cover questions outside the topic being edited."
-      ],
-      "custom_glue_built": [
-        "SQL consensus scorer using cosine similarity and Levenshtein distance",
-        "Preproduction regression pipeline with expected SQL and a separate model judge"
-      ],
-      "earliest_detection_phase": "prototype-poc",
-      "severity": "medium",
-      "extraction_confidence": 0.93
-    },
-    {
       "id": "monitoring-openai-and-ai-providers-with-real-time",
       "title": "Salesforce measures AI provider health with live probes",
       "org": "Salesforce",
@@ -50017,77 +49466,6 @@
       "earliest_detection_phase": "production-rollout",
       "severity": "medium",
       "extraction_confidence": 0.75
-    },
-    {
-      "id": "stripe-productionised-llms-for-support-agents",
-      "title": "Stripe Productionised LLMs for Support Agents",
-      "org": "Stripe",
-      "tier": "T2",
-      "date": "2023-07-28",
-      "deployment_cluster": "stripe-productionised-llms-for-support-agents",
-      "workflow": "Support agent response suggestion pipeline",
-      "failure_mode": "Out-of-the-box GPT gave plausible wrong answers, offline scores failed to predict low agent adoption, and online accuracy lacked direct labels.",
-      "industries": [
-        "financial-services"
-      ],
-      "platforms": [
-        "openai",
-        "snorkel",
-        "stripe"
-      ],
-      "software_types": [
-        "customer-support-automation",
-        "fine-tuning-mlops",
-        "llm-evaluation-harness"
-      ],
-      "root_causes": [
-        {
-          "id": "stale-or-unversioned-knowledge",
-          "provenance": "reported",
-          "note": "Out-of-the-box pre-training was outdated, incomplete, or mixed with instructions from another payments company."
-        },
-        {
-          "id": "missing-workflow-discovery",
-          "provenance": "reported",
-          "note": "Insufficient UX discovery meant support agents stuck to existing habits and used generated prompts far less than expected."
-        },
-        {
-          "id": "wrong-latency-or-metric-instrumentation",
-          "provenance": "inferred",
-          "note": "Offline scores missed production adoption drops and direct online accuracy labels were infeasible at support scale."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "task-decomposition-and-model-distillation",
-          "fix_status": "implemented",
-          "note": "Split support assistance into sequential fine-tuned classification, topic identification, generation, and tone stages."
-        },
-        {
-          "id": "end-to-end-user-telemetry",
-          "fix_status": "implemented",
-          "note": "Built an online match-rate heuristic comparing suggested drafts against actual responses support agents sent."
-        },
-        {
-          "id": "staged-integration-and-shadow-mode",
-          "fix_status": "suggested",
-          "note": "Recommended shipping each pipeline stage in shadow mode to validate expectations and debug components before launch."
-        }
-      ],
-      "eval_tests": [
-        "Run each pipeline stage in shadow mode and measure match rate between suggested drafts and responses agents send.",
-        "Test generated responses against current Stripe support policies to reject answers mixing external company rules.",
-        "Verify support-agent adoption and workflow fit with representative agents in pre-launch UX testing."
-      ],
-      "constraints": [
-        "Do not treat offline evaluation scores as proof of agent adoption or online accuracy.",
-        "Validate support-agent UX fit and ship pipeline stages in shadow mode before full launch.",
-        "Instrument online proxy metrics and invest in expert-maintained training labels over newer models."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "discovery-scoping",
-      "severity": "high",
-      "extraction_confidence": 0.91
     },
     {
       "id": "mdn-ai-explain-postmortem-launch-feedback-and-rollback",
@@ -52036,61 +51414,6 @@
       "extraction_confidence": 0.93
     },
     {
-      "id": "stripe-minions-and-orbit-9-000-agent-pull-requests-per",
-      "title": "Stripe Minions and Orbit: 9,000 agent pull requests per week",
-      "org": "Stripe",
-      "tier": "T2",
-      "date": "unknown",
-      "deployment_cluster": "stripe-minions",
-      "workflow": "One-prompt coding agents producing pull requests on remote devboxes",
-      "failure_mode": "Agent sessions did not fit the devbox workflow, agents lacked realistic test data, and agent output outpaced human review and costly CI.",
-      "industries": [
-        "financial-services"
-      ],
-      "platforms": [
-        "anthropic-claude",
-        "openai-codex",
-        "stripe",
-        "slack",
-        "github"
-      ],
-      "software_types": [
-        "code-engineering-ai",
-        "agentic-workflow"
-      ],
-      "root_causes": [
-        {
-          "id": "fragile-legacy-integration",
-          "provenance": "reported",
-          "note": "Laptop-bound agent sessions stopped when the laptop closed and did not fit Stripe's remote devbox model."
-        },
-        {
-          "id": "missing-deterministic-validation",
-          "provenance": "inferred",
-          "note": "Changes needed stronger checks with realistic data before reaching expensive CI and human review."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "conventional-code-or-process-fix",
-          "fix_status": "implemented",
-          "note": "Built Orbit so sessions persist on devboxes, and used a shared TEST.md convention to standardize agentic testing."
-        }
-      ],
-      "eval_tests": [
-        "Disconnect the client mid-session and assert the agent run continues on the devbox.",
-        "Seed a defective change and assert on-box review flags it before CI starts."
-      ],
-      "constraints": [
-        "Agents run on remote devboxes, one per branch, not on laptops.",
-        "Agent changes must be verified against realistic fake data before push."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "production-rollout",
-      "severity": "medium",
-      "extraction_confidence": 0.6
-    },
-    {
       "id": "traces-are-the-new-oil-here-s-how-we-refined-ours-into-a",
       "title": "Arize trained a smaller model for Alyx trace filters",
       "org": "Arize AI",
@@ -52133,81 +51456,6 @@
       "earliest_detection_phase": "production-rollout",
       "severity": "medium",
       "extraction_confidence": 0.7
-    },
-    {
-      "id": "uber-dev-platform-agentic-shift-for-engineering",
-      "title": "Uber Dev Platform: Agentic Shift for Engineering Productivity",
-      "org": "The Pragmatic Engineer",
-      "tier": "T2",
-      "date": "unknown",
-      "deployment_cluster": "uber-dev-platform-agentic-shift-for-engineering",
-      "workflow": "Enterprise engineering agentic coding, legacy migrations, and code review triage",
-      "failure_mode": "Agents could not reach 10-to-15-year-old legacy systems without MCP endpoints, GPU and token costs escalated to CFO review, and IDE-focused developers resisted adoption.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "anthropic-claude",
-        "mcp",
-        "slack",
-        "cursor",
-        "openai-codex",
-        "langchain",
-        "jira",
-        "github"
-      ],
-      "software_types": [
-        "code-engineering-ai",
-        "agentic-workflow"
-      ],
-      "root_causes": [
-        {
-          "id": "fragile-legacy-integration",
-          "provenance": "reported",
-          "note": "Sophisticated and archaic 10-to-15-year-old legacy code was hard for agents to reach and MCP endpoints were difficult to configure across systems."
-        },
-        {
-          "id": "unbounded-agent-loops-or-routing",
-          "provenance": "reported",
-          "note": "High GPU, memory, and uncontrolled token usage escalated AI engineering costs from self-funded budgets to CFO approval."
-        },
-        {
-          "id": "missing-workflow-discovery",
-          "provenance": "reported",
-          "note": "Developer adoption lagged because engineers preferred writing code in IDEs and resisted top-down workflow directives."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "budget-caps-loop-breakers-and-routing",
-          "fix_status": "implemented",
-          "note": "Built Minions to separate planning on a stronger model from execution on lower-cost models, matching model cost to task."
-        },
-        {
-          "id": "human-exception-routing",
-          "fix_status": "implemented",
-          "note": "Built Code Inbox with smart review assignment by ownership, compliance, history, time zone, and calendar plus batched Slack alerts."
-        },
-        {
-          "id": "conventional-code-or-process-fix",
-          "fix_status": "implemented",
-          "note": "Targeted repetitive toil first and drove adoption through peer promoters sharing concrete wins rather than top-down mandates."
-        }
-      ],
-      "eval_tests": [
-        "Verify Minions routes planning steps to the stronger model and execution steps to lower-cost models without developer friction.",
-        "Test MCP endpoints against 10-to-15-year-old legacy systems for complete read and write reachability before agent rollout.",
-        "Confirm Code Inbox batches non-urgent alerts and assigns reviews matching ownership, compliance, time zone, and availability."
-      ],
-      "constraints": [
-        "Expose legacy codebases through MCP endpoints before expecting coding agents to operate across older services.",
-        "Separate high-capability planning models from lower-cost execution models and track token spend by team.",
-        "Batch review notifications and gate assignments on ownership, compliance, and calendar availability."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "discovery-scoping",
-      "severity": "high",
-      "extraction_confidence": 0.9
     },
     {
       "id": "we-built-an-llm-auditor-for-our-agents-then-killed-it",
@@ -53054,6 +52302,76 @@
       "extraction_confidence": 0.92
     },
     {
+      "id": "palantir-bootcamps-qualifying-out",
+      "title": "Who belongs in a Palantir bootcamp?",
+      "org": "Ecosystems / Palantir",
+      "tier": "T3",
+      "date": "2026-11-05",
+      "deployment_cluster": "palantir-bootcamps-qualifying-out",
+      "workflow": "Enterprise AI bootcamp scoping, prototyping, and pilot qualification",
+      "failure_mode": "Sponsor-only scoping produced unusable demos and generic chatbots stalled by security reviews instead of production apps.",
+      "industries": [
+        "manufacturing",
+        "logistics-supply-chain",
+        "life-sciences",
+        "horizontal-enterprise"
+      ],
+      "platforms": [
+        "palantir-foundry",
+        "palantir-aip"
+      ],
+      "software_types": [
+        "decision-intelligence-platform",
+        "agentic-workflow"
+      ],
+      "root_causes": [
+        {
+          "id": "missing-workflow-discovery",
+          "provenance": "reported",
+          "note": "Teams were connected to executive buyers instead of workflow SMEs and pursued generic chatbots rather than operational bottlenecks."
+        },
+        {
+          "id": "missing-sponsor-or-kill-criteria",
+          "provenance": "reported",
+          "note": "Unqualified free pilots without skin-in-the-game or production exit bars dragged into prolonged discovery."
+        },
+        {
+          "id": "missing-sme-feedback-loop",
+          "provenance": "inferred",
+          "note": "Without frontline operators in the room, sponsor-aligned demos failed to reach operational service."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "frontline-workflow-rehearsal",
+          "fix_status": "implemented",
+          "note": "Brought change leaders, shop-floor or SME users, and IT together to slice a consequential one-week workflow."
+        },
+        {
+          "id": "signed-charter-and-baseline",
+          "fix_status": "implemented",
+          "note": "Qualified opportunities jointly with sales, used paid skin-in-the-game, and judged pilots by production readiness."
+        },
+        {
+          "id": "least-privilege-task-scoping",
+          "fix_status": "implemented",
+          "note": "De-risked initial security review using CSV extracts and stand-in PII data before connecting source systems."
+        }
+      ],
+      "eval_tests": [
+        "Workshop deliverable lets a frontline operator complete a real consequential task before the week ends.",
+        "Three-month pilot exit review verifies a production-ready operational app rather than extended discovery."
+      ],
+      "constraints": [
+        "Include a change leader, frontline workflow users, and IT or AI transformation in every bootcamp.",
+        "Use CSV extracts and stand-in PII data before requesting full source-system integration."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "discovery-scoping",
+      "severity": "high",
+      "extraction_confidence": 0.89
+    },
+    {
       "id": "prior-authorization-ai-lessons-from-cms-wiser",
       "title": "WISeR authorization requests stalled when submitters were away",
       "org": "Dogtown Media",
@@ -53093,6 +52411,50 @@
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.81
+    },
+    {
+      "id": "building-the-ai-agent-is-easy-proving-it-s-safe-isn-t",
+      "title": "Why NatWest checked Cora’s scores against human reviews",
+      "org": "NatWest",
+      "tier": "T3",
+      "date": "2026-11-04",
+      "deployment_cluster": "natwest-cora",
+      "workflow": "Banking assistant routing and release evaluation",
+      "failure_mode": "The automated judge gave substantially higher scores than human reviewers and its ratings barely correlated with theirs.",
+      "industries": [
+        "financial-services"
+      ],
+      "platforms": [],
+      "software_types": [
+        "customer-support-automation",
+        "agentic-workflow"
+      ],
+      "root_causes": [
+        {
+          "id": "llm-judge-or-eval-bias",
+          "provenance": "reported",
+          "note": "Automated ratings poorly reflected human judgments of conversation quality."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "human-calibrated-eval-audits",
+          "fix_status": "implemented",
+          "note": "Human review informed rollout decisions alongside multiple quality scores."
+        }
+      ],
+      "eval_tests": [
+        "Compare judge and reviewer scores on the same conversations and measure agreement."
+      ],
+      "constraints": [
+        "Each routing decision must be reproducible and carry an audit code."
+      ],
+      "custom_glue_built": [
+        "Cora routing funnel with contextual filters, intent classification and policy checks"
+      ],
+      "earliest_detection_phase": "evaluation-hardening",
+      "severity": "high",
+      "extraction_confidence": 0.93
     },
     {
       "id": "litecycle-phimex-customs-processor",
@@ -53761,6 +53123,73 @@
       "extraction_confidence": 0.79
     },
     {
+      "id": "latent-space-vinoo-fde-nouns-verbs",
+      "title": "Which definition of a trade does the team use?",
+      "org": "Latent Space / Kepler",
+      "tier": "T3",
+      "date": "2026-09-12",
+      "deployment_cluster": "latent-space-vinoo-fde-nouns-verbs",
+      "workflow": "Forward-deployed enterprise data and AI workflow scoping and integration",
+      "failure_mode": "Secondhand discovery and mismatched team semantics caused an epoch-timestamp OOM crash and unmaintained field hacks.",
+      "industries": [
+        "financial-services",
+        "horizontal-enterprise"
+      ],
+      "platforms": [],
+      "software_types": [
+        "agentic-workflow",
+        "copilot-assistant"
+      ],
+      "root_causes": [
+        {
+          "id": "missing-workflow-discovery",
+          "provenance": "reported",
+          "note": "Phoenix store was designed from relayed use cases; the Parquet blocker was only found by watching the operator eyeball CSVs."
+        },
+        {
+          "id": "undefined-business-semantics",
+          "provenance": "reported",
+          "note": "Sales, ops, finance, and engineering used incompatible terms like customer, client, and org_id, and desks defined trade differently."
+        },
+        {
+          "id": "missing-day2-ownership-and-rollback",
+          "provenance": "reported",
+          "note": "Nobody owned the gap between design and daily reality, leaving field hack vinoo.groovy running unproductively for years."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "frontline-workflow-rehearsal",
+          "fix_status": "implemented",
+          "note": "Observing the operator pull CSVs revealed the real constraint, and a Parquet viewer cut pipeline execution from about 17 hours to 2."
+        },
+        {
+          "id": "conventional-code-or-process-fix",
+          "fix_status": "implemented",
+          "note": "Built a lightweight Parquet viewer in one night instead of debating data quality, speeding up approval in two days."
+        },
+        {
+          "id": "verified-semantic-layer-and-rules",
+          "fix_status": "suggested",
+          "note": "Playbook recommends documenting per-team nouns and verbs as product specs and enforcing provenance trails for every number."
+        }
+      ],
+      "eval_tests": [
+        "Replay production inputs with blank timestamps and verify epoch fallback does not generate unbounded retention buckets.",
+        "Walk one real transaction across sales, ops, and finance teams to verify entity and state definitions align before coding.",
+        "Verify every output number in correctness-sensitive workflows carries a traceable provenance link to its source."
+      ],
+      "constraints": [
+        "Observe actual operator work directly rather than scoping solely from relayed requirements.",
+        "Treat cross-team noun and verb definition mismatches as core product specifications.",
+        "Generalize field shortcuts into the platform or explicitly throw them away once finished."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "discovery-scoping",
+      "severity": "high",
+      "extraction_confidence": 0.85
+    },
+    {
       "id": "how-pagerduty-monitors-production-ai-agents-arize-ai",
       "title": "PagerDuty ties production agent feedback to traces and on-call alerts",
       "org": "Arize AI",
@@ -53852,6 +53281,76 @@
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.79
+    },
+    {
+      "id": "salesforce-agentic-testing-evolved-through-four-phases",
+      "title": "Salesforce Agentic Testing Evolved Through Four Phases",
+      "org": "Salesforce / TestMu AI",
+      "tier": "T3",
+      "date": "2026-09-05",
+      "deployment_cluster": "salesforce-agentic-testing-evolved-through-four-phases",
+      "workflow": "Service Cloud agent testing across multi-turn customer journeys and voice handoffs",
+      "failure_mode": "Agents reported success without changing records, single-turn lab tests missed multi-turn and airline-domain failures, and retrieval picked wrong similar KB articles.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [
+        "salesforce",
+        "salesforce-agentforce",
+        "mcp",
+        "playwright"
+      ],
+      "software_types": [
+        "llm-evaluation-harness",
+        "customer-support-automation"
+      ],
+      "root_causes": [
+        {
+          "id": "ungrounded-action-confirmation",
+          "provenance": "reported",
+          "note": "Agents reported task success without confirming underlying state changes or retrieved metrics."
+        },
+        {
+          "id": "missing-offline-evals",
+          "provenance": "reported",
+          "note": "Internal lab scenarios lacked customer industry terminology, multi-question emails, and full multi-turn journey coverage."
+        },
+        {
+          "id": "model-reasoning-or-context-limit",
+          "provenance": "inferred",
+          "note": "Agents struggled to disambiguate similar knowledge articles and maintain intent across later conversation turns."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "verified-tool-return-and-idempotency",
+          "fix_status": "implemented",
+          "note": "Validated step traces, retrieved metrics, and underlying record state changes so tests confirm task completion rather than response text."
+        },
+        {
+          "id": "golden-eval-ci-gate",
+          "fix_status": "implemented",
+          "note": "Built multi-turn and agent-to-agent voice test scenarios modeled on customer deployments alongside deterministic assertions and 5,000-call load tests."
+        },
+        {
+          "id": "human-calibrated-eval-audits",
+          "fix_status": "implemented",
+          "note": "Sampled 50 to 60 simulated calls for in-depth evaluation alongside LLM judges and trace checks."
+        }
+      ],
+      "eval_tests": [
+        "Assert the underlying CRM record or booking actually changed rather than accepting a success message.",
+        "Run full multi-turn customer journeys with industry terminology and multi-question inputs instead of single-turn prompts.",
+        "Verify retrieval selects the exact target knowledge article when near-duplicate articles exist."
+      ],
+      "constraints": [
+        "Never replace deterministic state-change assertions with an LLM judge alone.",
+        "Include real customer domain terms and multi-turn handoffs in pre-release evaluation suites."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "evaluation-hardening",
+      "severity": "high",
+      "extraction_confidence": 0.9
     },
     {
       "id": "microsoft-krafton-secops-automation",
@@ -54171,6 +53670,73 @@
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.85
+    },
+    {
+      "id": "maven-clinic-assistant-healthcare-agent-evals",
+      "title": "Why Maven Clinic accepted nine passes in ten for many tool calls and withheld benefits answers",
+      "org": "Maven Clinic",
+      "tier": "T3",
+      "date": "2026-07-17",
+      "deployment_cluster": "healthcare-member-assistant",
+      "workflow": "Help healthcare members find providers, manage appointments, navigate the platform and get basic health information",
+      "failure_mode": "The agent claimed it was 'made by Google', and early chats exposed weaknesses in LLM judges. Wrong benefits answers and self-harm language were treated as high-consequence risks.",
+      "industries": [
+        "healthcare"
+      ],
+      "platforms": [],
+      "software_types": [
+        "copilot-assistant",
+        "agentic-workflow",
+        "llm-evaluation-harness"
+      ],
+      "root_causes": [
+        {
+          "id": "llm-judge-or-eval-bias",
+          "provenance": "reported",
+          "note": "Early production chats exposed weaknesses in the judges; the specific weaknesses are not described."
+        },
+        {
+          "id": "model-reasoning-or-context-limit",
+          "provenance": "inferred",
+          "note": "The source calls the 'made by Google' reply a model-provider slip turned into a string check; only the ontology ID mapping is inferred."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "golden-eval-ci-gate",
+          "fix_status": "implemented",
+          "note": "Production failure traces become regression cases, with consequence-based release bars. CI integration is not stated."
+        },
+        {
+          "id": "human-calibrated-eval-audits",
+          "fix_status": "implemented",
+          "note": "Human labels calibrate LLM judges used for clinical accuracy and other qualitative behavior."
+        },
+        {
+          "id": "human-exception-routing",
+          "fix_status": "implemented",
+          "note": "Self-harm language is routed directly to human support."
+        },
+        {
+          "id": "task-decomposition-and-model-distillation",
+          "fix_status": "implemented",
+          "note": "A lead agent routes to four specialists that divide 15 to 20 tools. No distillation is reported."
+        }
+      ],
+      "eval_tests": [
+        "Verify tool calls in code over repeated runs, and string-check that no response claims the assistant was made by Google.",
+        "Compare LLM judge verdicts on clinical accuracy with human labels.",
+        "Self-harm language routes directly to human support; benefits questions get no agent-generated answer while that capability is withheld."
+      ],
+      "constraints": [
+        "Healthcare setting: women's and family health members",
+        "Benefits answers could influence tens of thousands of dollars",
+        "Each capability needs its own evidence and release bar"
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "production-rollout",
+      "severity": "medium",
+      "extraction_confidence": 0.7
     },
     {
       "id": "post-forcedleak-hardening-agentforce-against-prompt",
@@ -54739,6 +54305,76 @@
       "extraction_confidence": 0.81
     },
     {
+      "id": "stripe-security-agents-threat-modeling-and-routing",
+      "title": "Stripe Security Agents: Threat Modeling and Routing in Production",
+      "org": "Stripe via TalksIntel AI",
+      "tier": "T3",
+      "date": "2026-04-27",
+      "deployment_cluster": "stripe-security-agents-threat-modeling-and-routing",
+      "workflow": "Security ticket routing and automated threat modeling",
+      "failure_mode": "Security agents hallucinated internal tools and missing ticket details, skipped required specialists under open orchestration, and took ten minutes with excess tools.",
+      "industries": [
+        "financial-services"
+      ],
+      "platforms": [
+        "slack",
+        "stripe"
+      ],
+      "software_types": [
+        "agentic-workflow",
+        "llm-evaluation-harness",
+        "agent-security-guardrails"
+      ],
+      "root_causes": [
+        {
+          "id": "unbounded-agent-loops-or-routing",
+          "provenance": "reported",
+          "note": "Excess research tools drove routing runtime to ten minutes and open-ended orchestration skipped required specialists."
+        },
+        {
+          "id": "missing-offline-evals",
+          "provenance": "inferred",
+          "note": "Lacking human-authored golden cases early risked missing regressions such as JSON formatting dropping accuracy by 10 percent."
+        },
+        {
+          "id": "model-reasoning-or-context-limit",
+          "provenance": "inferred",
+          "note": "Without lookup tools or abstention rules, agents hallucinated internal tooling names and invented missing encryption details."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "budget-caps-loop-breakers-and-routing",
+          "fix_status": "implemented",
+          "note": "Trimmed routing research tools iteratively against baseline questions to two tools, cutting latency from ten minutes to thirty seconds."
+        },
+        {
+          "id": "golden-eval-ci-gate",
+          "fix_status": "implemented",
+          "note": "Evaluated changes against human-authored golden cases from past reviews using LLM-as-judge semantic scoring."
+        },
+        {
+          "id": "human-exception-routing",
+          "fix_status": "implemented",
+          "note": "Trained the agent to mark missing ticket details as unknown and route incomplete tickets to a conversational agent."
+        }
+      ],
+      "eval_tests": [
+        "Verify routing agent completes within target latency using at most two trimmed research tools without losing baseline accuracy.",
+        "Confirm sequential threat-modeling orchestration invokes every required specialist layer without skipping domains.",
+        "Test vague tickets with missing encryption details and verify the agent outputs unknown rather than fabricating values."
+      ],
+      "constraints": [
+        "Build human-authored golden test cases before prompt tuning to detect isolated regressions like JSON format drops.",
+        "Use fixed sequential orchestration when all specialist security checks must execute on every ticket.",
+        "Require explicit unknown abstention on incomplete inputs and keep human confirmation before sending threats."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "evaluation-hardening",
+      "severity": "high",
+      "extraction_confidence": 0.93
+    },
+    {
       "id": "happyreturns-everlane-return-fraud",
       "title": "How Everlane checks suspicious returns",
       "org": "Happy Returns / Everlane",
@@ -54867,6 +54503,75 @@
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.86
+    },
+    {
+      "id": "intercom-replaced-gpt-4-summarization-with-fine-tuned",
+      "title": "Intercom Replaced GPT-4 Summarization With Fine-Tuned Qwen 14B",
+      "org": "Intercom",
+      "tier": "T3",
+      "date": "2026-02-26",
+      "deployment_cluster": "intercom-fin",
+      "workflow": "Pre-retrieval query summarization and RAG re-ranking for Fin",
+      "failure_mode": "High-volume GPT query summarization cost $250K per month while early models hallucinated and public benchmarks failed to predict quality.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [
+        "openai-gpt-4",
+        "intercom"
+      ],
+      "software_types": [
+        "customer-support-automation",
+        "rag-enterprise-search",
+        "fine-tuning-mlops"
+      ],
+      "root_causes": [
+        {
+          "id": "unbounded-agent-loops-or-routing",
+          "provenance": "reported",
+          "note": "Routing a high-volume pre-retrieval query summarization task to GPT APIs drove $250K in monthly spend."
+        },
+        {
+          "id": "model-reasoning-or-context-limit",
+          "provenance": "reported",
+          "note": "Early GPT models hallucinated and followed instructions poorly on constrained RAG responses."
+        },
+        {
+          "id": "llm-judge-or-eval-bias",
+          "provenance": "reported",
+          "note": "Public benchmark contamination and over-optimization meant benchmark leaders did not guarantee production quality."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "task-decomposition-and-model-distillation",
+          "fix_status": "implemented",
+          "note": "Fine-tuned Qwen 14B for query canonicalization and built a custom ModernBERT re-ranker that outperformed Cohere."
+        },
+        {
+          "id": "budget-caps-loop-breakers-and-routing",
+          "fix_status": "implemented",
+          "note": "Routed prompts to the smallest, cheapest, lowest-latency model meeting quality needs, saving nearly all $250K monthly GPT spend."
+        },
+        {
+          "id": "golden-eval-ci-gate",
+          "fix_status": "suggested",
+          "note": "Playbook recommends validating benchmark-leading open models on local production-like eval sets before deployment."
+        }
+      ],
+      "eval_tests": [
+        "Evaluate candidate open-weight models on held-out local production queries before replacing frontier models.",
+        "Verify fine-tuned Qwen 14B matches frontier query canonicalization quality while cutting inference cost.",
+        "Measure hard and soft customer resolution rates via production A/B tests on retrieval and re-ranking changes."
+      ],
+      "constraints": [
+        "Route narrow high-volume tasks to the smallest, cheapest model that passes local quality evals.",
+        "Avoid per-customer prompt branching to prevent maintenance technical debt."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "evaluation-hardening",
+      "severity": "high",
+      "extraction_confidence": 0.9
     },
     {
       "id": "when-a-working-ai-model-fails-in-production-qi-momentum",
@@ -55120,6 +54825,53 @@
       "extraction_confidence": 0.85
     },
     {
+      "id": "how-ai-driven-testing-enabled-sub-second-latency-for",
+      "title": "Why Agentforce Voice tests reported 70-second delays",
+      "org": "Salesforce",
+      "tier": "T3",
+      "date": "2025-12-08",
+      "deployment_cluster": "salesforce-agentforce-voice",
+      "workflow": "Measuring caller wait time across a voice agent pipeline",
+      "failure_mode": "Timing the end of a spoken reply inflated apparent response delays to as much as 70 seconds.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [
+        "salesforce-agentforce"
+      ],
+      "software_types": [
+        "voice-ai",
+        "customer-support-automation"
+      ],
+      "root_causes": [
+        {
+          "id": "wrong-latency-or-metric-instrumentation",
+          "provenance": "reported",
+          "note": "The harness used completion of spoken output as the response event."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "end-to-end-user-telemetry",
+          "fix_status": "implemented",
+          "note": "Salesforce tracked first audio and full latency independently with controlled speech inputs."
+        }
+      ],
+      "eval_tests": [
+        "Replay a caller utterance and verify that the first audio timestamp precedes the end of a long answer."
+      ],
+      "constraints": [
+        "Preserve pauses within a spoken number when detecting the end of a turn."
+      ],
+      "custom_glue_built": [
+        "Synthetic customer audio harness spanning speech recognition, Flash and speech synthesis",
+        "Semantic end-of-turn detector for partial utterances"
+      ],
+      "earliest_detection_phase": "evaluation-hardening",
+      "severity": "medium",
+      "extraction_confidence": 0.98
+    },
+    {
       "id": "intercom-fin-65-resolution-rate-through-context",
       "title": "Intercom Fin: 65% Resolution Rate Through Context Engineering and Production A/B Tests",
       "org": "The Cognitive Revolution",
@@ -55342,6 +55094,53 @@
       "extraction_confidence": 0.91
     },
     {
+      "id": "bridging-natural-language-and-sql-with-generative-ai",
+      "title": "How Salesforce checks Horizon Agent for SQL regressions",
+      "org": "Salesforce",
+      "tier": "T3",
+      "date": "2025-04-21",
+      "deployment_cluster": "salesforce-horizon-agent",
+      "workflow": "Horizon Agent translates Slack questions into SQL over Salesforce’s internal infrastructure data",
+      "failure_mode": "Repeated questions produced inconsistent SQL, and small knowledge edits caused unrelated regressions.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [
+        "slack",
+        "salesforce"
+      ],
+      "software_types": [
+        "text-to-sql-analytics"
+      ],
+      "root_causes": [
+        {
+          "id": "model-reasoning-or-context-limit",
+          "provenance": "reported",
+          "note": "Repeated prompts yielded varying SQL despite access to the correct data."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "golden-eval-ci-gate",
+          "fix_status": "implemented",
+          "note": "The team gates knowledge updates on a question-to-SQL benchmark scored by another model."
+        }
+      ],
+      "eval_tests": [
+        "Repeat cost questions before and after a knowledge change and compare filters, schema coverage and selected columns to expected SQL."
+      ],
+      "constraints": [
+        "The benchmark must cover questions outside the topic being edited."
+      ],
+      "custom_glue_built": [
+        "SQL consensus scorer using cosine similarity and Levenshtein distance",
+        "Preproduction regression pipeline with expected SQL and a separate model judge"
+      ],
+      "earliest_detection_phase": "prototype-poc",
+      "severity": "medium",
+      "extraction_confidence": 0.93
+    },
+    {
       "id": "hyperplane-five-failed-rag-pocs-langchain-custom",
       "title": "Three failed RAG projects, from framework lock-in to an overbuilt rewrite",
       "org": "Cube Digital",
@@ -55459,6 +55258,77 @@
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.9
+    },
+    {
+      "id": "stripe-productionised-llms-for-support-agents",
+      "title": "Stripe Productionised LLMs for Support Agents",
+      "org": "Stripe",
+      "tier": "T3",
+      "date": "2023-07-28",
+      "deployment_cluster": "stripe-productionised-llms-for-support-agents",
+      "workflow": "Support agent response suggestion pipeline",
+      "failure_mode": "Out-of-the-box GPT gave plausible wrong answers, offline scores failed to predict low agent adoption, and online accuracy lacked direct labels.",
+      "industries": [
+        "financial-services"
+      ],
+      "platforms": [
+        "openai",
+        "snorkel",
+        "stripe"
+      ],
+      "software_types": [
+        "customer-support-automation",
+        "fine-tuning-mlops",
+        "llm-evaluation-harness"
+      ],
+      "root_causes": [
+        {
+          "id": "stale-or-unversioned-knowledge",
+          "provenance": "reported",
+          "note": "Out-of-the-box pre-training was outdated, incomplete, or mixed with instructions from another payments company."
+        },
+        {
+          "id": "missing-workflow-discovery",
+          "provenance": "reported",
+          "note": "Insufficient UX discovery meant support agents stuck to existing habits and used generated prompts far less than expected."
+        },
+        {
+          "id": "wrong-latency-or-metric-instrumentation",
+          "provenance": "inferred",
+          "note": "Offline scores missed production adoption drops and direct online accuracy labels were infeasible at support scale."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "task-decomposition-and-model-distillation",
+          "fix_status": "implemented",
+          "note": "Split support assistance into sequential fine-tuned classification, topic identification, generation, and tone stages."
+        },
+        {
+          "id": "end-to-end-user-telemetry",
+          "fix_status": "implemented",
+          "note": "Built an online match-rate heuristic comparing suggested drafts against actual responses support agents sent."
+        },
+        {
+          "id": "staged-integration-and-shadow-mode",
+          "fix_status": "suggested",
+          "note": "Recommended shipping each pipeline stage in shadow mode to validate expectations and debug components before launch."
+        }
+      ],
+      "eval_tests": [
+        "Run each pipeline stage in shadow mode and measure match rate between suggested drafts and responses agents send.",
+        "Test generated responses against current Stripe support policies to reject answers mixing external company rules.",
+        "Verify support-agent adoption and workflow fit with representative agents in pre-launch UX testing."
+      ],
+      "constraints": [
+        "Do not treat offline evaluation scores as proof of agent adoption or online accuracy.",
+        "Validate support-agent UX fit and ship pipeline stages in shadow mode before full launch.",
+        "Instrument online proxy metrics and invest in expert-maintained training labels over newer models."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "discovery-scoping",
+      "severity": "high",
+      "extraction_confidence": 0.91
     },
     {
       "id": "agent-quality-flywheel-production-evals-for-gemini",
@@ -56680,6 +56550,136 @@
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.89
+    },
+    {
+      "id": "stripe-minions-and-orbit-9-000-agent-pull-requests-per",
+      "title": "Stripe Minions and Orbit: 9,000 agent pull requests per week",
+      "org": "Stripe",
+      "tier": "T3",
+      "date": "unknown",
+      "deployment_cluster": "stripe-minions",
+      "workflow": "One-prompt coding agents producing pull requests on remote devboxes",
+      "failure_mode": "Agent sessions did not fit the devbox workflow, agents lacked realistic test data, and agent output outpaced human review and costly CI.",
+      "industries": [
+        "financial-services"
+      ],
+      "platforms": [
+        "anthropic-claude",
+        "openai-codex",
+        "stripe",
+        "slack",
+        "github"
+      ],
+      "software_types": [
+        "code-engineering-ai",
+        "agentic-workflow"
+      ],
+      "root_causes": [
+        {
+          "id": "fragile-legacy-integration",
+          "provenance": "reported",
+          "note": "Laptop-bound agent sessions stopped when the laptop closed and did not fit Stripe's remote devbox model."
+        },
+        {
+          "id": "missing-deterministic-validation",
+          "provenance": "inferred",
+          "note": "Changes needed stronger checks with realistic data before reaching expensive CI and human review."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "conventional-code-or-process-fix",
+          "fix_status": "implemented",
+          "note": "Built Orbit so sessions persist on devboxes, and used a shared TEST.md convention to standardize agentic testing."
+        }
+      ],
+      "eval_tests": [
+        "Disconnect the client mid-session and assert the agent run continues on the devbox.",
+        "Seed a defective change and assert on-box review flags it before CI starts."
+      ],
+      "constraints": [
+        "Agents run on remote devboxes, one per branch, not on laptops.",
+        "Agent changes must be verified against realistic fake data before push."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "production-rollout",
+      "severity": "medium",
+      "extraction_confidence": 0.6
+    },
+    {
+      "id": "uber-dev-platform-agentic-shift-for-engineering",
+      "title": "Uber Dev Platform: Agentic Shift for Engineering Productivity",
+      "org": "The Pragmatic Engineer",
+      "tier": "T3",
+      "date": "unknown",
+      "deployment_cluster": "uber-dev-platform-agentic-shift-for-engineering",
+      "workflow": "Enterprise engineering agentic coding, legacy migrations, and code review triage",
+      "failure_mode": "Agents could not reach 10-to-15-year-old legacy systems without MCP endpoints, GPU and token costs escalated to CFO review, and IDE-focused developers resisted adoption.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [
+        "anthropic-claude",
+        "mcp",
+        "slack",
+        "cursor",
+        "openai-codex",
+        "langchain",
+        "jira",
+        "github"
+      ],
+      "software_types": [
+        "code-engineering-ai",
+        "agentic-workflow"
+      ],
+      "root_causes": [
+        {
+          "id": "fragile-legacy-integration",
+          "provenance": "reported",
+          "note": "Sophisticated and archaic 10-to-15-year-old legacy code was hard for agents to reach and MCP endpoints were difficult to configure across systems."
+        },
+        {
+          "id": "unbounded-agent-loops-or-routing",
+          "provenance": "reported",
+          "note": "High GPU, memory, and uncontrolled token usage escalated AI engineering costs from self-funded budgets to CFO approval."
+        },
+        {
+          "id": "missing-workflow-discovery",
+          "provenance": "reported",
+          "note": "Developer adoption lagged because engineers preferred writing code in IDEs and resisted top-down workflow directives."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "budget-caps-loop-breakers-and-routing",
+          "fix_status": "implemented",
+          "note": "Built Minions to separate planning on a stronger model from execution on lower-cost models, matching model cost to task."
+        },
+        {
+          "id": "human-exception-routing",
+          "fix_status": "implemented",
+          "note": "Built Code Inbox with smart review assignment by ownership, compliance, history, time zone, and calendar plus batched Slack alerts."
+        },
+        {
+          "id": "conventional-code-or-process-fix",
+          "fix_status": "implemented",
+          "note": "Targeted repetitive toil first and drove adoption through peer promoters sharing concrete wins rather than top-down mandates."
+        }
+      ],
+      "eval_tests": [
+        "Verify Minions routes planning steps to the stronger model and execution steps to lower-cost models without developer friction.",
+        "Test MCP endpoints against 10-to-15-year-old legacy systems for complete read and write reachability before agent rollout.",
+        "Confirm Code Inbox batches non-urgent alerts and assigns reviews matching ownership, compliance, time zone, and availability."
+      ],
+      "constraints": [
+        "Expose legacy codebases through MCP endpoints before expecting coding agents to operate across older services.",
+        "Separate high-capability planning models from lower-cost execution models and track token spend by team.",
+        "Batch review notifications and gate assignments on ownership, compliance, and calendar availability."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "discovery-scoping",
+      "severity": "high",
+      "extraction_confidence": 0.9
     },
     {
       "id": "zendesk-claude-custom-agents",
@@ -63786,5 +63786,5 @@
       "extraction_confidence": 0.85
     }
   ],
-  "generated_at": "2026-12-31T12:47:48+00:00"
+  "generated_at": "2026-12-31T12:48:38+00:00"
 }

@@ -13,7 +13,7 @@ platforms_used: ["openai-gpt-4", "intercom"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Intercom spent $250K per month on GPT for one query summarization task. The team replaced it with a fine-tuned 14B parameter Qwen model. Fin resolution rose from 30% to nearly 70%. Most gains came from retrieval and reranking systems, not the core model."
 key_takeaways: ["Fine-tune open models for narrow, high-volume tasks when API cost dominates.", "Retrieval and reranking systems drove most Fin resolution gains.", "Validate benchmark leaders with your own production-like evals."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "Named Intercom Chief AI Officer gives first-hand account in podcast transcript."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -71,7 +71,7 @@ Intercom spent $250K per month on GPT for one query summarization task. The team
 
 ## Evidence
 
-**T2** — Named Intercom Chief AI Officer gives first-hand account in podcast transcript.
+**T3** — Named Intercom Chief AI Officer gives first-hand account in podcast transcript.
 
 ## Source
 

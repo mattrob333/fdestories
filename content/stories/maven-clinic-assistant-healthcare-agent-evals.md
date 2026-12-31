@@ -13,7 +13,7 @@ platforms_used: []
 engagement_phases: ["evaluation-hardening", "security-governance", "production-rollout"]
 summary: "Maven Clinic turned early assistant conversations into regression tests and set release thresholds according to the consequences of each error. William Horton accepted nine passes in ten for many low-cost tool failures. Maven withheld fertility-benefits answers that could influence decisions worth tens of thousands of dollars."
 key_takeaways: ["Set a release threshold for each capability based on the consequences of failure.", "Use code to check exact claims and tool calls wherever possible.", "Calibrate model judges against human labels for qualitative evaluations.", "Turn unexpected production conversations into regression cases."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "This entry relies on host Hugo Bowne-Anderson’s published episode notes from an interview with Maven Clinic staff AI engineer William Horton, not a full transcript. The account is self-reported and has no independent verification of clinical or operational outcomes."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -50,7 +50,7 @@ Release decisions followed the risk of each capability. Maven withheld benefits 
 
 ## Evidence
 
-**T2** — This entry relies on host Hugo Bowne-Anderson’s published episode notes from an interview with Maven Clinic staff AI engineer William Horton, not a full transcript. The account is self-reported and has no independent verification of clinical or operational outcomes.
+**T3** — This entry relies on host Hugo Bowne-Anderson’s published episode notes from an interview with Maven Clinic staff AI engineer William Horton, not a full transcript. The account is self-reported and has no independent verification of clinical or operational outcomes.
 
 ## Source
 

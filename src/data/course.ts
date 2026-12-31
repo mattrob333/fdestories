@@ -28,7 +28,7 @@ export const COURSE_MODULES: CourseModule[] = [
     ],
     stories: [
       { id: 'abhinav-bhatia-fde-discovery', title: "Get the sponsor's signature before the first build", tier: 'T4' },
-      { id: 'palantir-bootcamps-qualifying-out', title: 'Who belongs in a Palantir bootcamp?', tier: 'T2' },
+      { id: 'palantir-bootcamps-qualifying-out', title: 'Who belongs in a Palantir bootcamp?', tier: 'T3' },
       { id: 'e2open-demand-sensing-fva', title: 'When planners made the forecast worse', tier: 'T4' },
     ],
     templateSlug: 'pilot-charter-and-decision-brief',

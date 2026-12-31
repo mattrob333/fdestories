@@ -13,7 +13,7 @@ platforms_used: ["slack", "stripe"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "Stripe shipped a threat modeling agent and a security routing agent. The threat modeling agent runs input, parallel specialist, and output layers in sequence. The routing agent uses only two research tools after iterative trimming. Human-authored golden cases and LLM-as-judge scoring guide evaluation."
 key_takeaways: ["Build evaluation before prompt tuning to catch isolated-looking regressions.", "Match orchestration structure to task structure.", "Treat explicit unknown status as a safety feature.", "Keep humans in the loop for threat confirmation."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "Named Stripe speakers describe first-hand production systems."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -84,7 +84,7 @@ Stripe shipped a threat modeling agent and a security routing agent. The threat 
 
 ## Evidence
 
-**T2** — Named Stripe speakers describe first-hand production systems.
+**T3** — Named Stripe speakers describe first-hand production systems.
 
 ## Source
 

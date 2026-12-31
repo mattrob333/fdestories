@@ -13,7 +13,7 @@ platforms_used: ["anthropic-claude", "mcp", "slack", "cursor", "openai-codex", "
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Uber Dev Platform used agentic AI to shift engineers from toil to creative work. The team built an agentic system called Minions and integrated MCP endpoints across legacy systems. Adoption grew faster through peer-shared wins than through top-down directives."
 key_takeaways: ["Peer-shared wins drove adoption more than directives.", "Model routing by planning versus execution controls cost.", "Legacy integration is a prerequisite for agentic reach.", "Review triage and notification batching protect developer focus."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "Named Uber Dev Platform leaders speaking first-hand at Pragmatic Summit."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -75,7 +75,7 @@ Uber Dev Platform used agentic AI to shift engineers from toil to creative work.
 
 ## Evidence
 
-**T2** — Named Uber Dev Platform leaders speaking first-hand at Pragmatic Summit.
+**T3** — Named Uber Dev Platform leaders speaking first-hand at Pragmatic Summit.
 
 ## Source
 

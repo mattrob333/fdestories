@@ -13,7 +13,7 @@ platforms_used: []
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "handoff-maintenance"]
 summary: "A former field engineer describes learning the vocabulary of financial teams. Two desks can use the same noun for different business objects."
 key_takeaways: ["Collect examples of the objects people handle and the actions that change them.", "Ask each desk to explain the same transaction."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "Vinoo Ganesh draws on work at Palantir and Citadel. The trade example illustrates a discovery technique."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -50,7 +50,7 @@ Ganesh describes building the forward-deployed function three times: at Palantir
 
 ## Evidence
 
-**T2** — Vinoo Ganesh draws on work at Palantir and Citadel. The trade example illustrates a discovery technique.
+**T3** — Vinoo Ganesh draws on work at Palantir and Citadel. The trade example illustrates a discovery technique.
 
 ## Source
 

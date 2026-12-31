@@ -13,7 +13,7 @@ platforms_used: ["anthropic-claude", "openai-codex", "stripe", "slack", "github"
 engagement_phases: ["prototype-poc", "data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Stripe built Minions, a one-prompt to pull request coding agent, and Orbit, a web interface for agent sessions. Minions handle testing setup and realistic fake data so engineers focus on the code change. Stripe added Gru, an on-box adversarial review agent, to check changes before expensive CI runs."
 key_takeaways: ["Minions move from prompt to pull request without conversation.", "Orbit provides a central web interface for agent work on devboxes.", "Gru reviews agent changes adversarially before CI.", "Human review, not code creation, is now the main bottleneck."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "First-hand Stripe developer productivity engineering talk on the official Stripe Developers channel."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -81,7 +81,7 @@ Stripe built Minions, a one-prompt to pull request coding agent, and Orbit, a we
 
 ## Evidence
 
-**T2** — First-hand Stripe developer productivity engineering talk on the official Stripe Developers channel.
+**T3** — First-hand Stripe developer productivity engineering talk on the official Stripe Developers channel.
 
 ## Source
 

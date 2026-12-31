@@ -13,7 +13,7 @@ platforms_used: ["openai", "snorkel", "stripe"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "Stripe built an LLM system that suggested responses to support agents. It did not answer customers directly. The team split answering into classification, topic identification, response generation, and tone adjustment. Offline results looked strong, but agents used the prompts less than expected. Stripe added online proxy metrics and planned simpler classification models with better maintained data."
 key_takeaways: ["Data quality mattered more than newer GPT engines.", "Offline quality did not predict agent adoption.", "Proxy metrics are better than no production signal.", "Simpler classification replaced generative output in the next iteration."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "Named Stripe speaker describes first-hand production work in a recorded talk."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -74,7 +74,7 @@ Stripe built an LLM system that suggested responses to support agents. It did no
 
 ## Evidence
 
-**T2** — Named Stripe speaker describes first-hand production work in a recorded talk.
+**T3** — Named Stripe speaker describes first-hand production work in a recorded talk.
 
 ## Source
 

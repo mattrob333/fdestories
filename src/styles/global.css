@@ -996,7 +996,10 @@
     margin-top: 16px;
   }
   @media (min-width: 820px) {
-    .field-tools-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .field-tools-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  }
+  @media (min-width: 1160px) {
+    .field-tools-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   .field-tool-card {
     display: flex;
@@ -1835,6 +1838,96 @@
   .dark .theme-toggle .when-dark { display: block; }
   .dark .theme-toggle .when-light { display: none; }
 
+  /* ---------- Test plan builder ---------- */
+  .eval-page { max-width: 1400px; }
+  astro-island[ssr] .eval-loading { display: none; }
+  .eval-grid, .eval-fallback { margin-top: 32px; }
+  .eval-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .eval-grid > * { min-width: 0; }
+  .eval-input { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .eval-stack-head, .eval-result-head, .eval-export-head, .eval-filename {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px;
+  }
+  .eval-stack-head span, .eval-tier { display: inline-flex; align-items: center; gap: 6px; }
+  .eval-input .paste-box-input { background: var(--surface); min-height: 88px; }
+  .eval-input .jobs-pill { color: var(--foreground); }
+  .eval-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+  .eval-filters .select { min-width: 0; width: 100%; font-size: 0.9375rem; padding-inline: 8px; }
+  .eval-tier { min-height: 40px; white-space: nowrap; font-weight: 550; justify-content: start; }
+  .eval-chips, .eval-actions, .eval-source { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .eval-chips .chip { max-width: 100%; text-align: left; }
+  .eval-chips .chip svg { flex: none; }
+  .eval-result-head { margin-bottom: 12px; }
+  .eval-item { padding-block: 18px; border-top: 1px solid var(--border); }
+  .eval-choice { display: flex; gap: 12px; align-items: flex-start; line-height: 1.5; font-size: 1rem; }
+  .eval-choice .check { margin-top: 3px; }
+  .eval-source { margin-top: 8px; gap: 5px 10px; }
+  .eval-choice + .eval-source { padding-left: 30px; }
+  .eval-source a { min-width: 0; overflow-wrap: anywhere; }
+  .eval-export { align-self: start; }
+  .eval-export-head h2 { font-size: 1.1875rem; }
+  .eval-export-head span { margin-right: auto; }
+  .eval-disclosure[aria-expanded="true"] svg { transform: rotate(180deg); }
+  #eval-export-body { margin-top: 16px; }
+  #eval-export-body[data-expanded="false"] { display: none; }
+  .eval-formats { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .eval-formats .btn { flex: 1 0 auto; border-color: transparent; padding-inline: 7px; }
+  .eval-formats .btn[aria-pressed="true"] { background: var(--surface); border-color: var(--control); }
+  .eval-filename .select { flex: 1; min-width: 0; }
+  .eval-preview { max-width: 100%; max-height: clamp(210px, 39dvh, 480px); overflow: auto; }
+  .eval-preview[data-format="checklist"], .eval-preview[data-format="agents"] {
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .eval-actions .btn:disabled { color: var(--muted-foreground); border-color: var(--border); background: var(--surface); }
+  .eval-export .eval-actions .btn { flex: 1; padding-inline: 8px; }
+  @media (min-width: 610px) {
+    .eval-filters { grid-template-columns: 1.1fr 1fr 1fr 0.85fr auto; }
+    .eval-tier { margin-left: 4px; }
+  }
+  @media (min-width: 1024px) {
+    .eval-grid { grid-template-columns: minmax(0, 1fr) minmax(380px, 39%); gap: 28px 36px; }
+    .eval-export {
+      grid-row: 1 / 3; grid-column: 2; position: sticky; top: 76px; max-height: calc(100dvh - 96px);
+      overflow: auto; padding: 20px;
+    }
+    .eval-disclosure { display: none; }
+    #eval-export-body[data-expanded="false"] { display: block; }
+    .eval-export-head h2 { font-size: 1.375rem; }
+    .eval-export-head span { margin-right: 0; }
+  }
+  @media (max-width: 767px) {
+    .eval-grid, .eval-fallback { margin-top: 20px; }
+    .eval-grid { gap: 16px; }
+    .eval-page .lede { font-size: 1rem; }
+    .eval-input { gap: 8px; }
+    .eval-input .paste-box-input { min-height: 72px; }
+    .eval-input .paste-examples { gap: 6px; }
+    .eval-input .jobs-pill { padding-inline: 9px; }
+    .eval-filters .select { font-size: 1rem; }
+    .eval-export { padding: 12px; }
+    .eval-export-head { gap: 6px 10px; }
+    .eval-export-head h2 { font-size: 1rem; }
+    .eval-export-head span { font-size: 0.875rem; }
+    .eval-formats .btn { padding-inline: 4px; }
+    .eval-result-head .h3 { font-size: 1.125rem; }
+  }
+  @media (max-width: 430px) {
+    .eval-input .paste-examples > span { display: none; }
+    .eval-selected-label { display: none; }
+    .eval-result-head .btn-sm { padding-inline: 7px; gap: 4px; }
+    .eval-result-head { gap: 6px; }
+    .eval-export .eval-actions .btn svg { display: none; }
+    .eval-export .eval-actions { gap: 6px; }
+    .eval-export .eval-actions .btn { padding-inline: 6px; }
+  }
+  @media (pointer: coarse) {
+    .eval-input .jobs-pill, .eval-choice, .eval-tier, .eval-source a { min-height: 44px; }
+    .eval-source a { display: inline-flex; align-items: center; }
+    .ai-files-table .link, main a.link[href^="/evals"], main a.link[href="/data/catalog/index.json"] {
+      display: inline-flex; align-items: center; min-height: 44px; max-width: 100%;
+    }
+  }
+
   /* --- Mobile typography floors & 375px overflow guards --- */
   @media (max-width: 767px) {
     /* Body-level UI copy >= 16px */
@@ -1851,6 +1944,7 @@
     .doc td,
     .doc th,
     .doc .ai-prompt-card p,
+    .eval-choice, .eval-preview, .eval-input .select,
     .explorer-software-filter {
       font-size: 1rem;
     }
@@ -1886,6 +1980,7 @@
     .drill-badge,
     .drill-letter,
     .jobs-pill,
+    .eval-source, .eval-formats .btn,
     .job-avatar,
     .job-age,
     .job-pay-pill,

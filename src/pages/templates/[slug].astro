@@ -68,6 +68,9 @@ const jsonLd = [
       {template.cited.length > 0 && <span class="sep">{plural(template.cited.length, 'story', 'stories')} cited</span>}
     </p>
     {template.summary && <p class="lede">{template.summary}</p>}
+    {template.slug === 'golden-eval-and-guardrail-kit' && (
+      <p><a class="link" href="/evals">Find test ideas for your golden set by software or problem</a></p>
+    )}
     <section class="template-howto" aria-labelledby="howto-title">
       <div class="template-howto-head">
         <h2 id="howto-title" class="h3">How to use this template</h2>

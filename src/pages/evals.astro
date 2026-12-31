@@ -1,0 +1,24 @@
+---
+import EvalCompiler from '../components/islands/EvalCompiler';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { defaultFilters, indexEvals, matchEvals, starterPack } from '../lib/eval-compiler';
+import { buildEvalData } from '../lib/eval-data';
+import { requireGraphData } from '../lib/graph';
+import { getStories } from '../lib/stories';
+import { plural } from '../lib/text';
+
+const data = buildEvalData(requireGraphData(), await getStories());
+const initial = starterPack(matchEvals(indexEvals(data), defaultFilters()).tests);
+const title = 'Build a test plan from real AI failures';
+const description = `${plural(data.counts.tests, 'test idea')} from ${plural(data.counts.stories, 'deployment story', 'deployment stories')}. Paste your stack, keep what fits, export.`;
+---
+<BaseLayout title={title + ' | FDE Stories'} description={description} path="/evals">
+  <div class="wrap page eval-page">
+    <header class="stack-8">
+      <h1 class="h-page">{title}</h1>
+      <p class="lede"><span class="nums">{data.counts.tests.toLocaleString('en-US')}</span> test ideas from <span class="nums">{data.counts.stories.toLocaleString('en-US')}</span> deployment stories. Paste your stack, keep what fits, export.</p>
+      <p class="muted">These are one-sentence test ideas. You supply the inputs, thresholds and assertions.</p>
+    </header>
+    <EvalCompiler client:load initial={initial} />
+  </div>
+</BaseLayout>

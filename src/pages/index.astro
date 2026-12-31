@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ChevronDown, FileText, GraduationCap, ShieldAlert } from 'lucide-react';
+import { ArrowRight, ChevronDown, FileText, GraduationCap, ListChecks, ShieldAlert } from 'lucide-react';
 import BrowseDirectory from '../components/BrowseDirectory.astro';
 import CommunitySubscribe from '../components/CommunitySubscribe.astro';
 import FeaturedStory from '../components/FeaturedStory.astro';
@@ -184,6 +184,14 @@ const pendingScript = `(function(){try{var p=new URLSearchParams(location.search
         </span>
         <span class="field-tool-title">10 failure drills &amp; 7-day FDE crash course</span>
         <span class="field-tool-meta">Learn from real postmortems <ArrowRight aria-hidden="true" /></span>
+      </a>
+      <a class="field-tool-card" href="/evals">
+        <span class="field-tool-head">
+          <span class="field-tool-icon" aria-hidden="true"><ListChecks /></span>
+          <span class="field-tool-label">Test plan builder</span>
+        </span>
+        <span class="field-tool-title">Build a test plan from real failures</span>
+        <span class="field-tool-meta">Match tests to your stack <ArrowRight aria-hidden="true" /></span>
       </a>
     </section>
 

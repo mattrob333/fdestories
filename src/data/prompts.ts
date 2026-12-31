@@ -89,7 +89,7 @@ export const PROMPTS: Prompt[] = [
 ];
 
 export const AI_FILES = [
-  { path: '/llms.txt', name: 'Index', hint: 'Start here — one line per story' },
-  { path: '/llms-full.txt', name: 'Everything in one file', hint: 'Full library in one Markdown file' },
+  { path: '/llms.txt', name: 'Brief index', hint: 'Up to 500 stories, plus playbooks and templates' },
+  { path: '/llms-full.txt', name: 'Markdown collection', hint: 'Playbooks and story text, up to 2 MB' },
   { path: '/api/index.json', name: 'Structured data', hint: 'JSON metadata & tag lookups' },
 ] as const;

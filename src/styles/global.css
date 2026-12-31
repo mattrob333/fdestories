@@ -260,7 +260,9 @@
   @media (hover: none) and (pointer: coarse) { .switch { display: none; } }
 
   /* ---------- Breadcrumb, tiers, tags ---------- */
-  .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; color: var(--muted-foreground); }
+  .breadcrumb { display: flex; align-items: baseline; color: var(--muted-foreground); }
+  .breadcrumb li { flex: none; }
+  .breadcrumb li:last-child { flex: 0 1 auto; min-width: 0; }
   .breadcrumb li + li::before { content: "/"; margin-inline: 8px; color: var(--control); }
   .breadcrumb a:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
   .eyebrow {
@@ -297,7 +299,7 @@
   /* ---------- Home: hero ---------- */
   .hero { padding-block: 48px 40px; display: grid; gap: 32px; }
   .hero-stat { color: var(--muted-foreground); font-size: 1rem; }
-  .hero-stat b { color: var(--foreground); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .hero-stat b { color: var(--foreground); font-weight: 650; }
   .hero-pulse {
     display: inline-flex;
     align-items: center;
@@ -311,7 +313,6 @@
     color: var(--muted-foreground);
     font-size: 0.8125rem;
     line-height: 1.4;
-    font-variant-numeric: tabular-nums;
   }
   .hero-pulse:hover, .hero-pulse:focus-visible {
     background: var(--hover);
@@ -321,6 +322,8 @@
   .hero-pulse b { color: var(--foreground); font-weight: 600; }
   .pulse-dot {
     flex: none;
+    align-self: flex-start;
+    margin-top: 5px;
     width: 8px;
     height: 8px;
     border-radius: 999px;
@@ -764,6 +767,7 @@
   @media (min-width: 1024px) { .matrix-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .matrix-kpi {
     display: grid;
+    align-content: start;
     gap: 4px;
     padding: 16px 20px;
     border-bottom: 1px solid var(--border);
@@ -779,8 +783,10 @@
     .matrix-kpi:last-child { border-right: 0; }
   }
   .matrix-kpi-label { font-size: 0.8125rem; font-weight: 550; color: var(--muted-foreground); }
-  .matrix-kpi-value { font-size: 1.375rem; line-height: 1.2; font-weight: 650; color: var(--foreground); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .matrix-kpi-note { font-size: 0.8125rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .matrix-kpi-value { font-size: 1.375rem; line-height: 1.2; font-weight: 650; color: var(--foreground); overflow-wrap: anywhere; }
+  .matrix-kpi-note { font-size: 0.8125rem; color: var(--muted-foreground); }
+  /* One value line height across the row, so the smaller pitfall name keeps notes level. */
+  @media (min-width: 1024px) { .matrix-kpi-value { line-height: 1.65rem; } }
 
   .matrix-toolbar {
     display: flex;
@@ -963,6 +969,15 @@
       margin-bottom: 2px;
     }
   }
+  @media (max-width: 700px) {
+    .table-scroll:has(.tier-table) { overflow-x: visible; }
+    .tier-table thead { display: none; }
+    .tier-table, .tier-table tbody { display: block; width: 100%; min-width: 0; }
+    .tier-table tr { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; padding: 14px; border-bottom: 1px solid var(--border); }
+    .tier-table tr:last-child { border-bottom: 0; }
+    .tier-table td { display: block; border: 0; padding: 0; min-width: 0; }
+    .tier-table td:last-child { grid-column: 1 / -1; }
+  }
   @media (pointer: coarse) {
     .heat-cell { min-height: 44px; }
     .matrix-more > summary { min-height: 44px; }
@@ -1078,22 +1093,29 @@
     gap: 8px;
     align-items: center;
   }
+  /* One panel with internal dividers, same construction as .matrix-kpis. */
   .template-steps {
     display: grid;
-    gap: 12px;
-    margin-top: 24px;
-  }
-  @media (min-width: 820px) { .template-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
-  .template-step-card {
-    display: grid;
-    gap: 6px;
-    padding: 14px 16px;
+    margin-top: 20px;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--surface);
+    overflow: hidden;
+  }
+  .template-step-card {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 12px 16px;
+  }
+  .template-step-card + .template-step-card { border-top: 1px solid var(--border); }
+  @media (min-width: 820px) {
+    .template-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .template-step-card { padding: 14px 16px; }
+    .template-step-card + .template-step-card { border-top: 0; border-left: 1px solid var(--border); }
   }
   .template-howto {
-    margin-top: 8px;
+    margin-top: 16px;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--surface);
@@ -1131,15 +1153,16 @@
   }
   @media (pointer: coarse) { .template-prompt-preview > summary { min-height: 44px; } }
   .legal-notice {
-    margin-top: 24px;
+    margin-top: 12px;
     padding: 12px 16px;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--surface);
-    font-size: 0.9375rem;
+    font-size: 0.8125rem;
     line-height: 1.5;
-    color: var(--foreground);
+    color: var(--muted-foreground);
   }
+  .legal-notice strong { color: var(--foreground); }
   .template-phase-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1173,8 +1196,9 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 12px;
+    gap: 4px 0;
   }
+  .template-row-meta .tag { margin-left: 10px; }
   .template-row-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1197,41 +1221,62 @@
   .kit-preview { margin-top: 10px; max-height: 360px; overflow: auto; }
 
   /* ---------- Pilot pre-mortem scorer (/readiness) ---------- */
+  /* DOM order is paste, result, checklist at every width, so focus order matches the
+     stacked mobile order. Desktop places the result in a rail beside the other two. */
   .readiness-grid {
     display: grid;
     gap: 24px;
     align-items: start;
   }
+  .readiness-grid > * { min-width: 0; }
+  .readiness-score-wrap { scroll-margin-top: 76px; }
   @media (min-width: 1024px) {
     .readiness-grid {
       grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
+      /* auto 1fr: a rail taller than the left column gives its extra height to the last
+         row instead of opening a hole between the two left panels. */
+      grid-template-rows: auto 1fr;
+      grid-template-areas: "paste score" "checks score";
       gap: 32px;
     }
-    .readiness-score-wrap { position: sticky; top: 76px; }
+    .readiness-paste { grid-area: paste; }
+    .readiness-checks-panel { grid-area: checks; }
+    .readiness-score-wrap { grid-area: score; position: sticky; top: 76px; }
   }
+  .readiness-paste { background: var(--surface); }
+  .readiness-paste label.h3 { display: block; }
+  .readiness-paste .select { background: var(--background); }
+  .readiness-profile { padding-top: 12px; border-top: 1px solid var(--border); }
+  @media (max-width: 767px) { #rd-paste { min-height: 124px; } }
+  /* Narrow phones: room for the whole placeholder. */
+  @media (max-width: 479px) { #rd-paste { min-height: 164px; } }
   .readiness-field { display: grid; gap: 6px; min-width: 0; }
   .readiness-selects { display: grid; gap: 12px; }
   @media (min-width: 640px) { .readiness-selects { grid-template-columns: 1fr 1fr; } }
   .readiness-selects .select { width: 100%; min-width: 0; padding-right: 28px; }
-  .readiness-fieldset { border: 0; padding: 0; margin: 8px 0 0; min-width: 0; }
-  .readiness-fieldset legend { padding: 0; margin-bottom: 4px; }
-  .readiness-checks { display: grid; gap: 10px; margin-top: 14px; }
-  .readiness-check-item {
+  /* One bordered list with row rules, not eight separate cards. */
+  .readiness-checks-panel {
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--background);
+    overflow: hidden;
   }
-  .readiness-check-item.is-checked {
-    border-color: var(--control);
-    background: var(--surface);
-  }
+  .readiness-checks-head { display: grid; gap: 4px; padding: 16px; }
+  .readiness-check-item { border-top: 1px solid var(--border); }
+  .readiness-check-item:hover { background: var(--hover); }
+  .readiness-check-item:hover .readiness-check-question { color: var(--foreground); }
+  .readiness-check-item.is-checked { background: var(--surface); }
   .readiness-check-label {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 14px 16px;
+    padding: 12px 16px;
     min-height: 44px;
+    cursor: pointer;
   }
+  .readiness-checks-foot { padding: 16px; border-top: 1px solid var(--border); }
+  .readiness-back { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (min-width: 1024px) { .readiness-back { display: none; } }
   .readiness-check-label .check { margin-top: 2px; }
   .readiness-check-body { display: grid; gap: 4px; min-width: 0; width: 100%; }
   .readiness-check-top {
@@ -1267,6 +1312,7 @@
     color: var(--muted-foreground);
     margin-left: 4px;
   }
+  .readiness-score-value.is-empty { color: var(--muted-foreground); font-weight: 500; }
   .readiness-meter {
     height: 8px;
     width: 100%;
@@ -1293,6 +1339,16 @@
     padding-top: 14px;
     border-top: 1px solid var(--border);
   }
+  .readiness-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .readiness-gets { display: grid; gap: 6px; margin-top: 10px; padding-left: 1.25em; list-style: decimal; }
+  /* Browsers set tabular figures on list markers, which stretches the period. */
+  .readiness-gets li::marker { font-variant-numeric: normal; }
+  .readiness-rail-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
   .readiness-gap { display: grid; gap: 3px; }
 
   /* ---------- Training: failure drills & 7-day course (/training) ---------- */
@@ -1376,11 +1432,11 @@
   }
   .drill-explain {
     padding: 14px 16px;
-    border-left: 3px solid var(--foreground);
+    border: 1px solid var(--border);
     background: var(--surface);
-    border-radius: 0 6px 6px 0;
+    border-radius: 6px;
   }
-  .drill-links { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  .drill-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 
   .course-progress-text { margin-bottom: 12px; font-variant-numeric: tabular-nums; }
   .course-list { display: grid; gap: 16px; }
@@ -1616,6 +1672,7 @@
 
   /* --- One-box paste inputs, inline email gates & Risk Brief --- */
   .paste-box { gap: 12px; }
+  .paste-box > .sr-only + * { margin-top: 0; }
   .paste-box-input,
   .prompt-textarea {
     width: 100%;
@@ -1659,30 +1716,6 @@
     font-size: 0.75rem;
     font-weight: 550;
   }
-
-  .readiness-manual {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
-  }
-  .readiness-manual-summary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 12px 16px;
-    font-size: 0.9375rem;
-    font-weight: 550;
-    cursor: pointer;
-    min-height: 44px;
-  }
-  .readiness-manual-summary:hover { background: var(--hover); border-radius: 8px; }
-  .readiness-manual[open] > .readiness-manual-summary {
-    border-bottom: 1px solid var(--border);
-    border-radius: 8px 8px 0 0;
-  }
-  .readiness-manual-body { padding: 16px; }
 
   .inline-gate-box {
     display: grid;

@@ -86,15 +86,15 @@ const jsonLd = [
                   <div class="stack-8">
                     <div class="template-row-meta small muted">
                       <span class="nums">#{String(t.order).padStart(2, '0')}</span>
-                      <span>{t.audience}</span>
-                      <span>{t.whenToUse}</span>
+                      <span class="sep">{t.audience}</span>
+                      <span class="sep">{t.whenToUse}</span>
                       {t.legalNotice && <span class="tag">Legal review</span>}
                     </div>
                     <h3 class="h3"><a href={t.href}>{t.title}</a></h3>
                     <p class="muted">{t.summary}</p>
                     <p class="small"><span class="strong">Prevents:</span> <span class="muted">{t.prevents}</span></p>
                     {t.cited.length > 0 && (
-                      <p class="small muted nums">{plural(t.cited.length, 'war story', 'war stories')} cited</p>
+                      <p class="small muted">{plural(t.cited.length, 'war story', 'war stories')} cited</p>
                     )}
                   </div>
                   <div class="template-row-actions">

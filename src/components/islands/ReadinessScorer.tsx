@@ -27,7 +27,6 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
   const [stories, setStories] = useState<ExplorerStory[]>([]);
   const [copied, setCopied] = useState<'none' | 'md' | 'link'>('none');
   const [hydrated, setHydrated] = useState(false);
-  const [manualOpen, setManualOpen] = useState(false);
   const [manualOverride, setManualOverride] = useState(false);
 
   // Email gate state
@@ -45,25 +44,22 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
       const ind = p.get('industry');
       const proj = p.get('project');
       const ok = p.get('ok');
-      let opened = false;
+      let fromUrl = false;
       if (pat && READINESS_PATTERNS.some((x) => x.value === pat)) {
         setPattern(pat);
-        opened = true;
+        fromUrl = true;
       }
       if (ind && READINESS_INDUSTRIES.some((x) => x.value === ind)) {
         setIndustry(ind);
-        opened = true;
+        fromUrl = true;
       }
       if (proj) setProject(proj.slice(0, 120));
       if (ok !== null) {
         const valid = new Set(READINESS_CHECKS.map((c) => c.id));
         setChecked(new Set(ok.split(',').filter((id) => valid.has(id))));
-        opened = true;
+        fromUrl = true;
       }
-      if (opened) {
-        setManualOpen(true);
-        setManualOverride(true);
-      }
+      if (fromUrl) setManualOverride(true);
     } catch { /* ignore invalid URLs */ }
     setHydrated(true);
   }, []);
@@ -115,23 +111,65 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
     [pattern, industry, checked, stories, fallbackStories],
   );
 
-  // Blend in paste-matched stories when the user pasted notes so platforms & risks boost relevance.
+  // Open gaps whose failure topics also appear in the pasted notes.
+  const relatedGapIds = useMemo(() => {
+    const risk = new Set(pastedText.trim() ? parsed.riskProblems : []);
+    return new Set(
+      baseResult.missing.filter((c) => c.problems.some((p) => risk.has(p))).map((c) => c.id),
+    );
+  }, [baseResult.missing, pastedText, parsed.riskProblems]);
+
+  // Order open gaps by what the notes talk about, then by weight, and blend in paste-matched
+  // stories. The reorder runs before the early return so it holds while explorer.json loads,
+  // and so the rail, the Markdown export and the email payload all agree.
   const result = useMemo(() => {
-    if (!pastedText.trim() || parsed.matchedStories.length === 0) return baseResult;
+    let ordered = baseResult;
+    if (relatedGapIds.size > 0) {
+      const hit = (id: string) => (relatedGapIds.has(id) ? 1 : 0);
+      const missing = [...baseResult.missing].sort(
+        (a, b) => hit(b.id) - hit(a.id) || b.weight - a.weight,
+      );
+      const seenTemplates = new Set<string>();
+      const recommendedTemplates: typeof baseResult.recommendedTemplates = [];
+      for (const check of missing) {
+        if (seenTemplates.has(check.templateSlug)) continue;
+        seenTemplates.add(check.templateSlug);
+        recommendedTemplates.push({ slug: check.templateSlug, title: check.templateTitle, reason: check.short });
+      }
+      ordered = { ...baseResult, missing, recommendedTemplates };
+    }
+    if (!pastedText.trim() || parsed.matchedStories.length === 0) return ordered;
     const seen = new Set<string>();
-    const merged = [...parsed.matchedStories, ...baseResult.matchedStories].filter((s) => {
+    const merged = [...parsed.matchedStories, ...ordered.matchedStories].filter((s) => {
       if (seen.has(s.id)) return false;
       seen.add(s.id);
       return true;
     });
     return {
-      ...baseResult,
+      ...ordered,
       matchedStories: merged.slice(0, 6),
-      totalLibraryMatches: Math.max(baseResult.totalLibraryMatches, parsed.totalMatches),
+      totalLibraryMatches: Math.max(ordered.totalLibraryMatches, parsed.totalMatches),
     };
-  }, [baseResult, pastedText, parsed.matchedStories, parsed.totalMatches]);
+  }, [baseResult, relatedGapIds, pastedText, parsed.matchedStories, parsed.totalMatches]);
 
+  const resetProfile = () => {
+    setPattern('agentic-workflow');
+    setIndustry('horizontal-enterprise');
+    setProject('');
+    setChecked(new Set());
+  };
+
+  // Typing edits the notes only. Hand-made ticks and profile edits survive it; while nothing
+  // has been edited by hand, detection keeps following the text and emptying the box clears
+  // what detection filled in.
   const handlePasteChange = (value: string) => {
+    setPastedText(value);
+    if (!value.trim() && !manualOverride) resetProfile();
+    if (gateStatus === 'error') setGateStatus('idle');
+  };
+
+  // A real paste or a preset click is a fresh start: detect again from the new text.
+  const redetectFrom = (value: string) => {
     setPastedText(value);
     setManualOverride(false);
     if (gateStatus === 'error') setGateStatus('idle');
@@ -149,10 +187,7 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
 
   const reset = () => {
     setPastedText('');
-    setPattern('agentic-workflow');
-    setIndustry('horizontal-enterprise');
-    setProject('');
-    setChecked(new Set());
+    resetProfile();
     setManualOverride(false);
     setReportUnlocked(false);
     setGateStatus('idle');
@@ -277,194 +312,151 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
     }, 1000);
     return () => window.clearTimeout(timer);
   }, [hydrated, hasPaste, manualOverride, industry, pattern, result.band, checked.size]);
+  const started = hasPaste || checked.size > 0;
   const bandClass = result.score >= 80 ? 'is-good' : result.score >= 50 ? 'is-warn' : 'is-risk';
-  const shownGaps = reportUnlocked ? result.missing : result.missing.slice(0, 2);
+  const shownGaps = reportUnlocked ? result.missing : result.missing.slice(0, 3);
   const shownStories = reportUnlocked ? result.matchedStories : result.matchedStories.slice(0, 2);
+  const notesHint = !hasPaste || manualOverride
+    ? ''
+    : result.passed.length === 0
+      ? 'Your notes did not confirm any of the eight safeguards. Tick any that are already live.'
+      : 'Scored from your notes. Tick anything they did not mention.';
 
   return (
     <div className="readiness-grid">
-      <div className="readiness-inputs stack-24">
-        <div className="panel paste-box stack-12">
-          <div className="stack-8">
-            <label htmlFor="rd-paste" className="small strong">
-              Paste your scoping notes, call transcript, SOW, or 1-line pitch
-            </label>
-            <textarea
-              id="rd-paste"
-              rows={4}
-              className="input paste-box-input"
-              value={pastedText}
-              onChange={(e) => handlePasteChange(e.target.value)}
-              placeholder="e.g., Hospital internal RAG over 2,000 policy PDFs in SharePoint. Need RBAC and no stale rules leaking; we don't have a golden eval set or SME hours yet..."
-            />
-          </div>
+      <div className="panel paste-box readiness-paste stack-12">
+        <div className="stack-8">
+          <label htmlFor="rd-paste" className="h3">
+            Paste scoping notes, a call transcript, an SOW, or a one-line pitch
+          </label>
+          <textarea
+            id="rd-paste"
+            rows={4}
+            className="input paste-box-input"
+            value={pastedText}
+            onChange={(e) => handlePasteChange(e.target.value)}
+            onPaste={() => setManualOverride(false)}
+            placeholder="e.g., Hospital internal RAG over 2,000 policy PDFs in SharePoint. Need RBAC and no stale rules leaking; we don't have a golden eval set or SME hours yet..."
+          />
+        </div>
 
-          <div className="paste-examples">
-            <span className="small muted">Try:</span>
-            {PASTE_EXAMPLES.map((ex) => (
-              <button
-                key={ex.label}
-                type="button"
-                className="jobs-pill"
-                onClick={() => handlePasteChange(ex.text)}
-              >
-                {ex.label}
-              </button>
-            ))}
-            {hasPaste && (
-              <button type="button" className="btn-text small" onClick={() => handlePasteChange('')}>
-                Clear
-              </button>
-            )}
-          </div>
-
+        <div className="paste-examples">
+          <span className="small muted">Try:</span>
+          {PASTE_EXAMPLES.map((ex) => (
+            <button
+              key={ex.label}
+              type="button"
+              className="jobs-pill"
+              onClick={() => redetectFrom(ex.text)}
+            >
+              {ex.label}
+            </button>
+          ))}
           {hasPaste && (
-            <div className="paste-detected" aria-live="polite">
-              <span className="small muted strong">Detected:</span>
-              <span className="tag">{optionLabel(READINESS_INDUSTRIES, industry)}</span>
-              <span className="tag">{optionLabel(READINESS_PATTERNS, pattern)}</span>
+            <button type="button" className="btn-text small" onClick={() => handlePasteChange('')}>
+              Clear
+            </button>
+          )}
+        </div>
+
+        <div className="readiness-profile stack-12">
+          <div className="readiness-selects">
+            <div className="readiness-field">
+              <label htmlFor="rd-pattern" className="small strong">Deployment pattern</label>
+              <select
+                id="rd-pattern"
+                className="select"
+                value={pattern}
+                onChange={(e) => { setManualOverride(true); setPattern(e.target.value); }}
+              >
+                {READINESS_PATTERNS.map((item) => (
+                  <option key={item.value} value={item.value}>{item.label}</option>
+                ))}
+              </select>
+            </div>
+            <div className="readiness-field">
+              <label htmlFor="rd-industry" className="small strong">Industry</label>
+              <select
+                id="rd-industry"
+                className="select"
+                value={industry}
+                onChange={(e) => { setManualOverride(true); setIndustry(e.target.value); }}
+              >
+                {READINESS_INDUSTRIES.map((item) => (
+                  <option key={item.value} value={item.value}>{item.label}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+          {hasPaste && parsed.platforms.length > 0 && (
+            <div className="tag-list" aria-label="Tools found in your notes">
               {parsed.platforms.map((p) => (
                 <span key={p.slug} className="tag">{p.label}</span>
               ))}
-              <span className="small muted nums">
-                {result.passed.length} safeguard{result.passed.length === 1 ? '' : 's'} found · {result.missing.length} gap{result.missing.length === 1 ? '' : 's'} flagged
-              </span>
             </div>
           )}
-
-          <p className="small muted nums">
+          <p className="small muted">
             {`${matchCount} matching ${matchCount === 1 ? 'story' : 'stories'} in the library for this profile.`}
           </p>
         </div>
-
-        <details
-          className="readiness-manual"
-          open={manualOpen}
-          onToggle={(e) => setManualOpen((e.currentTarget as HTMLDetailsElement).open)}
-        >
-          <summary className="readiness-manual-summary">
-            <span>Fine-tune pattern, industry &amp; 8 checks manually</span>
-            <span className="small muted nums">{result.passed.length} / {READINESS_CHECKS.length} checked</span>
-          </summary>
-
-          <div className="readiness-manual-body stack-24">
-            <div className="stack-16">
-              <div className="readiness-field">
-                <label htmlFor="rd-project" className="small strong">Project name <span className="muted">(optional)</span></label>
-                <input
-                  id="rd-project"
-                  type="text"
-                  className="input"
-                  value={project}
-                  onChange={(e) => { setManualOverride(true); setProject(e.target.value); }}
-                  placeholder="e.g., AP invoice triage agent or internal policy RAG"
-                  maxLength={120}
-                />
-              </div>
-              <div className="readiness-selects">
-                <div className="readiness-field">
-                  <label htmlFor="rd-pattern" className="small strong">Deployment pattern</label>
-                  <select
-                    id="rd-pattern"
-                    className="select"
-                    value={pattern}
-                    onChange={(e) => { setManualOverride(true); setPattern(e.target.value); }}
-                  >
-                    {READINESS_PATTERNS.map((item) => (
-                      <option key={item.value} value={item.value}>{item.label}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="readiness-field">
-                  <label htmlFor="rd-industry" className="small strong">Industry</label>
-                  <select
-                    id="rd-industry"
-                    className="select"
-                    value={industry}
-                    onChange={(e) => { setManualOverride(true); setIndustry(e.target.value); }}
-                  >
-                    {READINESS_INDUSTRIES.map((item) => (
-                      <option key={item.value} value={item.value}>{item.label}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <fieldset className="readiness-fieldset">
-              <legend className="h3">Check every safeguard already in place</legend>
-              <p className="small muted">Leave a box unchecked if it is missing, informal, or still “we will do that next sprint.”</p>
-              <ul className="readiness-checks">
-                {READINESS_CHECKS.map((item) => {
-                  const isChecked = checked.has(item.id);
-                  return (
-                    <li key={item.id} className={isChecked ? 'readiness-check-item is-checked' : 'readiness-check-item'}>
-                      <label className="readiness-check-label">
-                        <input
-                          type="checkbox"
-                          className="check"
-                          checked={isChecked}
-                          onChange={() => toggle(item.id)}
-                        />
-                        <span className="readiness-check-body">
-                          <span className="readiness-check-top">
-                            <span className="strong">{item.short}</span>
-                            <span className="small muted nums">{item.weight} pts</span>
-                          </span>
-                          <span className="small">{item.question}</span>
-                          <span className="small muted">{item.why}</span>
-                        </span>
-                      </label>
-                    </li>
-                  );
-                })}
-              </ul>
-            </fieldset>
-          </div>
-        </details>
       </div>
 
-      <aside className="readiness-score-wrap" aria-live="polite">
-        <div className={`readiness-score-card stack-16 ${bandClass}`}>
-          <div className="readiness-score-head">
-            <div>
-              <p className="small muted">Readiness score</p>
-              <p className="readiness-score-value nums">
-                {result.score}<span>/100</span>
-              </p>
+      <aside id="readiness-result" className="readiness-score-wrap" aria-label="Readiness result">
+        <div className={`readiness-score-card stack-16${started ? ` ${bandClass}` : ''}`}>
+          <div className="stack-16" aria-live="polite">
+            <div className="readiness-score-head">
+              <div>
+                <p className="small muted">Readiness score</p>
+                <p className={started ? 'readiness-score-value nums' : 'readiness-score-value is-empty nums'}>
+                  {started ? result.score : '—'}<span>/100</span>
+                </p>
+              </div>
+              <span className="tag nums">
+                {started ? `${result.passed.length} / ${READINESS_CHECKS.length} in place` : 'Not scored yet'}
+              </span>
             </div>
-            <span className="tag">{result.passed.length} / {READINESS_CHECKS.length} checks</span>
-          </div>
 
-          <div className="readiness-meter" aria-hidden="true">
-            <span className={`readiness-meter-fill ${bandClass}`} style={{ width: `${result.score}%` }} />
-          </div>
+            <div className="readiness-meter" aria-hidden="true">
+              {started && (
+                <span className={`readiness-meter-fill ${bandClass}`} style={{ width: `${result.score}%` }} />
+              )}
+            </div>
 
-          <div className="stack-8">
-            <p className={`h3 readiness-band ${bandClass}`}>{result.band}</p>
-            <p className="small muted">{result.bandHint}</p>
-          </div>
-
-          <div className="readiness-actions">
-            {reportUnlocked && (
-              <>
-                <button type="button" className="btn btn-solid btn-sm" onClick={() => copyText(markdown, 'md')}>
-                  {copied === 'md' ? 'Copied Markdown' : 'Copy pre-mortem (.md)'}
-                </button>
-                <button type="button" className="btn btn-sm" onClick={downloadMd}>Download .md</button>
-              </>
+            {started ? (
+              <div className="stack-8">
+                <p className={`h3 readiness-band ${bandClass}`}>{result.band}</p>
+                <p className="small muted">{result.bandHint}</p>
+                {notesHint && <p className="small muted">{notesHint}</p>}
+              </div>
+            ) : (
+              <div className="stack-8">
+                <p className="h3">Paste notes or tick a safeguard to score</p>
+                <p className="small muted">Eight weighted safeguards, 100 points in total.</p>
+              </div>
             )}
-            <button type="button" className="btn btn-sm" onClick={() => copyText(shareUrl(), 'link')}>
-              {copied === 'link' ? 'Link copied' : 'Share link'}
-            </button>
-            <button type="button" className="btn-text small" onClick={reset}>Reset</button>
           </div>
 
-          {shownGaps.length > 0 && (
+          {!started && (
             <div className="readiness-section">
-              <h3 className="rail-title">
-                {reportUnlocked ? 'All open gaps to fix first' : 'Top gaps to fix first'}
-              </h3>
+              <h3 className="rail-title">What you get</h3>
+              <ol className="readiness-gets small muted">
+                <li>A score and a rollout verdict</li>
+                <li>The gaps to close first, each with the template that closes it</li>
+                <li>The closest real deployments from the library</li>
+              </ol>
+            </div>
+          )}
+
+          {started && shownGaps.length > 0 && (
+            <div className="readiness-section">
+              <div className="readiness-section-head">
+                <h3 className="rail-title">
+                  {reportUnlocked ? 'All open gaps to fix first' : 'Top gaps to fix first'}
+                </h3>
+                {!reportUnlocked && (
+                  <span className="small muted">{shownGaps.length} of {result.missing.length}</span>
+                )}
+              </div>
               <ul className="stack-12" style={{ marginTop: 10 }}>
                 {shownGaps.map((c) => (
                   <li key={c.id} className="readiness-gap">
@@ -472,6 +464,7 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
                       <span className="strong small">{c.short}</span>
                       <span className="small muted nums">−{c.weight}</span>
                     </div>
+                    {relatedGapIds.has(c.id) && <p className="small muted">Related to your notes</p>}
                     <p className="small muted">{c.mondayAction}</p>
                     <a className="link small" href={`/templates/${c.templateSlug}`}>Use: {c.templateTitle}</a>
                   </li>
@@ -480,11 +473,16 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
             </div>
           )}
 
-          {shownStories.length > 0 && (
+          {started && shownStories.length > 0 && (
             <div className="readiness-section">
-              <h3 className="rail-title">
-                {reportUnlocked ? 'Matched real war stories' : 'Preview: closest real war stories'}
-              </h3>
+              <div className="readiness-section-head">
+                <h3 className="rail-title">
+                  {reportUnlocked ? 'Matched real war stories' : 'Closest real war stories'}
+                </h3>
+                {!reportUnlocked && (
+                  <span className="small muted">{shownStories.length} of {result.matchedStories.length}</span>
+                )}
+              </div>
               <ul className="stack-12" style={{ marginTop: 10 }}>
                 {shownStories.map((s) => (
                   <li key={s.id}>
@@ -498,50 +496,60 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
             </div>
           )}
 
-          {!reportUnlocked ? (
-            <form className="inline-gate-box stack-8" onSubmit={onEmailSubmit}>
-              <p className="small strong">Email me the full Executive Pre-Mortem Report</p>
-              <p className="small muted">
-                Get all {result.missing.length} open gap{result.missing.length === 1 ? '' : 's'}, top {Math.max(result.matchedStories.length, 5)} matched war stories, and the 10-template FDE Starter Kit in one forwardable email.
-              </p>
-              <div className="subscribe-row">
-                <label className="sr-only" htmlFor="rd-email">Email address</label>
-                <input
-                  id="rd-email"
-                  name="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  className="input"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
-                />
-                <input
-                  type="text"
-                  name="website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  className="sr-only"
-                  aria-hidden="true"
-                  value={website}
-                  onChange={(e) => setWebsite(e.target.value)}
-                />
-                <button type="submit" className="btn btn-solid btn-sm" disabled={gateStatus === 'submitting'}>
-                  {gateStatus === 'submitting' ? 'Sending…' : 'Email full report'}
-                </button>
-              </div>
-              {gateMessage && (
-                <p className="small muted" role="status" aria-live="polite">{gateMessage}</p>
-              )}
-            </form>
-          ) : (
-            gateMessage && (
-              <p className="small" role="status" aria-live="polite">{gateMessage}</p>
-            )
+          {started && !reportUnlocked && (
+          <form className="inline-gate-box stack-8" onSubmit={onEmailSubmit}>
+            <p className="small strong">Email me the full Executive Pre-Mortem Report</p>
+            <p className="small muted">
+              Get all {result.missing.length} open gap{result.missing.length === 1 ? '' : 's'}, top {Math.max(result.matchedStories.length, 5)} matched war stories, and the 10-template FDE Starter Kit in one forwardable email.
+            </p>
+            <div className="subscribe-row">
+              <label className="sr-only" htmlFor="rd-email">Email address</label>
+              <input
+                id="rd-email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                className="input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@company.com"
+              />
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                className="sr-only"
+                aria-hidden="true"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+              <button type="submit" className="btn btn-solid btn-sm" disabled={gateStatus === 'submitting'}>
+                {gateStatus === 'submitting' ? 'Sending…' : 'Email full report'}
+              </button>
+            </div>
+            {gateMessage && (
+              <p className="small muted" role="status" aria-live="polite">{gateMessage}</p>
+            )}
+          </form>
           )}
 
-          {reportUnlocked && result.recommendedTemplates.length > 0 && (
+          {started && reportUnlocked && (
+            <div className="stack-12">
+              {gateMessage && (
+                <p className="small" role="status" aria-live="polite">{gateMessage}</p>
+              )}
+              <div className="readiness-actions">
+                <button type="button" className="btn btn-solid btn-sm" onClick={() => copyText(markdown, 'md')}>
+                  {copied === 'md' ? 'Copied Markdown' : 'Copy pre-mortem (.md)'}
+                </button>
+                <button type="button" className="btn btn-sm" onClick={downloadMd}>Download .md</button>
+              </div>
+            </div>
+          )}
+
+          {started && reportUnlocked && result.recommendedTemplates.length > 0 && (
             <div className="readiness-section">
               <h3 className="rail-title">Templates to pull now</h3>
               <div className="tag-list" style={{ marginTop: 10 }}>
@@ -551,8 +559,70 @@ export default function ReadinessScorer({ fallbackStories, patternCounts }: Prop
               </div>
             </div>
           )}
+
+          {started && (
+            <div className="readiness-section readiness-rail-foot">
+              <button type="button" className="btn-text small" onClick={() => copyText(shareUrl(), 'link')}>
+                {copied === 'link' ? 'Link copied' : 'Share link'}
+              </button>
+              <button type="button" className="btn-text small" onClick={reset}>Reset</button>
+            </div>
+          )}
         </div>
       </aside>
+
+      <div className="readiness-checks-panel" role="group" aria-labelledby="rd-checks-title">
+        <div className="readiness-checks-head">
+          <div className="readiness-check-top">
+            <h2 id="rd-checks-title" className="h3">Or tick the safeguards already in place</h2>
+            <span className="small muted nums nowrap">{result.passed.length} / {READINESS_CHECKS.length} in place</span>
+          </div>
+          <p className="small muted">Leave a box empty if it is missing, informal, or still “next sprint.”</p>
+        </div>
+        <ul className="readiness-checks">
+          {READINESS_CHECKS.map((item) => {
+            const isChecked = checked.has(item.id);
+            return (
+              <li key={item.id} className={isChecked ? 'readiness-check-item is-checked' : 'readiness-check-item'}>
+                <label className="readiness-check-label">
+                  <input
+                    type="checkbox"
+                    className="check"
+                    checked={isChecked}
+                    onChange={() => toggle(item.id)}
+                  />
+                  <span className="readiness-check-body">
+                    <span className="readiness-check-top">
+                      <span className="strong">{item.short}</span>
+                      <span className="small muted nums nowrap">{item.weight} pts</span>
+                    </span>
+                    <span className="small muted readiness-check-question">{item.question}</span>
+                  </span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="readiness-checks-foot stack-12">
+          <div className="readiness-field">
+            <label htmlFor="rd-project" className="small strong">Project name <span className="muted">(optional)</span></label>
+            <input
+              id="rd-project"
+              type="text"
+              className="input"
+              value={project}
+              onChange={(e) => { setManualOverride(true); setProject(e.target.value); }}
+              placeholder="e.g., AP invoice triage agent or internal policy RAG"
+              maxLength={120}
+            />
+          </div>
+          {started && (
+            <a className="link small readiness-back" href="#readiness-result">
+              {result.score}/100 · Back to result
+            </a>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

@@ -67,16 +67,16 @@ export default function FailureDrills() {
         <div className="readiness-meter" aria-hidden="true">
           <span className="readiness-meter-fill" style={{ width: `${progressPct}%` }} />
         </div>
-        <div className="drill-summary-actions">
-          {answeredCount === FAILURE_DRILLS.length && (
-            <button type="button" className="btn btn-solid btn-sm" onClick={copyScore}>
-              {copied ? 'Score copied' : 'Copy shareable score'}
-            </button>
-          )}
-          {answeredCount > 0 && (
+        {answeredCount > 0 && (
+          <div className="drill-summary-actions">
+            {answeredCount === FAILURE_DRILLS.length && (
+              <button type="button" className="btn btn-solid btn-sm" onClick={copyScore}>
+                {copied ? 'Score copied' : 'Copy shareable score'}
+              </button>
+            )}
             <button type="button" className="btn-text small" onClick={reset}>Reset drills</button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       <ol className="drill-list">
@@ -128,7 +128,6 @@ export default function FailureDrills() {
                     <a className="link" href={`/stories/${drill.storyId}`}>
                       Read case: {drill.storyTitle} ({drill.storyTier})
                     </a>
-                    <span className="muted">·</span>
                     <a className="link" href={`/templates/${drill.templateSlug}`}>
                       Template: {drill.templateTitle}
                     </a>
@@ -142,7 +141,7 @@ export default function FailureDrills() {
 
       {answeredCount === FAILURE_DRILLS.length && (
         <div className="panel stack-12">
-          <p className="h2 nums">Final score: {correctCount} / {FAILURE_DRILLS.length}</p>
+          <p className="h2">Final score: {correctCount} / {FAILURE_DRILLS.length}</p>
           <p className="muted">
             {correctCount >= 8
               ? 'Strong instincts—you caught the exact failure patterns behind most enterprise AI rollbacks.'

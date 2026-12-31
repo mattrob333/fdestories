@@ -50,7 +50,7 @@ const jsonLd = [
   <header class="stack-16">
     <Breadcrumb items={[{ name: 'Playbooks', href: '/playbooks' }, { name: playbook.title }]} />
     <h1 class="h-page">{playbook.title}</h1>
-    <p class="byline nums">
+    <p class="byline">
       Playbook by FDE Stories
       <span class="sep">{playbook.minutes} min read</span>
       {playbook.cited.length > 0 && <span class="sep">{plural(playbook.cited.length, 'story', 'stories')} cited</span>}

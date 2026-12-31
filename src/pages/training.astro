@@ -19,6 +19,7 @@ const jsonLd = breadcrumbJsonLd([
 ---
 <BaseLayout title={title} description={description} path="/training" jsonLd={jsonLd} current="training">
   <div class="wrap page">
+    <div class="page-narrow">
     <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'Training' }]} />
 
     <header class="measure stack-16" style="margin-top: 16px">
@@ -27,7 +28,7 @@ const jsonLd = breadcrumbJsonLd([
         Ten 60-second multiple-choice drills built from real war stories, followed by a free 7-day crash course covering the exact bottlenecks that break enterprise AI deployments.
       </p>
       <p class="hero-stat">
-        <b>10</b> real failure drills · <b>7</b> daily modules · <b>100%</b> free &amp; ungated
+        <span class="whitespace-nowrap"><b>10</b> real failure drills</span>&nbsp;· <span class="whitespace-nowrap"><b>7</b> daily modules</span>&nbsp;· <span class="whitespace-nowrap"><b>100%</b> free &amp; ungated</span>
       </p>
       <div class="template-hero-actions">
         <a class="btn btn-solid" href="#drills">Start 10 failure drills</a>
@@ -58,7 +59,7 @@ const jsonLd = breadcrumbJsonLd([
           <li class="course-day" data-course-day={mod.slug}>
             <div class="course-day-head">
               <div>
-                <p class="small muted nums">Day {mod.day} · {mod.painStat}</p>
+                <p class="small muted">Day {mod.day} · {mod.painStat}</p>
                 <h3 class="h3" style="margin-top: 4px">{mod.title}</h3>
               </div>
               <label class="course-check-toggle small">
@@ -100,6 +101,7 @@ const jsonLd = breadcrumbJsonLd([
 
     <div style="margin-top: 48px">
       <CommunitySubscribe context="training" />
+    </div>
     </div>
   </div>
 </BaseLayout>

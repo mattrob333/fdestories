@@ -41,14 +41,10 @@ const jsonLd = [
           <span class="pulse-dot" aria-hidden="true"></span>
           <span>
             <b>Updated daily</b>
-            {' · '}Last sync <time datetime={feed.updated_at} data-relative-time>{fallbackDate}</time>
-            {' · '}<b>{feed.total_count.toLocaleString('en-US')}</b> open {feed.total_count === 1 ? 'role' : 'roles'}
-            {' · '}<b>{feed.company_count.toLocaleString('en-US')}</b> {feed.company_count === 1 ? 'company' : 'companies'}
-            {feed.remote_count > 0 && (
-              <Fragment>{' · '}<b>{feed.remote_count.toLocaleString('en-US')}</b> remote</Fragment>
-            )}
-            {feed.salary_count > 0 && (
-              <Fragment>{' · '}<b>{feed.salary_count.toLocaleString('en-US')}</b> with listed pay</Fragment>
+            {' · '}Last sync <time datetime={feed.updated_at} data-relative-time>{fallbackDate}</time>{'\u00a0· '}<span class="whitespace-nowrap"><b>{feed.total_count.toLocaleString('en-US')}</b> open {feed.total_count === 1 ? 'role' : 'roles'}</span>{'\u00a0· '}<span class="whitespace-nowrap"><b>{feed.company_count.toLocaleString('en-US')}</b> {feed.company_count === 1 ? 'company' : 'companies'}</span>{feed.remote_count > 0 && (
+              <Fragment>{'\u00a0· '}<span class="whitespace-nowrap"><b>{feed.remote_count.toLocaleString('en-US')}</b> remote</span></Fragment>
+            )}{feed.salary_count > 0 && (
+              <Fragment>{'\u00a0· '}<span class="whitespace-nowrap"><b>{feed.salary_count.toLocaleString('en-US')}</b> with listed pay</span></Fragment>
             )}
           </span>
         </p>

@@ -578,7 +578,7 @@ export default function StoryExplorer({ initial, total, options, software, dataU
               >
                 Load more
               </button>
-              <p className="muted nums">
+              <p className="muted">
                 Showing {Math.min(rows.length, shown).toLocaleString('en-US')} of {shown.toLocaleString('en-US')}
               </p>
             </div>

@@ -76,7 +76,7 @@ export default function StudyPanel({ storyId }: StudyPanelProps) {
             maxLength={NOTE_MAX}
             onChange={(e) => onNote(e.target.value)}
           />
-          <p className="small muted nums" aria-live="polite">
+          <p className="small muted" aria-live="polite">
             {note.length.toLocaleString('en-US')} of {NOTE_MAX.toLocaleString('en-US')} characters{saved ? '. Saved.' : ''}
           </p>
         </details>

@@ -90,7 +90,7 @@ export default function RiskBriefBox() {
   const visibleStories = unlocked ? parsed.matchedStories.slice(0, 6) : parsed.matchedStories.slice(0, 2);
 
   return (
-    <section className="risk-brief-panel stack-16" aria-labelledby="risk-brief-title">
+    <section className="risk-brief-panel" aria-labelledby="risk-brief-title">
       <div className="stack-8">
         <p className="eyebrow eyebrow-accent">Custom Call #1 Risk Brief</p>
         <h2 id="risk-brief-title" className="h2">Paste your client’s stack—get the closest war stories</h2>
@@ -142,7 +142,7 @@ export default function RiskBriefBox() {
             {parsed.platforms.map((p) => (
               <span key={p.slug} className="tag">{p.label}</span>
             ))}
-            <span className="small muted nums">
+            <span className="small muted">
               {parsed.totalMatches} matching {parsed.totalMatches === 1 ? 'postmortem' : 'postmortems'}
             </span>
           </div>

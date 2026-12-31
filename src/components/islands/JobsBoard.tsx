@@ -357,7 +357,7 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
       </div>
 
       <div className="jobs-summary-bar">
-        <p className="small muted nums">
+        <p className="small muted">
           <strong>{filtered.length.toLocaleString('en-US')}</strong> {filtered.length === 1 ? 'role' : 'roles'}
           {hasFilters && feed.total_count !== filtered.length && ` of ${feed.total_count.toLocaleString('en-US')}`}
         </p>
@@ -410,7 +410,7 @@ export default function JobsBoard({ feed }: JobsBoardProps) {
                         </span>
                       )}
                       {job.salary_display && (
-                        <span className="job-pay-pill nums">{compactSalary(job.salary_display)}</span>
+                        <span className="job-pay-pill">{compactSalary(job.salary_display)}</span>
                       )}
                       {job.employment_type && job.employment_type !== 'Unspecified' && (
                         <span className="small muted">{job.employment_type}</span>

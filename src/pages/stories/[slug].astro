@@ -40,7 +40,7 @@ const { html, headings } = processStoryHtml(rendered.html, (rendered.metadata?.h
 
 const brief = story.depth === 'brief';
 const contrast = getContrast(story);
-const showLede = !(brief && ledeRepeatsContext(story));
+const showLede = !ledeRepeatsContext(story);
 const tocHeadings = [
   ...(contrast ? [{ depth: 2, slug: 'expected', text: 'Expected vs. what happened' }] : []),
   ...headings.filter((h) => h.depth === 2),

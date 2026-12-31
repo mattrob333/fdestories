@@ -131,10 +131,10 @@ const description =
                   </th>
                   <td data-label="What it holds">{r.holds}</td>
                   <td data-label="Best for">{r.best}</td>
-                  <td class="nums" data-label="Size">
+                  <td data-label="Size">
                     {about(r.bytes, r.each)}
                     {tokens(r.bytes) > 200_000 && (
-                      <span style="display: block">Too large for many context windows. Start with <span class="mono">llms.txt</span>.</span>
+                      <span class="small muted" style="display: block">Large. Start with <span class="mono">llms.txt</span>.</span>
                     )}
                   </td>
                 </tr>

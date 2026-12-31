@@ -63,16 +63,15 @@ const pendingScript = `(function(){try{var p=new URLSearchParams(location.search
         </p>
         <p class="hero-stat">
           {stats.map(([n, word], i) => (
-            <Fragment>{i > 0 && ' · '}<b>{n.toLocaleString('en-US')}</b> {word}</Fragment>
+            <Fragment>{i > 0 && '\u00a0· '}<span class="whitespace-nowrap"><b>{n.toLocaleString('en-US')}</b> {word}</span></Fragment>
           ))}
         </p>
         <a class="hero-pulse" href="/about#how-stories-are-made">
           <span class="pulse-dot" aria-hidden="true"></span>
           <span>
             <b>Updated continuously</b>
-            {' · '}Last sync <time datetime={pipeline.lastSyncedAt} data-relative-time>{pipeline.fallbackDate}</time>
-            {pipeline.screened > pipeline.published && (
-              <Fragment>{' · '}<b>{pipeline.screened.toLocaleString('en-US')}</b> sources screened{' · '}<b>{pipeline.rejectPct}%</b> filtered out</Fragment>
+            {' · '}Last sync <time datetime={pipeline.lastSyncedAt} data-relative-time>{pipeline.fallbackDate}</time>{pipeline.screened > pipeline.published && (
+              <Fragment>{'\u00a0· '}<span class="whitespace-nowrap"><b>{pipeline.screened.toLocaleString('en-US')}</b> sources screened</span>{'\u00a0· '}<span class="whitespace-nowrap"><b>{pipeline.rejectPct}%</b> filtered out</span></Fragment>
             )}
             {pipeline.inQueue > 0 && (
               <Fragment>{' · '}<b>{pipeline.inQueue.toLocaleString('en-US')}</b> in queue</Fragment>

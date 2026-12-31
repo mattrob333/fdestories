@@ -1,0 +1,49 @@
+---
+import { ArrowRight } from 'lucide-react';
+
+interface Props {
+  jobsCount: number;
+  templatesCount: number;
+  playbooksCount: number;
+}
+
+const { jobsCount, templatesCount, playbooksCount } = Astro.props;
+const rows = [
+  {
+    idx: '01',
+    label: 'BECOME AN FDE',
+    desc: `10 failure drills · 7-day course · ${jobsCount.toLocaleString('en-US')} open roles`,
+    href: '/training',
+  },
+  {
+    idx: '02',
+    label: 'BE A BETTER FDE',
+    desc: `Deployment review · ${templatesCount} templates · ${playbooksCount} playbooks`,
+    href: '/readiness',
+  },
+  {
+    idx: '03',
+    label: 'HIRE AN FDE',
+    desc: 'Feature a role or request a stack-matched scenario assessment',
+    href: '/hire',
+  },
+];
+---
+<div class="intent-router-wrap">
+  <nav class="intent-router" aria-label="Choose your path">
+    {rows.map((row) => (
+      <a class="intent-row" href={row.href}>
+        <span class="intent-idx nums" aria-hidden="true">{row.idx}</span>
+        <span class="intent-body">
+          <span class="intent-label">{row.label}</span>
+          <span class="intent-desc">{row.desc}</span>
+        </span>
+        <ArrowRight aria-hidden="true" className="intent-arrow" />
+      </a>
+    ))}
+  </nav>
+  <p class="intent-foot">
+    Need an enterprise AI deployment audited or mapped rather than studied?{' '}
+    <a class="link" href="/about#working-with-us">See how Tier 4 Intelligence and DutyGraph fit →</a>
+  </p>
+</div>

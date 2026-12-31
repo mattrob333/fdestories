@@ -2,11 +2,17 @@
 import { SITE } from '../data/maintainer';
 import { TIERS, UNRATED } from '../data/tiers';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getGraphData } from '../lib/graph';
 import { getPipelineStats } from '../lib/pipeline-stats';
 import { getStories } from '../lib/stories';
 
 const stories = await getStories();
 const pipeline = getPipelineStats(stories.length);
+const graph = getGraphData();
+const graphExtracted = graph?.counts.stories_extracted ?? 0;
+const graphSkipped = graph?.counts.stories_skipped ?? 0;
+const graphProcessed = graphExtracted + graphSkipped;
+const graphTotal = graph?.counts.stories_total ?? stories.length;
 const tiers = [...Object.values(TIERS), UNRATED];
 const description =
   'How FDE Stories is made, what the evidence tiers mean, how the content is licensed, how to ask for a correction, and who maintains it.';
@@ -68,6 +74,11 @@ const description =
         <p>
           Summaries can contain errors. A summary is a pointer to the source, not a replacement for it, so check the original before you rely on a detail or a number.
         </p>
+        {graph && (
+          <p>
+            <strong>Causal graph coverage:</strong> {graphExtracted.toLocaleString('en-US')} stories currently have structured causal graph nodes extracted (root causes, solution patterns, and suggested eval tests). Another {graphSkipped.toLocaleString('en-US')} stories were reviewed and marked skipped because they lacked a concrete cause-and-fix mechanism, bringing processed coverage to {graphProcessed.toLocaleString('en-US')} of {graphTotal.toLocaleString('en-US')} stories.
+          </p>
+        )}
       </section>
 
       <section id="evidence" aria-labelledby="evidence-title">
@@ -113,6 +124,15 @@ const description =
         <p>
           Hit a real enterprise AI failure or built a reliable workaround? Share a redacted write-up or a link to a public postmortem by <a class="link" href={SITE.issues}>opening an issue on GitHub</a>. Strip client names, credentials, and confidential metrics before posting.
         </p>
+      </section>
+
+      <section id="working-with-us" aria-labelledby="working-title">
+        <h2 id="working-title">Working with us</h2>
+        <ul>
+          <li><strong>FDE Stories:</strong> Free and open source (MIT code, CC BY 4.0 summaries, taxonomy, and causal graph exports). All stories, templates, drills, and deployment reviews stay free.</li>
+          <li><strong>Tier 4 Intelligence:</strong> Maintained by Matt Roberson; runs fixed-scope AI deployment diagnostics and implementation engagements by request.</li>
+          <li><strong>DutyGraph (v0.3.0 hosted advisor pilot):</strong> Maps team duties, handoffs, constraints, and hours in scope through founder-assisted discovery pilots. Current boundaries: DutyGraph has no live identity, ticketing, or ERP connectors (demo connectors are simulated), no reviewer SSO, no web AI connector OAuth, no automated runtime agent execution or enforcement, no Snapshot Share links, and no GitHub push. Opportunities are sized in hours in scope only, never dollars or ROI. Commercial outcomes are unproven.</li>
+        </ul>
       </section>
 
       <section id="maintainer" aria-labelledby="maintainer-title">

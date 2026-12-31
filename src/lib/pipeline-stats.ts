@@ -45,7 +45,12 @@ export function getPipelineStats(publishedCount: number): PipelineStats {
   const inQueue = typeof raw.sources_in_queue === 'number' && Number.isFinite(raw.sources_in_queue)
     ? Math.max(0, Math.floor(raw.sources_in_queue))
     : 0;
-  const filteredOut = Math.max(0, screened - published);
+  const rawRejected = typeof raw.sources_rejected === 'number' && Number.isFinite(raw.sources_rejected)
+    ? Math.max(0, Math.floor(raw.sources_rejected))
+    : null;
+  const filteredOut = rawRejected !== null
+    ? Math.min(screened, rawRejected)
+    : Math.max(0, screened - published);
   const rejectPct = screened > 0 ? Math.round((filteredOut / screened) * 100) : 0;
   const candidateDate = typeof raw.last_synced_at === 'string' && !Number.isNaN(new Date(raw.last_synced_at).getTime())
     ? raw.last_synced_at

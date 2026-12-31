@@ -1,8 +1,8 @@
 ---
-import { ArrowRight, ChevronDown, FileText, GraduationCap, ShieldAlert } from 'lucide-react';
 import BrowseDirectory from '../components/BrowseDirectory.astro';
 import CommunitySubscribe from '../components/CommunitySubscribe.astro';
 import FeaturedStory from '../components/FeaturedStory.astro';
+import IntentRouter from '../components/IntentRouter.astro';
 import StoryExplorer from '../components/islands/StoryExplorer';
 import { FEATURED } from '../data/featured';
 import { SITE } from '../data/maintainer';
@@ -10,17 +10,20 @@ import { AI_FILES, PROMPTS } from '../data/prompts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { buildFeaturedPool, pickDailyFeatured, toFeaturedPoolItem } from '../lib/featured';
 import { getStoryGraph } from '../lib/graph';
+import { getJobsFeed } from '../lib/jobs';
 import { websiteJsonLd } from '../lib/jsonld';
 import { getPlaybooks } from '../lib/playbooks';
 import { getPipelineStats } from '../lib/pipeline-stats';
 import { getStories, toExplorerStory } from '../lib/stories';
 import { getTagIndex, toOption } from '../lib/tags';
 import { getTemplates } from '../lib/templates';
+import { ChevronDown } from 'lucide-react';
 import { EXPLORER_PARAMS } from '../lib/url-state';
 
 const [stories, playbooks, templates, index] = await Promise.all([
   getStories(), getPlaybooks(), getTemplates(), getTagIndex(),
 ]);
+const jobsFeed = getJobsFeed();
 const pipeline = getPipelineStats(stories.length);
 const byId = new Map(stories.map((s) => [s.id, s]));
 const featuredPool = buildFeaturedPool(stories, 60, (id) => getStoryGraph(id) !== null);
@@ -61,6 +64,11 @@ const pendingScript = `(function(){try{var p=new URLSearchParams(location.search
         <p class="lede muted measure">
           <span class="strong">Marketing snake oil and bullshit filtered out.</span> Real deployment stories from forward-deployed engineers—every account linked to its source and graded on evidence strength. Free and open source.
         </p>
+        <IntentRouter
+          jobsCount={jobsFeed.total_count}
+          templatesCount={templates.length}
+          playbooksCount={playbooks.length}
+        />
         <p class="hero-stat">
           {stats.map(([n, word], i) => (
             <Fragment>{i > 0 && '\u00a0· '}<span class="whitespace-nowrap"><b>{n.toLocaleString('en-US')}</b> {word}</span></Fragment>
@@ -158,33 +166,6 @@ const pendingScript = `(function(){try{var p=new URLSearchParams(location.search
         </div>
       </details>
       <script>import '../scripts/prompt-builder';</script>
-    </section>
-
-    <section class="field-tools-strip" aria-label="FDE Field Kit and tools">
-      <a class="field-tool-card" href="/templates">
-        <span class="field-tool-head">
-          <span class="field-tool-icon" aria-hidden="true"><FileText /></span>
-          <span class="field-tool-label">Field templates · {templates.length} docs</span>
-        </span>
-        <span class="field-tool-title">Pilot Charter, RACI, InfoSec &amp; Golden Eval Kit</span>
-        <span class="field-tool-meta">Copy-paste Markdown + CSV <ArrowRight aria-hidden="true" /></span>
-      </a>
-      <a class="field-tool-card" href="/readiness">
-        <span class="field-tool-head">
-          <span class="field-tool-icon" aria-hidden="true"><ShieldAlert /></span>
-          <span class="field-tool-label">Interactive diagnostic</span>
-        </span>
-        <span class="field-tool-title">2-minute pilot pre-mortem scorer</span>
-        <span class="field-tool-meta">Instant score &amp; matched cases <ArrowRight aria-hidden="true" /></span>
-      </a>
-      <a class="field-tool-card" href="/training">
-        <span class="field-tool-head">
-          <span class="field-tool-icon" aria-hidden="true"><GraduationCap /></span>
-          <span class="field-tool-label">Free practice</span>
-        </span>
-        <span class="field-tool-title">10 failure drills &amp; 7-day FDE crash course</span>
-        <span class="field-tool-meta">Learn from real postmortems <ArrowRight aria-hidden="true" /></span>
-      </a>
     </section>
 
     <section id="explorer" class="explorer-section" aria-labelledby="explorer-title">

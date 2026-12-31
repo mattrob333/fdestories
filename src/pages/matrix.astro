@@ -3,11 +3,16 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import CommunitySubscribe from '../components/CommunitySubscribe.astro';
 import RiskBriefBox from '../components/islands/RiskBriefBox';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getGraphData } from '../lib/graph';
 import { breadcrumbJsonLd, collectionJsonLd } from '../lib/jsonld';
 import { getStories, type Story } from '../lib/stories';
 import { getTagIndex, type Tag } from '../lib/tags';
 
 const [stories, index] = await Promise.all([getStories(), getTagIndex()]);
+const graph = getGraphData();
+const graphExtracted = graph?.counts.stories_extracted ?? 0;
+const graphSkipped = graph?.counts.stories_skipped ?? 0;
+const graphProcessed = graphExtracted + graphSkipped;
 const total = stories.length;
 const isStrong = (s: Story) => s.tier === 1 || s.tier === 2;
 const strongTotal = stories.filter(isStrong).length;
@@ -130,6 +135,11 @@ const cards = [
       <p class="lede muted">
         Which failure modes, pain points, and blockers show up most often across real enterprise AI deployments. Every bar opens the matching filtered stories.
       </p>
+      {graph && (
+        <p class="small muted">
+          Causal graph: {graphExtracted.toLocaleString('en-US')} stories have extracted root causes, solution patterns, and suggested eval tests; {graphSkipped.toLocaleString('en-US')} were reviewed and marked skipped for lacking a concrete cause-and-fix pair ({graphProcessed.toLocaleString('en-US')} of {total.toLocaleString('en-US')} processed).
+        </p>
+      )}
     </header>
 
     <section class="matrix-kpis" style="margin-top: 32px" aria-label="Library summary">

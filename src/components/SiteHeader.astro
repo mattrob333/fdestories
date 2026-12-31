@@ -1,22 +1,59 @@
 ---
-import { Menu, Search } from 'lucide-react';
+import { ChevronDown, Menu, Search } from 'lucide-react';
 import { SITE } from '../data/maintainer';
 import BrandMark from './BrandMark.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props { current?: string }
 const { current } = Astro.props;
-const NAV = [
-  { href: '/#explorer', label: 'Stories', key: 'stories' },
-  { href: '/templates', label: 'Templates', key: 'templates' },
-  { href: '/playbooks', label: 'Playbooks', key: 'playbooks' },
-  { href: '/readiness', label: 'Readiness', key: 'readiness' },
-  { href: '/training', label: 'Training', key: 'training' },
-  { href: '/matrix', label: 'Matrix', key: 'matrix' },
-  { href: '/jobs', label: 'Jobs', key: 'jobs' },
-  { href: '/ai', label: 'Use with AI', key: 'ai' },
-  { href: '/about', label: 'About', key: 'about' },
+
+interface NavItem {
+  href: string;
+  label: string;
+  key: string;
+}
+
+interface NavGroup {
+  key: string;
+  label: string;
+  caption: string;
+  items: NavItem[];
+}
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    key: 'stories',
+    label: 'Stories',
+    caption: '// the archive',
+    items: [
+      { href: '/#explorer', label: 'Find a story', key: 'stories' },
+      { href: '/matrix', label: 'Pitfall matrix', key: 'matrix' },
+      { href: '/ai', label: 'Use with AI', key: 'ai' },
+      { href: '/about', label: 'About', key: 'about' },
+    ],
+  },
+  {
+    key: 'learn',
+    label: 'Learn',
+    caption: '// become an FDE',
+    items: [
+      { href: '/training', label: 'Failure drills & 7-day course', key: 'training' },
+      { href: '/playbooks', label: 'Field playbooks', key: 'playbooks' },
+    ],
+  },
+  {
+    key: 'kit',
+    label: 'Field Kit',
+    caption: '// run deployments',
+    items: [
+      { href: '/readiness', label: 'Deployment review', key: 'readiness' },
+      { href: '/reviews/customer-support', label: 'Customer support review', key: 'cs-review' },
+      { href: '/templates', label: 'Field templates', key: 'templates' },
+    ],
+  },
 ];
+
+const isGroupActive = (group: NavGroup) => group.items.some((item) => item.key === current);
 ---
 <header class="site-header">
   <div class="wrap site-header-inner">
@@ -24,11 +61,26 @@ const NAV = [
       <BrandMark size={26} />
       <span class="wordmark-text" aria-hidden="true"><strong>fde</strong><span class="wordmark-slash">/</span><span>stories</span></span>
     </a>
+
     <nav class="site-nav" aria-label="Main">
-      {NAV.map((item) => (
-        <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>
+      {NAV_GROUPS.map((group) => (
+        <details class="nav-dropdown" name="site-nav" data-menu>
+          <summary class="nav-dropdown-trigger" aria-current={isGroupActive(group) ? 'true' : undefined}>
+            <span>{group.label}</span>
+            <ChevronDown aria-hidden="true" className="nav-chevron" />
+          </summary>
+          <div class="nav-dropdown-panel">
+            <p class="nav-dropdown-caption">{group.caption}</p>
+            {group.items.map((item) => (
+              <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>
+            ))}
+          </div>
+        </details>
       ))}
+      <a href="/jobs" aria-current={current === 'jobs' ? 'page' : undefined}>Jobs</a>
+      <a class="nav-hire-link" href="/hire" aria-current={current === 'hire' ? 'page' : undefined}>Hire</a>
     </nav>
+
     <div class="header-tools">
       <a class="icon-btn" href="/?focus=search#explorer" data-search-link aria-label="Search stories" aria-keyshortcuts="/">
         <Search aria-hidden="true" />
@@ -42,10 +94,19 @@ const NAV = [
       <details class="nav-menu" data-menu>
         <summary class="icon-btn" aria-label="Menu"><Menu aria-hidden="true" /></summary>
         <nav class="nav-menu-list" aria-label="Main, compact">
-          {NAV.map((item) => (
-            <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>
+          <div class="nav-menu-pinned">
+            <a class="btn btn-sm" href="/jobs" aria-current={current === 'jobs' ? 'page' : undefined}>Jobs</a>
+            <a class="btn btn-solid btn-sm" href="/hire" aria-current={current === 'hire' ? 'page' : undefined}>Hire</a>
+          </div>
+          {NAV_GROUPS.map((group) => (
+            <div class="nav-menu-group">
+              <p class="nav-menu-section-label">{group.label}</p>
+              {group.items.map((item) => (
+                <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>
+              ))}
+            </div>
           ))}
-          <a href={SITE.repo}>GitHub</a>
+          <a class="nav-menu-gh" href={SITE.repo}>GitHub</a>
         </nav>
       </details>
     </div>

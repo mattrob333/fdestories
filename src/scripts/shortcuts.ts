@@ -54,11 +54,11 @@ document.addEventListener('keydown', (e) => {
   if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
 
   if (e.key === 'Escape') {
-    // Native dialogs close themselves. The header menu is a <details>, so it needs help.
-    const menu = document.querySelector<HTMLDetailsElement>('details[data-menu][open]');
-    if (menu) {
-      menu.open = false;
-      menu.querySelector('summary')?.focus();
+    // Native dialogs close themselves. Header menus are <details>, so close all open ones.
+    const openMenus = [...document.querySelectorAll<HTMLDetailsElement>('details[data-menu][open]')];
+    if (openMenus.length) {
+      for (const menu of openMenus) menu.open = false;
+      openMenus[0]?.querySelector('summary')?.focus();
     }
     return;
   }

@@ -1,0 +1,47 @@
+{
+  "story_id": "always-on-grounded-and-going-agentic-how-tgs-built-scout",
+  "deployment_cluster": "tgs-scout",
+  "workflow": "Troubleshooting failed processing jobs across time zones",
+  "failure_mode": "Resolution knowledge was fragmented across permissioned systems and expert memory, stalling after-hours failures.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Documentation in four systems differed in search and freshness and no team captured the whole workflow."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Key troubleshooting steps lived undocumented with a few senior experts."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Entitlements attached to each chunk and filtered before the model sees content."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Actions require confirmation and high-impact ones need human review."
+    },
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "A geoscientist council prioritized use cases, validated design and piloted before phased rollout."
+    }
+  ],
+  "eval_tests": [
+    "Query as a user without access to a source page and assert none of its content is returned.",
+    "Ask about an undocumented error and assert the agent declines to give a definitive fix."
+  ],
+  "constraints": [
+    "Each source system's access controls must be respected.",
+    "High-impact actions require human review before execution."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.75
+}

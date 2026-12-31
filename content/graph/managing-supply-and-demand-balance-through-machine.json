@@ -1,0 +1,32 @@
+{
+  "story_id": "managing-supply-and-demand-balance-through-machine",
+  "deployment_cluster": "doordash-mobilization",
+  "workflow": "DoorDash allocates incentives ahead of anticipated gaps between delivery demand and available Dashers",
+  "failure_mode": "Daily totals can conceal a shortage at dinner when there was excess supply at breakfast.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Daily aggregation can offset shortages against surpluses in unrelated periods."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "DoorDash defined required delivery hours for each region and time period as the basis for decisions."
+    }
+  ],
+  "eval_tests": [
+    "Compare daily totals with meal-period gaps when breakfast surplus offsets a dinner shortage."
+  ],
+  "constraints": [
+    "Forecast regions must correspond to areas where Dashers sign up."
+  ],
+  "custom_glue_built": [
+    "Regional LightGBM forecasting pipeline for Dasher mobilization"
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

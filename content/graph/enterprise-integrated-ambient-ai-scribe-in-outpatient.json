@@ -1,0 +1,30 @@
+{
+  "story_id": "enterprise-integrated-ambient-ai-scribe-in-outpatient",
+  "deployment_cluster": "toronto-outpatient-psychiatry",
+  "workflow": "Draft outpatient psychiatry notes inside the hospital record",
+  "failure_mode": "In simulated encounters the scribe left structured psychiatric assessments empty. Drafts sometimes used the wrong pronouns and dropped or misspelled uncommon names. Some drafts framed a diagnosis early enough to raise concern that the wording could influence the clinician reviewing it.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "The mismatch between a general primary care model and specialty documentation may explain some gaps, although the study did not isolate its effect."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "The hospital ran at least 57 component and script tests, including eight simulated psychiatric scripts, before live encounters."
+    }
+  ],
+  "eval_tests": [
+    "Replay a psychiatric script and compare pronouns, medications and structured assessment fields with the script."
+  ],
+  "constraints": [
+    "Consent depends on patient capacity and can vary with illness."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.81
+}

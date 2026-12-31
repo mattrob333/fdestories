@@ -1,0 +1,50 @@
+{
+  "story_id": "bayezian-limited-deploying-agentic-ai-for-clinical-trial",
+  "deployment_cluster": "bayezian-deviation-agents",
+  "workflow": "Detecting clinical trial protocol deviations across specialized agents",
+  "failure_mode": "Protocol context was lost between agent steps, producing false alarms and dropped or misclassified deviations.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Allowable time windows held in memory were not applied at the moment of evaluation."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Date window arithmetic was left to agent reasoning."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Specialized agents per rule type with structured memory snapshots and stronger handoff signals."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Detected deviations are escalated with human oversight."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Compute visit windows in code before an agent can raise a deviation."
+    }
+  ],
+  "eval_tests": [
+    "Record a test inside the allowed window on a non-nominal day and assert no deviation is raised.",
+    "Trace a known deviation across every handoff and assert its classification is unchanged."
+  ],
+  "constraints": [
+    "Escalations need human review.",
+    "Behaviour must stay traceable and reproducible for regulatory purposes."
+  ],
+  "custom_glue_built": [
+    "Lightweight Python multi-agent pipeline with FAISS protocol retrieval and document routing",
+    "Structured memory snapshots passed between agents"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.75
+}

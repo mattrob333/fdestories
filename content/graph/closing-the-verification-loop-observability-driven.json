@@ -1,0 +1,33 @@
+{
+  "story_id": "closing-the-verification-loop-observability-driven",
+  "deployment_cluster": "datadog-redis-rust-verification",
+  "workflow": "Check agent-written Redis-compatible code in staging",
+  "failure_mode": "Some error responses diverged from Redis in ways that looked reasonable but were incorrect for compatibility. Early tests also missed timing-dependent behavior. A staging shadow cluster showed comparable latency but initially used eight times as much memory as Redis 8.4. Datadog attributed part of the difference to startup buffer allocation tuned for a microbenchmark.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Early tests failed to catch compatibility deviations and timing-dependent cases."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "The shadow cluster received the same cache workload as its Redis counterpart for comparison."
+    }
+  ],
+  "eval_tests": [
+    "Compare responses and memory usage between the candidate and Redis 8.4 under identical mirrored traffic."
+  ],
+  "constraints": [
+    "The cited memory and latency observations came from staging."
+  ],
+  "custom_glue_built": [
+    "Shadow-state oracle comparing responses after each operation",
+    "Protocol invariants shared across simulation and formal checks"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

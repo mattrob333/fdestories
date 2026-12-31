@@ -1,0 +1,44 @@
+{
+  "story_id": "hill-climbing-inkling-2-mini-inference-on-one-rtx-pro-6000",
+  "deployment_cluster": "inkling-mini-serving",
+  "workflow": "Optimizing single-GPU inference serving and deploying it to an endpoint",
+  "failure_mode": "Published recipes did not cover the target GPU and naive benchmark timing gave misleading readings.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Serving recipes targeted a different GPU architecture and memory flags were required to start."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Kernel compilation during timed requests distorted prefill results."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Controlled benchmarks with long-context, concurrency and greedy-equivalence checks before declaring a winner."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Measured decode, aggregate throughput, prefill and time to first token from server usage counts."
+    }
+  ],
+  "eval_tests": [
+    "Require greedy outputs to be byte-identical with and without speculation.",
+    "Re-run any claimed gain against fresh controls before adopting it."
+  ],
+  "constraints": [
+    "The serving change had to leave the output distribution unchanged.",
+    "One 96 GB GPU with a 262,144 maximum model length."
+  ],
+  "custom_glue_built": [
+    "Benchmark driver of about 150 lines that starts configs, warms up, benchmarks and logs each run"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

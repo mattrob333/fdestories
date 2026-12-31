@@ -1,0 +1,33 @@
+{
+  "story_id": "how-do-we-make-databricks-genie-reliable-enough-everforth",
+  "deployment_cluster": "everforth-apex-genie-apps",
+  "workflow": "Natural-language questions over governed operational data",
+  "failure_mode": "Variations in how users asked the same question could yield different queries and answers. Some requests produced no SQL. Others returned plausible numbers from subtly incorrect joins. The user interface could sit waiting while a query ran, and service success in the audit logs did not establish answer correctness. These problems were harder to see in demonstrations than in operational use.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Broad spaces exposed ambiguous tables and joins, yielding inconsistent SQL."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Narrow spaces expose selected tables and certified metrics while generated queries remain inspectable."
+    }
+  ],
+  "eval_tests": [
+    "Ask equivalent phrasings of one metric question and compare the results with the certified warehouse query."
+  ],
+  "constraints": [
+    "Audit-log request success does not measure correctness."
+  ],
+  "custom_glue_built": [
+    "Genie Space Manager over audit logs",
+    "Agent Supervisor for routing questions to scoped Genie spaces"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

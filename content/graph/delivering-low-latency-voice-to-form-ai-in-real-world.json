@@ -1,0 +1,32 @@
+{
+  "story_id": "delivering-low-latency-voice-to-form-ai-in-real-world",
+  "deployment_cluster": "delivering-low-latency-voice-to-form-ai-in-real-world",
+  "workflow": "Salesforce turns technician speech into editable form fields",
+  "failure_mode": "Real speech contains abbreviations, trade terminology and relative dates.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Real speech contains abbreviations, trade terminology and relative dates. Forms differ by customer, and fields with similar names can have different constraints. Accents and noise from traffic or machinery can change transcription quality. A field value can therefore be wrong even when the transcript sounds plausible, and repeated network requests can add delay."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "The team transcribed audio on-device and sent only text and field metadata for cloud-based mapping in one round trip. Technicians could edit the transcript before submitting it and undo field edits afterward. The team collected authentic utterances during ride-alongs and replayed them with different noise profiles, classifying errors by transcription, interpretation or field assignment. It reports 85% field-level accuracy and completion in under 15 seconds."
+    }
+  ],
+  "eval_tests": [
+    "Replay utterances containing relative dates under different noise profiles and check the target field and normalized value."
+  ],
+  "constraints": [
+    "Raw voice audio is discarded after on-device transcription."
+  ],
+  "custom_glue_built": [
+    "Voice Utterance Library with technician clips and noise-profile replay"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

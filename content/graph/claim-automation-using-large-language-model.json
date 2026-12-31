@@ -1,0 +1,30 @@
+{
+  "story_id": "claim-automation-using-large-language-model",
+  "deployment_cluster": "claim-automation-using-large-language-model",
+  "workflow": "Fine-tuning a local model for warranty claim recommendations",
+  "failure_mode": "The researchers found that commercial general-purpose and prompt-based models performed worse than a domain-adapted model on the task.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "General-purpose and prompted comparison models were less accurate on domain-specific corrective-action recommendations."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "The researchers adapted pretrained models with LoRA for a narrowly scoped local recommendation component."
+    }
+  ],
+  "eval_tests": [
+    "Compare local and general-purpose recommendations against historical corrective actions using semantic scores and human review."
+  ],
+  "constraints": [
+    "Claims narratives are sensitive and the module has a bounded decision-support role."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

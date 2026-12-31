@@ -1,0 +1,50 @@
+{
+  "story_id": "timetox-an-llm-based-pipeline-for-automated-extraction-of",
+  "deployment_cluster": "timetox",
+  "workflow": "Extracting per-arm contact days from clinical trial protocol schedules",
+  "failure_mode": "The design that dominated synthetic accuracy was less reproducible on real protocols, and arm names varied between runs.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Synthetic benchmark accuracy did not predict behavior on real protocol documents."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "inferred",
+      "note": "Schedule tables are dense, multi-page and inconsistently formatted."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Validated against clinician-verified synthetic schedules and assessed stability on real protocols."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Position-based arm matching and multi-run consensus before aggregation."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Have clinicians verify a sample of real protocol extractions, including stable ones."
+    }
+  ],
+  "eval_tests": [
+    "Run each protocol three times and flag any arm whose interquartile range exceeds 3 days.",
+    "Compare extracted contact days with clinician values on a sample of real protocols."
+  ],
+  "constraints": [
+    "Schedule tables have no unified format.",
+    "Ground truth is scarce for real protocols."
+  ],
+  "custom_glue_built": [
+    "Position-based arm matching consensus across extraction runs",
+    "Generator of synthetic schedules with clinician-verified time toxicity values"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

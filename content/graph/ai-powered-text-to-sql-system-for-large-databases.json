@@ -1,0 +1,33 @@
+{
+  "story_id": "ai-powered-text-to-sql-system-for-large-databases",
+  "deployment_cluster": "ai-powered-text-to-sql-system-for-large-databases",
+  "workflow": "Compiling business rules for enterprise Text-to-SQL",
+  "failure_mode": "The schema was large and interconnected, and business vocabulary complicated the mapping from a question to tables.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Mandatory rules such as the default revision filter are non-derivable from a query alone."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "A reviewed business-vocabulary store and deterministic SQL compiler encode the application rules."
+    }
+  ],
+  "eval_tests": [
+    "Run the held-out ERP questions and score correct table selection and application of the default revision filter independently."
+  ],
+  "constraints": [
+    "Keep proprietary schema and query data within the deployment environment for local model operation."
+  ],
+  "custom_glue_built": [
+    "SME-reviewed ERP schema and vocabulary ingestion pipeline",
+    "Deterministic SQL compiler and validator"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

@@ -1,0 +1,38 @@
+{
+  "story_id": "how-we-built-an-ai-sre-agent-that-investigates-like-a",
+  "deployment_cluster": "datadog-bits-ai",
+  "workflow": "Investigate production alerts from telemetry",
+  "failure_mode": "The agent stopped at memory exhaustion without explaining the workload change.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Adding telemetry indiscriminately degraded reasoning or exhausted the context window."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Break hypotheses into smaller questions and test each with targeted queries."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "The team assembled a benchmark from labeled internal incidents."
+    }
+  ],
+  "eval_tests": [
+    "Replay the pod incident and require evidence linking payload size to memory exhaustion and restart."
+  ],
+  "constraints": [
+    "Keep queries focused on evidence for the current hypothesis."
+  ],
+  "custom_glue_built": [
+    "Labeled internal incident benchmark",
+    "Bits recursive hypothesis investigation loop"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.97
+}

@@ -1,0 +1,38 @@
+{
+  "story_id": "monitoring-openai-and-ai-providers-with-real-time",
+  "deployment_cluster": "monitoring-openai-and-ai-providers-with-real-time",
+  "workflow": "Monitoring upstream model availability for Salesforce AI products",
+  "failure_mode": "Manual status checks and delayed vendor reports slowed detection and response to AI service degradation.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "note": "Vendor notices did not consistently reflect observed service conditions in real time.",
+      "provenance": "reported"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "note": "The team combined direct model requests, live traffic and provider status with internal escalation.",
+      "fix_status": "implemented"
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "note": "Polling frequency adjusts to observed stability to control monitoring overhead.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Simulate probe failures while the provider status remains operational and check for correctly scoped escalation."
+  ],
+  "constraints": [
+    "Monitoring must balance service coverage and detection time with probe cost and transient failures."
+  ],
+  "custom_glue_built": [
+    "Generative AI Provider Health Dashboard and multi-source ingestion pipeline",
+    "Heuristic comparison of provider status, live traffic and model probe results"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

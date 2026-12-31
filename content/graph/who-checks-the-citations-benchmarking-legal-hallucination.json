@@ -1,0 +1,51 @@
+{
+  "story_id": "who-checks-the-citations-benchmarking-legal-hallucination",
+  "deployment_cluster": "legal-citation-verification",
+  "workflow": "Verifying case citations in AI-assisted legal filings",
+  "failure_mode": "Fabricated or misrepresented citations reach court filings, and automated verification misses subtle error types.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Models fabricate citations and struggle to verify pincites and misquotes."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Filings with non-existent cases went out without an existence check."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Use the injected-error excerpts to audit any citation checker before use."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Check case existence and name match against a legal database before filing."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Route pincite, quote and content checks to a human reviewer."
+    }
+  ],
+  "eval_tests": [
+    "Inject a non-existent case and assert the checker flags it.",
+    "Inject a wrong pincite and a misquote and measure recall separately for each.",
+    "Track steps per excerpt and fail if the verification budget is exceeded."
+  ],
+  "constraints": [
+    "Commercial legal databases are not available to every litigant.",
+    "Agentic verification is resource intensive."
+  ],
+  "custom_glue_built": [
+    "LePhantomCite benchmark of 1,300 brief excerpts with injected citation errors",
+    "Agentic verification harness with legal database search tools"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

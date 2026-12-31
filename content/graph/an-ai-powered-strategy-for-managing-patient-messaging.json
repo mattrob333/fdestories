@@ -1,0 +1,30 @@
+{
+  "story_id": "an-ai-powered-strategy-for-managing-patient-messaging",
+  "deployment_cluster": "chop-epic-art",
+  "workflow": "Children’s Hospital of Philadelphia piloted draft replies in the electronic health record across 13 ambulatory specialties",
+  "failure_mode": "Clinicians used drafts more frequently than scheduling staff but saved only 3 seconds on average, compared with 23 seconds for support staff.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Overall utilization obscures which roles experience shorter reply times."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "The study measured response times and draft use separately by role and specialty."
+    }
+  ],
+  "eval_tests": [
+    "Recalculate draft use and mean reply time separately for support staff and clinicians."
+  ],
+  "constraints": [
+    "Message eligibility changed during the pilot and excluded non-English text."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.84
+}

@@ -1,0 +1,33 @@
+{
+  "story_id": "how-river-takes-security-work-from-a-fix-to-merge",
+  "deployment_cluster": "how-river-takes-security-work-from-a-fix-to-merge",
+  "workflow": "How Shopify River verifies security fixes through merge",
+  "failure_mode": "A draft patch could become stale while waiting for review.",
+  "root_causes": [
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "inferred",
+      "note": "Drafts, stale status records, and pre-rebase CI were insufficient evidence that the issue was closed."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "implemented",
+      "note": "River checks current repository, CI, and tracker records and verifies the result after merge."
+    }
+  ],
+  "eval_tests": [
+    "Confirm that a superseded CI result cannot satisfy review of a newer commit."
+  ],
+  "constraints": [
+    "Code owners retain responsibility for approvals, merges, and product behavior decisions."
+  ],
+  "custom_glue_built": [
+    "River remediation ledger and live-state reconciliation",
+    "Commit-specific CI freshness checks for dependency updates"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

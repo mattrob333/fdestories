@@ -1,0 +1,33 @@
+{
+  "story_id": "ramp-second-order-automation-multi-agent-system-for",
+  "deployment_cluster": "ramp-finance-workflow-generation",
+  "workflow": "Turn recorded accounting workflows into repeatable spreadsheet tasks",
+  "failure_mode": "ZenML reports that the initial setup could take 30–45 minutes. That burden limited practical use even when the execution agent could complete a task faster than an accountant. Workflow authoring and spreadsheet execution presented different demands. The first needed to capture steps and external inputs from a recording. The second needed to apply those steps to structured workbooks.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "The original executor relied on accountants to relay detailed workflow and file dependencies for each use."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Ramp separated recording-based specification from validated spreadsheet execution."
+    }
+  ],
+  "eval_tests": [
+    "Compare the generated process with a recorded reconciliation and verify that it identifies each external input required by the spreadsheet task."
+  ],
+  "constraints": [
+    "Retain human completion for partial runs and distinguish benchmark results from setup timings."
+  ],
+  "custom_glue_built": [
+    "Architect agent that converts accountant screen recordings into workflow specifications",
+    "Doer agent with spreadsheet operations and validation checks"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.78
+}

@@ -1,0 +1,30 @@
+{
+  "story_id": "how-ai-driven-refactoring-cut-legacy-code-migration-to",
+  "deployment_cluster": "salesforce-own-archive-core",
+  "workflow": "Move archival workflows from a managed package into Salesforce Core",
+  "failure_mode": "The package had accumulated undocumented logic, tightly coupled classes, and static methods over seven years. Translating individual files without their dependencies obscured behavior and could propagate errors into callers. Static global state also conflicted with a shared multi-tenant architecture. Initial deployment surfaced functional gaps that engineers found by testing complete workflows.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Undocumented dependencies and static state made isolated translation unsuitable for Core."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "The team moved from dependency leaves toward root classes and validated each layer."
+    }
+  ],
+  "eval_tests": [
+    "Run end-to-end archive flows and compare their outcomes with expected legacy behaviors in multi-tenant Core."
+  ],
+  "constraints": [
+    "Maintain the existing managed package alongside the new Core implementation."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

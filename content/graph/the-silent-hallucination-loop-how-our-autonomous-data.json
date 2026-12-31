@@ -1,0 +1,62 @@
+{
+  "story_id": "the-silent-hallucination-loop-how-our-autonomous-data",
+  "deployment_cluster": "fintech-pdf-rag-ingestion",
+  "workflow": "Autonomous ingestion of financial PDFs into a vector store for an internal Q&A chatbot",
+  "failure_mode": "Guessed fiscal years and entity attributions passed a validator model and were embedded, producing confidently wrong answers.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Probabilistic extraction was treated as deterministic and written to the store."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "The validator model deferred to the extractor's output."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Poorly scanned PDFs had illegible fiscal years."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Pydantic bounds and text-grounding checks plus entity matching against SQL."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Client entities under the match threshold go to a dead letter queue."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Removed decision authority from the validator model and used fixed data contracts."
+    },
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Quarantine table holds records until they pass checks."
+    }
+  ],
+  "eval_tests": [
+    "Feed a scan with no legible year and assert the record is rejected.",
+    "Assert every stored fiscal year appears verbatim in its source text.",
+    "Submit a misspelled client entity below the match threshold and assert it is queued for review."
+  ],
+  "constraints": [
+    "Nothing enters the vector store before passing deterministic validation.",
+    "Competitor mentions must not be treated as invalid client entities."
+  ],
+  "custom_glue_built": [
+    "Pydantic validator requiring the fiscal year to appear in the raw PDF text",
+    "Fuzzy match of extracted company names against the client's SQL entity table",
+    "PostgreSQL quarantine table between extraction and embedding"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

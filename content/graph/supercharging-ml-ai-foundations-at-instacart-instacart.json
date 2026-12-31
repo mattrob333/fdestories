@@ -1,0 +1,45 @@
+{
+  "story_id": "supercharging-ml-ai-foundations-at-instacart-instacart",
+  "deployment_cluster": "instacart-ml-platform",
+  "workflow": "Building, deploying and serving machine learning models across product teams",
+  "failure_mode": "Fragmented per-team infrastructure made model production slow and limited adoption of shared tooling.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Custom per-team infrastructure with manual provisioning and dependency upkeep slowed every deployment."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Python-based model serving carried high tail latency before the rewrite."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Built a shared platform with a redesigned feature store, remote dev environments and Go-based serving."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Central feature store with typed protobuf storage, checkpointed datasets and rollback ability."
+    }
+  ],
+  "eval_tests": [
+    "Measure elapsed time from feature definition to online availability.",
+    "Load test model serving and assert P99 latency stays within target."
+  ],
+  "constraints": [
+    "Feature storage must carry privacy annotations and meet compliance standards."
+  ],
+  "custom_glue_built": [
+    "Feature Marketplace for defining and discovering features",
+    "Griffin ML tool for training, tuning, storing and deploying models",
+    "Axon adaptive experimentation platform for bandit experiments"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.75
+}

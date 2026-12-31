@@ -1,0 +1,39 @@
+{
+  "story_id": "institutional-knowledge-doesn-t-scale-building-an-agentic",
+  "deployment_cluster": "incident-data-brain",
+  "workflow": "Answer warehouse questions in natural language",
+  "failure_mode": "Valid SQL could use the wrong revenue definition or combine incompatible time grains.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Column names alone did not encode approved joins, filters and metric definitions."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Compile topic-specific guidance and examples from versioned sources and warehouse metadata."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Dry-run SQL and reject disallowed statements, tables and excessive scans."
+    }
+  ],
+  "eval_tests": [
+    "Compare the selected revenue column and time grain with a certified dashboard for the same question."
+  ],
+  "constraints": [
+    "Only the guarded query tool connects to BigQuery."
+  ],
+  "custom_glue_built": [
+    "Go CLI assembling topic guidance from semantic definitions, dbt and BigQuery",
+    "data_query dry-run and table allowlist checker",
+    "canonise-example skill using certified dashboards"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.97
+}

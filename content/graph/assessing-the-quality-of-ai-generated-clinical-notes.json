@@ -1,0 +1,42 @@
+{
+  "story_id": "assessing-the-quality-of-ai-generated-clinical-notes",
+  "deployment_cluster": "ambient-note-pdqi9-evaluation",
+  "workflow": "Blinded specialist scoring of ambient AI and physician-drafted outpatient notes",
+  "failure_mode": "Ambient notes contained detected hallucinations more often than physician drafts and scored lower on accuracy and succinctness.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Generated summaries added unsupported content and ran longer than physician notes."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "No automated grounding check against the transcript is described before review."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Two blinded specialty reviewers scored each note and checked for hallucination."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Require clinician review and editing of each draft before it is finalized."
+    }
+  ],
+  "eval_tests": [
+    "Run blinded paired PDQI-9 review with a binary hallucination flag for each specialty.",
+    "Trace each clinical assertion in a draft back to the encounter transcript."
+  ],
+  "constraints": [
+    "Notes must be reviewed by a physician before entering the medical record.",
+    "Evaluation data must be de-identified."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

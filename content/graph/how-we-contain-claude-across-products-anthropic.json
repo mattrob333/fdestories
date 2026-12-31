@@ -1,0 +1,37 @@
+{
+  "story_id": "how-we-contain-claude-across-products-anthropic",
+  "deployment_cluster": "anthropic-claude-containment",
+  "workflow": "Supervising tool actions in Claude Code and isolating hosted Claude execution",
+  "failure_mode": "Repeated requests wore down user attention, weakening per-action supervision in Claude Code.",
+  "root_causes": [
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "inferred",
+      "note": "Repeated approvals made human review a weak boundary for the actions available to the agent."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Hosted code runs in an isolated session with no access to the local user filesystem."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Claude Code auto mode automates safer approval decisions to reduce repeated interruptions."
+    }
+  ],
+  "eval_tests": [
+    "Confirm that hosted execution cannot see local user files and that session files do not persist into a new session."
+  ],
+  "constraints": [
+    "Hosted chat and local coding workflows have different workspace access requirements."
+  ],
+  "custom_glue_built": [
+    "Claude Code auto mode for automating safer approvals"
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.84
+}

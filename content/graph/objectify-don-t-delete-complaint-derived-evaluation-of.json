@@ -1,0 +1,39 @@
+{
+  "story_id": "objectify-don-t-delete-complaint-derived-evaluation-of",
+  "deployment_cluster": "complaint-derived-note-evals",
+  "workflow": "Judging AI-generated clinical notes against clinician complaints",
+  "failure_mode": "Broad judge questions flagged most clean reference notes as defective, making verdicts unusable.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Compound complaint questions produced heavy false positives and lexical metrics barely registered defects."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Rewrote complaints into scoped decisions and checked judges against planted defects and clinician-reviewed labels."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Asked one section-pair question per judge call instead of one broad question per note."
+    }
+  ],
+  "eval_tests": [
+    "Run judges on unmodified reference notes and fail if the flag rate exceeds the agreed false-positive limit.",
+    "Plant known defects and check that each judge localizes them to the right span."
+  ],
+  "constraints": [
+    "Audit reference notes before treating them as a gold standard."
+  ],
+  "custom_glue_built": [
+    "Complaint-to-criteria pipeline with an objectification step for LLM judges",
+    "ACI-Defect perturbation benchmark with defects planted into reference notes"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

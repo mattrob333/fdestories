@@ -1,0 +1,50 @@
+{
+  "story_id": "apoidea-group-fine-tuning-multimodal-models-for-banking",
+  "deployment_cluster": "apoidea-superacc",
+  "workflow": "Extracting table structure from banking and financial documents for spreading and KYC",
+  "failure_mode": "Multi-stage pipelines and an untuned vision model failed to recover complex table structure reliably.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Varied layouts and poor scans break structure recognition."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "The base model scored low on table structure."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Fine-tuned a compact vision-language model for table recognition."
+    },
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Image input with HTML table output preserves structure."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Keep a client document set to gate new model versions."
+    }
+  ],
+  "eval_tests": [
+    "Score TEDS and TEDS-S on held-out tables with merged cells and hierarchical headers.",
+    "Run the same scoring on degraded scans from several statement formats."
+  ],
+  "constraints": [
+    "Inference must remain computationally efficient.",
+    "Banking documents vary widely in format and scan quality."
+  ],
+  "custom_glue_built": [
+    "Data preprocessing that pairs table images with HTML structure targets",
+    "Quantized vLLM server exposed through REST APIs"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.8
+}

@@ -1,0 +1,30 @@
+{
+  "story_id": "evaluating-the-usability-technical-performance-and",
+  "deployment_cluster": "wch-primary-care-scribes",
+  "workflow": "Primary care encounter transcription and note assessment",
+  "failure_mode": "All six scribes made errors including omissions and misplaced information despite high overall note ratings.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Producing a structured note introduced opportunities for omissions even with an accurate transcript."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Researchers graded outputs against verbatim transcripts and physician notes."
+    }
+  ],
+  "eval_tests": [
+    "Compare omitted details and misplaced findings across scribes on the same recording."
+  ],
+  "constraints": [
+    "Keep the reference transcript separate from the physician’s clinical summary."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

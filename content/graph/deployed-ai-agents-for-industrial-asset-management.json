@@ -1,0 +1,33 @@
+{
+  "story_id": "deployed-ai-agents-for-industrial-asset-management",
+  "deployment_cluster": "ibm-codereact",
+  "workflow": "Industrial event analysis and work order planning",
+  "failure_mode": "Inconsistent maintenance records and fragmented event data made it difficult to anticipate failures.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Inconsistent records left no common representation for analyzing events alongside work orders."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Business objects grounded the analytic functions in structured alert and work order data."
+    }
+  ],
+  "eval_tests": [
+    "Repeat a maintenance question with and without reflection and compare task completion."
+  ],
+  "constraints": [
+    "Calculations must use the equipment records associated with the request."
+  ],
+  "custom_glue_built": [
+    "CodeReAct Python execution loop for maintenance analytics",
+    "Business object mappings for alerts and work orders"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.88
+}

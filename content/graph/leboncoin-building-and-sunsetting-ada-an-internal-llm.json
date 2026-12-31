@@ -1,0 +1,33 @@
+{
+  "story_id": "leboncoin-building-and-sunsetting-ada-an-internal-llm",
+  "deployment_cluster": "leboncoin-building-and-sunsetting-ada-an-internal-llm",
+  "workflow": "Why Leboncoin moved from self-hosted models and retired Ada",
+  "failure_mode": "In its initial evaluation, self-hosted Llama 2 was complex to deploy and scale and performed worse conversationally than Claude 2 on Amazon Bedrock.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "The initial model deployment choice incurred higher costs than the managed model in comparative evaluation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Leboncoin first switched from self-hosting to managed inference and later retired Ada in favor of a managed employee assistant with EU data residency."
+    }
+  ],
+  "eval_tests": [
+    "Compare conversational quality and full serving costs for the same representative requests under self-hosted and managed configurations."
+  ],
+  "constraints": [
+    "Data residency was a requirement for handling sensitive company information."
+  ],
+  "custom_glue_built": [
+    "Confluence retrieval pipeline with embeddings and reranking",
+    "Backstage lexical retrieval assistant with keyword rephrasing"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

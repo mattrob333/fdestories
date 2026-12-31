@@ -1,0 +1,32 @@
+{
+  "story_id": "one-note-in-three-a-verified-census-of-three-deployed-ai",
+  "deployment_cluster": "ambient-scribe-census",
+  "workflow": "Audit generated notes against consultation transcripts",
+  "failure_mode": "A withdrawn treatment appeared as completed care and existing categories missed the distinction.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Review instructions and reviewer family materially changed which errors survived adjudication."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "The audit challenged candidate findings with separate models and checked samples with blinded clinicians."
+    }
+  ],
+  "eval_tests": [
+    "Compare a withdrawn treatment with the final note and flag any assertion that it was delivered."
+  ],
+  "constraints": [
+    "Keep candidate verification rates separate from the percentage of affected notes."
+  ],
+  "custom_glue_built": [
+    "Rerunnable scribe audit pipeline with transcript evidence and adversarial model review"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

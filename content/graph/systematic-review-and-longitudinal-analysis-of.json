@@ -1,0 +1,30 @@
+{
+  "story_id": "systematic-review-and-longitudinal-analysis-of",
+  "deployment_cluster": "hospital-deterioration-implementation-review",
+  "workflow": "Real-time deterioration warnings in adult inpatient care",
+  "failure_mode": "Model performance fell between in silico evaluation and clinical trials. The papers used 107 distinct metrics for implementation evaluation, complicating comparison. Four groups reported decreased hospital mortality, with a significant decrease reported by one. Real workflows also bring repeated alerts to clinicians, making alert fatigue a separate implementation concern alongside whether the model discriminates well.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Retrospective metrics provided an optimistic proxy for performance under trial conditions."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Some reviewed groups used prospective silent and pilot stages."
+    }
+  ],
+  "eval_tests": [
+    "Compare the same model's retrospective and prospective metrics and measure alert volume under the live threshold configuration."
+  ],
+  "constraints": [
+    "Findings aggregate bespoke models and heterogeneous study designs."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

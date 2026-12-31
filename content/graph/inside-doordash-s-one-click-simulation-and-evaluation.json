@@ -1,0 +1,34 @@
+{
+  "story_id": "inside-doordash-s-one-click-simulation-and-evaluation",
+  "deployment_cluster": "inside-doordash-s-one-click-simulation-and-evaluation",
+  "workflow": "DoorDash replays support conversations before release",
+  "failure_mode": "The team previously released changes to a small percentage of live traffic and reviewed transcripts manually.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "The team previously released changes to a small percentage of live traffic and reviewed transcripts manually. The wait for traffic slowed iteration, and rare escalations and data-dependent failures were hard to sample. Changes in prompts, retrieval, the knowledge base or underlying infrastructure could interact in ways that isolated tests missed."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "An offline pipeline extracts the customer story, behavior and delivery context from each source transcript into a replayable scenario. A customer simulator drives the conversation while a mock server provides consistent tool and context responses. An evaluation framework grades the completed transcript, and a dashboard lets teams compare versions and investigate regressions. The authors use escalation rates as one check on simulation realism."
+    }
+  ],
+  "eval_tests": [
+    "Compare escalation rates on replayed scenarios with the corresponding production issue cohort."
+  ],
+  "constraints": [
+    "Tool responses and customer behavior must remain consistent with the same source scenario."
+  ],
+  "custom_glue_built": [
+    "Production transcript-to-scenario pipeline",
+    "Multi-turn customer simulator",
+    "Scenario-backed tool mock server"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

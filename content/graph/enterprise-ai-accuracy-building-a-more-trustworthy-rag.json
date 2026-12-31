@@ -1,0 +1,32 @@
+{
+  "story_id": "enterprise-ai-accuracy-building-a-more-trustworthy-rag",
+  "deployment_cluster": "salesforce-intelligent-parsing",
+  "workflow": "Answer questions from complex enterprise documents",
+  "failure_mode": "Relevant chunks lacked the structural relationships needed to interpret values.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Parsing could separate continuation rows from table headers."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Intelligent Parsing routed individual pages according to complexity."
+    }
+  ],
+  "eval_tests": [
+    "Ask for a value on a continuation page and check the retrieved evidence contains the governing header."
+  ],
+  "constraints": [
+    "Compare parsing configurations on the same evaluation set."
+  ],
+  "custom_glue_built": [
+    "Intelligent Parsing page complexity router"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.97
+}

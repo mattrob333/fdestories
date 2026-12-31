@@ -1,0 +1,32 @@
+{
+  "story_id": "automating-evaluation-of-ai-text-generation-in-healthcare",
+  "deployment_cluster": "croxford-clinical-judge",
+  "workflow": "Benchmarking automated evaluation of multi-document clinical summaries",
+  "failure_mode": "ROUGE and BERTScore correlated poorly with human assessments in the researchers’ prior medical work.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Text similarity metrics missed factual and contextual qualities valued by clinical reviewers."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "The researchers compared model grades against human ratings on the PDSQI-9."
+    }
+  ],
+  "eval_tests": [
+    "Compare judge and clinician ratings for accuracy and thoroughness across the same summaries."
+  ],
+  "constraints": [
+    "Keep the clinical rating instrument consistent across evaluators."
+  ],
+  "custom_glue_built": [
+    "LLM judge framework using the PDSQI-9 clinical summary instrument"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.94
+}

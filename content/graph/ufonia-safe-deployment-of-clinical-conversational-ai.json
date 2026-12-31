@@ -1,0 +1,34 @@
+{
+  "story_id": "ufonia-safe-deployment-of-clinical-conversational-ai",
+  "deployment_cluster": "ufonia-safe-deployment-of-clinical-conversational-ai",
+  "workflow": "Ufonia tests clinical voice agents with simulated patients",
+  "failure_mode": "Ordinary staged rollouts provide little help for a spoken mistake that has already reached a patient.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Ordinary staged rollouts provide little help for a spoken mistake that has already reached a patient. The team needed to detect behaviors such as missing a red-flag symptom, inventing a medical answer or failing to acknowledge distress. Reviewing thousands of conversations manually also required expertise that the engineering team could not supply on its own."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Ufonia built Matrix to run Dora against PatBot, a simulated patient following a clinical scenario. BevJudge then scored the resulting conversation against hazards defined with clinicians. Ten clinicians labeled a 240-example reference corpus, and the best reported judge reached 0.96 F1. The team used different weights for misses and false alarms when optimizing prompts."
+    }
+  ],
+  "eval_tests": [
+    "Check red-flag detection and compare each missed hazard with clinician consensus on the labeled corpus."
+  ],
+  "constraints": [
+    "Safety checks need to run before real patient calls."
+  ],
+  "custom_glue_built": [
+    "Matrix clinical conversation simulation framework",
+    "PatBot scenario-conditioned patient simulator",
+    "BevJudge clinician-calibrated hazard judge"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

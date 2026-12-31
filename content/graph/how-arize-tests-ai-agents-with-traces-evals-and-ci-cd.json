@@ -1,0 +1,52 @@
+{
+  "story_id": "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
+  "deployment_cluster": "arize-alyx",
+  "workflow": "Developing and upgrading a production agent with multi-step tool workflows",
+  "failure_mode": "Prompt edits and a model upgrade broke agent behavior in ways manual testing did not catch.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Testing was a manual document of queries and responses."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "A model upgrade changed tool calls and response formats, and customers found most regressions first."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Production-trace golden datasets run in CI/CD."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Experiment tracking alerts on sudden pass rate drops."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Deterministic checks for data, tool sequences and thresholds."
+    }
+  ],
+  "eval_tests": [
+    "Request categorization then an eval and assert the agent explains the categories before creating it.",
+    "Run the full suite against a candidate model and compare with the current model.",
+    "Confirm each new trace test fails before the fix is applied."
+  ],
+  "constraints": [
+    "Outputs vary in wording, so exact string matching is brittle.",
+    "A perfect pass rate is treated as suspicious."
+  ],
+  "custom_glue_built": [
+    "Golden datasets built from production traces",
+    "LLM judge returning pass or fail with an explanation",
+    "Experiment logging with alerts on pass rate drops"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

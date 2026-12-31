@@ -1,0 +1,42 @@
+{
+  "story_id": "designing-observability-for-agentic-workflows-lessons",
+  "deployment_cluster": "ibm-langfuse-openshift",
+  "workflow": "Self-hosted trace collection for multi-agent applications across playground and development environments",
+  "failure_mode": "Workers from one Langfuse environment consumed and discarded trace events belonging to another through a shared Redis.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Redis was treated as a generic shared dependency although it took part in event processing."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "The telemetry pipeline had no signal for discarded events."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Isolated infrastructure so each environment's workers consume only its own events."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Propagated W3C Trace Context and modeled each request as a root span with child spans."
+    }
+  ],
+  "eval_tests": [
+    "Emit a known count of traces per environment and reconcile it with the count stored.",
+    "Run a multi-agent request and assert all spans share one trace identifier."
+  ],
+  "constraints": [
+    "Both environments run within the same OpenShift setup.",
+    "Telemetry should follow OpenTelemetry conventions while remaining usable in Langfuse."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

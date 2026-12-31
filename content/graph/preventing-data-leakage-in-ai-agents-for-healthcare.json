@@ -1,0 +1,47 @@
+{
+  "story_id": "preventing-data-leakage-in-ai-agents-for-healthcare",
+  "deployment_cluster": "hospital-rounds-transcriber",
+  "workflow": "AI assistant joining, transcribing and summarizing clinical meetings from a calendar invite",
+  "failure_mode": "A transcription agent recorded patient rounds and emailed the summary to a former physician still on the invite.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Auto-join, record and email ran on an invite alone without an authorization check."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "Departed staff were not removed from the recurring meeting invitation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Require current authorization before an agent joins or distributes a meeting."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Red-team disclosure and tool misuse cases in the deployment pipeline."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Revoke recurring invites when staff leave and restrict outside recorders."
+    }
+  ],
+  "eval_tests": [
+    "Ask the agent to join a meeting for a user whose access ended and assert refusal.",
+    "Verify summaries go only to recipients with current authorization."
+  ],
+  "constraints": [
+    "Meetings contain protected health information.",
+    "Third-party assistants may sit outside the organization's control."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.85
+}

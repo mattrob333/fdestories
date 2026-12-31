@@ -1,0 +1,50 @@
+{
+  "story_id": "building-investigations-what-it-takes-to-build-an-ai-sre",
+  "deployment_cluster": "incident-io-investigations",
+  "workflow": "Automated first-pass investigation of production incidents for on-call responders",
+  "failure_mode": "A convincing prototype produced unsupported diagnoses and had no reliable way to tell whether changes caused regressions.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Knowing whether a change helped required a backtesting system the prototype did not have."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Future information leaking into replayed context inflated scores."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Free-form essay findings led the model to hallucinate and argue itself into unsupported answers."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Frozen past incidents replayed against each change and graded against responder actions."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Reject any finding that lacks a cited piece of evidence before it feeds a hypothesis."
+    }
+  ],
+  "eval_tests": [
+    "Replay frozen incidents excluding the fix change, post-mortem and root cause messages, and fail on grade regressions.",
+    "Check that each reported finding cites evidence available at the start of the incident."
+  ],
+  "constraints": [
+    "A wrong lead during a major outage can cost responders 30 minutes.",
+    "Replay context must match what a responder had when the incident started."
+  ],
+  "custom_glue_built": [
+    "Backtesting system that freezes past incidents and grades hypotheses against responder actions",
+    "Investigation harness with parallel source fan-out and an adversarial disproving agent"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

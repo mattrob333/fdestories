@@ -1,0 +1,30 @@
+{
+  "story_id": "circle-wells-fargo-mayfield-deploying-ai-agents-in-high",
+  "deployment_cluster": "circle-wells-fargo-agent-evaluation",
+  "workflow": "Evaluate financial agent recommendations before delegating consequential decisions",
+  "failure_mode": "Wells Fargo described a loan or credit card decision whose outcome might only become clear five years later, when the borrower repays or defaults. That delay limits how quickly a team can evaluate a change against actual borrower outcomes.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Agreement with a reviewer supplies a timely comparison but cannot establish how a loan will perform over its lifetime."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "In the shadow workflow, an agent processes the same inbound case as an analyst. The organization compares their decisions and uses the differences as feedback."
+    }
+  ],
+  "eval_tests": [
+    "Compare an agent recommendation with the analyst decision on the same case while preserving the human decision as authoritative."
+  ],
+  "constraints": [
+    "Repayment and default outcomes may remain unknown for years."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.81
+}

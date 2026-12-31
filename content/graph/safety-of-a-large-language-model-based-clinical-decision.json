@@ -1,0 +1,49 @@
+{
+  "story_id": "safety-of-a-large-language-model-based-clinical-decision",
+  "deployment_cluster": "penda-health-ai-consult",
+  "workflow": "Electronic-record decision support returning real-time feedback to clinical officers during outpatient visits",
+  "failure_mode": "Actively harmful recommendations appeared in 7.8% of reviewed encounters and some carried into final clinical documentation.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "The model produced harmful recommendations and misexpanded acronyms or drug names despite high guideline alignment."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Output reached clinicians in a text box and the authors call for local guardrails."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Add local guardrails that check drug names and recommendations against local protocol before display."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Flag high-risk recommendations for extra clinician review before they enter documentation."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "suggested",
+      "note": "Continue physician panel grading of live records and run prospective trials."
+    }
+  ],
+  "eval_tests": [
+    "Grade sampled encounters with a physician panel and fail a release if the harmful-recommendation rate exceeds the agreed bar.",
+    "Check every expanded acronym and drug name in output against a local formulary and abbreviation list."
+  ],
+  "constraints": [
+    "Clinicians retain full authority over clinical decisions.",
+    "Recommendations must reflect local guidelines and resource availability."
+  ],
+  "custom_glue_built": [
+    "LLM consult button in the EMR sending de-identified visit data with selectable system prompts to the OpenAI API"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "critical",
+  "extraction_confidence": 0.85
+}

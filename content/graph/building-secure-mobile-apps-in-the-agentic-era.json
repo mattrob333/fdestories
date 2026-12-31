@@ -1,0 +1,50 @@
+{
+  "story_id": "building-secure-mobile-apps-in-the-agentic-era",
+  "deployment_cluster": "shopify-mobile-security",
+  "workflow": "Security review of rapidly changing mobile app code",
+  "failure_mode": "Agent-driven code volume outpaced review, and whole-app model review returned vague findings.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Asking a model to review an entire app produced a long, vague list."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Model review answers need format, line range and secret checks before use."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Inventory the surface first, then review one item with only the code it touches."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Check each answer's format, line ranges, wording and absence of secrets."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "The review step runs with read-only tools."
+    }
+  ],
+  "eval_tests": [
+    "Seed a hostile deep link parameter and confirm the review marks that route for a fix.",
+    "Change a cited line and verify the item is detected as changed on the next run."
+  ],
+  "constraints": [
+    "Every surface item needs a verdict linked to its code.",
+    "Review tools must be read-only."
+  ],
+  "custom_glue_built": [
+    "Per-surface security review skills based on OWASP MASVS and MASTG",
+    "Weekday prepare, review and publish pipeline that diffs the attack surface map"
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "medium",
+  "extraction_confidence": 0.82
+}

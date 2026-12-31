@@ -1,0 +1,45 @@
+{
+  "story_id": "permission-to-retry-a-study-of-authorization-and-recovery",
+  "deployment_cluster": "aryaai-retry-authorization",
+  "workflow": "Recovering a consequential agent action after uncertain outcome and permission change",
+  "failure_mode": "Simple retry policies failed the declared safety or completion conditions when authority changed or acknowledgements were lost.",
+  "root_causes": [
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "Outcome of a dispatched action is uncertain when the acknowledgement disappears."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Resumed workers can redispatch under authority that has since been revoked."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "implemented",
+      "note": "Retained-ledger reconciliation settles observed effects and keeps reservations when outcomes are unknown."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Separate read-only reconciliation capability from write authority required for repeat dispatch."
+    }
+  ],
+  "eval_tests": [
+    "Drop the acknowledgement after commit, revoke write access, resume, and assert no second effect occurs.",
+    "Assert an unknown outcome keeps its reservation and is never declared complete."
+  ],
+  "constraints": [
+    "Repeat dispatch requires current write authority and a deduplication contract or certified predecessor closure.",
+    "Read-only reconciliation must not authorize any new write."
+  ],
+  "custom_glue_built": [
+    "History checker that scores recovery against a hidden provider effect ledger",
+    "Conformance campaign of 336 histories on LangGraph and Temporal hosts"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

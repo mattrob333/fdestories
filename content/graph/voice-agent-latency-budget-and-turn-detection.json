@@ -1,0 +1,52 @@
+{
+  "story_id": "voice-agent-latency-budget-and-turn-detection",
+  "deployment_cluster": "delivery-status-voice-agent",
+  "workflow": "Phone voice agent answering delivery status questions",
+  "failure_mode": "Sequential stages and a long fixed silence timeout made replies slow enough that callers talked over the agent or hung up.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "The delay was attributed to the model until each stage was timed from end of speech."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Waiting for complete outputs between stages and a large prompt accumulated latency."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Per-call time from caller stop to first audio, agent interruptions and barge-ins."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Per-stage latency budget with a smaller model for conversation and a larger one behind a tool."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Small completeness classifier for end of turn and separate drafting for complex cases."
+    }
+  ],
+  "eval_tests": [
+    "Replay recorded calls and assert p90 time to first audio stays within budget.",
+    "Pause mid-sentence before an order number and assert the agent does not interrupt.",
+    "Interrupt playback and assert history holds only the audio the caller heard."
+  ],
+  "constraints": [
+    "Real call recordings used for tuning require consent.",
+    "Latency must be tracked together with task success."
+  ],
+  "custom_glue_built": [
+    "Per-stage timestamp instrumentation relative to end of caller speech",
+    "Semantic end-of-turn check on partial transcripts",
+    "Barge-in handler that cancels streams and truncates conversation history"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

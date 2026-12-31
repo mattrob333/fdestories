@@ -1,0 +1,30 @@
+{
+  "story_id": "three-industrial-ai-systems-all-patched-to-death",
+  "deployment_cluster": "plastics-line-visual-inspection",
+  "workflow": "Surface defect inspection on factory lines",
+  "failure_mode": "Customer complaints about missed defects led an engineer to add a rule. A new defect class led to another. Eventually there were 47 conditional patches around the model. The team had become reluctant to change the model, and an incoming engineer could no longer tell what the system was deciding. Ma describes a broader pattern in which plants eventually resume manual inspection while the equipment remains in place.",
+  "root_causes": [
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "Rule accumulation and turnover left the incoming engineer unable to explain current decisions."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "A separate inspection project improved reported accuracy by changing lighting and adding a polarizing filter."
+    }
+  ],
+  "eval_tests": [
+    "Replay labeled examples of a newly introduced defect and compare model decisions, patched decisions, and operator overrides."
+  ],
+  "constraints": [
+    "Treat the first-week accuracy as an early observation for this rig."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

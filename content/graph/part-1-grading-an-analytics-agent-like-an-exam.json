@@ -1,0 +1,32 @@
+{
+  "story_id": "part-1-grading-an-analytics-agent-like-an-exam",
+  "deployment_cluster": "grab-brix",
+  "workflow": "Answer fulfilment metric questions",
+  "failure_mode": "Plausible answers could use the wrong table.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Analysts held source and filter knowledge outside the agent's context."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Analysts ran recurring pass@1 exams with explicit source and result contracts."
+    }
+  ],
+  "eval_tests": [
+    "Give credit only if the fixed-date result uses the specified table, grain and filters."
+  ],
+  "constraints": [
+    "Keep expected answers separate from domain documents."
+  ],
+  "custom_glue_built": [
+    "Fulfilment exam with source-specific answer contracts and failure classification"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.96
+}

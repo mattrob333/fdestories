@@ -1,0 +1,51 @@
+{
+  "story_id": "200-ok-is-dead-as-an-ai-agent-health-signal-here-s-what",
+  "deployment_cluster": "support-intent-router",
+  "workflow": "Customer support triage routing inbound messages to billing, account and returns agents",
+  "failure_mode": "The intent classifier marked valid requests as out of scope and returned successful refusals that monitoring did not flag.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Status codes, latency and error counters could not show a wrong refusal."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Classifier accuracy dropped over three weeks of logs without an alert."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Adopted False Positive Block Rate as the guard metric for routing decisions."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Validated a RoBERTa evaluator against hand-labeled held-out queries."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Flagged decisions, including false alarms, go to an operator queue."
+    }
+  ],
+  "eval_tests": [
+    "Feed a valid exchange request and assert it is never routed to out of scope.",
+    "Sample successful refusals weekly and have humans label false-positive blocks.",
+    "Score the evaluator on a held-out set and report raw counts for both classes."
+  ],
+  "constraints": [
+    "The evaluator must run on existing compute nodes.",
+    "Its verdict is a second opinion and is not ground truth."
+  ],
+  "custom_glue_built": [
+    "Offline benchmark script replayed over archived Datadog logs",
+    "Thread-bounded local RoBERTa NLI evaluator with startup warmup"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

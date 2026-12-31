@@ -1,0 +1,44 @@
+{
+  "story_id": "fact-consistency-evaluation-of-text-to-sql-generation-for",
+  "deployment_cluster": "lg-exaone-text-to-sql",
+  "workflow": "Answering business questions over internal sales data with generated SQL",
+  "failure_mode": "Accuracy collapsed on arithmetic and grouped ranking questions while simple aggregation looked reliable.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Model misapplied arithmetic logic, filtering and grouping on complex questions."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Free-form generation was relied on for calculations that may suit deterministic handling."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Built a domain benchmark with gold SQL, validated answers and a result-comparing checker."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Add fact-consistency validation and hybrid reasoning before results reach users."
+    }
+  ],
+  "eval_tests": [
+    "Execute generated SQL and compare results with validated answers for every complexity level.",
+    "Set a separate pass bar for arithmetic and grouped ranking questions."
+  ],
+  "constraints": [
+    "Results must match business ground truth, not merely execute without error."
+  ],
+  "custom_glue_built": [
+    "Fact-Consistency Checker comparing executed query results with reference answers",
+    "Complexity-tiered benchmark of sales questions with gold SQL and validated answers"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

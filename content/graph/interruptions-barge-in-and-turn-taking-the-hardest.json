@@ -1,0 +1,37 @@
+{
+  "story_id": "interruptions-barge-in-and-turn-taking-the-hardest",
+  "deployment_cluster": "interruptions-barge-in-and-turn-taking-the-hardest",
+  "workflow": "Managing interruptions and turn boundaries in telephone voice conversations",
+  "failure_mode": "False and missed interruptions, delayed audio halts and retained unfinished turns degraded conversation quality.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "note": "Audio buffering, frame sizing and cancellation support shaped whether interruption signals reached the playback pipeline.",
+      "provenance": "reported"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "note": "A confirmed barge-in cancels synthesis and generation, clears unsent audio and resets turn state.",
+      "fix_status": "implemented"
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "note": "A dedicated neural detector uses short frames, an adaptive threshold and turn-end features.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Play caller speech over active synthesis and check audible halt time, buffer clearance and correct handling of the next turn."
+  ],
+  "constraints": [
+    "Echo and ambient noise must be distinguished from real caller speech."
+  ],
+  "custom_glue_built": [
+    "Barge-in cancellation and turn-state reset pipeline"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

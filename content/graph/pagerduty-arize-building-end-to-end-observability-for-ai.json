@@ -1,0 +1,33 @@
+{
+  "story_id": "pagerduty-arize-building-end-to-end-observability-for-ai",
+  "deployment_cluster": "pagerduty-arize-agent-evals",
+  "workflow": "PagerDuty’s Insights Agent answers questions about operational performance",
+  "failure_mode": "Manual checks took enough time that engineers ran them less often than they wanted.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "A manual reference suite existed but was too slow to run often enough during concurrent updates."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "The shared runner submits reference questions and captures grades across Arize experiments."
+    }
+  ],
+  "eval_tests": [
+    "Run the previous-week incident question across a week boundary and verify the expected count refreshes with the date."
+  ],
+  "constraints": [
+    "Local experiments must remain distinguishable from the main trace feed."
+  ],
+  "custom_glue_built": [
+    "On-demand agent question runner with dynamic reference data collection",
+    "Shared Arize experiment and trace evaluation framework"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.84
+}

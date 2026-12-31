@@ -1,0 +1,34 @@
+{
+  "story_id": "how-to-effectively-utilise-ai-to-enhance-large-scale",
+  "deployment_cluster": "atlassian-nav4-cleanup",
+  "workflow": "Atlassian used Rovo Dev to remove feature gates and mocks left behind by the Nav4 rollout",
+  "failure_mode": "Generated cleanup scripts increased manual work because developers had to refactor the resulting changes.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "A uniform scripted rewrite left developers to resolve indirect dependencies and refactor the remaining code."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "The team split discovery and package-level edits, then refined prompts between batches."
+    }
+  ],
+  "eval_tests": [
+    "Inspect a cleaned package for indirect dead branches, residual mocks and changes to integration behavior."
+  ],
+  "constraints": [
+    "Packages differ in configuration and tooling, and developers retain review responsibility."
+  ],
+  "custom_glue_built": [
+    "Rovo Dev discovery prompt for cataloging Nav4 gates and mocks by package",
+    "Persistent Rovo Dev memory file defining editing scope and repository conventions",
+    "Initial Bash cleanup scripts that required manual refactoring"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.84
+}

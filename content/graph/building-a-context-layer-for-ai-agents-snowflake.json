@@ -1,0 +1,33 @@
+{
+  "story_id": "building-a-context-layer-for-ai-agents-snowflake",
+  "deployment_cluster": "building-a-context-layer-for-ai-agents-snowflake",
+  "workflow": "Answering internal product and business metrics with agents and dashboards",
+  "failure_mode": "Inconsistent metric definitions yielded conflicting answers, and joins on raw telemetry slowed early semantic views.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "note": "The same business term could map to different filters and tables.",
+      "provenance": "reported"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "note": "Governed semantic views define shared metrics and dimensions and materialize frequently needed aggregations.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Ask the same active-customer question through an agent and a dashboard and compare both against the governed definition and source filters."
+  ],
+  "constraints": [
+    "Evaluation questions should reflect the views and business terms employees actually use."
+  ],
+  "custom_glue_built": [
+    "Internal semantic views and verified queries",
+    "Custom Cortex Agent routing instructions for selecting semantic views"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

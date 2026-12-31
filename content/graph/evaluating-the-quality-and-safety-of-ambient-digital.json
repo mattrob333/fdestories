@@ -1,0 +1,30 @@
+{
+  "story_id": "evaluating-the-quality-and-safety-of-ambient-digital",
+  "deployment_cluster": "anderson-ambulatory-scribes",
+  "workflow": "Evaluating clinical error propagation in ambient documentation",
+  "failure_mode": "Across platforms A through D, 19.5% of transcript errors carried through to the clinical note.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Errors in recognizing or summarizing dialogue could alter the clinical information conveyed."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Manual grading traced errors against professional transcripts and clinical rubrics."
+    }
+  ],
+  "eval_tests": [
+    "Match each substantive transcript error to the corresponding clinical element and score whether it persisted."
+  ],
+  "constraints": [
+    "Restrict the transcript propagation estimate to platforms A through D."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

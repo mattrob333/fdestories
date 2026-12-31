@@ -1,0 +1,30 @@
+{
+  "story_id": "building-an-agentic-harness-that-outlasts-the-model",
+  "deployment_cluster": "shopify-application-security-review",
+  "workflow": "Evidence review for model-generated application security findings",
+  "failure_mode": "The strongest models in the evaluation found more candidate issues. That also increased the amount of confirmation work. In one audit, the model proposed more than 30 findings. Reviewers ultimately downgraded every candidate to low or medium severity, marked it as a false positive, or classified it as a defense-in-depth improvement. Candidate volume alone would have misrepresented the severity of that audit.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Candidate findings required confirmation before their severity and impact could be trusted."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Executable evidence and shared severity criteria were used to qualify findings before reporting."
+    }
+  ],
+  "eval_tests": [
+    "Verify that an unsupported candidate is withheld from high-severity reporting when authorized defensive test evidence is absent."
+  ],
+  "constraints": [
+    "Use existing application tests and preserve developer review."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.91
+}

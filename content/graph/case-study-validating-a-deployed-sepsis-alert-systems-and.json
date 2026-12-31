@@ -1,0 +1,30 @@
+{
+  "story_id": "case-study-validating-a-deployed-sepsis-alert-systems-and",
+  "deployment_cluster": "epic-sepsis-model",
+  "workflow": "External validation of an inpatient sepsis alert",
+  "failure_mode": "At a threshold of six, the model missed 1,709 sepsis cases and only 12% of flagged hospitalizations met the case definition.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Prediction-level scoring diluted the impact of occasional high scores that could trigger a page."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Researchers measured hospitalization-level performance and compared alert timing with onset and usual care."
+    }
+  ],
+  "eval_tests": [
+    "Recompute hospitalization-level discrimination before onset and after including the subsequent three hours."
+  ],
+  "constraints": [
+    "Define the clinical outcome independently of the model score."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

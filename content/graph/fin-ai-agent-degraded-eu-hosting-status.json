@@ -1,0 +1,35 @@
+{
+  "story_id": "fin-ai-agent-degraded-eu-hosting-status",
+  "deployment_cluster": "fin-eu-response-pipeline",
+  "workflow": "Process new customer conversations through the Fin response pipeline",
+  "failure_mode": "The updated backend tried to use model files while processing incoming conversations. The files were missing from production infrastructure, so requests could fail as soon as they reached the new dependency.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "The release depended on model assets arriving before the code that consumed them. The production environment and the new response pipeline were out of step."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Engineers reverted the code change. They introduced the fix at 10:21 UTC and reported full recovery by 10:24 UTC."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Fin plans to check required assets in all regions before deploying dependent code."
+    }
+  ],
+  "eval_tests": [
+    "Compare the required model file list with the assets present in each serving region before release."
+  ],
+  "constraints": [
+    "New conversations depend on the availability of the model files referenced by the active code."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.81
+}

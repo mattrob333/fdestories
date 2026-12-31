@@ -1,0 +1,46 @@
+{
+  "story_id": "fast-memory-slow-weights-how-a-production-agent-system",
+  "deployment_cluster": "scalably-agent-platform",
+  "workflow": "Continual improvement of a multi-tenant production agent through memory, tools, evaluators and occasional fine-tuning",
+  "failure_mode": "LoRA adapters improved targeted recovery while possibly degrading clean decisions, and the two effects could not be separated.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "The base model repeated historically failed tool actions in a share of known-failure states."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Production sample sizes were too small to resolve the clean-task change; training also lacked clean examples."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "A frozen task-disjoint suite and pre-written gate rejected both adapters."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Per-workspace rule files carry provenance, a size cap and retirement of superseded rules."
+    }
+  ],
+  "eval_tests": [
+    "Compare base and adapter on paired held-out recovery, repeat-failure and clean-trajectory strata.",
+    "Block any adapter whose clean-task score falls more than the preset margin.",
+    "Assert a memory rule from one workspace is never loaded in another."
+  ],
+  "constraints": [
+    "Tenant data stays pseudonymized and isolated.",
+    "Training runs never touch the production inference machine."
+  ],
+  "custom_glue_built": [
+    "Read-only corpus pipeline with typed redaction and tenant-scoped pseudonyms",
+    "Frozen paired-scoring suite with a pre-written serious-candidate gate"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

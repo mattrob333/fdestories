@@ -1,0 +1,32 @@
+{
+  "story_id": "how-ironclad-s-legal-team-got-ai-extraction-prompts-to",
+  "deployment_cluster": "ironclad-runai-properties",
+  "workflow": "Extract company-specific contract properties",
+  "failure_mode": "Prompts returned invalid labels and missed fallback contact details.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Initial instructions left fallback order and permitted outputs underspecified."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Specify a search hierarchy, contractual defaults and permitted values."
+    }
+  ],
+  "eval_tests": [
+    "Remove the addendum contact and verify the notices section takes precedence over the order form email."
+  ],
+  "constraints": [
+    "Apply defaults only where the relevant agreement provides them."
+  ],
+  "custom_glue_built": [
+    "RunAI designated contact prompt with ordered lookup across three contract sources"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.96
+}

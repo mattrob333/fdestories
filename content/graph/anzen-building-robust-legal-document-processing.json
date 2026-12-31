@@ -1,0 +1,33 @@
+{
+  "story_id": "anzen-building-robust-legal-document-processing",
+  "deployment_cluster": "anzen-insurance-documents",
+  "workflow": "Insurance application routing and structured text reconstruction",
+  "failure_mode": "Basic optical character recognition lost the relationships between questions and answers.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Plain OCR stripped the layout relationships connecting questions to answers."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Anzen combined LayoutLM region classifications with OCR text before extraction."
+    }
+  ],
+  "eval_tests": [
+    "Compare reconstructed question and answer pairs with their original rows and checkbox positions."
+  ],
+  "constraints": [
+    "Only confirmed insurance applications proceed to expensive language model processing."
+  ],
+  "custom_glue_built": [
+    "LayoutLM and OCR reconstruction pipeline for insurance forms",
+    "Fine-tuned insurance application classifier"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

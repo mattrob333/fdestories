@@ -1,0 +1,34 @@
+{
+  "story_id": "subtext-condensing-and-serving-knowledge-for-data-agents",
+  "deployment_cluster": "tencent-subtext",
+  "workflow": "Translate business questions into enterprise warehouse queries",
+  "failure_mode": "Table and column definitions rarely spell out all the conventions behind a metric. Even after selecting a column, an agent needs to understand its values to choose an operation and construct a predicate that will execute.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "The missing link was the business meaning of warehouse fields and the calculation conventions implicit in existing queries."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Tencent organized the results into four layers that supply metadata, profiles and lineage at the relevant stages of query construction."
+    }
+  ],
+  "eval_tests": [
+    "Compare the generated calculation and filters for an underspecified metric with those in established warehouse queries."
+  ],
+  "constraints": [
+    "Updating knowledge across millions of tables requires selective recomputation."
+  ],
+  "custom_glue_built": [
+    "Subtext SQL metadata synthesis pipeline",
+    "Production SQL lineage extractor",
+    "Selective metadata refresh mechanism"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

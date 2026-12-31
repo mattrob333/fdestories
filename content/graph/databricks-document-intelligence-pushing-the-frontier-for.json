@@ -1,0 +1,51 @@
+{
+  "story_id": "databricks-document-intelligence-pushing-the-frontier-for",
+  "deployment_cluster": "databricks-document-intelligence",
+  "workflow": "Extracting structured fields from long, dense enterprise documents",
+  "failure_mode": "Cross-page references were missed, long outputs truncated and merged results broke the requested schema.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Long documents exceed context limits and large outputs truncate."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "inferred",
+      "note": "Chunking separated related content across a document."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Finetuned extraction models with parallel subagents."
+    },
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "Intermediate results are preserved and reconciled."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Check merged output against the schema and expected line item counts."
+    }
+  ],
+  "eval_tests": [
+    "Extract an invoice with thousands of line items and assert the item count matches.",
+    "Resolve a term redefined many pages later and compare with ground truth.",
+    "Assert every final output conforms to the requested schema."
+  ],
+  "constraints": [
+    "Documents in the benchmark reach up to 2,000 pages.",
+    "Schemas can exceed 300 nested fields."
+  ],
+  "custom_glue_built": [
+    "Agent harness that decomposes extraction, runs subagents in parallel and merges results",
+    "Custom finetuned document extraction models"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.8
+}

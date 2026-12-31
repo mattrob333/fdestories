@@ -1,0 +1,43 @@
+{
+  "story_id": "agent-platform-part-1-how-we-help-grab-build-and-run-ai",
+  "deployment_cluster": "grab-llm-kit",
+  "workflow": "Triage infrastructure questions in Slack and escalate unresolved tickets",
+  "failure_mode": "A bad answer sent engineers looking through workflow logs, tool calls and model requests without a common trace. Building the loop took an afternoon. Authentication, secrets, configuration, tracing, probes and other production work took two weeks.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Teams shipped channel configurations without a formal evaluation of whether the bot reduced support work."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Workflow, tool and model logs lacked a common trace for a support request."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "LLM-Kit packages service setup and observability with reusable agent templates while leaving workflow choices to application developers."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Grab standardized on OpenTelemetry and included telemetry initialization in its generated service."
+    }
+  ],
+  "eval_tests": [
+    "Trace a Slack query from channel configuration through document lookup to the final model call."
+  ],
+  "constraints": [
+    "Unresolved requests must reach the appropriate human with conversation context."
+  ],
+  "custom_glue_built": [
+    "LLM-Kit FastAPI service generator",
+    "Tech Infra Support Bot"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

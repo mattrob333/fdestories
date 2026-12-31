@@ -1,0 +1,30 @@
+{
+  "story_id": "a-systematic-review-and-meta-analysis-of-externally",
+  "deployment_cluster": "epic-cds-validation",
+  "workflow": "Validate electronic health record risk scores",
+  "failure_mode": "External discrimination fell below vendor ranges for three models.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Differences between evaluation populations may limit transfer of vendor estimates."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Validate each prediction on local outcomes before clinical deployment."
+    }
+  ],
+  "eval_tests": [
+    "Compare local sepsis AUROC and its interval with the vendor range for the corresponding model."
+  ],
+  "constraints": [
+    "Preserve model and site distinctions when interpreting pooled estimates."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

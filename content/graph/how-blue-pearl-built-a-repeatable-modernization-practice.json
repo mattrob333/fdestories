@@ -1,0 +1,38 @@
+{
+  "story_id": "how-blue-pearl-built-a-repeatable-modernization-practice",
+  "deployment_cluster": "how-blue-pearl-built-a-repeatable-modernization-practice",
+  "workflow": "Blue Pearl replaced fragile spreadsheet reporting with a reviewed migration",
+  "failure_mode": "The workflow depended on file formats and spreadsheet layout.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Formatting-dependent spreadsheet macros chained together the investment firm's reporting workflow."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Blue Pearl replaced the desktop workbook chain with normalized ingestion and Python processing."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "The engineers ran both workflows in parallel to check parity before cutover."
+    }
+  ],
+  "eval_tests": [
+    "Run the same daily workbooks through old and new workflows and compare reporting calculations and reconciliation results."
+  ],
+  "constraints": [
+    "Preserve legacy calculations, classifications, and compatibility where Excel automation remains necessary."
+  ],
+  "custom_glue_built": [
+    "Configuration-driven workbook ingestion and normalization",
+    "Python validation and reconciliation engine"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

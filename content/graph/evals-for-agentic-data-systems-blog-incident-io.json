@@ -1,0 +1,33 @@
+{
+  "story_id": "evals-for-agentic-data-systems-blog-incident-io",
+  "deployment_cluster": "incident-data-brain",
+  "workflow": "Employees asked Claude business questions through a shared analytics workflow",
+  "failure_mode": "Of 214 failed trials, 202 returned rows and would have looked healthy under execution monitoring.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Query execution and guidance declarations could both appear healthy for an incorrect answer."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "The harness compares answers with reference cases and tests guidance changes against the main branch."
+    }
+  ],
+  "eval_tests": [
+    "Run the win-rate question using each qualification rule and verify only the governed denominator passes."
+  ],
+  "constraints": [
+    "A missing guidance declaration is flagged but does not itself prevent execution."
+  ],
+  "custom_glue_built": [
+    "MCP query tool with dataset checks and guidance interlock logging",
+    "dbt repository evaluation harness with reference SQL and case notes"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

@@ -1,0 +1,42 @@
+{
+  "story_id": "why-we-stopped-using-an-automated-sre-agent-neatcontext",
+  "deployment_cluster": "why-we-stopped-using-an-automated-sre-agent-neatcontext",
+  "workflow": "Why NeatContext switched off its autonomous SRE agent",
+  "failure_mode": "Broad telemetry collection made unrelated signals seem relevant.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Broad unfiltered telemetry led the agent to connect unrelated signals."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "The agent retrieved an old runbook after a network rule changed."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Engineers select a scoped read-only context profile and retain authority for production operations."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "The team shut off autonomous triage and moved to engineer-directed context assembly."
+    }
+  ],
+  "eval_tests": [
+    "Replay an incident with unrelated older telemetry and superseded runbook material. Verify the response distinguishes current evidence and leaves actions to the engineer."
+  ],
+  "constraints": [
+    "The context layer provides read-only tools, while engineers execute validated production actions."
+  ],
+  "custom_glue_built": [
+    "Local Markdown profile utility for scoped incident context"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

@@ -1,0 +1,46 @@
+{
+  "story_id": "leveraging-llms-for-legacy-code-modernization-challenges",
+  "deployment_cluster": "mitre-legacy-code-documentation",
+  "workflow": "LLM generation and rating of line-wise comments for MUMPS and mainframe assembly code",
+  "failure_mode": "Direct prompting gave incomplete or code-altering output and automated metrics did not track human-rated comment quality.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Direct prompts often returned incomplete output or modified the code being documented."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Complexity and reference-based metrics did not correlate strongly with human judgment."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "A line-wise commenting prompt strategy avoided incomplete generation and code changes."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "An expert-informed rubric scored completeness, readability, usefulness and hallucination."
+    }
+  ],
+  "eval_tests": [
+    "Diff the code before and after comment generation and fail on any change outside comments.",
+    "Check that every targeted line receives a comment.",
+    "Correlate each candidate metric with expert rubric scores before using it as a gate."
+  ],
+  "constraints": [
+    "Some target systems fill safety-critical roles.",
+    "Quality must be re-evaluated on each new codebase."
+  ],
+  "custom_glue_built": [
+    "Line-wise comment prompting strategy that avoids code modification",
+    "Expert rubric for completeness, readability, usefulness and hallucination"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

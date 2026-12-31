@@ -1,0 +1,46 @@
+{
+  "story_id": "edge-hosted-llm-assisted-nicu-discharge-summary",
+  "deployment_cluster": "morpheus-nicu-discharge",
+  "workflow": "Generating NICU discharge summaries from longitudinal bedside and record data",
+  "failure_mode": "Drafted discharge summaries left out clinically relevant information from long, inconsistently completed neonatal records.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "inferred",
+      "note": "Key events are buried in templated, repetitive and inconsistently completed records."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Generation from longitudinal records risked omissions, contradictions and unsupported statements."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Scored 401 admissions field by field against a 72-field clinician-defined rubric with paired comparisons."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Iteratively revised prompts using omission-derived feedback without changing model weights."
+    }
+  ],
+  "eval_tests": [
+    "Count omitted rubric fields per patient after every prompt revision and block regressions.",
+    "Check each summary statement against the source record for support and timeline consistency.",
+    "Compare LLM-evaluator scores with blind clinician grading on a sample."
+  ],
+  "constraints": [
+    "Summaries may include only information supported by the source medical record.",
+    "Output must follow the unit's standardized section format."
+  ],
+  "custom_glue_built": [
+    "MORPHEUS edge-hosted orchestration pipeline for NICU discharge summary drafting",
+    "LLM-based evaluator scoring 72 clinician-defined rubric fields"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

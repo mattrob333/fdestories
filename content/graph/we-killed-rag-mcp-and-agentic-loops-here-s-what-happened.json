@@ -1,0 +1,46 @@
+{
+  "story_id": "we-killed-rag-mcp-and-agentic-loops-here-s-what-happened",
+  "deployment_cluster": "ztron-advisor-agent",
+  "workflow": "Answering financial advisor questions over client documents and connected services",
+  "failure_mode": "Agentic retrieval loops and layered tooling made the agent slow, costly and unstable.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Repeated retrieve and reason cycles raised a 2 second query to 10 or 15 seconds."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Standard APIs and simple queries were routed through agentic loops and an extra protocol layer."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Removed unnecessary complexity and severely limited RAG in favor of one-shot model calls."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Route only multi-step questions to the agentic path and cap retrieval rounds."
+    }
+  ],
+  "eval_tests": [
+    "Time simple queries end to end and fail the build if they exceed the target of a few seconds.",
+    "Compare one-shot and agentic answers on compound questions before enabling the loop."
+  ],
+  "constraints": [
+    "Questions can span portfolio documents, email summaries and tasks.",
+    "Most needed services had no suitable MCP server."
+  ],
+  "custom_glue_built": [
+    "Hybrid multi-index retrieval over Postgres with pgvector and pgsearch",
+    "ReAct agent written from scratch to query the hybrid index",
+    "Custom MCP servers wrapping the Gmail and Calendar APIs"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.8
+}

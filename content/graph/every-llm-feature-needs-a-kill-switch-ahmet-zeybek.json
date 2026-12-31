@@ -1,0 +1,48 @@
+{
+  "story_id": "every-llm-feature-needs-a-kill-switch-ahmet-zeybek",
+  "deployment_cluster": "zeybek-thread-summaries",
+  "workflow": "Generate and cache a short summary when a customer opens a long inbox thread",
+  "failure_mode": "The application logged the error and returned an empty string. The interface treated that string as a summary and rendered a blank rectangle. The error graph gave the engineer little indication of what customers actually saw.",
+  "root_causes": [
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "An existing rollout flag could hide the feature, but the runbook omitted it and the engineer handling the incident did not know it existed."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Handled provider errors barely registered on the graph while users saw blank summaries."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "A dedicated switch now hides the summary box without a deployment. The incident runbook explains how to use it and what customers will see."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "A synthetic request checks summary length and input relevance every two minutes."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Redis usage counters trigger hourly fallback and daily shutdown."
+    }
+  ],
+  "eval_tests": [
+    "Disable the primary provider and check that the secondary produces a nonempty summary containing a word from the input."
+  ],
+  "constraints": [
+    "Turning off summaries must leave the thread readable without an empty box."
+  ],
+  "custom_glue_built": [
+    "Redis token budget counter",
+    "End-to-end summary canary with hourly provider failover exercise"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

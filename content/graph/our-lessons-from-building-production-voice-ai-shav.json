@@ -1,0 +1,30 @@
+{
+  "story_id": "our-lessons-from-building-production-voice-ai-shav",
+  "deployment_cluster": "our-lessons-from-building-production-voice-ai-shav",
+  "workflow": "SAMMY 3’s voice demo broke in real rooms",
+  "failure_mode": "On the first customer deployment, background noise activated the assistant and it began talking to itself.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "On the first customer deployment, background noise activated the assistant and it began talking to itself. By the end of that week, the team had catalogued fourteen field failures. A sequential transcription, model and synthesis pipeline added delay at each step. Silence-based endpoint detection could also treat a thinking pause as the end of a turn, and recognition errors could pass through into spoken replies."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Vimalendiran implemented semantic endpointing, adaptive silence thresholds, selective non-response and filler sounds. He reports improvements from these changes and describes why the sequential pipeline still felt unnatural. He also tested native speech-to-speech interaction and encountered limitations when function calls worked in text but failed unpredictably in duplex audio."
+    }
+  ],
+  "eval_tests": [
+    "Replay background-only audio and mid-sentence pauses and check that the assistant waits for a genuine turn."
+  ],
+  "constraints": [
+    "Speech interaction must tolerate variable pause lengths and real room noise."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

@@ -1,0 +1,45 @@
+{
+  "story_id": "part-2-3-owning-intelligence-series-how-coinbase-built",
+  "deployment_cluster": "coinbase-onramp-fraud-agent",
+  "workflow": "LLM review of payment transactions for fraud after model and rule checks",
+  "failure_mode": "Newer model releases detected less fraud, and less fraud value, than their predecessors under the same decision setup.",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "A model version change can shift the meaning of a risk classification while the application stays the same."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Newer general-purpose releases distinguished fraud from legitimate activity less well on this task."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Fixed cohort with verified outcomes replayed against each model candidate under one decision policy."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Post-trained Qwen3.5-9B on proprietary fraud data for the decision agent."
+    }
+  ],
+  "eval_tests": [
+    "Replay the fixed transaction cohort on any candidate model and block upgrades that lower recall or dollar-weighted recall.",
+    "Evaluate new prompts or thresholds as a separate configuration from the model swap."
+  ],
+  "constraints": [
+    "The evaluation cohort must predate the agent so its blocks do not bias observed outcomes.",
+    "Candidates must also meet payment flow latency, reliability and cost limits."
+  ],
+  "custom_glue_built": [
+    "LLM fraud risk agent layered on the existing Onramp model and rules",
+    "Fixed benchmark replaying 16,140 historical transactions with verified outcomes"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

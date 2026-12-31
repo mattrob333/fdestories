@@ -1,0 +1,33 @@
+{
+  "story_id": "how-ai-driven-testing-enabled-sub-second-latency-for",
+  "deployment_cluster": "salesforce-agentforce-voice",
+  "workflow": "Measuring caller wait time across a voice agent pipeline",
+  "failure_mode": "Timing the end of a spoken reply inflated apparent response delays to as much as 70 seconds.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "The harness used completion of spoken output as the response event."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Salesforce tracked first audio and full latency independently with controlled speech inputs."
+    }
+  ],
+  "eval_tests": [
+    "Replay a caller utterance and verify that the first audio timestamp precedes the end of a long answer."
+  ],
+  "constraints": [
+    "Preserve pauses within a spoken number when detecting the end of a turn."
+  ],
+  "custom_glue_built": [
+    "Synthetic customer audio harness spanning speech recognition, Flash and speech synthesis",
+    "Semantic end-of-turn detector for partial utterances"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.98
+}

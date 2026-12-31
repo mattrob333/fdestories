@@ -1,0 +1,39 @@
+{
+  "story_id": "we-replaced-an-llm-feature-with-a-regex-and-nobody",
+  "deployment_cluster": "support-email-identifiers",
+  "workflow": "A support pipeline extracted order numbers, return authorizations and tracking codes before routing incoming email",
+  "failure_mode": "The model delayed routing and sometimes returned order numbers absent from the email.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "The pipeline called a generative model for every message despite documented identifier formats."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Regular expressions and check digits handle routine cases, with a restricted model fallback."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "The fallback accepts identifiers only when they occur verbatim in the original email."
+    }
+  ],
+  "eval_tests": [
+    "Compare exact matches on labeled emails containing phone numbers, broken codes and valid tracking numbers.",
+    "Reject fallback identifiers absent from the original email."
+  ],
+  "constraints": [
+    "Fallback requires an order-related message with no deterministic match."
+  ],
+  "custom_glue_built": [
+    "Email identifier parser with zero-width space normalization and UPU S10 check-digit validation",
+    "Verbatim source check for fallback model results"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

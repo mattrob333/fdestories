@@ -1,0 +1,32 @@
+{
+  "story_id": "atlassian-s-journey-of-using-ai-bi-genie-from-pilot-to",
+  "deployment_cluster": "atlassian-genie",
+  "workflow": "Atlassian built Genie spaces for employees asking business questions in plain English",
+  "failure_mode": "Competing table and metric definitions made broad spaces unreliable, especially on questions involving multiple joins.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Conflicting metrics and overlapping tables left multiple plausible interpretations of a question."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Teams documented metrics and columns and limited each space to relevant gold tables."
+    }
+  ],
+  "eval_tests": [
+    "Compare the same benchmark questions in narrow and broad spaces, reporting multi-step joins separately."
+  ],
+  "constraints": [
+    "Instructions and examples must fit within the available context window."
+  ],
+  "custom_glue_built": [
+    "Databricks query runner agent that selects a Genie space using user and document context"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

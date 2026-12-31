@@ -1,0 +1,32 @@
+{
+  "story_id": "clinical-ai-scribes-in-primary-care-accuracy-error",
+  "deployment_cluster": "primary-care-scribe-comparison",
+  "workflow": "Compare commercial scribes using recorded primary care consultations",
+  "failure_mode": "Every product made errors. Depending on the product, the median number of omissions per consultation ranged from one to six. The less common errors presented a different problem. A plausible insertion could carry more clinical significance than a missing detail.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Ranking products solely by total errors could give the most frequent category disproportionate weight relative to its clinical consequences."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Doctors rated potential clinical severity, and the researchers incorporated those ratings into linear and exponential versions of an Impact Score."
+    }
+  ],
+  "eval_tests": [
+    "Score the same consultation by raw error count and severity weighting and inspect which errors drive the difference."
+  ],
+  "constraints": [
+    "The reference transcript must preserve the consultation used for every product."
+  ],
+  "custom_glue_built": [
+    "Severity-weighted Impact Score with linear and exponential variants"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.81
+}

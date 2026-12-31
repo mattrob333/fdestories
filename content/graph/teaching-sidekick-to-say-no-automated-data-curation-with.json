@@ -1,0 +1,32 @@
+{
+  "story_id": "teaching-sidekick-to-say-no-automated-data-curation-with",
+  "deployment_cluster": "shopify-sidekick-segmentation",
+  "workflow": "Converting merchant requests into customer segments",
+  "failure_mode": "Sidekick returned an empty customer list when the requested occupation data was unavailable.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "A success-only sample excluded refusals and hid the behavior from training metrics."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Human examples calibrated the judges before unanimous relabeling of training data."
+    }
+  ],
+  "eval_tests": [
+    "Ask for an occupation-based segment and verify that the skill explains the unavailable data instead of returning an empty list."
+  ],
+  "constraints": [
+    "Accept a label change only when all judges agree on both verdict and reasoning."
+  ],
+  "custom_glue_built": [
+    "Four-judge annotation pipeline with a reasoning consistency gate"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.97
+}

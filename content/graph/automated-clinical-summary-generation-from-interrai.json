@@ -1,0 +1,55 @@
+{
+  "story_id": "automated-clinical-summary-generation-from-interrai",
+  "deployment_cluster": "interrai-summaries",
+  "workflow": "Summarizing structured interRAI aged care assessments for clinicians and care staff",
+  "failure_mode": "Raw coded records produced weaker summaries, and retrieval augmentation added unverified assumptions that automated metrics missed.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "inferred",
+      "note": "Coded items and scores lacked readable meaning for the model."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Complex records are challenging for language models and retrieval led to gap filling."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Automated metrics did not detect assumption-making found by experts."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Codebook turns item codes and scores into readable text before generation."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Expert clinical review combined with automated error analysis."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Keep the evaluated patient set as a regression check for pipeline changes."
+    }
+  ],
+  "eval_tests": [
+    "Compare major hallucination counts for raw, Codebook and retrieval inputs per care setting.",
+    "Have clinicians mark any statement not supported by the assessment record.",
+    "Compare summary quality across patient ethnicity groups."
+  ],
+  "constraints": [
+    "Summaries must serve both clinicians and care staff.",
+    "Retrieval needs human evaluation before clinical use."
+  ],
+  "custom_glue_built": [
+    "Codebook that converts interRAI item responses and scores into readable text"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.82
+}

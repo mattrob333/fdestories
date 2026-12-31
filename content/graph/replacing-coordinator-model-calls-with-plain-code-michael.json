@@ -1,0 +1,46 @@
+{
+  "story_id": "replacing-coordinator-model-calls-with-plain-code-michael",
+  "deployment_cluster": "omnigent-agent-fleet",
+  "workflow": "Orchestration of coding agent work cards from specification through review to shipping",
+  "failure_mode": "A model coordinator spent most fleet tokens on self-triggered wakes and on transitions already decided by stored evidence.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "A model performed card moves and launches that the stored state already implied."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "The coordinator woke on its own writes and reloaded large context for tiny outputs."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "A stage executor and Python dispatch replaced model turns for evidence-backed steps."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Removed self-wakes and polling and moved model selection into a rule table."
+    }
+  ],
+  "eval_tests": [
+    "Write a card update from the orchestrator and assert it does not wake itself.",
+    "Present stale or contradictory review evidence and assert the card does not advance.",
+    "Track orchestration share of tokens per day by session role."
+  ],
+  "constraints": [
+    "The executor must never dispatch a worker.",
+    "Review floors on sensitive paths live in the routing table."
+  ],
+  "custom_glue_built": [
+    "Stage executor that advances cards only on stored review or verification passes",
+    "Priority rule table that names the rule behind each model routing decision"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

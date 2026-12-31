@@ -1,0 +1,32 @@
+{
+  "story_id": "building-a-production-llm-evaluation-pipeline-that-caught",
+  "deployment_cluster": "nirjash-loyalty-rag-evals",
+  "workflow": "Regression testing for production loyalty and financial extraction workflows",
+  "failure_mode": "Those checks showed the system was running but failed to measure output quality. Stakeholders sometimes noticed incorrect reports or questionable recommendations before the team detected degradation. The team estimated roughly 14 days of degraded output reached users over six months before the framework. Later tests showed varied failures, including output format changes after a model update and weaker retrieval precision after changing chunk size.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Staging verified workflow execution without measuring answer quality."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Scored daily anonymized production samples on the same rubric as the fixed dataset."
+    }
+  ],
+  "eval_tests": [
+    "Replay known document inputs after a model update and measure schema compliance against the prior version."
+  ],
+  "constraints": [
+    "Anonymize production samples before evaluation."
+  ],
+  "custom_glue_built": [
+    "Change-triggered and daily production-sample evaluation runner"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

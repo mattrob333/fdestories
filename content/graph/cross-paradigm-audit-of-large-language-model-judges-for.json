@@ -1,0 +1,30 @@
+{
+  "story_id": "cross-paradigm-audit-of-large-language-model-judges-for",
+  "deployment_cluster": "cross-paradigm-audit-of-large-language-model-judges-for",
+  "workflow": "Clinical text judges diverged from German expert ratings",
+  "failure_mode": "Substituting the model judge for the expert panel changed 57.2% of pointwise categories and reversed 41.7% of pairwise winners in the decision-impact analysis.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Substituting the model judge for the expert panel changed 57.2% of pointwise categories and reversed 41.7% of pairwise winners in the decision-impact analysis. The substitution missed 10.2% of clinical errors. All judges showed position and identity bias, and alignment with experts varied by task and criterion."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "The researchers tried baseline, rules, demonstrations and ensemble configurations. They also changed candidate order and examined how judgment varied across repeated runs and levels of expert consensus. The authors recommend assessing how score differences affect decisions before setting deployment thresholds. Their experiments did not establish a configuration that reliably replaced expert review across the tasks studied."
+    }
+  ],
+  "eval_tests": [
+    "Reverse candidate order and compare winner changes and missed clinical errors against expert labels."
+  ],
+  "constraints": [
+    "Keep local-language clinical expert labels as the reference."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

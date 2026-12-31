@@ -1,0 +1,52 @@
+{
+  "story_id": "costar-how-we-ship-ai-agents-at-databricks-fast-without",
+  "deployment_cluster": "databricks-costar",
+  "workflow": "Iterating and verifying changes to long-running agents before and after release",
+  "failure_mode": "Manual review was slow and fixes to one behavior could break others without detection.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Only basic checks existed and no comprehensive automated suite."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Expert judgment was not encoded into repeatable scoring."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Scenario suite with past failures runs in CI/CD."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Judges are aligned to human expert scores."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "The same judges score live traffic."
+    }
+  ],
+  "eval_tests": [
+    "Add each production bug as a scenario and require it to pass in CI.",
+    "Compare judge verdicts with expert labels and block refinement when agreement drops.",
+    "Re-score stored traces after any judge change."
+  ],
+  "constraints": [
+    "A single scenario run can take minutes.",
+    "Some quality dimensions lack ground truth."
+  ],
+  "custom_glue_built": [
+    "Scenario test harness that records each agent run as an MLflow trace",
+    "LLM judges aligned to human expert scores",
+    "Coding assistant loop that refines the agent until judges pass"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.88
+}

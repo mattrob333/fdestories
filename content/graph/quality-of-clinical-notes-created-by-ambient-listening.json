@@ -1,0 +1,32 @@
+{
+  "story_id": "quality-of-clinical-notes-created-by-ambient-listening",
+  "deployment_cluster": "uc-davis-ambient-scribe",
+  "workflow": "Physician review of ambulatory encounter drafts",
+  "failure_mode": "Physicians assessed 356 notes. They found 64 with accidental omissions, 41 with hallucinations, and 33 with accidental inclusions. Bias was reported in four notes. Nineteen assessed notes contained an error rated as posing serious or imminent risk if left uncorrected. That rating represented potential harm. The study assessed note quality and did not measure an incidence of patient injury.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Draft generation omitted or added visit details that clinicians identified during review."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Physicians reviewed drafts before approval and graded errors in the pilot sample."
+    }
+  ],
+  "eval_tests": [
+    "Compare a pilot draft with the encounter and flag omissions or unsupported statements before approval."
+  ],
+  "constraints": [
+    "Harm ratings apply to uncorrected errors in the evaluated sample."
+  ],
+  "custom_glue_built": [
+    "Four-category clinical note error survey with potential-harm scoring"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

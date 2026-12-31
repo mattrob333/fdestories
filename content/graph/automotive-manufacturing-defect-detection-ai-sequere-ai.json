@@ -1,0 +1,51 @@
+{
+  "story_id": "automotive-manufacturing-defect-detection-ai-sequere-ai",
+  "deployment_cluster": "sequere-defect-inspection",
+  "workflow": "In-line visual defect inspection with automatic part rejection",
+  "failure_mode": "A model trained under one lighting condition flooded operators with false rejections on the factory floor.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Development data did not cover factory lighting variation across shifts."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Lab testing did not reveal the camera coverage and lighting conditions of the line."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Hold out floor images from every shift and line as a release gate."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Run new models in shadow on one line before enabling rejection."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Recollected data across full shifts and expanded to twelve cameras per station."
+    }
+  ],
+  "eval_tests": [
+    "Measure false positive rate separately for each shift and line before rollout.",
+    "Confirm a rejection signal is issued within the 200 millisecond part window."
+  ],
+  "constraints": [
+    "Inference must run at the edge.",
+    "Acceptable defects differ by part number."
+  ],
+  "custom_glue_built": [
+    "Twelve-camera encoder-triggered capture rig",
+    "Weighted multi-view confidence aggregation layer",
+    "OpenCV exposure normalisation and part cropping pipeline"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.75
+}

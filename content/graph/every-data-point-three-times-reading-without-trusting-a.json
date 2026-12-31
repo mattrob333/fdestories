@@ -1,0 +1,33 @@
+{
+  "story_id": "every-data-point-three-times-reading-without-trusting-a",
+  "deployment_cluster": "ardora-customs-intake",
+  "workflow": "Customs intake, extraction, and validation of clearance documents",
+  "failure_mode": "Initially a vision model read a page directly into structured output while another model handled procedure rules. On real low-resolution scans, some apparent contradictions across documents turned out to be misread or transposed characters. The model supplied values without marking its doubt. In audited validations, it also missed required-document absences and overlooked signatures dated after departure.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "The model validator missed objective document presence and date checks."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Code checks container digits and objective procedure facts before model judgment."
+    }
+  ],
+  "eval_tests": [
+    "Present a package missing a mandatory document and assert the validator records the absence regardless of the model's response."
+  ],
+  "constraints": [
+    "Where evidence cannot resolve a value, retain the candidates and route for human review."
+  ],
+  "custom_glue_built": [
+    "ISO 6346 container check-digit validator",
+    "Resumable extraction pipeline with three blind readings and a decision log"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.96
+}

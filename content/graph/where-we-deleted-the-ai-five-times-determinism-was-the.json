@@ -1,0 +1,33 @@
+{
+  "story_id": "where-we-deleted-the-ai-five-times-determinism-was-the",
+  "deployment_cluster": "decifer-deterministic-workflows",
+  "workflow": "Event administration, clinical intake scoring, and analytics memo drafting",
+  "failure_mode": "The initial nightly event scan asked a model to look for missing facts. A wrong suggestion used up the organizer's attention even though the underlying question could be answered from the database. Guest-facing times and dress notes also presented a paraphrasing risk. In marketing reports, letting a model calculate and narrate together gave the team less control over the numbers that appeared in the memo.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "The nightly scan used a model for facts already available from structured records."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Decifer replaced the scheduled model call with database-backed rules and used templates for event communications."
+    }
+  ],
+  "eval_tests": [
+    "Change a scheduled time and verify that regenerated reminders show the exact stored time."
+  ],
+  "constraints": [
+    "Model-written marketing figures must come from the computed data."
+  ],
+  "custom_glue_built": [
+    "Rule-based nightly event completeness checker",
+    "Numeric allowlist validator with template fallback for marketing memos"
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

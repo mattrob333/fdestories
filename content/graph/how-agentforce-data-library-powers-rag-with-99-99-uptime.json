@@ -1,0 +1,50 @@
+{
+  "story_id": "how-agentforce-data-library-powers-rag-with-99-99-uptime",
+  "deployment_cluster": "agentforce-data-library",
+  "workflow": "Retrieval for AI customer interactions across enterprise organizations",
+  "failure_mode": "Retrieval latency varied widely after launch and low-confidence retrieval produced unsupported answers.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "Retriever selection issued redundant backend queries and ran independent steps in sequence."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Low-confidence retrievals left answers without sufficient grounding."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Distributed tracing, API profiling and dashboards for success rate, latency and failures."
+    },
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "implemented",
+      "note": "Retrieval policies respect authentication scopes, sharing agreements and field-level security."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Internal and sandbox testing, feature-flagged early access and benchmarking before general availability."
+    }
+  ],
+  "eval_tests": [
+    "Load test retrieval and assert one backend query per retriever with a bounded latency spread.",
+    "Query as a user without field access and confirm restricted fields are never retrieved."
+  ],
+  "constraints": [
+    "Each org has distinct permissions and retrieval requirements.",
+    "The service targets 99.99% uptime."
+  ],
+  "custom_glue_built": [
+    "Metadata replication that copies retrieval configuration and security policies into sandboxes",
+    "Per-retriever confidence scoring for prioritization"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.82
+}

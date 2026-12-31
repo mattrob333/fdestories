@@ -1,0 +1,44 @@
+{
+  "story_id": "a-clinical-trial-design-approach-to-auditing-language",
+  "deployment_cluster": "bccr-pathology-audit",
+  "workflow": "Classification of incoming pathology reports as reportable tumors with periodic expert audit",
+  "failure_mode": "Rule-based classification over-flagged reports, and replacement language models could err with high confidence without a principled check.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "A rule-based framework could not handle complex report language."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "inferred",
+      "note": "Production classification errors would persist unnoticed without recurring expert audit."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Single-blind expert review designed as an equivalence trial with power-based sample sizes."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Subject-matter experts remain in the loop to audit deployed models."
+    }
+  ],
+  "eval_tests": [
+    "Audit a power-calculated sample with reviewers blinded to the model's label.",
+    "Reject equivalence when the gap between model and expert performance reaches the preset margin."
+  ],
+  "constraints": [
+    "Reports are identifiable patient data.",
+    "Expert review time limits the audit sample size."
+  ],
+  "custom_glue_built": [
+    "Single-blind equivalence-trial audit protocol with power and sample size calculations"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

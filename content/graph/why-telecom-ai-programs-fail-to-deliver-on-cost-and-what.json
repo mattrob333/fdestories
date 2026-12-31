@@ -1,0 +1,30 @@
+{
+  "story_id": "why-telecom-ai-programs-fail-to-deliver-on-cost-and-what",
+  "deployment_cluster": "why-telecom-ai-programs-fail-to-deliver-on-cost-and-what",
+  "workflow": "Agent-assisted telecom network fault triage",
+  "failure_mode": "Service-level compliance slipped in specific fault categories during rollout.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "note": "The author attributes the result to unclear boundaries between autonomous decisions, human confirmation and human-only decisions.",
+      "provenance": "reported"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "note": "The team paused and rebuilt governance around explicitly mapped fault decisions.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Exercise fault categories with different approval requirements and compare decision routing and SLA compliance by category."
+  ],
+  "constraints": [
+    "High-risk network actions must follow the decision-specific human oversight boundaries."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "security-governance",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

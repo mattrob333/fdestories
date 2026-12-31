@@ -1,0 +1,37 @@
+{
+  "story_id": "ambient-ai-scribes-in-clinical-practice-a-randomized-trial",
+  "deployment_cluster": "ucla-ambient-scribe-rct",
+  "workflow": "Drafting outpatient visit notes with ambient AI scribes inside the health record",
+  "failure_mode": "Scribes were used in a minority of visits, one showed no significant time saving, and both produced occasional inaccuracies.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Clinicians reported occasional clinically significant inaccuracies in notes from both scribes."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Randomized against usual care with a prespecified documentation-time outcome and baseline balancing."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Require ongoing clinician vigilance over drafts before signing."
+    }
+  ],
+  "eval_tests": [
+    "Compare time-in-note from record system logs against a concurrent control group.",
+    "Track the share of eligible visits using the scribe and survey clinicians for significant inaccuracies."
+  ],
+  "constraints": [
+    "Obtain consent from all parties before recording a visit.",
+    "Use was restricted to English-language visits."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

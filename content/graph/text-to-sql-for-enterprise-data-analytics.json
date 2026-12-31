@@ -1,0 +1,33 @@
+{
+  "story_id": "text-to-sql-for-enterprise-data-analytics",
+  "deployment_cluster": "linkedin-enterprise-text-to-sql",
+  "workflow": "Self-service SQL writing and data discovery over a company data lake",
+  "failure_mode": "The data lake contains millions of tables. Some overlap, and some are regularly deprecated. A question about click-through rate can refer to different definitions in notifications and search. The query writer can also hallucinate table or column names. Even on the internal benchmark, experts rated only 53% of responses as correct or close to correct.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Identical metric wording can mean different things across product areas."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "A refreshed knowledge graph captures domain context, examples, and table semantics."
+    }
+  ],
+  "eval_tests": [
+    "Issue the same metric question from two product areas and compare table selection and metric definitions with expert-approved SQL."
+  ],
+  "constraints": [
+    "The assistant must serve changing schemas and multiple product areas."
+  ],
+  "custom_glue_built": [
+    "Refreshed knowledge graph linking tables, example queries, documentation, and product areas",
+    "Query Writer Agent with a research step for table and column corrections"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

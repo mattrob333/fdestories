@@ -1,0 +1,32 @@
+{
+  "story_id": "hill-climbing-how-we-built-enterprise-ai-agents-workflow",
+  "deployment_cluster": "hill-climbing-how-we-built-enterprise-ai-agents-workflow",
+  "workflow": "How ServiceNow measured service-desk agent resolution quality",
+  "failure_mode": "The team faced a delay between issuing a resolution and learning whether it worked.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Immediate judgments and deflection cannot establish whether a ticket stays resolved."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "ServiceNow tested reviewer grades against experts and fed later ticket outcomes back into evaluation."
+    }
+  ],
+  "eval_tests": [
+    "Replay representative closed incidents with customer-specific knowledge and compare grades against resolution notes and reopen outcomes."
+  ],
+  "constraints": [
+    "Keep datasets and scoring separate for each customer."
+  ],
+  "custom_glue_built": [
+    "Automated incident reviewer calibrated against experts and ticket outcomes"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

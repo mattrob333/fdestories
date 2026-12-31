@@ -1,0 +1,33 @@
+{
+  "story_id": "12-mistakes-we-made-building-an-agent-platform-for-100",
+  "deployment_cluster": "telus-gizmos",
+  "workflow": "Employee deployment of agent-generated applications",
+  "failure_mode": "First-time builders could not find the ZIP file or generated projects that required an unsupported Express server.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "The original instructions assumed novices could export a compatible project."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "Watching first-time users led TELUS to move development inside Gizmos."
+    }
+  ],
+  "eval_tests": [
+    "Have a new builder create and share a task list without exporting an archive."
+  ],
+  "constraints": [
+    "The ZIP deployment path cannot run an Express server."
+  ],
+  "custom_glue_built": [
+    "Gizmos deployment skill for coding agents",
+    "Gizmos Studio in-platform development environment"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.96
+}

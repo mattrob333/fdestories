@@ -1,0 +1,32 @@
+{
+  "story_id": "traces-are-the-new-oil-here-s-how-we-refined-ours-into-a",
+  "deployment_cluster": "traces-are-the-new-oil-here-s-how-we-refined-ours-into-a",
+  "workflow": "Arize trained a smaller model for Alyx trace filters",
+  "failure_mode": "The filter workflow ran on a frontier model throughout its tool loop.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "A high-volume structured filter task used a frontier model for the repeated tool loop."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Arize fine-tuned a smaller open model on traces of the bounded filter task."
+    }
+  ],
+  "eval_tests": [
+    "Evaluate filter correctness against the production evaluator and compare inference cost for the same requests."
+  ],
+  "constraints": [
+    "Filters must conform to the project's schema."
+  ],
+  "custom_glue_built": [
+    "CLI built from the trace-based model training workflow"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

@@ -1,0 +1,38 @@
+{
+  "story_id": "the-1-8-seconds-after-wait-the-week-our-voice-agent",
+  "deployment_cluster": "dental-appointment-voice",
+  "workflow": "Handle interruptions during appointment scheduling",
+  "failure_mode": "Callers heard queued speech after server cancellation.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "The dashboard measured startup time and missed the delay until client silence."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Cancel synthesis, clear queued frames and reset the jitter buffer on confirmed interruption."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Measure from detected speech to client buffer drain."
+    }
+  ],
+  "eval_tests": [
+    "Interrupt a long reply and time client silence from speech detection, then check uninterrupted playback for clipping."
+  ],
+  "constraints": [
+    "Retain jitter protection during ordinary speech."
+  ],
+  "custom_glue_built": [
+    "Client buffer drain timestamp paired with server speech detection",
+    "Interruption handler for synthesis cancellation, playout flush and jitter reset"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.97
+}

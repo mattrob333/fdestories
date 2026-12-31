@@ -1,0 +1,41 @@
+{
+  "story_id": "impel-enhances-automotive-dealership-customer-experience",
+  "deployment_cluster": "impel-sales-ai",
+  "workflow": "Automated dealership sales conversations by email and text",
+  "failure_mode": "Third-party model pricing grew too costly with volume and restricted customization limited quality.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Per-token pricing made cost scale steeply with transaction volume."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "The general-purpose model could not be tuned enough on automotive data."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Fine-tuned a domain Llama model with LoRA and quantized it for self-hosted serving."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Structured human grading of incumbent and tuned models across core use cases."
+    }
+  ],
+  "eval_tests": [
+    "Blind grade replies, summaries and follow-ups from incumbent and tuned models on the same inputs.",
+    "Load test the endpoint for latency and throughput under expected concurrency."
+  ],
+  "constraints": [
+    "Customer interaction data used for training is anonymized and processed in the company's own cloud account."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.75
+}

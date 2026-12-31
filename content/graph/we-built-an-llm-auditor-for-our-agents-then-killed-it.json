@@ -1,0 +1,44 @@
+{
+  "story_id": "we-built-an-llm-auditor-for-our-agents-then-killed-it",
+  "deployment_cluster": "we-built-an-llm-auditor-for-our-agents-then-killed-it",
+  "workflow": "Auditing autonomous recruiting work across projects",
+  "failure_mode": "Unread and unreliable audit reports delayed response while simultaneous self-scheduled jobs spiked load.",
+  "root_causes": [
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "note": "The audit reports lacked a consumer, and removing code did not cancel scheduled tasks.",
+      "provenance": "reported"
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "note": "The auditor treated capped views as full records.",
+      "provenance": "reported"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "note": "A triager checked findings against production records and humans approved ledger verdicts.",
+      "fix_status": "implemented"
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "note": "The team fixed data tools, added a SQL stuck-task check and canceled scheduled jobs when retiring lint.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Seed an approval queue beyond the old feed limit and compare reported pending counts with the database."
+  ],
+  "constraints": [
+    "Audit claims require verification before they become tickets."
+  ],
+  "custom_glue_built": [
+    "Daily project lint auditor",
+    "Database-backed Rook triager with a human-approved Git verdict ledger",
+    "SQL query for stuck tasks"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

@@ -1,0 +1,35 @@
+{
+  "story_id": "service-incident-july-14-2026-ai-agents-multiple-pods-ai",
+  "deployment_cluster": "service-incident-july-14-2026-ai-agents-multiple-pods-ai",
+  "workflow": "A cleanup job caused Zendesk AI Agents to repeat messages",
+  "failure_mode": "A background cleanup job had a growing backlog.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "A background cleanup query blocked the shared database tables used by live inbound webhook processing."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "Zendesk rolled back the cleanup job change after confirming lock contention."
+    },
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "suggested",
+      "note": "Zendesk proposed reworking cleanup to avoid blocking the live conversation path."
+    }
+  ],
+  "eval_tests": [
+    "Run cleanup under backlog load while processing inbound webhooks and verify that state updates complete and no repeat messages follow a human reply."
+  ],
+  "constraints": [
+    "The cleanup job and live webhook path share a database."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.7
+}

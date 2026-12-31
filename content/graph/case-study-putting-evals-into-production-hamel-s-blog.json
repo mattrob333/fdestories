@@ -1,0 +1,37 @@
+{
+  "story_id": "case-study-putting-evals-into-production-hamel-s-blog",
+  "deployment_cluster": "nova-escola-lesson-planner",
+  "workflow": "Evaluate generated lesson plans",
+  "failure_mode": "Reviewers disagreed while labeling criteria that rarely matched observed problems.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "The rubric preceded error analysis and left quality criteria ambiguous."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Pedagogical experts revised the rubric and the team relabeled examples before validating judges."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Pedagogical experts helped rewrite the rubric before relabeling."
+    }
+  ],
+  "eval_tests": [
+    "Have reviewers independently label the same plans and compare agreement before trusting judge scores."
+  ],
+  "constraints": [
+    "A plan should contain one learning goal."
+  ],
+  "custom_glue_built": [
+    "Daily evaluation suite sampling production lesson plans"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.94
+}

@@ -1,0 +1,32 @@
+{
+  "story_id": "enterprise-wide-simultaneous-deployment-of-ambient-scribe",
+  "deployment_cluster": "enterprise-wide-simultaneous-deployment-of-ambient-scribe",
+  "workflow": "Vanderbilt’s enterprise rollout of ambient scribing",
+  "failure_mode": "Clinical documentation was a source of burden.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Clinical documentation was a source of burden. The rollout also had concrete operating constraints. Recording required patient consent and an iOS device at launch, and generated text could contain errors that clinicians had to catch before signing their notes. Clinicians needed compatible note templates to insert the generated sections."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "The team built a self-service training website with a demonstration, setup instructions and guidance on consent and note review. It offered webinars and individual assistance alongside existing help desk and incident reporting channels. By March 31, 1,223 clinicians had used the tool, and 20.1% of eligible visit notes incorporated ambient scribing by the end of the study period."
+    }
+  ],
+  "eval_tests": [
+    "Check that clinicians can edit generated sections before signing a note."
+  ],
+  "constraints": [
+    "Mobile recording required iOS and patient consent at launch."
+  ],
+  "custom_glue_built": [
+    "Self-service ambient scribe training website"
+  ],
+  "earliest_detection_phase": "adoption-training",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

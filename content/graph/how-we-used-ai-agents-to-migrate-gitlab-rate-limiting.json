@@ -1,0 +1,50 @@
+{
+  "story_id": "how-we-used-ai-agents-to-migrate-gitlab-rate-limiting",
+  "deployment_cluster": "gitlab-rate-limit-migration",
+  "workflow": "Agent-assisted migration of application rate limiting to a shared library",
+  "failure_mode": "An identifier was dropped at enforcement and a set of keys was missed by the planned cohorts.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Shadow dashboards flagged divergence without distinguishing a structural collision."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "No running count was kept against the full key inventory."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Shadow mode, percentage ramps and feature flags, with enforcement disabled when the fault appeared."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Audit against the main branch plus a guardrail that blocks bypassing rate limits."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Add divergence labels that separate structural collisions from ordinary disagreement."
+    }
+  ],
+  "eval_tests": [
+    "Drive test traffic above each limit in shadow mode and assert identical identifiers and decisions.",
+    "Fail the migration check when migrated keys do not equal the full inventory."
+  ],
+  "constraints": [
+    "Every monolith request passes through rate limiting, so failures must be visible and reversible.",
+    "The Redis primaries use one core for command execution."
+  ],
+  "custom_glue_built": [
+    "Shadow comparison between the legacy limiter and labkit-ruby",
+    "Guardrail preventing new rate limits from bypassing the framework"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

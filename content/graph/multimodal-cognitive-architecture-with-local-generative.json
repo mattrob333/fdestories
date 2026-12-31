@@ -1,0 +1,32 @@
+{
+  "story_id": "multimodal-cognitive-architecture-with-local-generative",
+  "deployment_cluster": "multimodal-cognitive-architecture-with-local-generative",
+  "workflow": "Voice access to concrete plant data on edge hardware",
+  "failure_mode": "Manual lookup could take 15 to 30 minutes and required staff to know which parts of the automation stack held the relevant information.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "Manual lookup could take 15 to 30 minutes and required staff to know which parts of the automation stack held the relevant information. The ERP, manufacturing execution system, supervisory controls and field sensors used different interfaces and protocols. Operators sometimes had to leave their supervision duties to use a workstation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "The researchers ran a quantized Mistral model on a Raspberry Pi 5 and integrated access through OPC UA, MQTT and REST. The model interpreted a spoken request and directed the query to the relevant layer. Mean response times ranged from 14.19 seconds for simple queries to 23.24 seconds for complex multilevel queries. The team also monitored temperatures and communication latency."
+    }
+  ],
+  "eval_tests": [
+    "Compare cross-layer order answers with the corresponding records in the connected systems."
+  ],
+  "constraints": [
+    "Inference ran locally on a Raspberry Pi 5 with 8 GB of RAM."
+  ],
+  "custom_glue_built": [
+    "Protocol-specific query integration across the concrete plant automation stack"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

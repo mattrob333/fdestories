@@ -1,0 +1,30 @@
+{
+  "story_id": "edge-ai-for-manufacturing-quality-inspection-why-it-fails",
+  "deployment_cluster": "veriprajna-stamping-vision",
+  "workflow": "Veriprajna mounted two cameras above the die of a 200-ton stamping press to inspect parts for burrs and short fills",
+  "failure_mode": "The stamping line rejected 14% of good parts despite 97% laboratory accuracy.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Controlled laboratory images omitted production reflections and the changing appearance of a warming die."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "The team changed the lighting and measured die temperature alongside surface appearance."
+    }
+  ],
+  "eval_tests": [
+    "Compare rejection rates on verified good parts from cold starts, mid-run and end-of-run samples."
+  ],
+  "constraints": [
+    "The reject actuator must receive the inspection decision within the reported 750-millisecond window."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.84
+}

@@ -1,0 +1,42 @@
+{
+  "story_id": "jmir-preprints-118890-prospective-silent-trial-evaluation",
+  "deployment_cluster": "sickkids-inpatient-insights",
+  "workflow": "Summarizing inpatient charts for pediatric providers and nurses",
+  "failure_mode": "Nurses largely withheld endorsement and safety concerns, including omissions, appeared in a share of summaries.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Generated summaries had errors and omissions that reviewers flagged as safety concerns."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Role-specific suitability gap suggests nursing information needs were not met."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Silent trial on real inpatient data with no influence on patient care and a prespecified threshold."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Continue safety monitoring during a provider-focused prospective deployment."
+    }
+  ],
+  "eval_tests": [
+    "Require role-level suitability ratings to meet the prespecified threshold, reported separately for nurses and providers.",
+    "Have clinicians who know the patient check each summary for clinically relevant omissions and classify potential harm."
+  ],
+  "constraints": [
+    "Silent trial outputs must not influence patient care.",
+    "Prospective deployment needs at least 90% of respondents rating summaries suitable for use."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.8
+}

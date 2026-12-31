@@ -1,0 +1,39 @@
+{
+  "story_id": "why-your-fine-tuning-job-takes-longer-than-the-flops-say",
+  "deployment_cluster": "dharma-ai-finetune-time",
+  "workflow": "Estimating fine-tuning job duration before dispatch on a shared GPU cluster",
+  "failure_mode": "Compute-only FLOP estimates were off by hours, which leaves GPUs idle or delays queued jobs.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "The estimate counted the training loop and omitted setup, evaluation, checkpoint and contention time."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Trained on measured wall-clock time from GPU allocation to completion, using pre-dispatch features."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Track prediction error on new runs and retrain when it widens."
+    }
+  ],
+  "eval_tests": [
+    "Hold out recent runs and compare predicted with actual duration by duration band.",
+    "Assert that no feature depends on runtime logs or partial progress."
+  ],
+  "constraints": [
+    "Predictions must use only information available at submission.",
+    "Jobs share nodes, network and storage with other workloads."
+  ],
+  "custom_glue_built": [
+    "CatBoost regressor predicting fine-tuning duration from pre-dispatch configuration"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

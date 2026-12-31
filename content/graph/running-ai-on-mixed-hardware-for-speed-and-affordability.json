@@ -1,0 +1,37 @@
+{
+  "story_id": "running-ai-on-mixed-hardware-for-speed-and-affordability",
+  "deployment_cluster": "llm-d-mixed-gpu",
+  "workflow": "Serving LLM inference across a heterogeneous multi-vendor GPU cluster",
+  "failure_mode": "Round-robin serving recomputed cached prefixes and lost throughput on mixed GPUs as demand rose.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Cache-blind balancing sent requests to instances without matching prefix state."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Divergent drivers and container runtimes complicated a single serving layer."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Prefix-cache-aware routing across vLLM instances on mixed accelerators."
+    }
+  ],
+  "eval_tests": [
+    "Load test round-robin and cache-aware routing on the same pods at rising request rates.",
+    "Measure time to first token and tokens per second for each accelerator type."
+  ],
+  "constraints": [
+    "Latency objectives must hold while requests drain and reschedule.",
+    "Cross-vendor cache transfer requires compatible GPU backends."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.82
+}

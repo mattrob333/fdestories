@@ -1,0 +1,39 @@
+{
+  "story_id": "1-500-prs-later-spotify-s-journey-with-our-background",
+  "deployment_cluster": "spotify-honk",
+  "workflow": "Fleet-wide code migrations delivered as reviewed pull requests",
+  "failure_mode": "Scripted source transformations could not handle complex migrations without very large, expert-only code.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "Hand-written AST and regex transforms grew past 20,000 lines for corner cases and required specialized maintenance expertise."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Agent handles only the transformation while existing targeting, review and merge stages stay unchanged."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Internal CLI runs deterministic formatting and linting tasks through a local MCP server before opening a pull request."
+    }
+  ],
+  "eval_tests": [
+    "Run formatting, lint and an independent diff judge on every agent change before opening a pull request.",
+    "Verify configuration edits still conform to their schema and formatting rules."
+  ],
+  "constraints": [
+    "Agent changes must go through the existing pull request review before reaching production."
+  ],
+  "custom_glue_built": [
+    "Internal CLI running agents, MCP lint tasks, LLM diff judging and MLflow tracing",
+    "MCP exposure that lets Slack and GitHub Enterprise users start coding tasks"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

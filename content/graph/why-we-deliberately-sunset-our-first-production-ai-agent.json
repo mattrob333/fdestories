@@ -1,0 +1,32 @@
+{
+  "story_id": "why-we-deliberately-sunset-our-first-production-ai-agent",
+  "deployment_cluster": "jarvis-infra-support",
+  "workflow": "Resolve on-call ownership through Slack",
+  "failure_mode": "The roster agent could not identify an engineer from a service name alone.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "Direct dispatch skipped the ownership lookup required by PagerDuty."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Chain a service catalog lookup into the roster lookup."
+    }
+  ],
+  "eval_tests": [
+    "Submit a service-only request and verify the roster query uses the team returned by OpsLevel."
+  ],
+  "constraints": [
+    "The service catalog owns team mappings and PagerDuty owns schedules."
+  ],
+  "custom_glue_built": [
+    "LangGraph chain passing OpsLevel ownership results to the PagerDuty specialist"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.96
+}

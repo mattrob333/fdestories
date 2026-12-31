@@ -1,0 +1,33 @@
+{
+  "story_id": "why-we-validate-llm-citations-on-the-server-lessons-from",
+  "deployment_cluster": "brixloop-lexvault",
+  "workflow": "LexVault answers contract questions using passages from numbered documents",
+  "failure_mode": "Free-form references could point to unseen or misplaced contract text without giving the server a checkable quotation and range.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "A free-text reference lacks the range and quote required for mechanical verification."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "The server checks citation boundaries, retrieved line membership and quotation presence."
+    }
+  ],
+  "eval_tests": [
+    "Reject a claim with no citations, an unretrieved line or a quotation found only outside the cited range."
+  ],
+  "constraints": [
+    "A matching quotation does not prove the claim follows from it."
+  ],
+  "custom_glue_built": [
+    "Contract outline tree with line-bounded retrieval",
+    "Server-side citation validator for ranges, retrieval membership and normalized quotes"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.84
+}

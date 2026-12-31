@@ -1,0 +1,51 @@
+{
+  "story_id": "cost-optimizing-assemblyai-speech-to-text-inference-on",
+  "deployment_cluster": "assemblyai-spot-inference",
+  "workflow": "Queued GPU speech-to-text inference for API customers",
+  "failure_mode": "Spot reclamation could interrupt in-flight transcription jobs and threaten service level commitments.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "On-Demand only capacity would be cost-prohibitive at this scale."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "Interruptible infrastructure can terminate work before completion."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "fault-isolation-and-queue-design",
+      "fix_status": "implemented",
+      "note": "SQS retry with dead letter queue and independent regional stacks."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Mixed Spot and On-Demand capacity providers across GPU families."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "CloudWatch metrics track fleet health and interruption events."
+    }
+  ],
+  "eval_tests": [
+    "Simulate a Spot interruption mid-job and assert another task completes it.",
+    "Exhaust retries and assert the job reaches the dead letter queue.",
+    "Verify audio for a European request is processed only in the European Region."
+  ],
+  "constraints": [
+    "Service level commitments must hold during interruptions.",
+    "Regulated audio must stay in its required region."
+  ],
+  "custom_glue_built": [
+    "Lambda Spot interruption handler that requeues in-flight jobs",
+    "Custom machine images preloaded with models and containers"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

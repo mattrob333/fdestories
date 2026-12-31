@@ -1,0 +1,51 @@
+{
+  "story_id": "palana-part-1-why-grab-built-a-secure-platform-for",
+  "deployment_cluster": "grab-palana",
+  "workflow": "Hosting long-running autonomous agents with internal service access",
+  "failure_mode": "Running agents on laptops or bare containers left credentials, egress, isolation and shutdown uncontrolled.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Agents could inherit credentials and reach that exceeded their task."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "inferred",
+      "note": "Agents that run untrusted code or read files can be steered into misusing what they hold."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Per-agent namespace, service account and Vault scope with proxy-only secrets."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Proxy-mediated egress with policy checks, audit logs and isolation by default."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "Control-plane kill switches and idle shutdown stop workloads externally."
+    }
+  ],
+  "eval_tests": [
+    "From one agent, attempt to read another agent's pods or secrets and assert denial.",
+    "Dump the agent environment and confirm proxy-only credentials appear only as placeholders.",
+    "Trigger the kill switch on a busy agent and assert egress stops."
+  ],
+  "constraints": [
+    "Teams need self-service without cluster-admin access.",
+    "Agents need persistent storage across restarts."
+  ],
+  "custom_glue_built": [
+    "Proxy path that swaps placeholder tokens for Vault credentials",
+    "Per-agent Kubernetes platform with external kill switches"
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "medium",
+  "extraction_confidence": 0.82
+}

@@ -1,0 +1,30 @@
+{
+  "story_id": "ask-me-anything-how-comcast-uses-llms-to-assist-agents-in",
+  "deployment_cluster": "ask-me-anything-how-comcast-uses-llms-to-assist-agents-in",
+  "workflow": "Comcast brings cited answers into live customer support",
+  "failure_mode": "The previous search workflow often required representatives to look for information in several places, interpret it against the customer's situation and compose a response consistent with company communication guidelines.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "inferred",
+      "note": "The previous search workflow often required representatives to look for information in several places, interpret it against the customer's situation and compose a response consistent with company communication guidelines. That effort added context switching while representatives were handling multiple conversations. Proprietary language and access restrictions shaped the design of a centralized answer feature."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Comcast standardized internal documents into text, divided them into chunks with Haystack and stored embeddings with source identifiers. The team added document-level role-based access controls and supplied retrieved snippets to a reader model that produced cited answers. It tested chunking configurations and compared AMA with traditional search. In internal experiments, representatives spent about 10% fewer seconds per conversation that contained a search."
+    }
+  ],
+  "eval_tests": [
+    "Compare time per support conversation containing a search across AMA and traditional search."
+  ],
+  "constraints": [
+    "Users may view only internal documents for which they have permission."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

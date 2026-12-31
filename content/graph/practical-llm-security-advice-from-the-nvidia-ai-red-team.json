@@ -1,0 +1,30 @@
+{
+  "story_id": "practical-llm-security-advice-from-the-nvidia-ai-red-team",
+  "deployment_cluster": "nvidia-ai-red-team-retrieval",
+  "workflow": "Retrieve workplace documents for a user while preserving source permissions",
+  "failure_mode": "A document shared too widely at its source can carry that mistake into the index. Even when the original permissions are correct, ingestion can use credentials with broader access than the person asking the question. Changes to access rights can also arrive late.",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "The retrieval store sometimes failed to preserve the source system's effective permissions for each user, including recent revocations."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "The authors recommend reviewing delegated authorization so retrieval respects the requesting user's access to each source."
+    }
+  ],
+  "eval_tests": [
+    "Compare retrieval eligibility for the same document before and after the source owner revokes access."
+  ],
+  "constraints": [
+    "Employees may still need external email included in a daily summary."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

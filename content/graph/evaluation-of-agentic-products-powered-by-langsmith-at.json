@@ -1,0 +1,33 @@
+{
+  "story_id": "evaluation-of-agentic-products-powered-by-langsmith-at",
+  "deployment_cluster": "expedia-agent-evaluation",
+  "workflow": "Evaluating travel agents across development, release and production",
+  "failure_mode": "A shared service delayed new metrics while inconsistent judge prompts made results difficult to compare.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Divergent judge implementations made comparisons across repositories unreliable."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "A shared harness runs repository-defined release checks against held-out LangSmith examples."
+    }
+  ],
+  "eval_tests": [
+    "Feed an answer citing an unretrieved source to the citation check and verify failure in offline and online runs."
+  ],
+  "constraints": [
+    "Exclude reference-dependent evaluators from live traffic."
+  ],
+  "custom_glue_built": [
+    "Shared evaluator harness for dataset rows and production traces",
+    "Citation membership check against retrieved sources"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.96
+}

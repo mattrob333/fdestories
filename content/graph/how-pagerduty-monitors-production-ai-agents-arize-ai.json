@@ -1,0 +1,33 @@
+{
+  "story_id": "how-pagerduty-monitors-production-ai-agents-arize-ai",
+  "deployment_cluster": "pagerduty-advance-agent-monitoring",
+  "workflow": "Trace and evaluate agent behavior in incident and on-call workflows",
+  "failure_mode": "The earlier approach to following a simple model chain did not provide the same visibility when agents took branching paths, made several tool calls, or got stuck in loops. A plausible final response did not show which decisions or tool returns were sound. Some tasks also depend on changing data. The correct answer to yesterday's incident count has to be computed again as the evaluation date moves.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "The user question and final answer did not reveal intermediate tool decisions or loops."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "PagerDuty captured step traces and linked Slack feedback to the exact response span."
+    }
+  ],
+  "eval_tests": [
+    "Flag a Shift Agent response in Slack and verify the feedback resolves to the trace for that specific reply."
+  ],
+  "constraints": [
+    "Use refreshed reference data for questions whose correct answer changes over time."
+  ],
+  "custom_glue_built": [
+    "Dedicated tool for determining on-call shift coverage",
+    "Slack feedback linkage to response span IDs"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.84
+}

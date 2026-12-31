@@ -1,0 +1,33 @@
+{
+  "story_id": "building-ai-developers-for-enterprise-platforms-echelon",
+  "deployment_cluster": "building-ai-developers-for-enterprise-platforms-echelon",
+  "workflow": "Why Echelon added verification to its ServiceNow agents",
+  "failure_mode": "The team initially exposed platform APIs directly to the agent.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Direct platform APIs required multi-hop reasoning across undocumented platform relationships."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Orchestrated sub-agents and semantic tools split enterprise implementation into verifiable phases."
+    }
+  ],
+  "eval_tests": [
+    "Run the same requirement against differently configured instances and check that each phase's output supports the next phase."
+  ],
+  "constraints": [
+    "Customer-specific schema and business-rule relationships must be respected."
+  ],
+  "custom_glue_built": [
+    "ServiceNow semantic tool interfaces for schema discovery",
+    "Structural and semantic phase verification pipeline"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

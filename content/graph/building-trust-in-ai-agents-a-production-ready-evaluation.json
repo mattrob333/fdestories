@@ -1,0 +1,56 @@
+{
+  "story_id": "building-trust-in-ai-agents-a-production-ready-evaluation",
+  "deployment_cluster": "aws-smgs-sales-agents",
+  "workflow": "Natural language business questions answered by specialized sales analytics agents",
+  "failure_mode": "Fluent answers inflated or invented revenue figures while operational monitoring reported healthy.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Units, labels and estimates were not checked against source data before answering."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Latency, error rate and uptime did not measure answer correctness."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Weekly data refreshes and uncoordinated releases change behavior without a code release."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "CI/CD regression gates using AgentCore Evaluations."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Canary scoring and drift detection in production."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Pre-production testing exposes mismatched release windows."
+    }
+  ],
+  "eval_tests": [
+    "Assert every monetary figure and unit matches the source query result.",
+    "Fail answers containing metrics that do not exist in the retrieved data.",
+    "Deploy a prompt change without its paired data change in staging and assert the gate blocks it."
+  ],
+  "constraints": [
+    "Answers are scoped by territory and role-level security.",
+    "Source data refreshes weekly."
+  ],
+  "custom_glue_built": [
+    "Custom AgentCore evaluators running on AWS Lambda",
+    "Nine-stage evaluation framework with CI/CD gates, canary scoring and drift detection"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.87
+}

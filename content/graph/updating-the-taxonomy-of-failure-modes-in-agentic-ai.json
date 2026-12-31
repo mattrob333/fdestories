@@ -1,0 +1,30 @@
+{
+  "story_id": "updating-the-taxonomy-of-failure-modes-in-agentic-ai",
+  "deployment_cluster": "microsoft-agent-red-team",
+  "workflow": "Reviewing agent behavior across tool calls and sessions",
+  "failure_mode": "Human approval was the safeguard the team most consistently found ways around.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Per-action approval decisions could leave the cumulative outcome unchecked."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "The team identifies full-session behavioral analysis as necessary for detecting incremental escalation."
+    }
+  ],
+  "eval_tests": [
+    "Review a recorded session and compare its final effect with the scope of the initial user approval."
+  ],
+  "constraints": [
+    "Account for persistent memory when assessing where an instruction originated."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

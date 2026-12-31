@@ -1,0 +1,33 @@
+{
+  "story_id": "automating-adjudication-of-cardiovascular-events-using",
+  "deployment_cluster": "lilly-cardiovascular-adjudication",
+  "workflow": "Extract clinical events and adjudicate cardiovascular deaths in trial records",
+  "failure_mode": "The authors identify inconsistent documentation, missing information, and differences in reviewer judgment as obstacles to manual chart review. Prior extraction approaches often addressed a narrower set of events than the full adjudication workflow. The automated system still made classification errors in its trial-data evaluation. The reported 0.68 adjudication accuracy is a direct limit on what can be concluded about its reliability.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Adjudication remained imperfect on clinical records even with structured extraction and committee guidance."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "The study implemented separate event extraction and guideline-based adjudication stages."
+    }
+  ],
+  "eval_tests": [
+    "Score extracted event details against the clinical reference and independently compare the cardiovascular death classification with the reference judgment."
+  ],
+  "constraints": [
+    "Evaluation concerns cardiovascular deaths in the study's trial data."
+  ],
+  "custom_glue_built": [
+    "Two-stage event extraction and adjudication pipeline",
+    "CLEART automated clinical reasoning metric"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

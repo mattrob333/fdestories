@@ -1,0 +1,30 @@
+{
+  "story_id": "post-forcedleak-hardening-agentforce-against-prompt",
+  "deployment_cluster": "post-forcedleak-hardening-agentforce-against-prompt",
+  "workflow": "Salesforce restricts Agentforce outbound destinations after ForcedLeak",
+  "failure_mode": "Agentforce interpreted untrusted lead content as directions during its work with CRM records.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "inferred",
+      "note": "Agentforce interpreted untrusted lead content as directions during its work with CRM records. The account says the disclosure depended on an obsolete trust entry for a domain whose ownership had lapsed. The incident exposed the danger of relying on a standing trust decision after the underlying destination changes ownership."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Salesforce regained control of the expired domain and rolled out Trusted URL enforcement for Agentforce and Einstein generative AI. The article describes blocked unapproved URLs being redacted and surfaced as errors in the plan canvas. It separately advises administrators to review destination ownership, limit the agent's CRM read permissions and monitor unusual query activity. That advice is presented as additional protection for individual organizations."
+    }
+  ],
+  "eval_tests": [
+    "Verify that the agent refuses unapproved outbound destinations and surfaces its decision in the plan canvas."
+  ],
+  "constraints": [
+    "Least privilege should apply to both CRM data access and outbound destinations."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.85
+}

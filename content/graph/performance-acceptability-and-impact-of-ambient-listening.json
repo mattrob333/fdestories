@@ -1,0 +1,36 @@
+{
+  "story_id": "performance-acceptability-and-impact-of-ambient-listening",
+  "deployment_cluster": "gchhs-ambient-scribe-trial",
+  "workflow": "Drafting outpatient appointment notes from ambient audio for clinician sign-off",
+  "failure_mode": "Some scribe outputs contained hallucinated or incorrect content and many needed clinician changes before saving.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "The trial observed some hallucinated or incorrect content in generated notes."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Ran the scribe silently in five clinics and compared its notes with clinician records before the trial."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Compared raw output with saved records and collected patient and staff survey and interview data."
+    }
+  ],
+  "eval_tests": [
+    "Diff raw scribe output against the signed note and track the share accepted without modification.",
+    "Audit sampled notes against the transcript for statements the patient or clinician never made."
+  ],
+  "constraints": [
+    "Clinicians must be able to edit output before it is saved to the outpatient record."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

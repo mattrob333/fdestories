@@ -1,0 +1,43 @@
+{
+  "story_id": "an-llm-agent-harness-for-plan-execution-question",
+  "deployment_cluster": "step-nc-plan-execution",
+  "workflow": "Answer operator questions about planned and actual machining steps",
+  "failure_mode": "A reimplementation of CNC-Talks answered 27.1% of questions correctly overall. For questions about workingsteps, plans and deviations it reached at most 13%. In stress testing, asking the model to revise answers left unsupported numbers in place.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Execution timestamps alone lacked the relationship to planned work, and removing unit normalization impaired the interpretation of measurements."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Revision prompts failed to remove unsupported numbers in stress tests."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "The harness joins plan and execution records by workingstep, normalizes units and checks numbers in the generated answer."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "The harness checks the numbers in each generated answer against query evidence."
+    }
+  ],
+  "eval_tests": [
+    "Ask for a plan deviation with differing units and compare the answer with the normalized workingstep measurements."
+  ],
+  "constraints": [
+    "An execution record may lack the plan information needed to answer the question."
+  ],
+  "custom_glue_built": [
+    "STEP-NC workingstep query harness",
+    "Typed evidence tools and numeric answer checker"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

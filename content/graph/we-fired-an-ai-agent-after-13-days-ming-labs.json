@@ -1,0 +1,30 @@
+{
+  "story_id": "we-fired-an-ai-agent-after-13-days-ming-labs",
+  "deployment_cluster": "we-fired-an-ai-agent-after-13-days-ming-labs",
+  "workflow": "Why MING Labs shut down its fleet coordinator",
+  "failure_mode": "Major Tom sent 764 messages in 13 days and the team used none.",
+  "root_causes": [
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "inferred",
+      "note": "The coordinator had no owned result against which its activity could be judged."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "MING Labs shut down the coordinator and changed how it defined agent roles."
+    }
+  ],
+  "eval_tests": [
+    "For an assigned briefing or status update, verify who uses the output and what decision or task it supports."
+  ],
+  "constraints": [
+    "Judgment and relationship ownership remain with people in MING's role framework."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

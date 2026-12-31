@@ -1,0 +1,30 @@
+{
+  "story_id": "evaluation-of-artificial-intelligence-generated-emergency",
+  "deployment_cluster": "evaluation-of-artificial-intelligence-generated-emergency",
+  "workflow": "Preparing reports for emergency department transfers",
+  "failure_mode": "Physician-written reports took longer to hand off in the randomized comparison.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "note": "The manual drafting workload could be shifted to a model while preserving physician approval.",
+      "provenance": "inferred"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "note": "Physicians reviewed and approved generated summaries before each handoff.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Compare completion time and chart-based completeness and correctness between the reviewed draft workflow and the control."
+  ],
+  "constraints": [
+    "The trial workflow required physician approval before handoff."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

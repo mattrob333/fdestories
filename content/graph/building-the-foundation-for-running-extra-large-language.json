@@ -1,0 +1,32 @@
+{
+  "story_id": "building-the-foundation-for-running-extra-large-language",
+  "deployment_cluster": "cloudflare-workers-ai-kimi",
+  "workflow": "Routing inference traffic between prefill and decode servers",
+  "failure_mode": "Running both stages on the same machine left GPU resources underused as each stage waited for the other.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Shared execution serialized stages with different resource demands under a changing traffic mix."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "The load balancer distributes estimated token work across separate server pools."
+    }
+  ],
+  "eval_tests": [
+    "Replay changing input and output mixes at fixed GPU capacity and compare p90 time per token."
+  ],
+  "constraints": [
+    "Decode responses must include cache accounting from the prefill stage."
+  ],
+  "custom_glue_built": [
+    "Token-aware load balancer with streaming response rewriting and cache transfer coordination"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

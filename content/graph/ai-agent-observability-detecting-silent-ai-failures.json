@@ -1,0 +1,32 @@
+{
+  "story_id": "ai-agent-observability-detecting-silent-ai-failures",
+  "deployment_cluster": "salesforce-agentforce-health",
+  "workflow": "Monitor agent availability and connect alerts to affected sessions",
+  "failure_mode": "Interactions, tool calls, errors and escalations appeared in roughly five or six locations. A single event rarely explained the entire failure. Even after engineers linked the events, ingestion and evaluation delayed notification while more requests could fail.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Component health failed to capture whether the person who initiated a request received an answer."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "The team joined events across the user journey and linked alerts to session details for investigation."
+    }
+  ],
+  "eval_tests": [
+    "Simulate a missing upstream response and verify the availability alert links to the affected session."
+  ],
+  "constraints": [
+    "Availability monitoring alone cannot establish that an answer was factually correct."
+  ],
+  "custom_glue_built": [
+    "Agentforce Health Monitoring availability metric and session drill-down"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

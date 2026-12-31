@@ -1,0 +1,30 @@
+{
+  "story_id": "evaluation-of-electronic-health-record-integrated",
+  "deployment_cluster": "evaluation-of-electronic-health-record-integrated",
+  "workflow": "What physicians found missing from AI chart summaries",
+  "failure_mode": "Of 208 summaries with structured feedback, 147 also had free-text feedback from 10 physicians.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Users identified token limits and incomplete or erroneous summaries, with the extent of their causal overlap unclear."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Use clinician comparison against the underlying chart to check completeness and factual accuracy."
+    }
+  ],
+  "eval_tests": [
+    "Compare the summary with the source notes and score omissions and incorrect severity labels separately."
+  ],
+  "constraints": [
+    "The physician retains responsibility for verifying the summary."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.7
+}

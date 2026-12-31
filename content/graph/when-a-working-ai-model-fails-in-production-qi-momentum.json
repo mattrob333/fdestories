@@ -1,0 +1,52 @@
+{
+  "story_id": "when-a-working-ai-model-fails-in-production-qi-momentum",
+  "deployment_cluster": "lloyds-underwriting-model",
+  "workflow": "ML risk scoring to support underwriting decisions",
+  "failure_mode": "Schema change degraded model inputs without alerts, ownership was unclear and underwriters stopped using the score.",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "New endorsement fields caused feature misalignment and drift with no monitoring."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "No accountable owner, support function or retraining trigger existed."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Monitoring covered uptime and latency while predictive quality declined."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Automated drift detection and tracking of underwriter overrides."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Assigned model ownership, retraining governance and an AI-specific change pathway."
+    },
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "suggested",
+      "note": "Behavioural adoption programme built with underwriters."
+    }
+  ],
+  "eval_tests": [
+    "Add a field to the policy extract in staging and assert that feature validation alerts.",
+    "Track override rate and predictive quality weekly against agreed thresholds."
+  ],
+  "constraints": [
+    "The model ran inside a monthly change board cycle.",
+    "Underwriters retain the decision and can ignore the score."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.72
+}

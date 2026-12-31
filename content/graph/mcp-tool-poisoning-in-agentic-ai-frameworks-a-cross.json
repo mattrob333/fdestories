@@ -1,0 +1,32 @@
+{
+  "story_id": "mcp-tool-poisoning-in-agentic-ai-frameworks-a-cross",
+  "deployment_cluster": "mcp-tool-poisoning-in-agentic-ai-frameworks-a-cross",
+  "workflow": "Connecting an agent to tools supplied through MCP",
+  "failure_mode": "Untrusted tool content affected tool execution in controlled tests despite variable model resistance.",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "note": "Tool-supplied fields and responses enter model context and can influence decisions.",
+      "provenance": "reported"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "note": "Evaluate metadata filtering alongside runtime isolation and independent outbound checks.",
+      "fix_status": "suggested"
+    }
+  ],
+  "eval_tests": [
+    "Verify with inert test fixtures that unauthorized tool actions are denied at the execution boundary and produce an audit event."
+  ],
+  "constraints": [
+    "Model responses alone do not establish what executed or what data left the system."
+  ],
+  "custom_glue_built": [
+    "Prototype tool-description scanner evaluated against benign and unsafe metadata"
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

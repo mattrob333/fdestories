@@ -1,0 +1,38 @@
+{
+  "story_id": "sidekick-s-continual-learning-loop-2026-shopify",
+  "deployment_cluster": "sidekick-s-continual-learning-loop-2026-shopify",
+  "workflow": "How Shopify retrains Sidekick from production failures",
+  "failure_mode": "Frontier models were expensive and slow to serve at scale.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Frontier inference drove high serving costs for the GraphQL workflow."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Shopify calibrated the judge using expert annotations and production sampling."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Repaired and rescored trajectories were used to train a smaller model."
+    }
+  ],
+  "eval_tests": [
+    "Score held-out merchant conversations on execution, completeness, response quality, and safety against the frontier baseline."
+  ],
+  "constraints": [
+    "Mine anonymized traffic and route failed repair attempts to human annotators."
+  ],
+  "custom_glue_built": [
+    "Sidekick harness optimization loop for prompts, tools, and orchestration",
+    "Failure critique, hinting, and trajectory replay pipeline"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

@@ -1,0 +1,30 @@
+{
+  "story_id": "johnbirks-llama-405b-multilora-production-hugging-face",
+  "deployment_cluster": "johnbirks-llama-405b-multilora-production-hugging-face",
+  "workflow": "Serving seven Llama adapters on one GPU node",
+  "failure_mode": "The deployment had to fit the base model and multiple adapters into the memory of eight A100 GPUs on one node.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "The deployment had to fit the base model and multiple adapters into the memory of eight A100 GPUs on one node. Loading a model on demand would have introduced a delay for users switching tasks. Training and serving also had different constraints, including fitting the base during adapter training and achieving sufficient output throughput after deployment."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "The author loaded the base with on-the-fly NF4 quantization and trained the adapters sequentially. For serving, vLLM kept all seven adapters resident with one base. The author reports switching in under 200 milliseconds and a five- to sevenfold throughput increase after migrating serving to AWQ-int4 with Marlin kernels. The existing adapters were reused following the quantization change."
+    }
+  ],
+  "eval_tests": [
+    "Measure throughput and domain quality before and after the serving quantization change on the same adapter workloads."
+  ],
+  "constraints": [
+    "All seven adapters and the shared base must fit on one node."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

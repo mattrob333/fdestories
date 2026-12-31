@@ -1,0 +1,52 @@
+{
+  "story_id": "how-we-built-agent-mode-for-genie-databricks",
+  "deployment_cluster": "databricks-genie-agent-mode",
+  "workflow": "Multi-step conversational analytics over business data with generated SQL",
+  "failure_mode": "Sub-agents lost shared context, repeated discovery and risked hallucinated results.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Closely coupled steps were split across sub-agents rather than tools sharing one context."
+    },
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Ambiguous schema metadata and undefined terms led to hallucinations."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "implemented",
+      "note": "Definitions of variables and metrics are stated before queries run."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Sub-agents were replaced with deterministic SQL tools under one agent."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Check that a referenced entity resolves to a record before computing metrics."
+    }
+  ],
+  "eval_tests": [
+    "Ask about a customer stored under a different name form and assert the agent resolves it before reporting revenue.",
+    "Ask about a non-existent entity and assert no metrics are produced.",
+    "Break a query and assert the agent shows the error and recovers."
+  ],
+  "constraints": [
+    "Answers must show business users what each term means.",
+    "Context must carry across every query step."
+  ],
+  "custom_glue_built": [
+    "Composable SQL execution tools under a single agent",
+    "Dynamic checklist for multi-hypothesis exploration",
+    "Progressive error disclosure loop for failed queries"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

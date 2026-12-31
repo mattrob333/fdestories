@@ -1,0 +1,33 @@
+{
+  "story_id": "verifying-facts-in-patient-care-documents-generated-by",
+  "deployment_cluster": "stanford-verifact",
+  "workflow": "Verify brief hospital course statements against the patient chart",
+  "failure_mode": "A generated paragraph can mix subtle factual errors with accurate information. Finding the errors by reading the prose alone is difficult because the reviewer has to compare individual assertions with evidence elsewhere in the patient record.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "A model can compose plausible clinical text even when a particular assertion lacks supporting evidence in the chart."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "The team compared the automated judgments against the clinician labels and examined how judge size and reasoning capability affected performance."
+    }
+  ],
+  "eval_tests": [
+    "Compare VeriFact judgments on hospital course statements with the corresponding clinician annotations."
+  ],
+  "constraints": [
+    "Retrieved evidence must belong to the patient whose summary is being checked."
+  ],
+  "custom_glue_built": [
+    "VeriFact chart retrieval and statement verification system",
+    "VeriFact-BHC clinician-annotated benchmark"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.81
+}

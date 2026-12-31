@@ -1,0 +1,30 @@
+{
+  "story_id": "association-of-ambient-artificial-intelligence-scribe",
+  "deployment_cluster": "ambulatory-scribe-instructions",
+  "workflow": "Researchers examined patient instructions from 391,061 adult ambulatory internal medicine encounters",
+  "failure_mode": "Generated instructions were longer and more complex than clinician-authored text. The complexity gap persisted after clinician editing.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Documentation frequency alone cannot capture the complexity of patient-facing language."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "The authors recommend studying comprehension and satisfaction after patients receive instructions."
+    }
+  ],
+  "eval_tests": [
+    "Compare median character counts and all three complexity indices across authorship groups."
+  ],
+  "constraints": [
+    "Text complexity scores cannot establish actual patient comprehension."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.84
+}

@@ -1,0 +1,30 @@
+{
+  "story_id": "research-review-rebuild",
+  "deployment_cluster": "bahmni-display-controls",
+  "workflow": "Migrating hospital display controls to React and FHIR",
+  "failure_mode": "Core workflows still depended on AngularJS after long-term support ended in December 2021.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "The unsupported interface framework and incomplete historical FHIR coverage complicated migration."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "The developer separated feature research, expert review and generation for an isolated control."
+    }
+  ],
+  "eval_tests": [
+    "Check the proposed control against its existing behavior and required FHIR resources before approving a rebuild."
+  ],
+  "constraints": [
+    "Defer controls that cannot be isolated from dependent features."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.94
+}

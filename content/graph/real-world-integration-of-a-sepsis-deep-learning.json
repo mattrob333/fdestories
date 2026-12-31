@@ -1,0 +1,44 @@
+{
+  "story_id": "real-world-integration-of-a-sepsis-deep-learning",
+  "deployment_cluster": "sepsis-watch",
+  "workflow": "Sepsis detection and treatment management inside routine clinical care",
+  "failure_mode": "Adoption risk from missing native EHR support for complex models, split ownership of inputs and model, and unsettled roles and trust among clinical staff.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Electronic health records often lack native functionality to integrate complex models, requiring significant infrastructure investment."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "The paper cites split ownership between input signals and consuming models, plus ongoing maintenance cost, as general challenges."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "Frontline staff were observed and engaged in designing the workflow, model and application."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Validate the model against live record feeds read-only before clinicians act on its alerts."
+    }
+  ],
+  "eval_tests": [
+    "Walk through real sepsis cases with frontline staff and confirm each alert has a named responder and next action.",
+    "Verify every model input arrives from the health record in time to support a clinical decision."
+  ],
+  "constraints": [
+    "The model must fit clinician time and effort limits.",
+    "Roles and accountability must be defined before frontline use."
+  ],
+  "custom_glue_built": [
+    "Sepsis Watch deep learning sepsis detection and management platform integrated into clinical care"
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.62
+}

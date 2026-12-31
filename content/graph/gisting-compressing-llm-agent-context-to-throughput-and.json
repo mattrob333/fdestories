@@ -1,0 +1,32 @@
+{
+  "story_id": "gisting-compressing-llm-agent-context-to-throughput-and",
+  "deployment_cluster": "shopify-sidekick-graphql",
+  "workflow": "Serving Sidekick GraphQL requests on dedicated GPUs",
+  "failure_mode": "A cached prompt still consumed memory bandwidth every time the model generated a token.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Repeated processing of a lengthy instruction prefix increased per-token memory traffic."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Shopify distilled the instructions into learned embeddings for a shorter model input."
+    }
+  ],
+  "eval_tests": [
+    "Compare original and compressed prompts at 350 requests per minute for prediction quality, throughput and request latency."
+  ],
+  "constraints": [
+    "Keep prefix caching enabled for both measurements."
+  ],
+  "custom_glue_built": [
+    "Automated training and evaluation loop for gist embedding recipes"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

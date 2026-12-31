@@ -1,0 +1,67 @@
+{
+  "story_id": "what-actually-breaks-agentic-rag-in-production-yoshi-man",
+  "deployment_cluster": "robot-field-repair-rag",
+  "workflow": "Field technician troubleshooting search across tickets, manuals and product documentation",
+  "failure_mode": "The retriever returned content for the wrong robot model or missed exact error codes, and the model summarised it confidently.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Poor chunking split step sequences and shredded manuals."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "Early testing used a few questions already known to work."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Semantic similarity was used for exact identifiers that need exact matching."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Chunking changed to keep procedures intact."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Thirty technician-style questions run as a regression check on retrieval changes."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Hard cap on tool calls with timeouts, retries and source routing."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Structured logs keyed by conversation and message ID with dashboards."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Exact-match handling and metadata filters for codes, part numbers and models."
+    }
+  ],
+  "eval_tests": [
+    "Query an error code and assert a retrieved chunk contains that exact code.",
+    "Ask about model K2 and fail if any cited chunk belongs to a different model.",
+    "Run the golden set on every retrieval change and label each failure as retrieval miss, chunking or synthesis."
+  ],
+  "constraints": [
+    "Technicians need answers quickly while a robot is down.",
+    "Procedures must stay whole within a retrieved chunk."
+  ],
+  "custom_glue_built": [
+    "Source-specific retrieval tools with metadata pre-filtering and an agent router",
+    "Thirty-question golden regression set with failure-mode labels",
+    "Explicit job statuses, cancel button and logs keyed by conversation and message ID"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.92
+}

@@ -1,0 +1,39 @@
+{
+  "story_id": "nomore-engineering-building-and-evaluating-production",
+  "deployment_cluster": "nomore-engineering-building-and-evaluating-production",
+  "workflow": "Handling Polish primary-care appointment phone calls",
+  "failure_mode": "The initial hosted option fell short on Polish support and agent control, while custom orchestration created maintenance work.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "note": "The secondary account reports limits in model intelligence and Polish support in the initial option.",
+      "provenance": "reported"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "note": "The team built conversation orchestration and selected a platform to reduce custom infrastructure upkeep.",
+      "fix_status": "implemented"
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "note": "The team built repeatable recorded-conversation tests with timing assertions.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Replay Polish speech with backchannels, pauses and interruptions and assert correct turn handling and response timing."
+  ],
+  "constraints": [
+    "Platform selection weighed Polish support, evaluation control, response latency and availability."
+  ],
+  "custom_glue_built": [
+    "Custom conversation orchestrator for pauses, interruptions and backchannels",
+    "Recorded-speech harness with timing assertions",
+    "Local telephony simulator for testing without Twilio call costs"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

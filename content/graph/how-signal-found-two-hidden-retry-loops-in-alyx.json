@@ -1,0 +1,40 @@
+{
+  "story_id": "how-signal-found-two-hidden-retry-loops-in-alyx",
+  "deployment_cluster": "arize-alyx",
+  "workflow": "Manage tasks and retrieve datasets in Alyx",
+  "failure_mode": "Tool responses prompted retries that could not advance the task.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Duplicate state changes and empty optional values elicited errors that led to repeated calls."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "implemented",
+      "note": "Return the existing task list on a duplicate transition and preserve genuine errors."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Convert empty optional strings to absent values before tool validation."
+    }
+  ],
+  "eval_tests": [
+    "Repeat a blocked update and require success, then use an unknown task identifier and require an error.",
+    "Submit an empty optional dataset identifier and verify it follows the same lookup path as an omitted identifier without retries."
+  ],
+  "constraints": [
+    "Normalize empty strings only for optional fields that accept absent values."
+  ],
+  "custom_glue_built": [
+    "Idempotent todo_update handler",
+    "Shared optional argument normalizer for tool calls",
+    "Duplicate task transition regression test"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.98
+}

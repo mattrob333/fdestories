@@ -1,0 +1,30 @@
+{
+  "story_id": "noesis-enterprise-knowledge-retrieval-without",
+  "deployment_cluster": "noesis-enterprise-knowledge-retrieval-without",
+  "workflow": "Noesis measures grounding across enterprise retrieval tasks",
+  "failure_mode": "The preprint describes confabulated values as a problem with enterprise retrieval workloads even when models receive retrieved material.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "The preprint describes confabulated values as a problem with enterprise retrieval workloads even when models receive retrieved material. Cross-domain questions also require linking information across separately maintained repositories. In financial reasoning, the evaluation distinguishes answers that look correct from answers whose values can be traced back to a source."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "The reported configuration combined deterministic-first retrieval with local models. A local 4B configuration passed 125 of 125 cases on a certification battery spanning three production corpora. On held-out SEC filings and research papers the same model and system reached 83.3% correct or partial, with no confabulated values reported in that test. On an adversarial TAT-QA sample, 89% of correct answers were traceable to source, compared with 56% for conventional retrieval."
+    }
+  ],
+  "eval_tests": [
+    "On held-out filings, verify each reported numerical value against the cited source and score traceability separately."
+  ],
+  "constraints": [
+    "Results apply to the configurations and test corpora in the preprint."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

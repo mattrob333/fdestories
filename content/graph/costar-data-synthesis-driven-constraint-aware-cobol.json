@@ -1,0 +1,32 @@
+{
+  "story_id": "costar-data-synthesis-driven-constraint-aware-cobol",
+  "deployment_cluster": "costar-data-synthesis-driven-constraint-aware-cobol",
+  "workflow": "Summarizing COBOL sections before migration",
+  "failure_mode": "Sparse training examples and context outside a section complicated preservation of migration constraints.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "note": "Section summaries must capture migration constraints that depend on relevant declarations.",
+      "provenance": "inferred"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "note": "The study trained smaller models with constraint-aware explanations and execution-validated synthetic examples.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Evaluate held-out enterprise sections against reference migration constraints and score omissions separately from concision."
+  ],
+  "constraints": [
+    "The study used confidential enterprise systems as well as public ones."
+  ],
+  "custom_glue_built": [
+    "CoSTAR execution-validated COBOL training data synthesis framework"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

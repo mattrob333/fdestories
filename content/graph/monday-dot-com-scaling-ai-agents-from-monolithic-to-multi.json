@@ -1,0 +1,33 @@
+{
+  "story_id": "monday-dot-com-scaling-ai-agents-from-monolithic-to-multi",
+  "deployment_cluster": "monday-sidekick-deepagent",
+  "workflow": "Expose tools to a workspace assistant across products and screens",
+  "failure_mode": "The next architecture gave domains their own MCP tools and injected context dynamically. One engine ended up managing more than 200 tools. The presentation described confused model behavior, growing context, and sharply rising costs. The domain boundaries in the implementation had not kept the active prompt small enough for the engine to manage effectively.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Loading hundreds of tools and growing domain context confused the model."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "The three-tier tool system limits the active context and loads deferred tools when needed."
+    }
+  ],
+  "eval_tests": [
+    "Switch between a board and a CRM document and verify that only the relevant context tools are active before requesting a deferred tool."
+  ],
+  "constraints": [
+    "Preserve access to less frequent capabilities without placing all tools in the active prompt."
+  ],
+  "custom_glue_built": [
+    "Deferred tool activation function",
+    "Context Manager middleware for user and workspace context"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.81
+}

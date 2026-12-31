@@ -1,0 +1,33 @@
+{
+  "story_id": "a-postmortem-of-three-recent-issues-anthropic",
+  "deployment_cluster": "anthropic-claude-serving",
+  "workflow": "Serve Claude requests across hardware platforms and context sizes",
+  "failure_mode": "Short Sonnet 4 requests sometimes reached servers configured for a million tokens. A load balancing change increased exposure to 16% of requests in the worst hour. Sticky routing could send the same user's follow-ups back to the wrong pool.",
+  "root_causes": [
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Overlapping infrastructure changes altered output quality for different subsets of traffic, making the initial reports hard to distinguish from normal variation."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Engineers corrected the mapping between context lengths and server pools and deployed exact top-k selection with higher precision."
+    }
+  ],
+  "eval_tests": [
+    "Send short and long requests with follow-ups and compare the actual server pool against the intended context configuration.",
+    "Check English prompts for unexpected character output across supported hardware configurations."
+  ],
+  "constraints": [
+    "Equivalent prompts must receive consistent quality across serving hardware."
+  ],
+  "custom_glue_built": [
+    "Deployment checks for unexpected output characters"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

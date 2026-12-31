@@ -1,0 +1,34 @@
+{
+  "story_id": "show-hn-forge-guardrails-take-an-8b-model-from-53-to-99",
+  "deployment_cluster": "forge-tool-calling",
+  "workflow": "Local multi-step tool execution and recovery",
+  "failure_mode": "An empty lookup counted as a completed step because the tool returned a value.",
+  "root_causes": [
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "The orchestrator interpreted any returned value as evidence that the requested information was available."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "implemented",
+      "note": "Forge signals an unresolved lookup to the model through ToolResolutionError."
+    }
+  ],
+  "eval_tests": [
+    "Return an empty lookup and verify that the model sees a resolution error before downstream steps proceed."
+  ],
+  "constraints": [
+    "Keep the model and backend fixed when measuring the contribution of a safeguard."
+  ],
+  "custom_glue_built": [
+    "ToolResolutionError for empty lookups",
+    "Guardrail ablation harness and results dashboard",
+    "Startup token budget derived from GPU memory"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.95
+}

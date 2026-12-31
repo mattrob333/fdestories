@@ -1,0 +1,42 @@
+{
+  "story_id": "safe-and-sufficient-caching-validated-evidence-reuse-for",
+  "deployment_cluster": "safe-and-sufficient-caching-validated-evidence-reuse-for",
+  "workflow": "Reusing retrieved passages across repeated RAG requests",
+  "failure_mode": "Standard and expiration-based cache variants reused stale or unauthorized evidence on the internal evaluation workload.",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "note": "Reuse without a fresh entitlement check can return passages cached under a different role.",
+      "provenance": "reported"
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "note": "Cached passages can outlive the source revision they represent.",
+      "provenance": "reported"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "note": "Current authorization gates cached passage reuse before ranking.",
+      "fix_status": "implemented"
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "note": "Version checks confirm the source document is current before a passage is reused.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Cache a passage, then revoke the requesting role or supersede the document and confirm it cannot enter ranking."
+  ],
+  "constraints": [
+    "Cache entries must retain passage-level provenance and support current access and freshness checks."
+  ],
+  "custom_glue_built": [
+    "Safe and Sufficient Caching validation and evidence ranking layer"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

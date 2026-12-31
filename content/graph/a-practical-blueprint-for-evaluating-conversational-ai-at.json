@@ -1,0 +1,32 @@
+{
+  "story_id": "a-practical-blueprint-for-evaluating-conversational-ai-at",
+  "deployment_cluster": "dropbox-dash-evaluation",
+  "workflow": "Evaluate conversational enterprise search and question answering",
+  "failure_mode": "Ad hoc testing was insufficient for routine changes. High ROUGE scores could coexist with missing citations, and BERTScore could remain strong even when an answer invented a file name. The public datasets also had limited coverage of how employees actually phrased requests and the material they needed to find.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Text similarity failed to surface missing citations and invented file names."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Engineers used spot checks and manual calibration labels to evaluate automated graders."
+    }
+  ],
+  "eval_tests": [
+    "Grade an answer with a missing citation or invented filename and verify the factual and citation rubrics penalize it."
+  ],
+  "constraints": [
+    "Anonymize employee query samples before using them in evaluation."
+  ],
+  "custom_glue_built": [
+    "Reusable judge template with separate factual, citation, clarity, and formatting scores"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.94
+}

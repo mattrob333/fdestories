@@ -1,0 +1,50 @@
+{
+  "story_id": "netflix-human-grounded-llm-as-a-judge-for-recommendation",
+  "deployment_cluster": "netflix-explanation-judge",
+  "workflow": "Generating and gating recommendation explanations shown on title pages",
+  "failure_mode": "Unchecked explanations could mislead members, and a judge could reach verdicts for unsound reasons or drift.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "A judge can match human labels while relying on different reasoning."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "Catalog and usage changes can make the rubric and benchmark lose relevance."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Rubrics tuned against human labels and rationales with weekly human review."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Judge gate with bounded retries that drops explanations still failing."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Weekly review monitors drift and appends new rated examples."
+    }
+  ],
+  "eval_tests": [
+    "Compare judge fail rationales with human rationales on held-out cases before releasing a rubric edit.",
+    "Verify that an explanation failing after the retry limit is never served."
+  ],
+  "constraints": [
+    "Rubric edits change model behavior and need release controls.",
+    "Offline judge agreement alone does not establish product value."
+  ],
+  "custom_glue_built": [
+    "Reasoning-Aligned Rubric Tuning loop with Reflector and Meta-Judge",
+    "Judge gate with bounded generator retries that drops failing explanations"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

@@ -1,0 +1,30 @@
+{
+  "story_id": "how-we-migrated-a-live-routing-system-using-ai-assisted",
+  "deployment_cluster": "datadog-stream-router",
+  "workflow": "Migrate snapshot-backed routing control-plane storage under live traffic",
+  "failure_mode": "As the routing table grew, important operations hit FoundationDB's transaction size limit. Routing rules, streams, and sharding strategies were stored as key-value entries even though they reference one another. Application code rebuilt those relationships in memory. A direct move to PostgreSQL retaining the old access pattern was projected to take 45 minutes for the heaviest operations because thousands of sequential database round trips would still be required.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "The key-value design required application-side reconstruction of relationships and reached transaction limits."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Engineers used a relational schema and test-driven method refactoring."
+    }
+  ],
+  "eval_tests": [
+    "Run rewritten route updates against tests covering references among rules, routes, streams, and sharding strategies."
+  ],
+  "constraints": [
+    "Preserve the separate snapshot-backed read path and live routing behavior during migration."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

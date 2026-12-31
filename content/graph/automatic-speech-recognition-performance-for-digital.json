@@ -1,0 +1,30 @@
+{
+  "story_id": "automatic-speech-recognition-performance-for-digital",
+  "deployment_cluster": "automatic-speech-recognition-performance-for-digital",
+  "workflow": "Transcribing and attributing patient-clinician speech",
+  "failure_mode": "Commercial speech recognizers produced word and speaker attribution errors even under favorable recording conditions.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "note": "Recognition and diarization components made measurable errors in the comparative evaluation.",
+      "provenance": "inferred"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "note": "Use reference transcripts with speaker labels as an offline release regression set.",
+      "fix_status": "suggested"
+    }
+  ],
+  "eval_tests": [
+    "Compare word recognition and speaker labels separately against professionally labeled conversations."
+  ],
+  "constraints": [
+    "The measured corpus and recording conditions bound the interpretation."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

@@ -1,0 +1,30 @@
+{
+  "story_id": "evaluating-fiscal-credibility-through-the-lens-of",
+  "deployment_cluster": "clinical-documentation-durability",
+  "workflow": "Assess sustained workforce relief after clinical documentation rollout",
+  "failure_mode": "Administrators could use the time saved on documentation to increase throughput. Clinicians then faced more work even though individual notes took less time. Other accounts described accumulating coordination work that had no explicit price in the original calculation.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "inferred",
+      "note": "Measuring a faster draft alone can miss both the extra workload and the continuing cost of checking the result."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "The authors propose protecting recovery time in contracts and explicitly costing maintenance and human verification."
+    }
+  ],
+  "eval_tests": [
+    "Compare time spent drafting and checking notes with workload changes reported after adoption."
+  ],
+  "constraints": [
+    "The discussions describe practitioner experience without audited institutional cost data."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.81
+}

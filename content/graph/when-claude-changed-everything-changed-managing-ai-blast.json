@@ -1,0 +1,40 @@
+{
+  "story_id": "when-claude-changed-everything-changed-managing-ai-blast",
+  "deployment_cluster": "when-claude-changed-everything-changed-managing-ai-blast",
+  "workflow": "A Claude upgrade broke a report generator's API contract",
+  "failure_mode": "After the Sonnet 4.5 rollout, some responses moved request parameters into the description instead of the payload.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "The pipeline did not enforce that required request filters were in the payload."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "No existing check asserted that structured request content must stay out of the description."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "The team rolled back the model upgrade and requalified new integrations."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "ACM proposed checking output properties on representative requests before model changes ship."
+    }
+  ],
+  "eval_tests": [
+    "Submit a reporting request with date and region constraints and assert both filters survive in the outgoing payload."
+  ],
+  "constraints": [
+    "The reporting pipeline is built around structured API requests and has no clarification state in the described release."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

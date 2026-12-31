@@ -1,0 +1,57 @@
+{
+  "story_id": "healthcare-fax-intake-with-document-ai-case-study",
+  "deployment_cluster": "referral-fax-intake",
+  "workflow": "Turning faxed healthcare referrals into structured cases for staff review",
+  "failure_mode": "Mixed-patient faxes, swapped identifier fields and empty vendor responses threatened case accuracy and cost.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Faxes mixed patients and page order with OCR-mangled names."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Models placed identifiers in wrong fields, which needed code checks."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Leaky columns in the authorization predictor made its earlier validation unreliable."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Local OCR page triage and fuzzy patient grouping before extraction."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Schema validators repair swaps and trigger re-extraction for missing fields."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Staff review each pre-filled case with source page references."
+    }
+  ],
+  "eval_tests": [
+    "Feed a fax with interleaved pages for two patients and assert fields stay with the right patient.",
+    "Return an empty vendor response and assert an explicit failure reaches the case system.",
+    "Place an NPI in the phone field and assert the validator catches it."
+  ],
+  "constraints": [
+    "Extraction vendors must be HIPAA-compliant and sign a BAA.",
+    "Stored PDFs are deleted after 7 days."
+  ],
+  "custom_glue_built": [
+    "Local OCR page classifier gating paid vision extraction",
+    "Fuzzy name and birth date patient grouping across pages",
+    "Schema validators that fix field swaps and trigger re-extraction"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.82
+}

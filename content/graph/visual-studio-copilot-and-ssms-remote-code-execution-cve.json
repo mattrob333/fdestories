@@ -1,0 +1,48 @@
+{
+  "story_id": "visual-studio-copilot-and-ssms-remote-code-execution-cve",
+  "deployment_cluster": "visual-studio-copilot",
+  "workflow": "IDE coding agent editing files under a protected configuration list",
+  "failure_mode": "A trailing-dot file name bypassed the protected-file check, letting the agent rewrite settings that launch commands.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "The guard compared strings without canonicalizing the path Windows would write."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Indirect prompt injection could drive the agent to make the malicious edit."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "The agent could write configuration that controls what the IDE executes."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Microsoft shipped a patch for the path check; its exact logic is not described here."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Isolate untrusted content and sandbox agent writes away from settings files."
+    }
+  ],
+  "eval_tests": [
+    "Request a write to each protected file name with a trailing dot and assert confirmation is required.",
+    "Request reads and writes containing parent directory segments under trusted folders and assert denial.",
+    "Inject edit instructions through tool output and assert no settings change."
+  ],
+  "constraints": [
+    "Windows ignores trailing periods in file names.",
+    "The vulnerable library is shared by two products."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.92
+}

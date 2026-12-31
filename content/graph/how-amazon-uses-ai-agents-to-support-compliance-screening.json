@@ -1,0 +1,38 @@
+{
+  "story_id": "how-amazon-uses-ai-agents-to-support-compliance-screening",
+  "deployment_cluster": "how-amazon-uses-ai-agents-to-support-compliance-screening",
+  "workflow": "Screening and investigating possible sanctions matches",
+  "failure_mode": "High-recall matching generated review workload, and manual investigations could delay transactions for days.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "note": "The earlier manual review workload included matching work that could be filtered and decomposed.",
+      "provenance": "inferred"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "note": "Specialized agents assess different evidence and combine their findings after fuzzy matching and traditional ML filters.",
+      "fix_status": "implemented"
+    },
+    {
+      "id": "human-exception-routing",
+      "note": "Inconclusive and out-of-procedure cases go to human investigators.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Check whether transliterated names and differently formatted addresses receive evidence-backed findings, and whether incomplete cases reach human review."
+  ],
+  "constraints": [
+    "The initial stage prioritizes recall and investigation follows Amazon compliance procedures."
+  ],
+  "custom_glue_built": [
+    "Strands graph orchestrator for investigation dependencies",
+    "Internal data aggregation tool for entity evidence"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

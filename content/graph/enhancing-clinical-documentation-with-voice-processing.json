@@ -1,0 +1,45 @@
+{
+  "story_id": "enhancing-clinical-documentation-with-voice-processing",
+  "deployment_cluster": "laos-ophthalmic-documentation",
+  "workflow": "Voice capture, knowledge retrieval and drafting of ophthalmic admission, surgery and discharge records",
+  "failure_mode": "Compound technical terms, peak-time latency and performance outside controlled settings limited the drafting system.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Compound specialty terms and length balance remained difficult for the recognition and drafting stack."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "inferred",
+      "note": "Errors in audio transcription can remove terminology before the model drafts a record."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Separated voice recognition, retrieval and generation stages and applied LoRA adaptation."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Physicians compared generated summaries with expert documentation and rated a 10-item scale."
+    }
+  ],
+  "eval_tests": [
+    "Measure word error rate separately on compound ophthalmic terms from operating room audio.",
+    "Measure end-to-end draft latency under peak EMR load.",
+    "Have physicians compare generated and expert records for omissions and excess length."
+  ],
+  "constraints": [
+    "Audio arrives in both clinic and operating room conditions.",
+    "Drafts must integrate with the hospital EMR."
+  ],
+  "custom_glue_built": [
+    "Voice Recognition Clinical Evaluation Scale (V2T-CES) with 10 Likert items"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.78
+}

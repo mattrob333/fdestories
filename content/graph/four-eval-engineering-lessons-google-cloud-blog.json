@@ -1,0 +1,33 @@
+{
+  "story_id": "four-eval-engineering-lessons-google-cloud-blog",
+  "deployment_cluster": "google-cloud-developer-plugin",
+  "workflow": "Google Cloud evaluated its Developer plugin with an initial suite of 11 prompts",
+  "failure_mode": "The judge failed three prompts that passed when engineers examined the underlying calls.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "The judge inferred command execution from final prose without inspecting the calls."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Engineers reviewed the transcripts and actual tool calls to resolve the three disputed grades."
+    }
+  ],
+  "eval_tests": [
+    "Replay the cleanup trace and verify the syntax check receives credit even when the reply discusses only data loss.",
+    "Check whether both searches ran before the skill body arrived."
+  ],
+  "constraints": [
+    "A skill launch stub and the full instructions arrive in different turns."
+  ],
+  "custom_glue_built": [
+    "Developer plugin evaluation suite with live and plan-only conditions"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

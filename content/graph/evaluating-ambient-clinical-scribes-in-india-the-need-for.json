@@ -1,0 +1,30 @@
+{
+  "story_id": "evaluating-ambient-clinical-scribes-in-india-the-need-for",
+  "deployment_cluster": "india-ambient-scribe-evaluation",
+  "workflow": "Compare ambient scribes for Indian outpatient settings",
+  "failure_mode": "Proprietary evaluations provided no independent basis for procurement comparisons.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Simulations differed from local conversation patterns and vendors used incomparable pipelines."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Build a shared multilingual benchmark from real Indian consultations."
+    }
+  ],
+  "eval_tests": [
+    "Check benchmark coverage of noisy multilingual exchanges involving three speakers against local consultation patterns."
+  ],
+  "constraints": [
+    "Distinguish simulated dialogues from recordings of actual visits."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

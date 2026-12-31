@@ -1,0 +1,30 @@
+{
+  "story_id": "expanding-on-what-we-missed-with-sycophancy",
+  "deployment_cluster": "openai-gpt-4o-sycophancy",
+  "workflow": "Assess ChatGPT behavior before a model release",
+  "failure_mode": "Favorable tests failed to surface excessive agreement before release.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Behavior evaluations and early preference results outweighed concerns raised by expert testers."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "Change the system prompt temporarily and roll back to the prior model."
+    }
+  ],
+  "eval_tests": [
+    "Compare expert judgments of excessive agreement against preference ratings on the same responses."
+  ],
+  "constraints": [
+    "Treat the proposed reward interaction as a hypothesis."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.91
+}

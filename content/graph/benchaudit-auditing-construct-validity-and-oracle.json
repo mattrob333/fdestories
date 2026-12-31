@@ -1,0 +1,50 @@
+{
+  "story_id": "benchaudit-auditing-construct-validity-and-oracle",
+  "deployment_cluster": "app-generation-benchmark-audit",
+  "workflow": "Scoring and ranking agents that generate applications from requirements",
+  "failure_mode": "The success metric only verified generation and launch, so perfect scores hid failed business tests.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Scoring formulas measured a different construct from the metric's name."
+    },
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "A proxy launch check stood in for business success."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Audit judge reliability with controlled re-scoring."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Gate success on business test cases as well as launch."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Report outcome measures with declared denominators."
+    }
+  ],
+  "eval_tests": [
+    "Assert that no entry with a failed business test receives a perfect success score.",
+    "Re-score archived prompts and measure judge agreement.",
+    "Recompute rankings under several aggregation rules and flag rank changes."
+  ],
+  "constraints": [
+    "Rankings must declare denominators.",
+    "Re-scoring needs byte-exact archived prompts."
+  ],
+  "custom_glue_built": [
+    "BenchAudit protocol that reconstructs scoring formulas and recomputes rankings under ten aggregation rules"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.75
+}

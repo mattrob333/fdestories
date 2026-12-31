@@ -1,0 +1,49 @@
+{
+  "story_id": "real-world-rag-incidents-lessons-from-a-production-rollout",
+  "deployment_cluster": "devopsness-sre-rag",
+  "workflow": "Answering SRE runbook questions during incidents",
+  "failure_mode": "A stale cached answer gave an outdated failover procedure, and poor chunking later hid relevant context.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Cache invalidation ignored source repository updates."
+    },
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Character-count chunking split relevant HTML content across chunks."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Commit hash in the cache key, a Git-to-vector comparison job and visible update dates."
+    },
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "implemented",
+      "note": "Semantic and heading-based chunking with overlap."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Metrics on retrieval quality and manual sampling of weak retrievals."
+    }
+  ],
+  "eval_tests": [
+    "Change a runbook in Git and assert the next answer reflects the new commit.",
+    "Query passages from HTML-heavy sources and check the top chunk contains the full procedure."
+  ],
+  "constraints": [
+    "Operational answers must show when the underlying runbook was last updated."
+  ],
+  "custom_glue_built": [
+    "Background job comparing Git commits against stored vectors",
+    "Cache key that includes the source document commit hash"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.8
+}

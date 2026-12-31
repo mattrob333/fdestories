@@ -1,0 +1,39 @@
+{
+  "story_id": "flow-generation-through-natural-language-an-agentic",
+  "deployment_cluster": "shopify-flow-sidekick",
+  "workflow": "Shopify fine-tuned Qwen3-32B to turn merchant requests into Flow automations",
+  "failure_mode": "Nested JSON made workflow generation error-prone, and a tool prefix present only in training reduced accuracy.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "The model struggled to express conditional logic in Flow’s deeply nested JSON."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Training and serving presented different names for the same tool, and the order of tools affected performance."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "A bidirectional transpiler preserves the backend format while allowing the model to generate Python."
+    }
+  ],
+  "eval_tests": [
+    "Round-trip merchant workflows through Python and require exact JSON equality.",
+    "Compare tool calls with and without the training-only prefix."
+  ],
+  "constraints": [
+    "The Flow backend must receive native JSON and merchants must not need to read Python."
+  ],
+  "custom_glue_built": [
+    "Bidirectional Flow JSON and Python transpiler",
+    "Continuous exact-match round-trip test for Sidekick workflows"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

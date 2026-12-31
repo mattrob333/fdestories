@@ -1,0 +1,5 @@
+{
+  "story_id": "fine-tuning-llmops-for-rapid-model-evaluation-and-ongoing",
+  "skip": true,
+  "reason": "The vendor case describes a built GitOps pipeline and a benchmark improvement without identifying a case-specific failure or an observed operational breakdown."
+}

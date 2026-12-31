@@ -1,0 +1,42 @@
+{
+  "story_id": "a-pragmatic-randomized-trial-of-an-ehr-integrated",
+  "deployment_cluster": "epic-chart-summarization-trial",
+  "workflow": "AI chart summaries for outpatient pre-charting",
+  "failure_mode": "Clinician interaction with generated summaries declined while concerns about inaccuracy persisted and charting time did not fall.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Respondents most often reported tool limitations or inaccurate information."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Oversight of reported inaccuracies is named as an open challenge."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "suggested",
+      "note": "Schedule clinician review of sampled summaries and reported inaccuracies."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Alert when monthly interaction or active clinician rates fall."
+    }
+  ],
+  "eval_tests": [
+    "Sample generated summaries against the source chart and record omitted or incorrect facts.",
+    "Compare monthly interaction rate and charting time with a pre-rollout baseline."
+  ],
+  "constraints": [
+    "Summaries are used in clinical pre-charting, so inaccuracies need clinician oversight.",
+    "Results come from one academic health system."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.82
+}

@@ -1,0 +1,53 @@
+{
+  "story_id": "wiser-ai-rollout-case-study-arclight-action",
+  "deployment_cluster": "cms-wiser",
+  "workflow": "Prior authorization and prepayment review of selected Medicare services across vendors and contractors",
+  "failure_mode": "Live intake began before end-to-end testing and decision paths were complete, leaving requests held and claims suspended.",
+  "root_causes": [
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Verification integrations arrived late and an OCR defect broke identifier and tracking number handling."
+    },
+    {
+      "id": "missing-sponsor-or-kill-criteria",
+      "provenance": "inferred",
+      "note": "The launch date held despite warnings, with no readiness gate that stopped intake."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "Version control and governance were reported unclear before go-live."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "Prove the full request path in limited or shadow operation before live intake."
+    },
+    {
+      "id": "signed-charter-and-baseline",
+      "fix_status": "suggested",
+      "note": "Set go and no-go gates with a named owner for unfinished functionality."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Track each request to a usable decision and report the age of held items."
+    }
+  ],
+  "eval_tests": [
+    "Send a request from submission through decision, tracking number and claim processing before launch.",
+    "Submit an incorrect beneficiary identifier and confirm it is caught and routed.",
+    "Alert when any held request or suspended claim exceeds an age limit."
+  ],
+  "constraints": [
+    "Real patients and providers were in the path from the first day.",
+    "Vendors had 60 days from selection to live intake."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "critical",
+  "extraction_confidence": 0.85
+}

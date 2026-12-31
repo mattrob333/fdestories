@@ -64,11 +64,16 @@ class EditorialTests(unittest.TestCase):
             self.assertTrue(all(set(values) <= ids for values in tags.values()))
         for row in data["playbooks"]:
             self.assertTrue(set(row["cited_story_ids"]) <= ids)
-        for row in data["stories"] + data["playbooks"]:
+        for row in data["playbooks"]:
             self.assertEqual(outputs["public/llms.txt"].count(row["markdown_url"] + ")"), 1)
             self.assertTrue(row["html_url"].startswith("https://example.org/"))
-            link = row["html_url"] if row in data["playbooks"] else row["source_url"]
-            self.assertIn(link, outputs["public/llms-full.txt"])
+            self.assertIn(row["html_url"], outputs["public/llms-full.txt"])
+        in_brief = sum(outputs["public/llms.txt"].count(row["markdown_url"] + ")") for row in data["stories"])
+        self.assertEqual(in_brief, min(len(data["stories"]), gate.BRIEF_LIMIT))
+        for row in data["stories"]:
+            self.assertTrue(row["html_url"].startswith("https://example.org/"))
+            if len(outputs["public/llms-full.txt"].encode()) < gate.FULL_LIMIT - 5000:
+                self.assertIn(row["source_url"], outputs["public/llms-full.txt"])
 
     def test_export_limits(self):
         docs = {path: row for path, row in self.docs.items() if path.startswith("/playbooks/")}

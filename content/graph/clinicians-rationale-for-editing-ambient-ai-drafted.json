@@ -1,0 +1,30 @@
+{
+  "story_id": "clinicians-rationale-for-editing-ambient-ai-drafted",
+  "deployment_cluster": "clinicians-rationale-for-editing-ambient-ai-drafted",
+  "workflow": "Why UCI Health clinicians edited ambient AI notes",
+  "failure_mode": "Clinicians described transcription and speaker attribution mistakes, omissions and unsupported certainty.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Clinicians described transcription and speaker attribution mistakes, omissions and unsupported certainty. Some drafts lacked patient context that the clinician had to supply. Clinicians also edited for specialty-specific precision, billing and coding requirements, and the medico-legal implications of statements entered in the record. These corrections mean that time spent drafting is only part of the documentation workload."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Clinician review was already part of the workflow and remained the point at which problems could be corrected. The study called for improvements to transcription, tailoring by specialty and encounter, better access to relevant patient context, and institutional review guidance. The interviews identify targets for those changes and leave their effect on edit burden open."
+    }
+  ],
+  "eval_tests": [
+    "Have clinicians grade draft statements for speaker attribution and unsupported assertions."
+  ],
+  "constraints": [
+    "Evaluate requirements specific to the note section and clinical specialty."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

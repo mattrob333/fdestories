@@ -1,0 +1,56 @@
+{
+  "story_id": "optimizing-agent-reliability-and-tool-calling-efficiency",
+  "deployment_cluster": "siemens-fuse-eda-agent",
+  "workflow": "Agent-orchestrated standard-cell characterization and Liberty file generation",
+  "failure_mode": "Plausible but incomplete or incorrect Liberty files passed intermediate checks.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "reported",
+      "note": "A rigorous evaluation protocol was needed before production use."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Intermediate checks did not verify the final artifact."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Ambiguous instructions led to unproductive actions and wrong tool selection."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Repeatable benchmark rollouts with a versioned task and verifier."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Verifier gates on coverage, validity, accuracy and integrity."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "A human stays in the loop over the refinement cycle."
+    }
+  ],
+  "eval_tests": [
+    "Assert every expected cell and PVT corner appears in the output library.",
+    "Fail the run if the Liberty file is malformed or values exceed tolerance.",
+    "Compare turns and output tokens per verified success across revisions."
+  ],
+  "constraints": [
+    "Rollouts must start from a clean state.",
+    "Outputs are compared with verified reference artifacts."
+  ],
+  "custom_glue_built": [
+    "Liberty artifact verifier with all-or-nothing gates",
+    "Custom NeMo Gym environment recording characterization agent rollouts"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

@@ -1,0 +1,38 @@
+{
+  "story_id": "we-let-ai-run-a-mid-market-isp-s-noc-for-90-days-here-s",
+  "deployment_cluster": "gozupees-isp-noc",
+  "workflow": "Correlate alarms and triage customer faults at an internet provider",
+  "failure_mode": "Duplicate suppression covered five minutes instead of sixty seconds, hiding two genuine faults for over an hour.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "The team describes relaxing rollout checks used during the initial deployment. Replaying historical alarms could have exposed the incorrect time window."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "The team rolled back the alarm update at 02:14. It also exposed classification reasoning and accelerated feedback for engineers who had begun rechecking every ticket."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "suggested",
+      "note": "The vendor recommends replaying historical alarms in shadow mode before live changes."
+    }
+  ],
+  "eval_tests": [
+    "Replay distinct faults more than sixty seconds apart but within five minutes and verify both reach the operator."
+  ],
+  "constraints": [
+    "Network changes and escalations remain under human control."
+  ],
+  "custom_glue_built": [
+    "Alarm correlation agent for maintenance and related events",
+    "Ticket classification feedback and reasoning display"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.81
+}

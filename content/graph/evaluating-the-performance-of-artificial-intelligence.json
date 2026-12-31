@@ -1,0 +1,41 @@
+{
+  "story_id": "evaluating-the-performance-of-artificial-intelligence",
+  "deployment_cluster": "clinical-speech-recognition-review",
+  "workflow": "Transcribing clinical encounters and dictation into medical records",
+  "failure_mode": "Transcription accuracy collapsed in conversational and multi-speaker settings and left clinicians with extra editing work.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Speech recognition errors persisted on specialized terminology, accented speech and multi-speaker audio."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Authors name workflow integration and health record interoperability as unresolved adoption barriers."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Require clinician review of LLM-generated summaries before they enter the record."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Measure error rates on local conversational, accented and specialty audio before rollout."
+    }
+  ],
+  "eval_tests": [
+    "Measure word error rate separately for dictation and multi-speaker conversation recordings from the target clinic.",
+    "Sample notes containing specialized terminology and accented speech and count clinician corrections per note."
+  ],
+  "constraints": [
+    "A clinician must review generated summaries before they are treated as part of the medical record."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.8
+}

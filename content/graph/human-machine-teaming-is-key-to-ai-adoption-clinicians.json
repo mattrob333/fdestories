@@ -1,0 +1,30 @@
+{
+  "story_id": "human-machine-teaming-is-key-to-ai-adoption-clinicians",
+  "deployment_cluster": "human-machine-teaming-is-key-to-ai-adoption-clinicians",
+  "workflow": "Why clinicians adopted the TREWS sepsis alert",
+  "failure_mode": "Clinicians described repeated alerts and low perceived precision in the previous rule-based sepsis system.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Repeated prompts were poorly aligned with how clinicians had already assessed the case."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "TREWS used a specialized risk model to support the sepsis identification step, with diagnosis and treatment decisions remaining with clinicians."
+    }
+  ],
+  "eval_tests": [
+    "Review repeated alerts for previously assessed cases and check whether they contribute new information."
+  ],
+  "constraints": [
+    "Clinicians retain responsibility for diagnostic and treatment decisions."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "adoption-training",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

@@ -1,0 +1,33 @@
+{
+  "story_id": "agentic-credit-analysis-ramp-builders-blog",
+  "deployment_cluster": "ramp-credit-analysis",
+  "workflow": "Standardizing financial statements for business credit review",
+  "failure_mode": "Reported earnings could conflict with credit definitions, and duplicate references could count a source figure twice.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Customer accounting treatments can differ from Ramp’s credit definitions."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Deterministic code recalculates metrics and excludes ambiguous duplicate references."
+    }
+  ],
+  "eval_tests": [
+    "Supply line items with the same source location and verify exclusion of the affected metric."
+  ],
+  "constraints": [
+    "A parsed fallback must remain distinguishable from a calculated value."
+  ],
+  "custom_glue_built": [
+    "EBITDA recalculation and duplicate reference checks",
+    "Line-item traceability to source cells and page regions surfaced in existing credit tooling"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.97
+}

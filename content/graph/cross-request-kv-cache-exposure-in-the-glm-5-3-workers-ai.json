@@ -1,0 +1,30 @@
+{
+  "story_id": "cross-request-kv-cache-exposure-in-the-glm-5-3-workers-ai",
+  "deployment_cluster": "cross-request-kv-cache-exposure-in-the-glm-5-3-workers-ai",
+  "workflow": "Cloudflare restores tenant isolation for Workers AI inference",
+  "failure_mode": "The serving configuration advertised more context capacity than the running cache pool could support.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "The serving configuration advertised more context capacity than the running cache pool could support. An engine defect allowed request state from separate customers to mix. Before launch, successful HTTP status codes and streaming responses had served as evidence of long-context support. Those checks did not establish whether the responses were coherent or contained data belonging to the requesting customer."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Cloudflare took the model offline within 40 minutes of declaring the incident. It increased the pool capacity and deployed a patched inference engine that stops rejected requests before processing can proceed. The model returned to service on September 9. Cloudflare also began checking the running engine's pool size against the configured context window before shipping deployment changes."
+    }
+  ],
+  "eval_tests": [
+    "Check effective capacity at startup and verify that accepted output contains only data scoped to that request."
+  ],
+  "constraints": [
+    "All requests must preserve tenant isolation regardless of whether they are accepted or rejected."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.85
+}

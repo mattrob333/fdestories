@@ -1,0 +1,30 @@
+{
+  "story_id": "harness-lm-a-three-phase-training-recipe-for-harnessing",
+  "deployment_cluster": "harness-lm-a-three-phase-training-recipe-for-harnessing",
+  "workflow": "Retrieving ad candidates for Bing sponsored search",
+  "failure_mode": "Large reference retrievers were impractical for latency-sensitive online serving.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "note": "The reference encoder used more serving compute than a compact retriever suited to the workload.",
+      "provenance": "inferred"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "note": "Teacher fine-tuning, representation alignment and contrastive refinement produced a compact encoder deployed in Bing Ads.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Measure candidate precision against the reference and online encoder latency and throughput on the target serving hardware."
+  ],
+  "constraints": [
+    "Sponsored search requires predictable retrieval under high request throughput."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

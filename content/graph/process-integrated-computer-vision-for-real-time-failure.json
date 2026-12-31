@@ -1,0 +1,32 @@
+{
+  "story_id": "process-integrated-computer-vision-for-real-time-failure",
+  "deployment_cluster": "steel-rolling-mill-vision",
+  "workflow": "Monitor hot bar movement and equipment alignment during steel rolling",
+  "failure_mode": "Torque, rotational speed, current and temperature help operators track machine behavior. Those traces alone give operators little direct information about a misaligned conveyor or an object obstructing the bar. Even experienced observers struggle to follow fast movements continuously.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "The monitoring system had limited information about the physical arrangement of equipment and material from sensor readings alone."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "The system combines visual observations with data acquisition signals to identify the location and probable cause of an anomaly for maintenance planning."
+    }
+  ],
+  "eval_tests": [
+    "Compare the reported position of a diverter anomaly with synchronized footage and process measurements."
+  ],
+  "constraints": [
+    "Video analysis must avoid adding inference load to the mill controllers."
+  ],
+  "custom_glue_built": [
+    "Centralized video inference system combining camera and process signals"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.81
+}

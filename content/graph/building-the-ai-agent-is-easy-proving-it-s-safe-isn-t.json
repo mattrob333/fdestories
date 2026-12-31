@@ -1,0 +1,32 @@
+{
+  "story_id": "building-the-ai-agent-is-easy-proving-it-s-safe-isn-t",
+  "deployment_cluster": "natwest-cora",
+  "workflow": "Banking assistant routing and release evaluation",
+  "failure_mode": "The automated judge gave substantially higher scores than human reviewers and its ratings barely correlated with theirs.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Automated ratings poorly reflected human judgments of conversation quality."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Human review informed rollout decisions alongside multiple quality scores."
+    }
+  ],
+  "eval_tests": [
+    "Compare judge and reviewer scores on the same conversations and measure agreement."
+  ],
+  "constraints": [
+    "Each routing decision must be reproducible and carry an audit code."
+  ],
+  "custom_glue_built": [
+    "Cora routing funnel with contextual filters, intent classification and policy checks"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.93
+}

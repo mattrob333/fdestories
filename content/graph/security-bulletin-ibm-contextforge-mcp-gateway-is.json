@@ -1,0 +1,30 @@
+{
+  "story_id": "security-bulletin-ibm-contextforge-mcp-gateway-is",
+  "deployment_cluster": "ibm-contextforge-filters",
+  "workflow": "Apply redaction and content policies to MCP tool arguments",
+  "failure_mode": "IBM described a gap affecting versions through 1.0.4. Standard MCP integrations can organize tool arguments as structured data. A rule that covered a value at the outer level could miss equivalent material inside that structure, even for an authenticated client.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Both plugins limited inspection to the outer keys of the argument payload, leaving part of the request outside the configured checks."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "IBM replaced the shallow inspection logic in both plugins with a recursive traversal of the argument structure."
+    }
+  ],
+  "eval_tests": [
+    "Check that both updated plugins apply their configured policy consistently to harmless test labels throughout a structured request."
+  ],
+  "constraints": [
+    "Turning off either plugin removes the controls it provides."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "security-governance",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

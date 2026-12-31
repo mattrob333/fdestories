@@ -1,0 +1,43 @@
+{
+  "story_id": "when-the-agent-breaks-everything-a-postmortem-jorge-ochoa",
+  "deployment_cluster": "when-the-agent-breaks-everything-a-postmortem-jorge-ochoa",
+  "workflow": "Changing synchronization logic across payment and background processing domains",
+  "failure_mode": "A direct write and compensation trigger formed a dependency cycle that saturated production queues and held database locks.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "note": "The documented architectural boundary failed to prevent a direct table write from shipping.",
+      "provenance": "reported"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "note": "Ochoa rolled back the synchronization change and linked the incident to the triggering prompt.",
+      "fix_status": "implemented"
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "note": "The revised prompt limits reads and requires the designated update port for writes.",
+      "fix_status": "implemented"
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "note": "Production severity alerts trigger review of the agent decision log.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Rehearse payment updates with compensation and verify messages complete and writes go through the designated interface."
+  ],
+  "constraints": [
+    "The staging run did not expose the production dependency cycle."
+  ],
+  "custom_glue_built": [
+    "Script to diff future agent decisions",
+    "Automated review of agent decision logs on production severity alerts"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

@@ -1,0 +1,33 @@
+{
+  "story_id": "certifying-repeatable-entry-replay-witnessesfor-cobol-to",
+  "deployment_cluster": "certifying-repeatable-entry-replay-witnessesfor-cobol-to",
+  "workflow": "How entry replay exposed COBOL-to-Java translation defects",
+  "failure_mode": "The validation campaign found 61 translation defects.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Behavioral equivalence needed a repeatable source oracle and selective observations left numeric defects invisible."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "The repeatable replay harness and Locksmith Loop compared selected source and target observations."
+    }
+  ],
+  "eval_tests": [
+    "Replay each certified case from reset state and compare COBOL and Java terminal observations."
+  ],
+  "constraints": [
+    "Mocked external operations and selected observations bound the parity claim."
+  ],
+  "custom_glue_built": [
+    "COBOL source replay harness with chronological external-operation tape",
+    "Locksmith Loop projected-agreement validator"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

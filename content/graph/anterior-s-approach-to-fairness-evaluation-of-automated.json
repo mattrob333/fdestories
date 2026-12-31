@@ -1,0 +1,30 @@
+{
+  "story_id": "anterior-s-approach-to-fairness-evaluation-of-automated",
+  "deployment_cluster": "anterior-pa-fairness",
+  "workflow": "Audit prior authorization recommendations against human review",
+  "failure_mode": "Small subgroup samples left some error differences unresolved.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "Approval parity can conflate differences in clinical rules with recommendation errors."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Compare model errors with human decisions using tolerance bands, statistical power and protocol controls."
+    }
+  ],
+  "eval_tests": [
+    "Check whether each subgroup interval fits entirely inside the prespecified tolerance band."
+  ],
+  "constraints": [
+    "Escalation must remain distinct from denial."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.94
+}

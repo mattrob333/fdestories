@@ -1,0 +1,32 @@
+{
+  "story_id": "not-everything-needs-an-llm-by-jina-yoon-build-mode",
+  "deployment_cluster": "not-everything-needs-an-llm-by-jina-yoon-build-mode",
+  "workflow": "PostHog gates expensive rewrites with narrow decisions",
+  "failure_mode": "A single broad personal information question produced more false flags than narrower questions.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "A single broad personal information question produced more false flags than narrower questions. PostHog also found that thresholds changed across versions when it tested a model for merging similar logs. An early Replay Vision experiment chained decisions over large batches and flooded the model server, blocking other products' calls for hours."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "The production privacy gate checks separately for real names and for contact details or IDs. Either score at or above 0.4 triggers a Gemini rewrite and a second check. PostHog reports that narrower questions generated around a tenth as many false flags and that 98.7% of summaries skipped the rewrite. In the log experiment the team made thresholds configurable per project and recalibrated in shadow mode against hand labels."
+    }
+  ],
+  "eval_tests": [
+    "Check false negative and false positive counts on labeled PII summaries before promoting a model version."
+  ],
+  "constraints": [
+    "Missing personal data has a higher consequence than an unnecessary rewrite."
+  ],
+  "custom_glue_built": [
+    "Internal AI gateway for swapping and testing models"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

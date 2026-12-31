@@ -1,0 +1,33 @@
+{
+  "story_id": "how-we-cut-our-coding-agent-costs-by-50-in-production",
+  "deployment_cluster": "how-we-cut-our-coding-agent-costs-by-50-in-production",
+  "workflow": "Databricks routes coding sessions by cost and task difficulty",
+  "failure_mode": "In the company's usage, 82% of sessions ran on a frontier model although Databricks estimated only 12% needed the most capable model.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "In the company's usage, 82% of sessions ran on a frontier model although Databricks estimated only 12% needed the most capable model. Fast model release cycles also meant that a fixed routing policy could become outdated. Public benchmarks alone offered an incomplete view of internal work involving tools and large codebases."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Databricks converted real sessions into replayable tasks that preserved tool and MCP calls. A research agent loop proposed candidate routing strategies, which went through qualification before release. In a two-week crossover study with nearly 800 engineers, participants used routing for one week and worked without it for the other. The company reports that the longest sessions cost nearly half as much and that measured productivity and code quality did not decline."
+    }
+  ],
+  "eval_tests": [
+    "Compare cost, task success and opt-out rate across routed and fixed-model sessions using the same participant cohorts."
+  ],
+  "constraints": [
+    "Routing can select only models approved by the organization."
+  ],
+  "custom_glue_built": [
+    "Replay benchmark built from real coding sessions and tool calls",
+    "Evaluation and qualification loop for candidate routing policies"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

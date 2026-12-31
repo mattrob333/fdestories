@@ -1,0 +1,38 @@
+{
+  "story_id": "grading-every-voice-turn-the-production-loop-that-catches",
+  "deployment_cluster": "vorel-turn-grader",
+  "workflow": "Review spoken prices, policies and capabilities",
+  "failure_mode": "Unsupported promises could recur before weekly review.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "The model could supply plausible details when the prompt lacked operator facts."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "Send unsupported turns to operators and page on-call for critical flags."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Check every agent turn asynchronously against operator constraints."
+    }
+  ],
+  "eval_tests": [
+    "Compare a price absent from the list with a listed price and verify only the unsupported claim enters review."
+  ],
+  "constraints": [
+    "Asynchronous grading cannot guarantee interception before playback."
+  ],
+  "custom_glue_built": [
+    "Asynchronous tenant-specific factuality grader",
+    "Operator queue and critical alert routing for flagged turns"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

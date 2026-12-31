@@ -1,0 +1,50 @@
+{
+  "story_id": "cutting-our-inference-bill-by-68-by-being-obsessive-about",
+  "deployment_cluster": "cloudflare-ai-code-review",
+  "workflow": "Multi-agent AI review of merge requests",
+  "failure_mode": "Per-review inference cost roughly doubled as context, call counts and pricier models accumulated without cross-repository cache reuse.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Call counts, context size and model cost crept upward, with sub-reviewers attempting tools they could not use."
+    },
+    {
+      "id": "fragile-legacy-integration",
+      "provenance": "reported",
+      "note": "Harness built one system block with repository-specific text, so the shared prefix was never cached on its own."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Fixed cache breakpoints, removed unusable tools, batched reads and tuned models and effort levels."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Recorded first-call token usage and a system block hash and tracked cost per review with a fixed tier mix."
+    },
+    {
+      "id": "staged-integration-and-shadow-mode",
+      "fix_status": "implemented",
+      "note": "Ran the new harness version in shadow on canary repositories before moving all reviews."
+    }
+  ],
+  "eval_tests": [
+    "Assert the first call of a session reads the shared prefix from cache across two different repositories.",
+    "Fail if a sub-reviewer's tool list includes actions the server will reject for that role.",
+    "Track cost and latency per review with a fixed tier mix and alert on sustained increases."
+  ],
+  "constraints": [
+    "Nothing repository-specific may precede the shared cached prefix."
+  ],
+  "custom_glue_built": [
+    "Plugin hook splitting the system prompt at a marker to add a shared cache breakpoint",
+    "Per-reviewer first-call token usage and system block hash recording"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.9
+}

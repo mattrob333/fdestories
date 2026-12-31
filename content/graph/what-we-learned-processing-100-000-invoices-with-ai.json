@@ -1,0 +1,35 @@
+{
+  "story_id": "what-we-learned-processing-100-000-invoices-with-ai",
+  "deployment_cluster": "leventech-logistics-invoices",
+  "workflow": "A logistics company processed about 8,000 invoices a month from 340 suppliers",
+  "failure_mode": "Inconsistent decimal parsing left about €23,000 misbooked despite apparently correct extractions.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Extraction success did not reveal amount errors before independent reconciliation was introduced."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "A nightly bank statement comparison checks extracted amounts independently."
+    }
+  ],
+  "eval_tests": [
+    "Process supplier amounts with each decimal convention and compare booked values against bank records.",
+    "Replay a changed supplier template and check for an alert."
+  ],
+  "constraints": [
+    "Supplier-specific punctuation and scanner characteristics vary."
+  ],
+  "custom_glue_built": [
+    "Nightly reconciliation of extracted invoice amounts against bank statements",
+    "Supplier template deviation detector",
+    "Field-level review routing for medium-confidence extractions"
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.84
+}

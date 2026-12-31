@@ -1,0 +1,35 @@
+{
+  "story_id": "why-we-turned-off-our-ai-care-beyond-clinic",
+  "deployment_cluster": "ekko-clinic-messaging",
+  "workflow": "Respond to patient appointment requests",
+  "failure_mode": "An unreviewed scheduling response raised an unrelated clinical concern.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "The assistant could send messages directly to patients."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "implemented",
+      "note": "Ekko disabled autonomous replies on the day of the incident."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Menon describes staff review and manual sending as the replacement design."
+    }
+  ],
+  "eval_tests": [
+    "Replay an appointment change with prior clinical context and check that no unreviewed message reaches the patient."
+  ],
+  "constraints": [
+    "Do not attribute the response to a specific record without evidence."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.96
+}

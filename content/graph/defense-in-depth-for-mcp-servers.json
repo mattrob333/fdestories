@@ -1,0 +1,30 @@
+{
+  "story_id": "defense-in-depth-for-mcp-servers",
+  "deployment_cluster": "supabase-mcp-data-access",
+  "workflow": "Connect coding assistants to development databases through MCP",
+  "failure_mode": "An agent can receive untrusted text while holding tool access to sensitive records. Supabase noted that a write restriction limits changes to the database, while the confidentiality question also depends on the reads available to the tool and what appears in the agent output. The post reports no known Supabase customer data leak through MCP.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "The demonstrated MCP configuration held elevated database privileges relative to the task."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Supabase introduced read-only mode, project scoping, and feature-group restrictions."
+    }
+  ],
+  "eval_tests": [
+    "Verify a development MCP profile exposes only approved tools for its project and has no production data access."
+  ],
+  "constraints": [
+    "Keep production data out of development-agent test fixtures."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.91
+}

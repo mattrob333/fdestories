@@ -1,0 +1,34 @@
+{
+  "story_id": "background-coding-agents-predictable-results-through",
+  "deployment_cluster": "spotify-honk",
+  "workflow": "Prepare maintenance pull requests across components",
+  "failure_mode": "Out-of-scope edits could pass ordinary build checks.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Build success alone cannot establish adherence to the requested change."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Run applicable component checks before opening a pull request and block failures."
+    }
+  ],
+  "eval_tests": [
+    "Verify that a broken Maven build blocks submission and that the scope judge flags unrelated test removal."
+  ],
+  "constraints": [
+    "Verification hosts must support the target build environment."
+  ],
+  "custom_glue_built": [
+    "MCP verification tool with component-aware verifier selection",
+    "Claude Code stop hook for pre-submission checks",
+    "Prompt and diff scope judge"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.95
+}

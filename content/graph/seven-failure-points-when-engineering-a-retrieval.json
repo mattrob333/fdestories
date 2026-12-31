@@ -1,0 +1,30 @@
+{
+  "story_id": "seven-failure-points-when-engineering-a-retrieval",
+  "deployment_cluster": "seven-failure-points-when-engineering-a-retrieval",
+  "workflow": "Where retrieval-augmented generation fails in practice",
+  "failure_mode": "The case studies identify failure points that can remain invisible when teams assess only final answer quality.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "The case studies identify failure points that can remain invisible when teams assess only final answer quality. Retrieval can fail to supply the right information, and generation still depends on how well the model extracts facts from the supplied context. For the BioASQ experiment, the researchers indexed 15,000 documents and ran 1,000 question and answer pairs with GPT-4."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "The team validated generated answers with OpenAI evals and manually inspected discrepancies, items marked incorrect and a sample marked correct. This helped distinguish patterns across the responses. The authors argue that robustness evolves as operational cases reveal failures and that an initial architecture alone cannot establish how it will perform in use."
+    }
+  ],
+  "eval_tests": [
+    "Audit disagreement and sample passing answers against their reference answers and retrieved documents."
+  ],
+  "constraints": [
+    "The experiment evaluates BioASQ questions over the indexed document set."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

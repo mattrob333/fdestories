@@ -1,0 +1,33 @@
+{
+  "story_id": "bridging-natural-language-and-sql-with-generative-ai",
+  "deployment_cluster": "salesforce-horizon-agent",
+  "workflow": "Horizon Agent translates Slack questions into SQL over Salesforce’s internal infrastructure data",
+  "failure_mode": "Repeated questions produced inconsistent SQL, and small knowledge edits caused unrelated regressions.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Repeated prompts yielded varying SQL despite access to the correct data."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "The team gates knowledge updates on a question-to-SQL benchmark scored by another model."
+    }
+  ],
+  "eval_tests": [
+    "Repeat cost questions before and after a knowledge change and compare filters, schema coverage and selected columns to expected SQL."
+  ],
+  "constraints": [
+    "The benchmark must cover questions outside the topic being edited."
+  ],
+  "custom_glue_built": [
+    "SQL consensus scorer using cosine similarity and Levenshtein distance",
+    "Preproduction regression pipeline with expected SQL and a separate model judge"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.93
+}

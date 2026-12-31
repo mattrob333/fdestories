@@ -1,0 +1,51 @@
+{
+  "story_id": "anterior-domain-native-llm-application-for-healthcare",
+  "deployment_cluster": "anterior-florence",
+  "workflow": "Medical necessity review of care requests against insurer guidelines",
+  "failure_mode": "Ambiguous clinical guideline terms produced errors that generic model and pipeline work did not remove.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "Terms such as conservative therapy and unsuccessful depend on unstated context."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Out-of-the-box reasoning lacked customer and clinical workflow context."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "implemented",
+      "note": "Domain experts review outputs and label failure modes in a dedicated dashboard."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Expert knowledge additions are evaluated on failure sets before deployment."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Domain knowledge is injected into the application's knowledge base."
+    }
+  ],
+  "eval_tests": [
+    "Run the failure-mode sets on every knowledge addition and block regressions.",
+    "Track false approval rate separately from overall accuracy.",
+    "Include cases where therapy duration is only implied."
+  ],
+  "constraints": [
+    "False approvals carry direct cost to insurers.",
+    "Domain experts are not engineers and need tooling."
+  ],
+  "custom_glue_built": [
+    "Expert review dashboard with failure mode labeling",
+    "Knowledge suggestion tool that auto-evaluates additions before deployment"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.72
+}

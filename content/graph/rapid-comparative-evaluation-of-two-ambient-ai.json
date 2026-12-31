@@ -1,0 +1,42 @@
+{
+  "story_id": "rapid-comparative-evaluation-of-two-ambient-ai",
+  "deployment_cluster": "ambient-scribe-lhs-evaluation",
+  "workflow": "Ambient AI drafting of outpatient and emergency clinical notes with clinician verification",
+  "failure_mode": "Scribe use stayed in a minority of visits and an early same-day chart closure gain attenuated.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Note element accuracy of 76% leaves content for clinicians to verify in each draft."
+    },
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Authors link low adoption to the verification burden that drafts add to clinician work."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "Standardized simulated encounters scored documentation accuracy and safety for both products."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Authors call for ongoing monitoring of efficiency, documentation quality and use patterns."
+    }
+  ],
+  "eval_tests": [
+    "Score both scribes on the same simulated encounters for note element accuracy and risk of harm.",
+    "Report the share of eligible visits using the scribe and same-day chart closure for each study period."
+  ],
+  "constraints": [
+    "Clinicians must verify drafts before they enter the record.",
+    "Patient use of the scribe is at the provider's discretion with patient consent."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

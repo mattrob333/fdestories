@@ -1,0 +1,30 @@
+{
+  "story_id": "ambient-scribing-as-a-contrast-agent-for-clinical",
+  "deployment_cluster": "ambient-scribing-as-a-contrast-agent-for-clinical",
+  "workflow": "Ambient scribing added work in multilingual outpatient clinics",
+  "failure_mode": "The scribe captured speech, leaving information from silent examinations, assistants, and records carried by patients outside that input.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "The audio-only input covered one part of how documentation is assembled, leaving other contributors outside the tool."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "suggested",
+      "note": "Examine how clinicians use non-audio sources and account for the checking and editing work before expanding adoption."
+    }
+  ],
+  "eval_tests": [
+    "Compare code-mixed transcripts and drafts, then record which pertinent facts still require manual entry from other sources."
+  ],
+  "constraints": [
+    "The workflow includes partly handwritten records and multilingual encounters."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "adoption-training",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

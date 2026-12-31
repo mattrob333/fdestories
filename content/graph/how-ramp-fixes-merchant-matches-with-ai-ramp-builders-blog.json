@@ -1,0 +1,35 @@
+{
+  "story_id": "how-ramp-fixes-merchant-matches-with-ai-ramp-builders-blog",
+  "deployment_cluster": "how-ramp-fixes-merchant-matches-with-ai-ramp-builders-blog",
+  "workflow": "Correcting reported payment transaction merchant matches",
+  "failure_mode": "Ambiguous card acceptor data produced incorrect matches and manual correction queues.",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "note": "A processor descriptor, location and category can leave merchant identity ambiguous.",
+      "provenance": "reported"
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "note": "The correction workflow builds transaction and receipt context before mapping a user request to an action.",
+      "fix_status": "implemented"
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "note": "Guardrails constrain proposed changes by merchant and request type.",
+      "fix_status": "implemented"
+    }
+  ],
+  "eval_tests": [
+    "Submit an ambiguous acceptor with a corroborating receipt and check the chosen merchant and allowed action."
+  ],
+  "constraints": [
+    "Changing a shared merchant record has implications beyond an individual transaction."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

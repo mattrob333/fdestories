@@ -1,0 +1,35 @@
+{
+  "story_id": "lubu-labs-clinical-grade-patient-education-agent-with",
+  "deployment_cluster": "lubu-labs-patient-education",
+  "workflow": "Lubu Labs built a conversational agent to explain dermatology findings from camera-based health scans",
+  "failure_mode": "A hallucination went undetected for three days during an early test, and weak retrieval did not reliably signal a need for clinician review.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "The team initially lacked a clear programmatic decision boundary for weakly supported answers."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "A threshold function routes low-confidence cases to clinicians independently of generated prose."
+    }
+  ],
+  "eval_tests": [
+    "Provide weak retrieval evidence below 0.7 and verify clinician referral even if the draft sounds certain.",
+    "Resume a checkpoint and verify the review state persists."
+  ],
+  "constraints": [
+    "Education must remain separate from diagnosis and low-confidence cases require review."
+  ],
+  "custom_glue_built": [
+    "LangGraph patient education workflow with PostgreSQL checkpoints",
+    "Confidence and review-flag routing function",
+    "Retriever combining semantic similarity with medical source authority"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.84
+}

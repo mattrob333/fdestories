@@ -1,0 +1,49 @@
+{
+  "story_id": "from-conversation-to-chart-an-analysis-of-clinician-edits",
+  "deployment_cluster": "uci-ambient-documentation",
+  "workflow": "Clinician review and signing of ambient AI draft notes in ambulatory clinics",
+  "failure_mode": "Most AI drafts needed clinician edits before signing, with the heaviest revision in assessment and plan.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "Drafted assessment and plan content needed the most revision."
+    },
+    {
+      "id": "missing-sme-feedback-loop",
+      "provenance": "inferred",
+      "note": "Editing behavior in routine use was poorly characterized."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Log per-section differences between drafts and signed notes."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Track edit intensity by section, specialty and clinician over time."
+    },
+    {
+      "id": "contracted-sme-grading-cadence",
+      "fix_status": "suggested",
+      "note": "Have clinicians label a sample of edits as error correction or style."
+    }
+  ],
+  "eval_tests": [
+    "Compute section-level edit rates for each vendor and alert on sustained rises.",
+    "Sample signed notes with no edits and check them for unsupported statements."
+  ],
+  "constraints": [
+    "Clinicians review drafts and sign every note.",
+    "Vendor identities are masked by institutional governance."
+  ],
+  "custom_glue_built": [
+    "Myers diff analysis comparing ambient AI drafts with clinician-signed notes"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

@@ -1,0 +1,56 @@
+{
+  "story_id": "ai-agent-debugging-four-tips-for-deployments-that-endure",
+  "deployment_cluster": "arize-alyx",
+  "workflow": "Multi-step trace and experiment analysis through an in-product agent",
+  "failure_mode": "The agent lost the user's request, finished early and looped on planning.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "Large tool outputs buried the original request and experiments could overflow the context window."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "One session used 27 model calls mostly reorganizing a task list."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Completion rules lived in prompt text and were not enforced."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Finish gate rejects completion while tasks are neither completed nor blocked."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Structured plan with statuses re-injected on every call."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Cap model calls per request to stop planning loops."
+    }
+  ],
+  "eval_tests": [
+    "Issue a three-part request and assert all tasks are completed or blocked before finish succeeds.",
+    "Load an experiment larger than 100,000 tokens and confirm only a preview enters context."
+  ],
+  "constraints": [
+    "The plan must survive history truncation.",
+    "The agent must be able to pause for user input."
+  ],
+  "custom_glue_built": [
+    "Planning tools with a disk-stored plan re-injected on every model call",
+    "Finish gate that raises a recoverable error on incomplete tasks",
+    "LargeJson server-side store that returns a preview and handle"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.92
+}

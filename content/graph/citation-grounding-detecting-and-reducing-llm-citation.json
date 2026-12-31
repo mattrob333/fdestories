@@ -1,0 +1,45 @@
+{
+  "story_id": "citation-grounding-detecting-and-reducing-llm-citation",
+  "deployment_cluster": "lex-ai-citation-grounding",
+  "workflow": "Scoring LLM legal citations against a court decision citation graph",
+  "failure_mode": "A sparse reference graph flagged real statutes as hallucinations and produced model rankings that reflected data coverage.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "The metric measured harvesting coverage of the graph instead of model behavior."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "The sparse snapshot was overwritten in place and repealed provisions cannot be told apart from fabrications."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "Adjudicated flags against an independent legislation registry and bootstrapped model comparisons."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "suggested",
+      "note": "Keep dated, immutable graph snapshots and record repealed provisions."
+    }
+  ],
+  "eval_tests": [
+    "Cross-check every flagged citation against a legislation registry before counting it as fabricated.",
+    "Subsample the reference graph and report how scores and rankings move with coverage."
+  ],
+  "constraints": [
+    "A citation absent from the graph is not proof of fabrication.",
+    "Model rankings need uncertainty estimates over the query sample."
+  ],
+  "custom_glue_built": [
+    "Citation extractor and graph-grounding evaluation code with a coverage sweep",
+    "Citation Grounding DPO pairs built by corrupting verified citations"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.88
+}

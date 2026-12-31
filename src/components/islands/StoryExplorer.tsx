@@ -1,20 +1,16 @@
 import { Search, SlidersHorizontal, X } from 'lucide-react';
-import MiniSearch from 'minisearch';
+import { createExplorerClient, type ExplorerClient } from '../../lib/explorer-client';
+import type { Result } from '../../lib/explorer-engine';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { tierSlugLabel } from '../../data/tiers';
 import {
-  FACETS,
+  BASE_FACETS as FACETS,
   activeCount,
-  bestRemoval,
   defaultSort,
   emptyState,
-  facetCounts,
-  filterStories,
-  isDefault,
-  type ExplorerData,
   type ExplorerState,
   type ExplorerStory,
-  type FacetKey,
+  type BaseFacet as FacetKey,
   type FacetOption,
   type Sort,
 } from '../../lib/filter';
@@ -27,13 +23,15 @@ export interface StoryExplorerProps {
   total: number;
   options: Record<'industry' | 'problem' | 'phase' | 'source' | 'tier', FacetOption[]>;
   software: { platforms: FacetOption[]; types: FacetOption[] };
-  dataUrl: '/data/explorer.json';
+  dataUrl: '/data/explorer-v2.json';
   searchUrl: '/data/search.json';
 }
 
 const PAGE = 24;
 const SORT_LABELS: Record<Sort, string> = {
   evidence: 'Strongest evidence',
+  severity: 'Critical incidents first',
+  fixes: 'Shipped fixes first',
   newest: 'Newest',
   oldest: 'Oldest',
   relevance: 'Relevance',
@@ -48,36 +46,6 @@ const FACET_TITLES: Record<FacetKey, string> = {
 };
 
 const storyCount = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'story' : 'stories'}`;
-
-interface SearchDoc { id: string; title: string; org: string; author: string; tags: string; summary: string; body: string }
-
-function buildIndex(stories: ExplorerStory[], bodies: Record<string, string> | null, labels: Record<string, string>) {
-  const index = new MiniSearch<SearchDoc>({
-    fields: ['title', 'org', 'author', 'tags', 'summary', 'body'],
-    idField: 'id',
-    searchOptions: {
-      boost: { title: 4, org: 2, author: 2, tags: 2, summary: 1.5, body: 1 },
-      prefix: true,
-      fuzzy: (term) => (term.length > 4 ? 0.15 : false),
-      combineWith: 'AND',
-    },
-  });
-  index.addAll(
-    stories.map((s) => {
-      const slugs = [...s.industries, ...s.problems, ...s.software, ...s.phases, s.source];
-      return {
-        id: s.id,
-        title: s.title,
-        org: s.org,
-        author: s.author,
-        tags: slugs.map((slug) => `${labels[slug] ?? ''} ${slug}`).join(' '),
-        summary: s.summary,
-        body: bodies?.[s.id] ?? '',
-      };
-    }),
-  );
-  return index;
-}
 
 interface FacetsProps {
   idp: string;
@@ -233,10 +201,11 @@ export default function StoryExplorer({ initial, total, options, software, dataU
   const idp = useId().replace(/[^a-zA-Z0-9]/g, '');
   const [state, setState] = useState<ExplorerState>(emptyState);
   const [ready, setReady] = useState(false);
-  const [data, setData] = useState<ExplorerStory[] | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
+  const [engine, setEngine] = useState<'worker' | 'inline'>();
+  const [waiting, setWaiting] = useState(false);
+  const client = useRef<ExplorerClient | null>(null);
   const [dataError, setDataError] = useState(false);
-  const [bodies, setBodies] = useState<Record<string, string> | null>(null);
-  const [bodiesError, setBodiesError] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [marks, setMarks] = useState<Marks>({});
   const [canMark, setCanMark] = useState(false);
@@ -247,8 +216,6 @@ export default function StoryExplorer({ initial, total, options, software, dataU
   const listRef = useRef<HTMLUListElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const dataRequested = useRef(false);
-  const bodiesRequested = useRef(false);
   const lastUrlQ = useRef('');
 
   const { labels, known } = useMemo(() => {
@@ -266,26 +233,7 @@ export default function StoryExplorer({ initial, total, options, software, dataU
     return { labels, known };
   }, [options, software]);
 
-  const loadData = useCallback(() => {
-    if (dataRequested.current) return;
-    dataRequested.current = true;
-    fetch(dataUrl)
-      .then((r) => (r.ok ? (r.json() as Promise<ExplorerData>) : Promise.reject(new Error(String(r.status)))))
-      .then((json) => {
-        if (!json || !Array.isArray(json.stories)) throw new Error('shape');
-        setData(json.stories);
-      })
-      .catch(() => setDataError(true));
-  }, [dataUrl]);
-
-  const loadBodies = useCallback(() => {
-    if (bodiesRequested.current) return;
-    bodiesRequested.current = true;
-    fetch(searchUrl)
-      .then((r) => (r.ok ? (r.json() as Promise<Record<string, string>>) : Promise.reject(new Error(String(r.status)))))
-      .then((json) => setBodies(json && typeof json === 'object' ? json : {}))
-      .catch(() => setBodiesError(true));
-  }, [searchUrl]);
+  const loadBodies = () => client.current?.bodies();
 
   // Read the URL once, after hydration, so server and client markup agree.
   useEffect(() => {
@@ -296,7 +244,13 @@ export default function StoryExplorer({ initial, total, options, software, dataU
       setLimit(PAGE);
       return next;
     };
-    const first = read();
+    const api = createExplorerClient({ type: 'init', dataUrl, searchUrl, labels }, {
+      engine: setEngine,
+      result: next => { setResult(next); setWaiting(false); },
+      error: () => { setDataError(true); setWaiting(false); },
+    });
+    client.current = api;
+    read();
     setReady(true);
 
     const params = new URLSearchParams(location.search);
@@ -313,23 +267,15 @@ export default function StoryExplorer({ initial, total, options, software, dataU
     }
     const offMarks = onMarksChange(setMarks);
 
-    let idle: number | undefined;
-    if (!isDefault(first) || first.show !== 'all') loadData();
-    else if ('requestIdleCallback' in window) idle = window.requestIdleCallback(loadData, { timeout: 2000 });
-    else idle = setTimeout(loadData, 300) as unknown as number;
-    if (first.q.trim()) loadBodies();
-
-    const onPop = () => { read(); loadData(); };
+    const onPop = () => { read(); };
     window.addEventListener('popstate', onPop);
     return () => {
       offMarks();
       window.removeEventListener('popstate', onPop);
-      if (idle !== undefined) {
-        if ('cancelIdleCallback' in window) window.cancelIdleCallback(idle);
-        else clearTimeout(idle);
-      }
+      api.stop();
+      client.current = null;
     };
-  }, [known, loadData, loadBodies]);
+  }, [known, labels, dataUrl, searchUrl]);
 
   // Keep the address in step with the state. Typing is debounced.
   useEffect(() => {
@@ -355,33 +301,17 @@ export default function StoryExplorer({ initial, total, options, software, dataU
   }, [sheetOpen]);
 
   const q = state.q.trim();
-  const usingDefault = isDefault(state) && state.show === 'all';
-  const settled = ready && (usingDefault || data !== null || dataError);
-
-  // The inline script may have hidden the server rows. Show the list once it is right.
   useEffect(() => {
-    if (settled) listRef.current?.removeAttribute('data-pending');
-  }, [settled]);
+    if (!ready || dataError) return;
+    const show = state.show;
+    const marked = show === 'all' ? null : Object.keys(marks).filter(id => marks[id]?.[show]);
+    setWaiting(true);
+    client.current?.query({ ...state, cluster: 'all' }, marked, limit);
+  }, [ready, marks, state, limit, dataError]);
 
-  const index = useMemo(
-    () => (data && q ? buildIndex(data, bodies, labels) : null),
-    // The index is rebuilt only when the data or body text arrives, not on each keystroke.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data, bodies, labels, q === ''],
-  );
-
-  const scores = useMemo(() => {
-    if (!index || !q) return null;
-    const map = new Map<string, number>();
-    for (const hit of index.search(q)) map.set(String(hit.id), hit.score);
-    return map;
-  }, [index, q]);
-
-  const marked = useMemo(() => {
-    if (state.show === 'all') return null;
-    const key = state.show;
-    return new Set(Object.entries(marks).filter(([, m]) => m[key]).map(([id]) => id));
-  }, [marks, state.show]);
+  useEffect(() => {
+    if (result || dataError) listRef.current?.removeAttribute('data-pending');
+  }, [result, dataError]);
 
   const marksCount = useMemo(() => {
     let saved = 0;
@@ -393,21 +323,17 @@ export default function StoryExplorer({ initial, total, options, software, dataU
     return { saved, studied };
   }, [marks]);
 
-  const ctx = useMemo(() => ({ scores, marked }), [scores, marked]);
-  const results = useMemo(() => (data ? filterStories(data, state, ctx) : null), [data, state, ctx]);
-  const counts = useMemo(() => (data ? facetCounts(data, state, ctx) : null), [data, state, ctx]);
-
-  const waiting = !usingDefault && !data && !dataError;
-  const rows = results ? results.slice(0, limit) : usingDefault || dataError ? initial : [];
-  const shown = results ? results.length : total;
-  const hasMore = results ? results.length > limit : !dataError && total > initial.length;
+  const counts = result?.counts ?? null;
+  const rows = result ? result.rows.map(r => r.story) : initial;
+  const shown = result?.total ?? total;
+  const hasMore = !dataError && shown > rows.length;
+  const bodiesError = result?.bodies === 'failed';
   const filtersActive = activeCount(state);
 
   const update = useCallback((change: (s: ExplorerState) => ExplorerState) => {
-    loadData();
     setLimit(PAGE);
     setState(change);
-  }, [loadData]);
+  }, []);
 
   const toggle = useCallback((key: FacetKey, slug: string) => {
     update((s) => ({
@@ -432,19 +358,19 @@ export default function StoryExplorer({ initial, total, options, software, dataU
   const optionLabel = (key: FacetKey, slug: string) =>
     key === 'tier' ? tierSlugLabel(slug) : labels[`${key}:${slug}`] ?? slug;
 
-  const removal = results && results.length === 0 && data ? bestRemoval(data, state, ctx) : null;
+  const removal = result?.removal;
   const applyRemoval = () => {
     if (!removal) return;
     if (removal.kind === 'q') setQuery('');
     else if (removal.kind === 'show') update((s) => ({ ...s, show: 'all' }));
-    else toggle(removal.kind, removal.value);
+    else toggle(removal.kind as FacetKey, removal.value);
   };
   const removalLabel = removal
     ? removal.kind === 'q'
       ? `the search "${removal.value.trim()}"`
       : removal.kind === 'show'
         ? removal.value === 'saved' ? 'Saved' : 'Studied'
-        : optionLabel(removal.kind, removal.value)
+        : optionLabel(removal.kind as FacetKey, removal.value)
     : '';
 
   const facetsProps: Omit<FacetsProps, 'idp'> = {
@@ -456,7 +382,7 @@ export default function StoryExplorer({ initial, total, options, software, dataU
   };
 
   return (
-    <div className="explorer">
+    <div className="explorer" data-xp-ready={!!result} data-xp-engine={engine}>
       <div className="explorer-grid">
         <aside className="explorer-rail" aria-label="Filters">
           <Facets idp={`${idp}r`} {...facetsProps} />
@@ -477,7 +403,7 @@ export default function StoryExplorer({ initial, total, options, software, dataU
                 autoComplete="off"
                 enterKeyHint="search"
                 value={state.q}
-                onFocus={() => { loadData(); loadBodies(); }}
+                onFocus={loadBodies}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key !== 'Escape') return;
@@ -486,7 +412,7 @@ export default function StoryExplorer({ initial, total, options, software, dataU
                 }}
               />
             </div>
-            <button type="button" className="btn filters-btn" onClick={() => { loadData(); setSheetOpen(true); }}>
+            <button type="button" className="btn filters-btn" onClick={() => setSheetOpen(true)}>
               <SlidersHorizontal aria-hidden="true" />
               Filters ({filtersActive})
             </button>
@@ -506,8 +432,8 @@ export default function StoryExplorer({ initial, total, options, software, dataU
           </div>
 
           <div className="explorer-status">
-            <p className="explorer-count" aria-live="polite" aria-atomic="true">
-              {waiting ? 'Loading stories…' : storyCount(shown)}
+            <p data-xp-count className="explorer-count" aria-live="polite" aria-atomic="true">
+              {waiting && !result ? 'Loading stories…' : storyCount(shown)}
             </p>
             {FACETS.flatMap((key) =>
               state[key].map((slug) => (
@@ -554,7 +480,7 @@ export default function StoryExplorer({ initial, total, options, software, dataU
             ))}
           </ul>
 
-          {results && results.length === 0 && (
+          {result && shown === 0 && (
             <div className="explorer-empty stack-16">
               <p className="h3">No stories match these filters.</p>
               <div className="explorer-more" style={{ marginTop: 16 }}>
@@ -573,7 +499,7 @@ export default function StoryExplorer({ initial, total, options, software, dataU
               <button
                 type="button"
                 className="btn"
-                onClick={() => { loadData(); setLimit((n) => n + PAGE); }}
+                onClick={() => setLimit(n => n + PAGE)}
               >
                 Load more
               </button>

@@ -1,5 +1,6 @@
 import { Bookmark, CircleCheck } from 'lucide-react';
-import type { ExplorerStory } from '../lib/filter';
+import { useState } from 'react';
+import { analysis, type ExplorerStory } from '../lib/filter';
 import type { Mark } from '../lib/marks';
 import { formatDate } from '../lib/text';
 import TierBadge from './TierBadge';
@@ -7,6 +8,7 @@ import TierBadge from './TierBadge';
 export interface StoryRowProps {
   story: ExplorerStory;
   labels: Record<string, string>;
+  reports?: { siblings: ExplorerStory[]; hidden: number };
   marks?: Mark;                       // explorer only
   onToggle?: (id: string, key: 'saved' | 'studied') => void;
 }
@@ -14,10 +16,15 @@ export interface StoryRowProps {
 const MAX_SOFTWARE = 4;
 
 /** One story as an index row. Static on hubs, interactive inside the explorer. */
-export default function StoryRow({ story, labels, marks, onToggle }: StoryRowProps) {
+export default function StoryRow({ story, labels, marks, onToggle, reports }: StoryRowProps) {
+  const [expanded, setExpanded] = useState(false);
+  const count = reports?.siblings.length ?? 0;
+  const panel = `reports-${story.id}`;
+  const g = analysis(story);
+  const lead = g?.causes[0]?.id;
   const date = story.date ? formatDate(story.date) : 'Undated';
   const industry = story.industries[0];
-  const software = story.software.slice(0, MAX_SOFTWARE);
+  const software = story.software.slice(0, g ? 3 : MAX_SOFTWARE);
   const extra = story.software.length - software.length;
   return (
     <li className="row">
@@ -26,11 +33,28 @@ export default function StoryRow({ story, labels, marks, onToggle }: StoryRowPro
           <a href={`/stories/${story.id}`} data-row-link>{story.title}</a>
         </h3>
         <p className="row-summary">{story.summary}</p>
+        {g && (
+          <p className="xp-row-causal">
+            <strong className={`xp-${g.severity}`}>{g.severity[0]!.toUpperCase() + g.severity.slice(1)}</strong>
+            {g.fixes.some(f => f.implemented)
+              ? <span className="sep xp-shipped">Fix shipped</span>
+              : <span className="sep">Fix suggested</span>}
+            {lead && <span className="sep xp-row-cause">{labels[`cause:${lead}`] ?? lead}</span>}
+            <span className="sep xp-evals">{g.evals} eval {g.evals === 1 ? 'test' : 'tests'}</span>
+          </p>
+        )}
         <p className="row-meta">
           <span>{story.org}</span>
           <span className="only-narrow sep nums nowrap">{date}</span>
           <span className="only-narrow sep nowrap"><TierBadge tier={story.tier} /></span>
           {industry && <span className="sep">{labels[industry] ?? industry}</span>}
+          {count > 0 && (
+            <button type="button" data-xp-cluster className="xp-reports" aria-controls={panel} aria-expanded={expanded}
+              aria-label={`${expanded ? 'Hide' : 'Show'} ${count} more ${count === 1 ? 'report' : 'reports'} of this deployment`}
+              onClick={() => setExpanded(v => !v)}>
+              {expanded ? 'Hide ' : '+'}{count} {count === 1 ? 'report' : 'reports'}
+            </button>
+          )}
         </p>
         {software.length > 0 && (
           <ul className="row-tags tag-list" aria-label="Software">
@@ -65,6 +89,19 @@ export default function StoryRow({ story, labels, marks, onToggle }: StoryRowPro
           >
             <CircleCheck aria-hidden="true" />
           </button>
+        </div>
+      )}
+      {reports && count > 0 && (
+        <div id={panel} hidden={!expanded} data-xp-siblings>
+          {expanded && reports.siblings.map(s => (
+            <a href={`/stories/${s.id}`} key={s.id}>
+              <span>{s.title}</span>
+              <span>{s.org} · {s.date ? formatDate(s.date) : 'Undated'} <TierBadge tier={s.tier} /></span>
+            </a>
+          ))}
+          {reports.hidden > 0 && (
+            <p>{reports.hidden} more {reports.hidden === 1 ? 'report does' : 'reports do'} not match your filters.</p>
+          )}
         </div>
       )}
     </li>

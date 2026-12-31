@@ -26,6 +26,10 @@ function succeed(btn: HTMLElement) {
   trackEvent('copy_action', {
     kind: btn.dataset.copyUrl ? 'file' : btn.dataset.copyHref !== undefined ? 'link' : 'text',
   });
+  const { receiptFormat, storyId, tier } = btn.dataset;
+  if (storyId && (receiptFormat === 'pr' || receiptFormat === 'text')) {
+    trackEvent('story_receipt_copied', { story_id: storyId, format: receiptFormat, tier: tier ?? 'unrated' });
+  }
   window.clearTimeout(timers.get(btn));
   timers.set(btn, window.setTimeout(() => { label.textContent = original; }, 2000));
 }

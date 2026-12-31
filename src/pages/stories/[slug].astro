@@ -9,10 +9,12 @@ import MaintainerCard from '../../components/MaintainerCard.astro';
 import RelatedStories from '../../components/RelatedStories.astro';
 import StackPanel from '../../components/StackPanel.astro';
 import StoryContrast from '../../components/StoryContrast.astro';
+import StoryFieldKit from '../../components/StoryFieldKit.astro';
 import Toc from '../../components/Toc.astro';
 import StudyPanel from '../../components/islands/StudyPanel';
 import { maintainerGroup } from '../../data/maintainer';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { KIT_TITLE } from '../../lib/field-kit';
 import { getStoryGraph } from '../../lib/graph';
 import { storyJsonLd } from '../../lib/jsonld';
 import { tagLabel } from '../../lib/labels';
@@ -41,9 +43,11 @@ const { html, headings } = processStoryHtml(rendered.html, (rendered.metadata?.h
 const brief = story.depth === 'brief';
 const contrast = getContrast(story);
 const showLede = !ledeRepeatsContext(story);
+const causal = getStoryGraph(story.id);
 const tocHeadings = [
   ...(contrast ? [{ depth: 2, slug: 'expected', text: 'Expected vs. what happened' }] : []),
   ...headings.filter((h) => h.depth === 2),
+  { depth: 2, slug: causal ? 'field-kit' : 'cite-story', text: causal ? KIT_TITLE : 'Cite this story' },
 ];
 const hasToc = !brief && tocHeadings.length >= 2;
 
@@ -54,7 +58,6 @@ const crumbs = [
 ];
 const sameAsOrg = d.author.trim().toLowerCase() === d.organization.trim().toLowerCase();
 const description = cut(d.summary, 155);
-const causal = getStoryGraph(story.id);
 ---
 <ArticleLayout
   title={d.title}
@@ -99,6 +102,7 @@ const causal = getStoryGraph(story.id);
     <div class:list={['prose', { 'is-brief': brief }]} set:html={html} />
   </div>
 
+  <StoryFieldKit story={story} causal={causal} />
   {brief && <RelatedStories stories={related} />}
   <div style="margin-top: 32px">
     <CommunitySubscribe context="story" compact />
@@ -131,7 +135,10 @@ const causal = getStoryGraph(story.id);
       <section class="rail-panel" aria-labelledby="causal-rail-title">
         <div class="causal-rail-head">
           <h2 id="causal-rail-title" class="rail-title">Causal profile</h2>
-          <a class="small link" href="/api/graph.json">JSON</a>
+          <div class="causal-links">
+            <a class="small link" href="#field-kit">Tests</a>
+            <a class="small link" href="/api/graph.json">JSON</a>
+          </div>
         </div>
         <div class="stack-12" style="margin-top: 10px">
           <div>

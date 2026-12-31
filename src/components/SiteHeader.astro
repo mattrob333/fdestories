@@ -1,6 +1,7 @@
 ---
 import { Menu, Search } from 'lucide-react';
 import { SITE } from '../data/maintainer';
+import BrandMark from './BrandMark.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props { current?: string }
@@ -19,7 +20,10 @@ const NAV = [
 ---
 <header class="site-header">
   <div class="wrap site-header-inner">
-    <a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true"></span>FDE Stories</a>
+    <a class="wordmark" href="/" aria-label="FDE Stories">
+      <BrandMark size={26} />
+      <span class="wordmark-text" aria-hidden="true"><strong>fde</strong><span class="wordmark-slash">/</span><span>stories</span></span>
+    </a>
     <nav class="site-nav" aria-label="Main">
       {NAV.map((item) => (
         <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>

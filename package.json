@@ -12,12 +12,12 @@
     "content": "python scripts/validate_content.py"
   },
   "dependencies": {
-    "astro": "5.18.2",
     "@astrojs/react": "4.4.2",
     "@astrojs/sitemap": "3.7.8",
-    "@fontsource-variable/geist-mono": "^6.0.1",
-    "@fontsource-variable/schibsted-grotesk": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource-variable/jetbrains-mono": "^6.0.2",
     "@tailwindcss/vite": "^4.3.5",
+    "astro": "5.18.2",
     "lucide-react": "^1.96.0",
     "minisearch": "^7.3.0",
     "react": "^19.3.1",
@@ -26,7 +26,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@fontsource/schibsted-grotesk": "^5",
+    "@fontsource/inter": "^5",
+    "@fontsource/jetbrains-mono": "^5",
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^24",
     "@types/react": "^19",

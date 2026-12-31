@@ -28,7 +28,7 @@ const gscToken = (import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION ?? '').trim();
       try {
         if (localStorage.getItem('fde:theme') === 'light') {
           document.documentElement.classList.remove('dark');
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f2ee');
         }
       } catch (e) {}
     </script>

@@ -1,5 +1,5 @@
 // Theme toggle. The first paint is handled by the inline script in BaseLayout.
-const COLORS = { dark: '#0a0a0a', light: '#ffffff' } as const;
+const COLORS = { dark: '#0a0a0a', light: '#f4f2ee' } as const;
 
 function apply(theme: 'dark' | 'light', store: boolean) {
   document.documentElement.classList.toggle('dark', theme === 'dark');

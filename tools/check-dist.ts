@@ -179,8 +179,9 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
   if (hits.length) fail('5. Off-palette utility classes in src/:', hits);
 
   const allowed = new Set([
-    'ffffff', 'fafafa', 'e5e5e5', '8c8c8c', '737373', '525252', '0a0a0a', '171717', '262626', 'a3a3a3',
-    '15803d', 'b45309', '22c55e', 'f59e0b', 'b91c1c', 'ef4444', '000000',
+    '0a0a0a', '1f1f1d', '2a2a27', '2e2e2b', '91918b', 'a3a39d',
+    'f4f2ee', 'ffffff', 'e8e5de', 'd6d3cb', '696963', '52524e', '000000',
+    'ff5a1f', 'c23b0a', '15803d', '22c55e', 'b91c1c', 'ef4444',
   ]);
   const normalize = (hex: string) => {
     let h = hex.toLowerCase();

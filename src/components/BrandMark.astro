@@ -1,0 +1,19 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 26, class: className = '' } = Astro.props;
+---
+<svg
+  class={`brand-mark-svg ${className}`.trim()}
+  width={size}
+  height={size}
+  viewBox="0 0 32 32"
+  fill="none"
+  aria-hidden="true"
+>
+  <rect width="32" height="32" rx="7" fill="#ff5a1f" />
+  <path d="M8.2 9.2L16.8 16L8.2 22.8L6.3 20.5L12.1 16L6.3 11.5L8.2 9.2Z" fill="#0a0a0a" />
+  <rect class="brand-cursor" x="17.2" y="19.8" width="8.2" height="3.1" fill="#0a0a0a" />
+</svg>

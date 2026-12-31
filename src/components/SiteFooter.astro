@@ -1,10 +1,14 @@
 ---
 import { SITE } from '../data/maintainer';
+import BrandMark from './BrandMark.astro';
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="stack-12">
-      <p class="wordmark">FDE Stories</p>
+      <p class="wordmark" aria-label="FDE Stories">
+        <BrandMark size={22} />
+        <span class="wordmark-text" aria-hidden="true"><strong>fde</strong><span class="wordmark-slash">/</span><span>stories</span></span>
+      </p>
       <p class="muted">
         A free, open-source library of what broke in enterprise AI deployments and how teams responded, each account linked to its source.
       </p>

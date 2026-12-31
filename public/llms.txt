@@ -8,7 +8,8 @@ Open the Markdown links you need. Cite the original source_url and report the ev
 
 ## Resources
 
-- [Full Markdown](https://fdestories.com/llms-full.txt)
+- [Complete story catalog](https://fdestories.com/data/catalog/index.json)
+- [Markdown collection, up to 2 MB](https://fdestories.com/llms-full.txt)
 - [JSON index](https://fdestories.com/api/index.json)
 - [Field templates & starter kits](https://fdestories.com/templates)
 - [Complete Field Kit Markdown](https://fdestories.com/kits/fde-field-kit.md)
@@ -30,7 +31,7 @@ Open the Markdown links you need. Cite the original source_url and report the ev
 ## Stories
 
 
-Showing 500 stories by tier and date. [Browse all 634 stories](https://fdestories.com/api/index.json).
+Showing 500 stories by tier and date. [Browse all 634 stories](https://fdestories.com/data/catalog/index.json).
 
 ## Templates
 

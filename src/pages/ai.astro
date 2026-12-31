@@ -6,6 +6,9 @@ import CommunitySubscribe from '../components/CommunitySubscribe.astro';
 import { PROMPTS } from '../data/prompts';
 import { SITE } from '../data/maintainer';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildCatalog } from '../lib/catalog';
+import { buildEvalData } from '../lib/eval-data';
+import { requireGraphData } from '../lib/graph';
 import { getPlaybooks } from '../lib/playbooks';
 import { getStories } from '../lib/stories';
 import { getTemplates } from '../lib/templates';
@@ -31,21 +34,36 @@ const about = (bytes: number, each = false) =>
   bytes > 0 ? `about ${tokens(bytes).toLocaleString('en-US')} tokens${each ? ' each' : ''}` : 'size not measured';
 
 const [stories, playbooks, templates] = await Promise.all([getStories(), getPlaybooks(), getTemplates()]);
+const graph = requireGraphData();
+const { manifest } = buildCatalog(stories, graph);
+const evals = buildEvalData(graph, stories);
 const example = stories[0];
 const claudeSkillText = readFileSync(join(root, 'public/kits/fde-stories-claude-skill.md'), 'utf8');
 const cursorRulesText = readFileSync(join(root, 'public/kits/fde-stories.cursorrules'), 'utf8');
 const resources = [
   {
+    url: '/data/catalog/index.json', href: '/data/catalog/index.json',
+    holds: `Complete story catalog. The manifest links to ${manifest.shards.length} files covering all ${manifest.total} stories, grouped by primary problem.`,
+    best: 'Finding every story. Follow the current file URLs for summaries, tiers, test counts and source links.',
+    bytes: Buffer.byteLength(JSON.stringify(manifest)), each: false,
+  },
+  {
     url: '/llms.txt', href: '/llms.txt',
-    holds: 'Every story, playbook, and template as one line: title, summary, tier, tags, and a Markdown link.',
+    holds: 'A brief index of up to 500 stories ranked by evidence tier and date, plus playbooks and templates.',
     best: 'A first read. The tool picks items, then opens only those.',
     bytes: size('public/llms.txt'), each: false,
   },
   {
     url: '/llms-full.txt', href: '/llms-full.txt',
-    holds: 'All playbooks and stories as one Markdown file.',
-    best: 'Attaching the whole library to a chat or project.',
+    holds: 'Playbooks and story text in one Markdown file. The 2 MB limit can leave out stories.',
+    best: 'Attaching a large selection of accounts to a chat or project.',
     bytes: size('public/llms-full.txt'), each: false,
+  },
+  {
+    url: '/data/evals.json', href: '/data/evals.json',
+    holds: `${evals.counts.tests.toLocaleString('en-US')} test ideas from ${evals.counts.stories} stories, with software, causes and implemented fixes.`,
+    best: 'Selecting checks for a stack. Supply your own inputs, thresholds and assertions.',
+    bytes: Buffer.byteLength(JSON.stringify(evals)), each: false,
   },
   {
     url: '/api/index.json', href: '/api/index.json',
@@ -56,7 +74,7 @@ const resources = [
   {
     url: '/api/graph.json', href: '/api/graph.json',
     holds: 'Typed causal graph linking stories, independent deployments, root causes, solution patterns, eval tests, and provenance.',
-    best: 'Agents querying cross-industry failure mechanisms, proven mitigations, or generating starter eval tests.',
+    best: 'Distinguishing reported causes from inferences and implemented fixes from suggestions.',
     bytes: size('public/api/graph.json'), each: false,
   },
   {
@@ -118,6 +136,8 @@ const description =
 
       <section id="files" aria-labelledby="files-title">
         <h2 id="files-title">Which file to use</h2>
+        <p>Start with the catalog manifest. Each file covers up to 100 stories. Read every file for a problem,
+          then open the individual Markdown links you need.</p>
         <div class="table-scroll" role="region" tabindex="0" aria-label="Files for AI tools">
           <table class="table ai-files-table">
             <thead>
@@ -134,7 +154,7 @@ const description =
                   <td data-label="Size">
                     {about(r.bytes, r.each)}
                     {tokens(r.bytes) > 200_000 && (
-                      <span class="small muted" style="display: block">Large. Start with <span class="mono">llms.txt</span>.</span>
+                      <span class="small muted" style="display: block">Large. Start with the catalog.</span>
                     )}
                   </td>
                 </tr>
@@ -193,6 +213,7 @@ const description =
 
       <section id="kits" aria-labelledby="kits-title">
         <h2 id="kits-title">Drop-in coding-agent kits (<span class="mono">CLAUDE.md</span> &amp; <span class="mono">.cursorrules</span>)</h2>
+        <p><a class="link" href="/evals?format=agents">Build an AGENTS.md or CLAUDE.md from fixes teams implemented</a></p>
         <p>Drop these directly into your repository so Claude Code or Cursor checks RAG permissions, stale policies, tool-return guards, and spend caps against real FDE Stories postmortems automatically.</p>
         <div class="stack-16">
           <div class="panel stack-12">

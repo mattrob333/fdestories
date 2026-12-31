@@ -8,7 +8,8 @@ Open the Markdown links you need. Cite the original source_url and report the ev
 
 ## Resources
 
-- [Full Markdown](https://fdestories.com/llms-full.txt)
+- [Complete story catalog](https://fdestories.com/data/catalog/index.json)
+- [Markdown collection, up to 2 MB](https://fdestories.com/llms-full.txt)
 - [JSON index](https://fdestories.com/api/index.json)
 - [Field templates & starter kits](https://fdestories.com/templates)
 - [Complete Field Kit Markdown](https://fdestories.com/kits/fde-field-kit.md)
@@ -305,7 +306,7 @@ Give each tool one purpose and a narrow identity. Set time and step limits. Reco
 
 ## Stories
 
-28 stories omitted for size. [Complete index](https://fdestories.com/api/index.json).
+28 stories omitted for size. [Complete story catalog](https://fdestories.com/data/catalog/index.json).
 
 ### [A psychiatry scribe left structured assessments blank](https://fdestories.com/stories/enterprise-integrated-ambient-ai-scribe-in-outpatient)
 

@@ -9,6 +9,7 @@ import { getTagIndex, tagHref, type Tag } from '../lib/tags';
 import { listPhrase, plural } from '../lib/text';
 import type { FacetKey } from '../lib/filter';
 import Breadcrumb from './Breadcrumb.astro';
+import HubCausal from './HubCausal.astro';
 import StoryList from './StoryList.astro';
 import TagLink from './TagLink.astro';
 
@@ -115,6 +116,8 @@ const jsonLd = [
       <p class="lede">{intro}</p>
     </header>
 
+    <HubCausal tag={tag} />
+
     <section style="margin-top: 40px" aria-labelledby="hub-stories">
       <h2 id="hub-stories" class="sr-only">Stories</h2>
       <StoryList stories={shownStories} />
@@ -145,7 +148,8 @@ const jsonLd = [
     )}
 
     <p class="muted" style="margin-top: 48px">
-      Using an AI tool? Point it at <a class="link mono" href="/llms.txt">https://fdestories.com/llms.txt</a>, which lists every story with a Markdown link.
+      Using an AI tool? Start with the <a class="link" href="/data/catalog/index.json">complete story catalog</a> for every Markdown link,
+      or use <a class="link mono" href="/llms.txt">llms.txt</a> for a selection of up to 500 stories.
     </p>
   </div>
 </BaseLayout>

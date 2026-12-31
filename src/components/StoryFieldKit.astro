@@ -1,0 +1,52 @@
+---
+import { ArrowRight, Copy } from 'lucide-react';
+import { EXTRACTION_NOTE, fieldKit, KIT_TITLE } from '../lib/field-kit';
+import type { StoryGraph } from '../lib/graph';
+import { receipt } from '../lib/receipt';
+import type { Story } from '../lib/stories';
+import { getTemplates } from '../lib/templates';
+
+interface Props { story: Story; causal: StoryGraph | null }
+const { story, causal } = Astro.props;
+const kit = causal && fieldKit(story, causal, await getTemplates());
+---
+<section class="story-kit" aria-labelledby={kit ? 'field-kit' : 'cite-story'}>
+  {kit && (
+    <Fragment>
+      <h2 id="field-kit" class="h2">{KIT_TITLE}</h2>
+      <p class="muted small">{EXTRACTION_NOTE}</p>
+      {kit.groups.map((group) => (
+        <div class="kit-group">
+          <h3 class="h3">{group.title}</h3>
+          <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+          {group.tests && (
+            <div class="kit-actions">
+              <button type="button" class="btn btn-sm" data-copy={group.items.map((s) => '- [ ] ' + s).join('\n')}>
+                <Copy aria-hidden="true" /><span data-copy-label>Copy tests</span>
+              </button>
+              <a class="link" href={kit.href}>{kit.label} <ArrowRight aria-hidden="true" size={16} /></a>
+            </div>
+          )}
+        </div>
+      ))}
+      {kit.template && (
+        <div class="kit-group">
+          <h3 class="h3">Template for this failure</h3>
+          <a class="link" href={kit.template.href}>{kit.template.title}</a>
+          <p class="muted">{kit.template.prevents}</p>
+        </div>
+      )}
+    </Fragment>
+  )}
+  <div class:list={['kit-citation', kit && 'kit-group']}>
+    {kit ? <h3 class="h3" id="cite-story">Cite this story</h3> : <h2 class="h2" id="cite-story">Cite this story</h2>}
+    <div class="kit-actions">
+      {(['pr', 'text'] as const).map((format) => (
+        <button type="button" class="btn" data-copy={receipt(story, causal, format)}
+          data-receipt-format={format} data-story-id={story.id} data-tier={story.data.evidence_tier}>
+          <Copy aria-hidden="true" /><span data-copy-label>{format === 'pr' ? 'Copy for PR' : 'Copy as text'}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

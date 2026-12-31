@@ -4,6 +4,10 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CATALOG_ROOT, SHARD_LIMIT, type CatalogManifest, type CatalogShard } from '../src/lib/catalog';
+import { indexEvals } from '../src/lib/eval-compiler';
+import type { EvalData } from '../src/lib/eval-data';
+import type { GraphData } from '../src/lib/graph';
 import { isFallbackPlatformLabel, tagLabel } from '../src/lib/labels';
 import { readList } from '../src/lib/sitemap-filter.mjs';
 
@@ -65,6 +69,9 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
 // 2. Generated files exist, and the API lists exactly the stories in content/.
 {
   const required = [
+    'evals.html',
+    'data/evals.json',
+    'data/catalog/index.json',
     'api/index.json',
     'api/graph.json',
     'api/jobs.json',
@@ -94,14 +101,70 @@ const vercel = JSON.parse(vercelRaw) as { redirects?: { source: string }[] };
       fail('2. dist/api/index.json is not valid JSON. Run `python scripts/validate_content.py`.');
     }
   }
+  let graph: GraphData | undefined;
   if (!missing.includes('api/graph.json')) {
     try {
-      const g = JSON.parse(read(join(DIST, 'api/graph.json'))) as { counts?: { stories_extracted?: number } };
-      if (!g.counts || typeof g.counts.stories_extracted !== 'number' || g.counts.stories_extracted <= 0) {
+      graph = JSON.parse(read(join(DIST, 'api/graph.json'))) as GraphData;
+      if (!graph.counts || typeof graph.counts.stories_extracted !== 'number' || graph.counts.stories_extracted <= 0) {
         fail('2. dist/api/graph.json has no extracted stories. Run `python scripts/validate_content.py`.');
       }
     } catch {
       fail('2. dist/api/graph.json is not valid JSON. Run `python scripts/validate_content.py`.');
+    }
+  }
+  // Artifact size is advisory. A growing archive must not block the next sync.
+  const artifact = <T>(file: string, budget: number): T => {
+    const path = join(DIST, file);
+    const bytes = statSync(path).size;
+    if (bytes > budget) console.warn(`check-dist: warning: ${file} is ${bytes} bytes (budget ${budget}).`);
+    return JSON.parse(read(path)) as T;
+  };
+  if (!missing.includes('data/evals.json') && graph) {
+    try {
+      const data = artifact<EvalData>('data/evals.json', 1_000_000);
+      const { stories } = indexEvals(data);
+      const original = new Map(graph.stories.map((s) => [s.id, s.eval_tests]));
+      const invalid = stories.filter((s) => JSON.stringify(s.tests) !== JSON.stringify(original.get(s.id)));
+      if (data.counts.tests !== graph.counts.eval_tests_total || stories.length !== original.size || invalid.length) {
+        fail('2. data/evals.json tests do not match api/graph.json.', invalid.map((s) => s.id));
+      }
+    } catch (e) {
+      fail('2. Invalid data/evals.json: ' + String(e));
+    }
+  }
+  if (!missing.includes('data/catalog/index.json')) {
+    try {
+      const manifest = artifact<CatalogManifest>('data/catalog/index.json', 24 * 1024);
+      const expected = new Set(storyIds);
+      const seen = new Set<string>();
+      const tests = new Map(graph?.stories.map((s) => [s.id, s.eval_tests.length]));
+      const errors: string[] = [];
+      if (manifest.v !== 1 || manifest.total !== expected.size) errors.push('Invalid version or total');
+      for (const part of manifest.shards) {
+        const name = part.url.slice(CATALOG_ROOT.length);
+        if (!part.url.startsWith(CATALOG_ROOT) || !/^[a-z0-9_-]+\.json$/.test(name) || name === 'index.json') {
+          errors.push('Invalid shard URL: ' + part.url);
+          continue;
+        }
+        const shard = artifact<CatalogShard>('data/catalog/' + name, 150_000);
+        if (shard.v !== 1 || shard.problem !== part.problem || shard.stories.length !== part.count ||
+            part.count < 1 || part.count > SHARD_LIMIT) errors.push('Invalid shard metadata: ' + name);
+        let previous = '';
+        for (const row of shard.stories) {
+          if (seen.has(row.id)) errors.push('Duplicate catalog story: ' + row.id);
+          if (!expected.has(row.id)) errors.push('Unknown catalog story: ' + row.id);
+          if (previous > row.id) errors.push('Unsorted shard: ' + name);
+          if (row.problems[0] !== shard.problem || row.tests !== (tests.get(row.id) ?? 0)) {
+            errors.push('Wrong primary problem or test count: ' + row.id);
+          }
+          previous = row.id;
+          seen.add(row.id);
+        }
+      }
+      for (const id of expected) if (!seen.has(id)) errors.push('Missing catalog story: ' + id);
+      if (errors.length) fail('2. Catalog does not match the story archive.', errors);
+    } catch (e) {
+      fail('2. Invalid catalog manifest or shard: ' + String(e));
     }
   }
   if (!missing.includes('api/jobs.json') && existsSync(join(ROOT, 'content/jobs.json'))) {

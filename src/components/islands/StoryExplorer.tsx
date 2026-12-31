@@ -11,6 +11,7 @@ import {
 import { onMarksChange, readMarks, storageAvailable, toggleMark, type Marks } from '../../lib/marks';
 import { parse, serialize, type KnownSlugs } from '../../lib/url-state';
 import StoryRow from '../StoryRow';
+import ExplorerExport from './ExplorerExport';
 import ExplorerFacets, { TITLES, storyCount, type FacetsProps } from './ExplorerFacets';
 import '../../styles/explorer.css';
 
@@ -256,6 +257,8 @@ export default function StoryExplorer({ initial, total, options, software, causa
               )}
               <div className="explorer-actions">
                 {state.cluster === 'all' && <button type="button" className="btn-text" onClick={toggleGrouping}>Group repeats</button>}
+                <ExplorerExport key={result?.seq} client={client.current} state={state} count={shown}
+                  platforms={software.platforms} pending={pending || !result} />
                 <button type="button" className="btn-text" data-copy-href={`/${serialize(state)}#explorer`}>
                   <span data-copy-label>Copy link</span>
                 </button>

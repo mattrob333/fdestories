@@ -222,3 +222,36 @@
   .explorer .sheet-foot .btn { white-space: normal; }
 }
 @keyframes xp-rise { from { transform: translateY(24px); } to { transform: none; } }
+
+body:has(.explorer .xp-export[open]) { overflow: hidden; }
+.explorer [data-xp-export-open]:disabled { color: var(--muted-foreground); text-decoration: none; }
+.explorer .xp-export {
+  margin: auto;
+  width: min(448px, 100vw - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 1rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+.explorer .xp-export::backdrop { background: color-mix(in srgb, var(--foreground) 45%, transparent); }
+.dark .explorer .xp-export::backdrop { background: color-mix(in srgb, var(--background) 70%, transparent); }
+.explorer .xp-export-body { display: grid; gap: 16px; padding: 20px; }
+.explorer .xp-export-head,
+.explorer .xp-export-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.explorer .xp-export-head .icon-btn { margin-right: -8px; }
+.explorer .xp-export legend { font-weight: 600; margin-bottom: 4px; }
+.explorer .xp-export .option { justify-content: flex-start; cursor: pointer; }
+.explorer .xp-export .option input { font-size: 1rem; accent-color: var(--foreground); width: 18px; height: 18px; flex: none; }
+.explorer .xp-export-notice { padding: 12px; background: var(--surface); border-radius: 6px; }
+.explorer .xp-export-foot { flex-wrap: wrap; }
+.explorer .xp-export-foot .btn { transition: none; }
+.explorer .xp-export-foot .btn:disabled { background: var(--surface); color: var(--muted-foreground); border-color: var(--border); }
+@media (max-width: 400px) {
+  .explorer .xp-export-body { padding: 16px; gap: 12px; }
+}

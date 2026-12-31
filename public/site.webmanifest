@@ -1,0 +1,10 @@
+{
+  "name": "FDE Stories",
+  "short_name": "fde/stories",
+  "icons": [
+    { "src": "/icon-192.png?v=2", "sizes": "192x192", "type": "image/png" }
+  ],
+  "theme_color": "#0a0a0a",
+  "background_color": "#0a0a0a",
+  "display": "standalone"
+}

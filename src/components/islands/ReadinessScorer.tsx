@@ -607,7 +607,7 @@ export default function ReadinessScorer({
                           aria-pressed={st === opt}
                           onClick={() => setCheckState(item.id, opt)}
                         >
-                          <span aria-hidden="true">{STATE_GLYPH[opt]}</span>{' '}
+                          <span className="tri-btn-glyph" aria-hidden="true">{STATE_GLYPH[opt]}</span>
                           <span>{opt === 'confirmed' ? 'Confirmed' : opt === 'unverified' ? 'Unverified' : 'Gap'}</span>
                         </button>
                       ))}
@@ -752,10 +752,10 @@ export default function ReadinessScorer({
               <tbody>
                 {visibleEvals.map((ev) => (
                   <tr key={ev.id}>
-                    <td className="mono small" style={{ whiteSpace: 'nowrap' }}>{ev.id}</td>
-                    <td className="small">{ev.rootCauseLabel}</td>
-                    <td className="small">{ev.test}</td>
-                    <td className="small">
+                    <td className="mono small" data-label="ID" style={{ whiteSpace: 'nowrap' }}>{ev.id}</td>
+                    <td className="small" data-label="Root cause">{ev.rootCauseLabel}</td>
+                    <td className="small" data-label="Suggested test">{ev.test}</td>
+                    <td className="small" data-label="Source">
                       <a className="link" href={`/stories/${ev.storyId}`}>{ev.storyTitle}</a>
                       {ev.tier > 0 && <span className="muted"> (T{ev.tier})</span>}
                     </td>

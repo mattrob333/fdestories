@@ -29,13 +29,13 @@ if (feed.direct_ats_count > 0) {
   telemetry.push({ value: feed.direct_ats_count.toLocaleString('en-US'), label: 'direct ATS' });
 }
 if (feed.salary_count > 0) {
-  telemetry.push({ value: feed.salary_count.toLocaleString('en-US'), label: 'with listed pay' });
+  telemetry.push({ value: feed.salary_count.toLocaleString('en-US'), label: 'with pay' });
 }
 if (feed.remote_count > 0) {
   telemetry.push({ value: feed.remote_count.toLocaleString('en-US'), label: 'remote' });
 }
 if ((feed.skills_count ?? 0) > 0) {
-  telemetry.push({ value: (feed.skills_count ?? 0).toLocaleString('en-US'), label: 'stack-tagged' });
+  telemetry.push({ value: (feed.skills_count ?? 0).toLocaleString('en-US'), label: 'tagged' });
 }
 
 const title = 'Forward-deployed engineer jobs';
@@ -62,7 +62,7 @@ const jsonLd = [
       <p class="eyebrow eyebrow-accent">Live role feed · Refreshed daily</p>
       <h1 class="h-page">{title}</h1>
       <p class="lede muted measure">
-        Open FDE and AI-delivery roles pulled from employer ATS boards and career pages. Recruiting agencies are filtered out, closed ATS links drop automatically, and stack-matched postmortems sit right on each row.
+        Open FDE and AI-delivery roles from direct employer ATS boards. Recruiting agencies filtered out.
       </p>
 
       <div class="jobs-telemetry" role="region" aria-label="Live job feed statistics">
@@ -92,7 +92,7 @@ const jsonLd = [
         <p class="jobs-employer-line small">
           <span class="jobs-employer-badge">FOR EMPLOYERS</span>
           <a class="link" href="/hire">
-            Hiring FDEs? Feature a role or request a stack-matched assessment <ArrowRight aria-hidden="true" />
+            Feature a role or request an assessment →
           </a>
         </p>
       </div>

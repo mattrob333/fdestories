@@ -30,14 +30,6 @@ const featuredPool = buildFeaturedPool(stories, 60, (id) => getStoryGraph(id) !=
 const featured = pickDailyFeatured(featuredPool) ?? FEATURED.map((id) => byId.get(id)).find(Boolean) ?? stories[0];
 const featuredPoolItems = featuredPool.map(toFeaturedPoolItem);
 
-const stats = [
-  [stories.length, stories.length === 1 ? 'story' : 'stories'],
-  [playbooks.length, playbooks.length === 1 ? 'playbook' : 'playbooks'],
-  [templates.length, templates.length === 1 ? 'template' : 'templates'],
-  [index.platforms.length, index.platforms.length === 1 ? 'platform' : 'platforms'],
-  [index.industries.length, index.industries.length === 1 ? 'industry' : 'industries'],
-] as const;
-
 const options = {
   industry: index.industries.map(toOption),
   problem: index.problems.map(toOption),
@@ -59,31 +51,38 @@ const pendingScript = `(function(){try{var p=new URLSearchParams(location.search
   <div class="wrap">
     <section class="hero">
       <div class="stack-16">
-        <p class="eyebrow eyebrow-accent">Field archive · Enterprise AI postmortems</p>
+        <p class="eyebrow eyebrow-accent">Field archive · Enterprise AI</p>
         <h1 class="h-home">What broke in enterprise AI deployments, and how teams responded</h1>
         <p class="lede muted measure">
-          <span class="strong">Marketing snake oil and bullshit filtered out.</span> Real deployment stories from forward-deployed engineers—every account linked to its source and graded on evidence strength. Free and open source.
+          <span class="strong">Marketing bullshit filtered out.</span> Source-linked AI postmortems graded on evidence strength—free and open source.
         </p>
-        <IntentRouter
-          jobsCount={jobsFeed.total_count}
-          templatesCount={templates.length}
-          playbooksCount={playbooks.length}
-        />
-        <p class="hero-stat">
-          {stats.map(([n, word], i) => (
-            <Fragment>{i > 0 && '\u00a0· '}<span class="whitespace-nowrap"><b>{n.toLocaleString('en-US')}</b> {word}</span></Fragment>
-          ))}
-        </p>
+        <div class="hero-cta-row">
+          <a class="btn btn-solid" href="#explorer">Browse stories</a>
+          <a class="btn" href="/jobs">Open jobs ({jobsFeed.total_count})</a>
+        </div>
+        <dl class="hero-kpi-strip" aria-label="Archive summary">
+          <div class="hero-kpi-cell">
+            <dd class="hero-kpi-val nums">{stories.length.toLocaleString('en-US')}</dd>
+            <dt class="hero-kpi-label">stories</dt>
+          </div>
+          <div class="hero-kpi-cell">
+            <dd class="hero-kpi-val nums">{jobsFeed.total_count.toLocaleString('en-US')}</dd>
+            <dt class="hero-kpi-label">FDE roles</dt>
+          </div>
+          <div class="hero-kpi-cell">
+            <dd class="hero-kpi-val nums">{pipeline.rejectPct}%</dd>
+            <dt class="hero-kpi-label">noise cut</dt>
+          </div>
+        </dl>
+        <IntentRouter templatesCount={templates.length} />
         <a class="hero-pulse" href="/about#how-stories-are-made">
           <span class="pulse-dot" aria-hidden="true"></span>
           <span>
-            <b>Updated continuously</b>
-            {' · '}Last sync <time datetime={pipeline.lastSyncedAt} data-relative-time>{pipeline.fallbackDate}</time>{pipeline.screened > pipeline.published && (
-              <Fragment>{'\u00a0· '}<span class="whitespace-nowrap"><b>{pipeline.screened.toLocaleString('en-US')}</b> sources screened</span>{'\u00a0· '}<span class="whitespace-nowrap"><b>{pipeline.rejectPct}%</b> filtered out</span></Fragment>
+            <b>Updated daily</b>
+            {' · '}Sync <time datetime={pipeline.lastSyncedAt} data-relative-time>{pipeline.fallbackDate}</time>{pipeline.screened > pipeline.published && (
+              <Fragment><span class="pulse-extra">{'\u00a0· '}<span class="whitespace-nowrap"><b>{pipeline.screened.toLocaleString('en-US')}</b> sources screened</span></span></Fragment>
             )}
-            {pipeline.inQueue > 0 && (
-              <Fragment>{' · '}<b>{pipeline.inQueue.toLocaleString('en-US')}</b> in queue</Fragment>
-            )}
+            <span class="pulse-extra">{'\u00a0· '}{playbooks.length} playbooks · {index.platforms.length} platforms · {index.industries.length} industries</span>
           </span>
         </a>
       </div>

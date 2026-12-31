@@ -19,41 +19,38 @@ const jsonLd = breadcrumbJsonLd([
     <div class="page-narrow stack-32">
       <Breadcrumb items={[{ name: 'Home', href: '/' }, { name: 'FDE Jobs', href: '/jobs' }, { name: 'Hire' }]} />
 
-      <header class="stack-16">
+      <header class="stack-16" style="margin-top: 12px">
         <p class="eyebrow eyebrow-accent">For employers · By request</p>
         <h1 class="h-page">{title}</h1>
         <p class="lede muted measure">
-          Reach practitioners reading enterprise AI postmortems and debugging real deployments. No recruiting agencies, no applicant-volume promises, and no self-serve checkout yet—every request is reviewed by hand.
+          Reach practitioners debugging real enterprise AI deployments. Every request is reviewed by hand—no recruiting agencies, no self-serve checkout yet.
         </p>
         <p class="small muted">
-          Current live board: <strong class="nums">{feed.total_count}</strong> open roles across <strong class="nums">{feed.company_count}</strong> companies (<strong class="nums">{feed.direct_ats_count}</strong> direct ATS links).
+          Live board: <strong class="nums">{feed.total_count}</strong> open roles · <strong class="nums">{feed.company_count}</strong> companies · <strong class="nums">{feed.direct_ats_count}</strong> direct ATS links.
         </p>
       </header>
 
       <section aria-labelledby="hire-options-title" class="stack-16">
         <h2 id="hire-options-title" class="h2">Available options</h2>
-        <div class="table-scroll" role="region" tabindex="0" aria-label="Employer options">
-          <table class="table hire-table">
-            <thead>
-              <tr>
-                <th scope="col">Option</th>
-                <th scope="col">What it covers</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row" style="background: none">Featured role listing</th>
-                <td>30-day quarantined placement above the editorial feed on <a class="link" href="/jobs">/jobs</a>, labeled <span class="mono">SPONSORED</span>. Subject to the same live ATS verification checks; dead or closed postings are pulled automatically.</td>
-                <td><span class="tag">BY REQUEST</span></td>
-              </tr>
-              <tr>
-                <th scope="row" style="background: none">Custom FDE scenario assessment</th>
-                <td>Stack-matched customer-discovery brief, failure drill, and scoring rubric built from public postmortems relevant to your role.</td>
-                <td><span class="tag">BY REQUEST · limited capacity</span></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="hire-options-grid">
+          <article class="hire-option-card stack-12">
+            <div class="hire-option-head">
+              <h3 class="h3">Featured role listing</h3>
+              <span class="tag">BY REQUEST</span>
+            </div>
+            <p class="small muted">
+              30-day quarantined placement above the editorial feed on <a class="link" href="/jobs">/jobs</a>, labeled <span class="mono">SPONSORED</span>. Subject to the same live ATS verification checks; dead or closed postings are pulled automatically.
+            </p>
+          </article>
+          <article class="hire-option-card stack-12">
+            <div class="hire-option-head">
+              <h3 class="h3">Custom FDE scenario assessment</h3>
+              <span class="tag">BY REQUEST · LIMITED</span>
+            </div>
+            <p class="small muted">
+              Stack-matched customer-discovery brief, failure drill, and scoring rubric built from public postmortems relevant to your role.
+            </p>
+          </article>
         </div>
         <aside class="hire-firewall" aria-label="Editorial independence">
           <p class="small">

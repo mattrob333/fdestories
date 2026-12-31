@@ -2,7 +2,7 @@
 id: "benchaudit-auditing-construct-validity-and-oracle"
 title: "Auditing what app-generation benchmark scores actually measure"
 author: "Xikai Yang"
-organization: "arXiv"
+organization: "Alibaba Group"
 date: "2026-12-29"
 url: "https://arxiv.org/abs/2612.45996v1"
 source_type: "research-paper"
@@ -43,4 +43,4 @@ The paper proposes BenchAudit, a protocol that treats the scoring pipeline as th
 
 ## Source
 
-[Xikai Yang](https://arxiv.org/abs/2612.45996v1) · arXiv · 2026-12-29
+[Xikai Yang](https://arxiv.org/abs/2612.45996v1) · Alibaba Group · 2026-12-29

@@ -13,7 +13,7 @@ platforms_used: []
 engagement_phases: ["security-governance", "adoption-training"]
 summary: "In September 2024 an Otter.ai transcription tool linked to a former physician's personal calendar joined a hospital's rounds over Zoom and emailed the summary, including to that physician. The meeting invitation had never been revoked."
 key_takeaways: ["A calendar invite is a trigger and should not count as authorization to record.", "Remove departed staff from recurring meetings as part of offboarding.", "Test whether an agent refuses tool use for a user who no longer has access."]
-evidence_tier: "T3"
+evidence_tier: "T5"
 evidence_note: "Vendor article summarizing a third-party incident and promoting its own testing product. The suggested controls are not reported as deployed by the affected hospital."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -41,7 +41,7 @@ That last point is the open gap: tests on an internal agent would not stop an ou
 
 ## Evidence
 
-**T3**: Vendor article summarizing a third-party incident and promoting its own testing product. The suggested controls are not reported as deployed by the affected hospital.
+**T5**: Vendor article summarizing a third-party incident and promoting its own testing product. The suggested controls are not reported as deployed by the affected hospital.
 
 ## Source
 

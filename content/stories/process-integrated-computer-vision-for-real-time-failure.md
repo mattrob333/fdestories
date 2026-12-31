@@ -2,7 +2,7 @@
 id: "process-integrated-computer-vision-for-real-time-failure"
 title: "Steel mill cameras catch alignment problems that sensors miss"
 author: "Vaibhav Kurrey, Sivakalyan Pujari and Gagan Raj Gupta"
-organization: "arXiv"
+organization: "IIT Bhilai"
 date: "2025-10-30"
 url: "https://arxiv.org/pdf/2510.26684"
 source_type: "research-paper"
@@ -46,4 +46,4 @@ The system combines visual observations with data acquisition signals to identif
 
 ## Source
 
-[Vaibhav Kurrey, Sivakalyan Pujari and Gagan Raj Gupta](https://arxiv.org/pdf/2510.26684) · arXiv · 2025-10-30
+[Vaibhav Kurrey, Sivakalyan Pujari and Gagan Raj Gupta](https://arxiv.org/pdf/2510.26684) · IIT Bhilai · 2025-10-30

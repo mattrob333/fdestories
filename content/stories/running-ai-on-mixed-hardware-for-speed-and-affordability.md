@@ -13,7 +13,7 @@ platforms_used: ["vllm", "kubernetes"]
 engagement_phases: ["prototype-poc", "evaluation-hardening"]
 summary: "IBM Research, Red Hat and NxtGen Cloud Technologies tested llm-d on mixed GPU clusters. Routing requests to the instance holding matching cached prefixes beat round-robin Kubernetes serving on throughput and time to first token."
 key_takeaways: ["Round-robin balancing can rebuild the same key-value cache on many nodes.", "On mixed hardware, compare routing policies under rising load, since slower GPUs can drag total output down.", "Splitting prefill and decode across vendors still depends on compatible cache transfer."]
-evidence_tier: "T2"
+evidence_tier: "T4"
 evidence_note: "IBM research blog summarizing the partners' own benchmarks. Savings are a modeled estimate and the text does not describe a production customer rollout."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -39,7 +39,7 @@ The partners reconfigured llm-d for the mixed cluster. Its router tracks the cac
 
 ## Evidence
 
-**T2**: IBM research blog summarizing the partners' own benchmarks. Savings are a modeled estimate and the text does not describe a production customer rollout.
+**T4**: IBM research blog summarizing the partners' own benchmarks. Savings are a modeled estimate and the text does not describe a production customer rollout.
 
 ## Source
 

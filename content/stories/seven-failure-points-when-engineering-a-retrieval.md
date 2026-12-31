@@ -4,7 +4,7 @@ title: "Where retrieval-augmented generation fails in practice"
 author: "Scott Barnett, Stefanus Kurniawan, Srikanth Thudumu, Zach Brannelly, Mohamed Abdelrazek"
 organization: "Deakin University"
 date: "2024-04-14"
-url: "https://acm-stag.literatumonline.com/doi/10.1145/3644815.3644945"
+url: "https://dl.acm.org/doi/10.1145/3644815.3644945"
 source_type: "research-paper"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "hallucination-reliability"]
@@ -42,4 +42,4 @@ The team validated generated answers with OpenAI evals and manually inspected di
 
 ## Source
 
-[Scott Barnett, Stefanus Kurniawan, Srikanth Thudumu, Zach Brannelly, Mohamed Abdelrazek](https://acm-stag.literatumonline.com/doi/10.1145/3644815.3644945) · Deakin University · 2024-04-14
+[Scott Barnett, Stefanus Kurniawan, Srikanth Thudumu, Zach Brannelly, Mohamed Abdelrazek](https://dl.acm.org/doi/10.1145/3644815.3644945) · Deakin University · 2024-04-14

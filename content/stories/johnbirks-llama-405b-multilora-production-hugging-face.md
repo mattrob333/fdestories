@@ -2,14 +2,14 @@
 id: "johnbirks-llama-405b-multilora-production-hugging-face"
 title: "Serving seven Llama adapters on one GPU node"
 author: "John Birks"
-organization: "Hugging Face"
+organization: "Independent Engineering"
 date: "unknown"
 url: "https://huggingface.co/JohnBirks/llama-405b-multilora-production"
 source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost"]
 software_types: ["fine-tuning-mlops"]
-platforms_used: ["huggingface", "vllm", "google-gemini"]
+platforms_used: ["huggingface", "vllm"]
 engagement_phases: ["prototype-poc"]
 summary: "A Hugging Face model card documents a single-node deployment of seven specialized adapters on Meta’s Llama 3.1 405B Instruct."
 key_takeaways: ["Measure adapter switching with the complete resident set.", "Retest domain quality when serving quantization changes."]
@@ -42,4 +42,4 @@ The author loaded the base with on-the-fly NF4 quantization and trained the adap
 
 ## Source
 
-[John Birks](https://huggingface.co/JohnBirks/llama-405b-multilora-production) · Hugging Face · unknown
+[John Birks](https://huggingface.co/JohnBirks/llama-405b-multilora-production) · Independent Engineering · unknown

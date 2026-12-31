@@ -8,7 +8,7 @@ url: "https://www.coinbase.com/blog/lessons-from-launching-enterprise-grade-genA
 source_type: "engineering-blog"
 industries: ["financial-services"]
 problem_types: ["latency-cost", "hallucination-reliability", "evaluation-measurement", "dependency-lock-in", "security-compliance-rbac"]
-software_types: ["rag-enterprise-search", "customer-support-automation", "copilot-assistant", "llm-evaluation-harness"]
+software_types: ["rag-enterprise-search", "copilot-assistant", "llm-evaluation-harness"]
 platforms_used: ["aws-bedrock", "vertex-ai", "azure", "openai", "anthropic-claude", "google-gemini"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
 summary: "Coinbase built CB-GPT as a unified, multi-cloud, multi-LLM interface for enterprise GenAI. The platform adds RAG, guardrails, evaluation, rate limiting, and semantic caching. It serves both engineers via API and non-technical staff via a no-code Studio."

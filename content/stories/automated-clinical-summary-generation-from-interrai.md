@@ -2,7 +2,7 @@
 id: "automated-clinical-summary-generation-from-interrai"
 title: "Codebook enrichment and RAG for summaries of interRAI aged care assessments"
 author: "Mahfuz Rahman"
-organization: "arXiv"
+organization: "University of Auckland"
 date: "2026-12-21"
 url: "https://arxiv.org/abs/2612.34436v1"
 source_type: "research-paper"
@@ -43,4 +43,4 @@ The researchers built a purpose-made Codebook that converts interRAI data into h
 
 ## Source
 
-[Mahfuz Rahman](https://arxiv.org/abs/2612.34436v1) · arXiv · 2026-12-21
+[Mahfuz Rahman](https://arxiv.org/abs/2612.34436v1) · University of Auckland · 2026-12-21

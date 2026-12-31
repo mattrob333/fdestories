@@ -2,7 +2,7 @@
 id: "an-llm-agent-harness-for-plan-execution-question"
 title: "A CNC query harness linked machine readings to planned work"
 author: "Mingkang Zhang"
-organization: "arXiv"
+organization: "Beihang University"
 date: "2026-12-15"
 url: "https://arxiv.org/abs/2612.24264v1"
 source_type: "research-paper"
@@ -46,4 +46,4 @@ The harness joins plan and execution records by workingstep, normalizes units an
 
 ## Source
 
-[Mingkang Zhang](https://arxiv.org/abs/2612.24264v1) · arXiv · 2026-12-15
+[Mingkang Zhang](https://arxiv.org/abs/2612.24264v1) · Beihang University · 2026-12-15

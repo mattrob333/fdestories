@@ -7,7 +7,7 @@ date: "2026-07-14"
 url: "https://support.zendesk.com/hc/en-us/articles/11046894936218-Service-Incident-July-14-2026-AI-Agents-Multiple-Pods-AI-Agents-Repeating-Messages"
 source_type: "postmortem"
 industries: ["horizontal-enterprise"]
-problem_types: ["legacy-integration", "workflow-orchestration"]
+problem_types: ["production-monitoring-drift", "workflow-orchestration"]
 software_types: ["customer-support-automation"]
 platforms_used: ["zendesk"]
 engagement_phases: ["production-rollout"]

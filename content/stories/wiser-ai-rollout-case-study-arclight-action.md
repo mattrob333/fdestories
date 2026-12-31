@@ -13,7 +13,7 @@ platforms_used: []
 engagement_phases: ["data-integration", "evaluation-hardening", "production-rollout"]
 summary: "Released records show the Ohio WISeR implementation opened with unfinished testing despite a vendor warning. By April 6, 2026 the Medicare contractor counted 530 requests on hold and 1,874 claims suspended."
 key_takeaways: ["Require a request to complete the whole path to claim processing before accepting live cases.", "Treat a written vendor warning about missing functionality as a launch decision for a named owner.", "Measure the age of held work, since counts alone hide how long patients wait."]
-evidence_tier: "T3"
+evidence_tier: "T5"
 evidence_note: "Independent analysis citing CMS records released to the Electronic Frontier Foundation. The counts are contractor snapshots and do not count unique patients."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -41,7 +41,7 @@ The author argues that leaders needed evidence a request could travel from submi
 
 ## Evidence
 
-**T3**: Independent analysis citing CMS records released to the Electronic Frontier Foundation. The counts are contractor snapshots and do not count unique patients.
+**T5**: Independent analysis citing CMS records released to the Electronic Frontier Foundation. The counts are contractor snapshots and do not count unique patients.
 
 ## Source
 

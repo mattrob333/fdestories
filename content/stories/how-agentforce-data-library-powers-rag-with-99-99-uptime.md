@@ -8,7 +8,7 @@ url: "https://engineering.salesforce.com/optimizing-ai-retrieval-how-agentforce-
 source_type: "engineering-blog"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "hallucination-reliability", "enterprise-search-permissions", "production-monitoring-drift"]
-software_types: ["rag-enterprise-search", "customer-support-automation"]
+software_types: ["rag-enterprise-search"]
 platforms_used: ["salesforce", "salesforce-data-cloud"]
 engagement_phases: ["production-rollout", "evaluation-hardening", "security-governance"]
 summary: "After general availability, Agentforce Data Library showed uneven retrieval latency, especially under heavy load. Tracing found redundant Data Cloud queries and sequential steps that could run in parallel. The team changed filtering, execution and retriever scoring."

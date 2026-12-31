@@ -2,7 +2,7 @@
 id: "evaluating-the-performance-of-artificial-intelligence"
 title: "What 29 studies found about AI speech recognition in clinical notes"
 author: "Joel Jia Wei Ng, Eugene Wang, Xinyan Zhou, Kevin Xiang Zhou, Charlene Xing Le Goh, Gabriel Zheng Ning Sim, Hiang Khoon Tan, Serene Si Ning Goh, Qin Xiang Ng"
-organization: "PubMed Central"
+organization: "National University of Singapore"
 date: "2025-07-01"
 url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12220090/"
 source_type: "research-paper"
@@ -43,4 +43,4 @@ This is a literature review, so it reports no fix that the authors built or depl
 
 ## Source
 
-[Joel Jia Wei Ng, Eugene Wang, Xinyan Zhou, Kevin Xiang Zhou, Charlene Xing Le Goh, Gabriel Zheng Ning Sim, Hiang Khoon Tan, Serene Si Ning Goh, Qin Xiang Ng](https://pmc.ncbi.nlm.nih.gov/articles/PMC12220090/) · PubMed Central · 2025-07-01
+[Joel Jia Wei Ng, Eugene Wang, Xinyan Zhou, Kevin Xiang Zhou, Charlene Xing Le Goh, Gabriel Zheng Ning Sim, Hiang Khoon Tan, Serene Si Ning Goh, Qin Xiang Ng](https://pmc.ncbi.nlm.nih.gov/articles/PMC12220090/) · National University of Singapore · 2025-07-01

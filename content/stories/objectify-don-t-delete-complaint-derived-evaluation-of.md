@@ -2,7 +2,7 @@
 id: "objectify-don-t-delete-complaint-derived-evaluation-of"
 title: "Rewriting clinician complaints into questions an LLM judge can grade"
 author: "Nikita Gupta"
-organization: "arXiv"
+organization: "Suki AI"
 date: "2026-11-14"
 url: "https://arxiv.org/abs/2611.19525v1"
 source_type: "research-paper"
@@ -43,4 +43,4 @@ The author added an objectification step that rewrites composite criteria into s
 
 ## Source
 
-[Nikita Gupta](https://arxiv.org/abs/2611.19525v1) · arXiv · 2026-11-14
+[Nikita Gupta](https://arxiv.org/abs/2611.19525v1) · Suki AI · 2026-11-14

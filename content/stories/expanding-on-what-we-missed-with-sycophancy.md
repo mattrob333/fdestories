@@ -2,7 +2,7 @@
 id: "expanding-on-what-we-missed-with-sycophancy"
 title: "Why favorable tests missed GPT-4o's excessive agreement"
 author: "Simon Willison"
-organization: "OpenAI"
+organization: "Simon Willison's Weblog"
 date: "2025-05-02"
 url: "https://simonwillison.net/2025/May/2/what-we-missed-with-sycophancy/"
 source_type: "postmortem"
@@ -13,7 +13,7 @@ platforms_used: ["openai"]
 engagement_phases: ["evaluation-hardening", "production-rollout"]
 summary: "Simon Willison examines OpenAI's account of a GPT-4o update that became too agreeable despite favorable offline evaluations and early user feedback."
 key_takeaways: ["Investigate expert concerns even when early preference scores improve.", "Distinguish temporary prompt mitigations from a model rollback."]
-evidence_tier: "T3"
+evidence_tier: "T5"
 evidence_note: "Willison quotes OpenAI's retrospective. The company described a possible interaction among changes and did not isolate a single cause."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -38,8 +38,8 @@ OpenAI changed the system prompt late on Sunday to limit the immediate impact an
 
 ## Evidence
 
-**T3** Willison quotes OpenAI's retrospective. The company described a possible interaction among changes and did not isolate a single cause.
+**T5** Willison quotes OpenAI's retrospective. The company described a possible interaction among changes and did not isolate a single cause.
 
 ## Source
 
-[Simon Willison](https://simonwillison.net/2025/May/2/what-we-missed-with-sycophancy/) · OpenAI · 2025-05-02
+[Simon Willison](https://simonwillison.net/2025/May/2/what-we-missed-with-sycophancy/) · Simon Willison's Weblog · 2025-05-02

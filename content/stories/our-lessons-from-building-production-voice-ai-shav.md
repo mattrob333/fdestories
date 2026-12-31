@@ -9,7 +9,7 @@ source_type: "war-story"
 industries: ["horizontal-enterprise"]
 problem_types: ["latency-cost", "hallucination-reliability"]
 software_types: ["voice-ai"]
-platforms_used: ["deepgram", "google-gemini"]
+platforms_used: []
 engagement_phases: ["evaluation-hardening"]
 summary: "SAMMY 3 was a screen-aware voice assistant that Shav Vimalendiran says reached hundreds of end users."
 key_takeaways: ["Test background noise and mid-sentence pauses on real calls.", "Retest function calling separately when changing the audio architecture."]

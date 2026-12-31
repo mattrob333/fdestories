@@ -9,7 +9,7 @@ source_type: "postmortem"
 industries: ["horizontal-enterprise"]
 problem_types: ["evaluation-measurement", "production-monitoring-drift", "handoff-maintainability"]
 software_types: ["audit-agent-assurance", "recruiting-conversational-ai"]
-platforms_used: ["git"]
+platforms_used: []
 engagement_phases: ["production-rollout", "handoff-maintenance"]
 summary: "Metaview removed its daily LLM auditor after it found genuine recruiting errors but generated repeated false alarms, unread reports and synchronized inference load."
 key_takeaways: ["Check audit findings against the underlying production records.", "Give findings an owner and cancel pending jobs when retiring self-scheduling automation."]

@@ -2,7 +2,7 @@
 id: "edge-hosted-llm-assisted-nicu-discharge-summary"
 title: "Cutting omissions in LLM-drafted NICU discharge summaries"
 author: "Harpreet Singh, Ravneet Kaur, Satish Saluja, Su Jin Cho, Yao Sun, Ryan M. McAdams"
-organization: "PubMed Central"
+organization: "CSIR-IGIB"
 date: "2026-05-25"
 url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13257403/"
 source_type: "research-paper"
@@ -43,4 +43,4 @@ The team organised evaluation around 72 fields across 14 section contexts, score
 
 ## Source
 
-[Harpreet Singh, Ravneet Kaur, Satish Saluja, Su Jin Cho, Yao Sun, Ryan M. McAdams](https://pmc.ncbi.nlm.nih.gov/articles/PMC13257403/) · PubMed Central · 2026-05-25
+[Harpreet Singh, Ravneet Kaur, Satish Saluja, Su Jin Cho, Yao Sun, Ryan M. McAdams](https://pmc.ncbi.nlm.nih.gov/articles/PMC13257403/) · CSIR-IGIB · 2026-05-25

@@ -1,8 +1,8 @@
 ---
 id: "one-note-in-three-a-verified-census-of-three-deployed-ai"
 title: "A scribe audit found withdrawn treatments recorded as delivered"
-author: "arXiv"
-organization: "arXiv"
+author: "Sebastian Fox, Luke Markham, Ryan Lail, Michael Karotsieris"
+organization: "Composo"
 date: "2026-08-31"
 url: "https://arxiv.org/abs/2608.31017v1"
 source_type: "research-paper"
@@ -42,4 +42,4 @@ The researchers filtered candidate errors for importance and asked models from d
 
 ## Source
 
-[arXiv](https://arxiv.org/abs/2608.31017v1) · arXiv · 2026-08-31
+[Sebastian Fox, Luke Markham, Ryan Lail, Michael Karotsieris](https://arxiv.org/abs/2608.31017v1) · Composo · 2026-08-31

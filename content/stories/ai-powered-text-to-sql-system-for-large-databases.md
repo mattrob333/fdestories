@@ -2,7 +2,7 @@
 id: "ai-powered-text-to-sql-system-for-large-databases"
 title: "Compiling business rules for enterprise Text-to-SQL"
 author: "Mukesh Kumar Singh"
-organization: "arXiv"
+organization: "Independent Engineering"
 date: "unknown"
 url: "https://arxiv.org/abs/2612.28376v1"
 source_type: "research-paper"
@@ -42,4 +42,4 @@ The researchers ingested ERP design documents into a schema and vocabulary store
 
 ## Source
 
-[Mukesh Kumar Singh](https://arxiv.org/abs/2612.28376v1) · arXiv · unknown
+[Mukesh Kumar Singh](https://arxiv.org/abs/2612.28376v1) · Independent Engineering · unknown

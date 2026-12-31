@@ -9,11 +9,11 @@ source_type: "postmortem"
 industries: ["telecom"]
 problem_types: ["user-adoption-change-mgmt", "workflow-orchestration"]
 software_types: ["code-engineering-ai", "agentic-workflow"]
-platforms_used: ["mcp"]
+platforms_used: []
 engagement_phases: ["prototype-poc", "adoption-training"]
 summary: "TELUS found that employees struggled to package generated apps for Gizmos. The team added platform instructions for coding agents and a development environment inside Gizmos."
 key_takeaways: ["Observe the first deployment from the moment someone starts building.", "Check that a generated project fits the runtime before asking people to package it."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "The TELUS speakers recount the onboarding problem at Cloudflare Connect. This summary covers mistake 1 of 12 based on a partial transcript."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -38,7 +38,7 @@ Kevin, who worked in developer advocacy, sat with employees and watched them try
 
 ## Evidence
 
-**T2** The TELUS speakers recount the onboarding problem at Cloudflare Connect. This summary covers mistake 1 of 12 based on a partial transcript.
+**T3** The TELUS speakers recount the onboarding problem at Cloudflare Connect. This summary covers mistake 1 of 12 based on a partial transcript.
 
 ## Source
 

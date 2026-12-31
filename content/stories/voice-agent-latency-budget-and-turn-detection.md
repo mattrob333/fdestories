@@ -2,12 +2,12 @@
 id: "voice-agent-latency-budget-and-turn-detection"
 title: "Cutting a delivery-status voice agent from about 2.6 seconds to 800 milliseconds"
 author: "Aarav Mehta"
-organization: "Hibug"
+organization: "Independent Engineering"
 date: "2025-07-16"
 url: "https://www.hibug.me/voice-agent-latency-turn-detection"
 source_type: "engineering-blog"
 industries: ["logistics-supply-chain"]
-problem_types: ["latency-cost", "user-adoption-change-mgmt", "evaluation-measurement"]
+problem_types: ["latency-cost", "workflow-orchestration", "evaluation-measurement"]
 software_types: ["voice-ai", "customer-support-automation"]
 platforms_used: []
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout"]
@@ -43,4 +43,4 @@ The silence threshold dropped to about 300 ms, but a turn ended only when the pa
 
 ## Source
 
-[Aarav Mehta](https://www.hibug.me/voice-agent-latency-turn-detection) · Hibug · 2025-07-16
+[Aarav Mehta](https://www.hibug.me/voice-agent-latency-turn-detection) · Independent Engineering · 2025-07-16

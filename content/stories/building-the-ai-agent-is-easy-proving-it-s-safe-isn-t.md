@@ -7,7 +7,7 @@ date: "2026-11-04"
 url: "https://www.youtube.com/watch?v=5UgnatzpZ9E"
 source_type: "interview-podcast"
 industries: ["financial-services"]
-problem_types: ["evaluation-measurement", "llm-as-judge-bias", "security-compliance-rbac"]
+problem_types: ["evaluation-measurement", "llm-as-judge-bias", "model-governance-mrm"]
 software_types: ["customer-support-automation", "agentic-workflow"]
 platforms_used: []
 engagement_phases: ["evaluation-hardening", "production-rollout"]

@@ -1,5 +1,0 @@
-{
-  "story_id": "x-velinski777-2137099941411434531",
-  "skip": true,
-  "reason": "General guidance to parse structured e-invoice XML before using an LLM on PDFs; no specific incident, deployment, or observed failure is described."
-}

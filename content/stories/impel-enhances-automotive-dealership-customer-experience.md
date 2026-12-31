@@ -8,7 +8,7 @@ url: "https://aws.amazon.com/blogs/machine-learning/impel-enhances-automotive-de
 source_type: "case-study"
 industries: ["retail-ecommerce"]
 problem_types: ["latency-cost", "dependency-lock-in", "model-capability-gaps", "evaluation-measurement"]
-software_types: ["customer-support-automation", "fine-tuning-mlops"]
+software_types: ["revops-crm-automation", "fine-tuning-mlops"]
 platforms_used: []
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "Per-token pricing became too costly and fine-tuning was limited for Impel's Sales AI. Impel deployed a fine-tuned Meta Llama model on Amazon SageMaker AI and reports a 20% accuracy gain."

@@ -13,7 +13,7 @@ platforms_used: []
 engagement_phases: ["security-governance", "data-integration"]
 summary: "NVIDIA reviewers found that broad read credentials and delayed permission updates could expose restricted information through retrieval systems."
 key_takeaways: ["Compare a user's search results with their current access in the original application.", "Consider who can supply documents as well as who can read them."]
-evidence_tier: "T2"
+evidence_tier: "T4"
 evidence_note: "NVIDIA reports recurring assessment findings and design recommendations. The article gives no remediation outcome for a named deployment."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -42,7 +42,7 @@ The authors recommend reviewing delegated authorization so retrieval respects th
 
 ## Evidence
 
-**T2** NVIDIA reports recurring assessment findings and design recommendations. The article gives no remediation outcome for a named deployment.
+**T4** NVIDIA reports recurring assessment findings and design recommendations. The article gives no remediation outcome for a named deployment.
 
 ## Source
 

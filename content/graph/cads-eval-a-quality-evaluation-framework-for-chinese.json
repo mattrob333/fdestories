@@ -1,5 +1,0 @@
-{
-  "story_id": "cads-eval-a-quality-evaluation-framework-for-chinese",
-  "skip": true,
-  "reason": "The abstract benchmarks an evaluator against expert annotations without describing a specific operational failure or observed scribe defect."
-}

@@ -8,7 +8,7 @@ url: "https://blog.cloudflare.com/kv-cache-exposure-remediation/"
 source_type: "postmortem"
 industries: ["horizontal-enterprise"]
 problem_types: ["security-compliance-rbac", "evaluation-measurement"]
-software_types: ["model-routing"]
+software_types: ["llm-caching"]
 platforms_used: []
 engagement_phases: ["security-governance"]
 summary: "Cloudflare disabled and then restored the GLM-5.3 model on Workers AI after receiving a report of cross-customer data appearing in responses."

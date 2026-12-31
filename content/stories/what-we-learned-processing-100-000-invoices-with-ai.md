@@ -13,7 +13,7 @@ platforms_used: []
 engagement_phases: ["data-integration", "evaluation-hardening", "production-rollout"]
 summary: "A logistics company discovered about €23,000 in booking errors after its invoice processor interpreted decimal separators inconsistently."
 key_takeaways: ["Compare booked amounts with independent records even when extraction looks correct.", "Track errors by supplier so a template change becomes visible in its own queue."]
-evidence_tier: "T2"
+evidence_tier: "T3"
 evidence_note: "Leventech describes roughly 100,000 invoices over a year. The reported misbooked amount measures incorrect entries and does not establish a permanent loss."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -38,7 +38,7 @@ Leventech added nightly reconciliation against bank statements, introduced alert
 
 ## Evidence
 
-**T2** Leventech describes roughly 100,000 invoices over a year. The reported misbooked amount measures incorrect entries and does not establish a permanent loss.
+**T3** Leventech describes roughly 100,000 invoices over a year. The reported misbooked amount measures incorrect entries and does not establish a permanent loss.
 
 ## Source
 

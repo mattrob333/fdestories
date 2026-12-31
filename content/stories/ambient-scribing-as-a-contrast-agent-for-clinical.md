@@ -2,7 +2,7 @@
 id: "ambient-scribing-as-a-contrast-agent-for-clinical"
 title: "Ambient scribing added work in multilingual outpatient clinics"
 author: "Naren Akash"
-organization: "arXiv"
+organization: "AIG Hospitals"
 date: "unknown"
 url: "https://arxiv.org/abs/2612.13360v1"
 source_type: "research-paper"
@@ -42,4 +42,4 @@ Physicians adjusted what they said aloud, when they recorded, and which consulta
 
 ## Source
 
-[Naren Akash](https://arxiv.org/abs/2612.13360v1) · arXiv · unknown
+[Naren Akash](https://arxiv.org/abs/2612.13360v1) · AIG Hospitals · unknown

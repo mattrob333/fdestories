@@ -47,7 +47,7 @@ Count nulls in each filter column. Compare the selected rows with a trusted repo
 
 Find where each input came from. A repeated extraction error can cancel itself out. Use a control total from a separate source and prove the check catches a known bad batch.
 
-[Nine checks passed a bad cash forecast](/stories/x-booksandbotsai-2109816158727619040) · [Two wrong totals can still agree](/stories/x-michikotech-2137109299377864743)
+[Nine checks passed a bad cash forecast](/stories/x-booksandbotsai-2109816158727619040)
 
 ## The agent confirms an action that never happened
 

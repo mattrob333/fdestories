@@ -13,7 +13,7 @@ platforms_used: ["slack", "salesforce"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "production-rollout"]
 summary: "Salesforce ranks competing SQL queries and benchmarks knowledge changes against expected queries before deployment."
 key_takeaways: ["Replay unrelated questions when changing an explanation in the knowledge base.", "Inspect filters and selected columns even when candidates look similar."]
-evidence_tier: "T3"
+evidence_tier: "T2"
 evidence_note: "Nick Gibson reports that the share of responses rated 4 or 5 out of 5 rose from 50% at launch to 80%. That measure reflects ratings rather than exact SQL agreement."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -38,7 +38,7 @@ Salesforce generated ten candidate queries per prompt and compared them using co
 
 ## Evidence
 
-**T3** Nick Gibson reports that the share of responses rated 4 or 5 out of 5 rose from 50% at launch to 80%. That measure reflects ratings rather than exact SQL agreement.
+**T2** Nick Gibson reports that the share of responses rated 4 or 5 out of 5 rose from 50% at launch to 80%. That measure reflects ratings rather than exact SQL agreement.
 
 ## Source
 

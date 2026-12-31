@@ -47,7 +47,7 @@ Measure the full audio path. Plan how to handle interruptions and long pauses. G
 
 Separate extraction from arithmetic. Use an independent control total, present a preview and require approval for sensitive entries. Record the transaction ID so retries cannot post twice.
 
-[Nine checks passed a bad cash forecast](/stories/x-booksandbotsai-2109816158727619040) · [Keeping arithmetic out of the month-end extraction step](/stories/x-mardehaym-2137098911944970468) · [Two wrong totals can still agree](/stories/x-michikotech-2137109299377864743)
+[Nine checks passed a bad cash forecast](/stories/x-booksandbotsai-2109816158727619040) · [Keeping arithmetic out of the month-end extraction step](/stories/x-mardehaym-2137098911944970468)
 
 ## Security operations
 

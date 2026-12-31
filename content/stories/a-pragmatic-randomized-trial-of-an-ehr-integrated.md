@@ -2,7 +2,7 @@
 id: "a-pragmatic-randomized-trial-of-an-ehr-integrated"
 title: "Clinicians used an EHR chart summarization tool less over a 90-day randomized trial"
 author: "Aaron T. Chin et al."
-organization: "medRxiv"
+organization: "UCLA Health"
 date: "2026-08-31"
 url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13684703/"
 source_type: "research-paper"
@@ -43,4 +43,4 @@ The abstract does not describe a change made to the tool or to the rollout in re
 
 ## Source
 
-[Aaron T. Chin et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13684703/) · medRxiv · 2026-08-31
+[Aaron T. Chin et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13684703/) · UCLA Health · 2026-08-31

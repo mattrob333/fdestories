@@ -2,7 +2,7 @@
 id: "the-1-8-seconds-after-wait-the-week-our-voice-agent"
 title: "Why callers still heard the agent after cancellation"
 author: "Marcus Chen"
-organization: "Substack"
+organization: "Independent Engineering"
 date: "2026-07-20"
 url: "https://realmarcusai.substack.com/p/the-18-seconds-after-wait-the-week"
 source_type: "war-story"
@@ -42,4 +42,4 @@ Chen timed the gap between detecting speech and draining the client output buffe
 
 ## Source
 
-[Marcus Chen](https://realmarcusai.substack.com/p/the-18-seconds-after-wait-the-week) · Substack · 2026-07-20
+[Marcus Chen](https://realmarcusai.substack.com/p/the-18-seconds-after-wait-the-week) · Independent Engineering · 2026-07-20

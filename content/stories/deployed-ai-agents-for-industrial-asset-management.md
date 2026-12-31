@@ -13,7 +13,7 @@ platforms_used: ["ibm-maximo"]
 engagement_phases: ["data-integration", "production-rollout"]
 summary: "IBM used structured records and executable Python to connect industrial alerts with work order analysis in Maximo."
 key_takeaways: ["Keep equipment and work order data in a common form that analysis functions can use.", "Test whether reasoning adds value by comparing results with code execution alone."]
-evidence_tier: "T1"
+evidence_tier: "T2"
 evidence_note: "The conference abstract reports tests on 36 maintenance requests. Site engineers separately estimated that diagnosis was 25–40% faster in production."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -38,7 +38,7 @@ IBM mapped alerts and work orders into structured business objects. In CodeReAct
 
 ## Evidence
 
-**T1** The conference abstract reports tests on 36 maintenance requests. Site engineers separately estimated that diagnosis was 25–40% faster in production.
+**T2** The conference abstract reports tests on 36 maintenance requests. Site engineers separately estimated that diagnosis was 25–40% faster in production.
 
 ## Source
 

@@ -2,7 +2,7 @@
 id: "automating-evaluation-of-ai-text-generation-in-healthcare"
 title: "Testing a faster way to grade clinical summaries"
 author: "Emma Croxford"
-organization: "medRxiv"
+organization: "University of Wisconsin-Madison"
 date: "2025-05-06"
 url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12045442/"
 source_type: "research-paper"
@@ -42,4 +42,4 @@ The researchers tested language models as judges against human ratings on the sa
 
 ## Source
 
-[Emma Croxford](https://pmc.ncbi.nlm.nih.gov/articles/PMC12045442/) · medRxiv · 2025-05-06
+[Emma Croxford](https://pmc.ncbi.nlm.nih.gov/articles/PMC12045442/) · University of Wisconsin-Madison · 2025-05-06

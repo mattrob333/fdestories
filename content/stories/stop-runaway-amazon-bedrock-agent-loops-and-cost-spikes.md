@@ -11,10 +11,10 @@ problem_types: ["runaway-cost-loops", "production-monitoring-drift", "latency-co
 software_types: ["agentic-workflow", "agent-security-guardrails"]
 platforms_used: ["aws-bedrock-agentcore", "aws-bedrock", "anthropic-claude", "slack"]
 engagement_phases: ["prototype-poc", "evaluation-hardening", "security-governance", "production-rollout"]
-summary: "Autonomous Bedrock agents can retry failed tool calls and keep running after users disconnect. Each retry adds history and token cost. The guide adds external turn limits, token budgets, timeouts, alarms, and human approval."
+summary: "An AWS community engineering guide with illustrative scenarios showing how autonomous Bedrock agents retry failed tool calls and keep running after users disconnect, adding external turn limits, token budgets, timeouts, alarms, and human approval."
 key_takeaways: ["Failed tool calls can become self-sustaining reasoning loops.", "Context inflation compounds token cost on every retry.", "Guardrails must sit outside the LLM execution layer.", "Monitoring must track invocations, tokens, repeats, and session length."]
-evidence_tier: "T2"
-evidence_note: "Named AWS community builder author presents first-hand engineering guidance and illustrative scenarios."
+evidence_tier: "T4"
+evidence_note: "AWS community builder engineering guide with illustrative scenarios rather than a verified production incident."
 usage_rights_status: "unknown"
 training_eligible: false
 assumption_vs_reality: "The team expected a failed tool call to stop execution like a normal application error. Instead, the agent reasoned about the failure and retried, creating a costly multi-turn loop."
@@ -74,7 +74,7 @@ Autonomous Bedrock agents can retry failed tool calls and keep running after use
 
 ## Evidence
 
-**T2** — Named AWS community builder author presents first-hand engineering guidance and illustrative scenarios.
+**T4** — AWS community builder engineering guide with illustrative scenarios rather than a verified production incident.
 
 ## Source
 

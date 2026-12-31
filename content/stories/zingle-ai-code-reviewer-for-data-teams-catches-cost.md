@@ -11,10 +11,10 @@ problem_types: ["latency-cost", "data-quality-silos", "evaluation-measurement"]
 software_types: ["code-engineering-ai"]
 platforms_used: ["snowflake", "dbt", "airflow", "github"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "production-rollout"]
-summary: "Zingle reviews SQL, dbt, Airflow, and Spark changes in GitHub PRs. It predicts warehouse cost, checks lineage, and flags data-quality and governance gaps. The founders built it after managing 60+ dbt PRs per week for an enterprise client."
+summary: "In a Show HN product launch post, Zingle's founders describe an AI code reviewer for SQL, dbt, Airflow, and Spark PRs that predicts warehouse cost, checks lineage, and flags data-quality gaps. Built after managing 60+ dbt PRs per week for an enterprise client; reported savings are vendor-claimed."
 key_takeaways: ["Data PR review must check cost, lineage, and data behavior, not only syntax.", "Sandbox execution reveals row-growth and duplicate-row risks static review misses.", "Founders reported $2M+ in avoided costs across users, but figures are vendor-claimed."]
-evidence_tier: "T2"
-evidence_note: "Named co-founders Anant and Atishay posted first-hand account on HN."
+evidence_tier: "T4"
+evidence_note: "Show HN product launch post by named co-founders Anant and Atishay; reported savings are vendor-claimed with no independent verification."
 usage_rights_status: "unknown"
 training_eligible: false
 assumption_vs_reality: "The team expected senior engineers could review rising AI-assisted code volume. In reality, reviews slowed or PRs merged with minimal review, and one PR caused a $50k Snowflake bill."
@@ -76,7 +76,7 @@ Zingle reviews SQL, dbt, Airflow, and Spark changes in GitHub PRs. It predicts w
 
 ## Evidence
 
-**T2** — Named co-founders Anant and Atishay posted first-hand account on HN.
+**T4** — Show HN product launch post by named co-founders Anant and Atishay; reported savings are vendor-claimed with no independent verification.
 
 ## Source
 

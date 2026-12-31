@@ -11,10 +11,10 @@ problem_types: ["legacy-integration", "hallucination-reliability", "latency-cost
 software_types: ["agentic-workflow", "finance-ap-automation", "payment-reconciliation"]
 platforms_used: ["langchain", "mcp", "bigquery", "langgraph", "github", "azure"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
-summary: "Aden built ERP automation for construction PO and invoice reconciliation over four years. Existing chat and DAG frameworks failed in production with brittle loops and messy data. Hive uses an OODA loop, treats exceptions as observations, and adds verification loops to trade latency and tokens for reliability."
+summary: "In a Show HN framework launch for Hive, Aden's founder shares four years of ERP automation lessons from construction PO and invoice reconciliation—replacing brittle chat and DAG pipelines with headless OODA loops, serialized exception reflection, and verification loops."
 key_takeaways: ["Treat exceptions as observations, not crashes, in production agents.", "Headless API-first execution is more reliable than UI-based automation.", "Reliability can be bought with compute budget through verification loops.", "Repeated failures need an explicit mechanism to force a strategy shift."]
-evidence_tier: "T2"
-evidence_note: "Named founder posts first-hand production experience from Aden ERP work."
+evidence_tier: "T4"
+evidence_note: "Show HN framework launch post by Aden's founder drawing on four years of self-reported ERP automation work."
 usage_rights_status: "unknown"
 training_eligible: false
 assumption_vs_reality: "The team expected synchronous chat sessions and deterministic DAGs to handle real work. Production instead required headless, asynchronous services that recover from exceptions over weeks of business state."
@@ -79,7 +79,7 @@ Aden built ERP automation for construction PO and invoice reconciliation over fo
 
 ## Evidence
 
-**T2** — Named founder posts first-hand production experience from Aden ERP work.
+**T4** — Show HN framework launch post by Aden's founder drawing on four years of self-reported ERP automation work.
 
 ## Source
 

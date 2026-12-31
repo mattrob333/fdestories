@@ -519,7 +519,7 @@
         "description": "Probabilistic model outputs bypassed schema, math, policy, or business-rule checks before downstream use or customer delivery.",
         "story_count": 131,
         "deployment_count": 131,
-        "strong_t1_t2_count": 90,
+        "strong_t1_t2_count": 88,
         "reported_count": 78,
         "inferred_count": 53,
         "industries": [
@@ -1347,7 +1347,7 @@
         "description": "Core metrics, statuses, entities, or SQL filter definitions differed across teams or lived implicitly in tribal knowledge.",
         "story_count": 72,
         "deployment_count": 72,
-        "strong_t1_t2_count": 44,
+        "strong_t1_t2_count": 42,
         "reported_count": 56,
         "inferred_count": 16,
         "industries": [
@@ -1533,7 +1533,7 @@
         "description": "Solution was designed from slides or executive assumptions instead of observing actual operator steps, exceptions, and workarounds.",
         "story_count": 47,
         "deployment_count": 47,
-        "strong_t1_t2_count": 28,
+        "strong_t1_t2_count": 26,
         "reported_count": 17,
         "inferred_count": 30,
         "industries": [
@@ -1680,7 +1680,7 @@
         "description": "Projects began without a signed baseline, decision owner, ROI bar, or agreed Go/Iterate/Kill threshold.",
         "story_count": 15,
         "deployment_count": 15,
-        "strong_t1_t2_count": 8,
+        "strong_t1_t2_count": 7,
         "reported_count": 7,
         "inferred_count": 8,
         "industries": [
@@ -1745,7 +1745,7 @@
         "description": "Engineers iterated without regular domain-expert grading, exception walkthroughs, or representative operator feedback.",
         "story_count": 31,
         "deployment_count": 30,
-        "strong_t1_t2_count": 20,
+        "strong_t1_t2_count": 18,
         "reported_count": 11,
         "inferred_count": 20,
         "industries": [
@@ -1856,7 +1856,7 @@
         "description": "Missing loop breakers, spend caps, or excessive model calls/routing drove runaway token costs or severe latency spikes.",
         "story_count": 107,
         "deployment_count": 103,
-        "strong_t1_t2_count": 71,
+        "strong_t1_t2_count": 69,
         "reported_count": 86,
         "inferred_count": 21,
         "industries": [
@@ -2072,7 +2072,7 @@
         "description": "Dashboards timed internal events, proxy metrics, or incomplete cohorts instead of real end-to-end user experience and outcomes.",
         "story_count": 98,
         "deployment_count": 97,
-        "strong_t1_t2_count": 71,
+        "strong_t1_t2_count": 70,
         "reported_count": 73,
         "inferred_count": 25,
         "industries": [
@@ -2735,7 +2735,7 @@
         "description": "Deployments lacked a named internal owner, runbook, tested rollback path, or kill switch after initial delivery.",
         "story_count": 32,
         "deployment_count": 32,
-        "strong_t1_t2_count": 21,
+        "strong_t1_t2_count": 20,
         "reported_count": 20,
         "inferred_count": 12,
         "industries": [
@@ -2849,7 +2849,7 @@
         "description": "Brittle APIs, missing schemas, rate limits, undocumented ERP behaviors, or environment mismatches broke production workflows.",
         "story_count": 74,
         "deployment_count": 74,
-        "strong_t1_t2_count": 51,
+        "strong_t1_t2_count": 49,
         "reported_count": 59,
         "inferred_count": 15,
         "industries": [
@@ -3042,7 +3042,7 @@
         "description": "Base model struggled with domain complexity, long-context needle loss, multi-hop reasoning, or instruction adherence.",
         "story_count": 153,
         "deployment_count": 150,
-        "strong_t1_t2_count": 115,
+        "strong_t1_t2_count": 114,
         "reported_count": 98,
         "inferred_count": 55,
         "industries": [
@@ -3319,7 +3319,7 @@
         "description": "Teams asked an LLM to perform tasks better solved by plain code, rules, SQL, lookup tables, or simpler workflow automation.",
         "story_count": 58,
         "deployment_count": 58,
-        "strong_t1_t2_count": 48,
+        "strong_t1_t2_count": 46,
         "reported_count": 28,
         "inferred_count": 30,
         "industries": [
@@ -3751,7 +3751,7 @@
         "related_template_slug": "golden-eval-and-guardrail-kit",
         "story_count": 124,
         "deployment_count": 121,
-        "strong_t1_t2_count": 84,
+        "strong_t1_t2_count": 82,
         "implemented_count": 85,
         "suggested_count": 39,
         "industries": [
@@ -4073,7 +4073,7 @@
         "related_template_slug": "autonomy-ladder-hitl-signoff",
         "story_count": 78,
         "deployment_count": 77,
-        "strong_t1_t2_count": 38,
+        "strong_t1_t2_count": 37,
         "implemented_count": 42,
         "suggested_count": 36,
         "industries": [
@@ -4577,7 +4577,7 @@
         "related_template_slug": "day-1-access-and-data-checklist",
         "story_count": 57,
         "deployment_count": 57,
-        "strong_t1_t2_count": 36,
+        "strong_t1_t2_count": 35,
         "implemented_count": 47,
         "suggested_count": 10,
         "industries": [
@@ -4736,7 +4736,7 @@
         "related_template_slug": "pilot-charter-and-decision-brief",
         "story_count": 22,
         "deployment_count": 22,
-        "strong_t1_t2_count": 14,
+        "strong_t1_t2_count": 13,
         "implemented_count": 13,
         "suggested_count": 9,
         "industries": [
@@ -4829,7 +4829,7 @@
         "related_template_slug": "pilot-charter-and-decision-brief",
         "story_count": 22,
         "deployment_count": 22,
-        "strong_t1_t2_count": 12,
+        "strong_t1_t2_count": 11,
         "implemented_count": 6,
         "suggested_count": 16,
         "industries": [
@@ -4913,7 +4913,7 @@
         "related_template_slug": "fde-engagement-raci-matrix",
         "story_count": 26,
         "deployment_count": 25,
-        "strong_t1_t2_count": 14,
+        "strong_t1_t2_count": 13,
         "implemented_count": 17,
         "suggested_count": 9,
         "industries": [
@@ -5014,7 +5014,7 @@
         "related_template_slug": "production-readiness-checklist",
         "story_count": 90,
         "deployment_count": 90,
-        "strong_t1_t2_count": 60,
+        "strong_t1_t2_count": 58,
         "implemented_count": 67,
         "suggested_count": 23,
         "industries": [
@@ -5751,7 +5751,7 @@
         "related_template_slug": "production-readiness-checklist",
         "story_count": 38,
         "deployment_count": 38,
-        "strong_t1_t2_count": 28,
+        "strong_t1_t2_count": 27,
         "implemented_count": 19,
         "suggested_count": 19,
         "industries": [
@@ -5862,7 +5862,7 @@
         "related_template_slug": "fde-handoff-runbook-packet",
         "story_count": 36,
         "deployment_count": 36,
-        "strong_t1_t2_count": 22,
+        "strong_t1_t2_count": 21,
         "implemented_count": 15,
         "suggested_count": 21,
         "industries": [
@@ -5994,7 +5994,7 @@
         "related_template_slug": "production-readiness-checklist",
         "story_count": 42,
         "deployment_count": 42,
-        "strong_t1_t2_count": 28,
+        "strong_t1_t2_count": 26,
         "implemented_count": 27,
         "suggested_count": 15,
         "industries": [
@@ -6132,7 +6132,7 @@
         "related_template_slug": "production-readiness-checklist",
         "story_count": 114,
         "deployment_count": 111,
-        "strong_t1_t2_count": 89,
+        "strong_t1_t2_count": 88,
         "implemented_count": 111,
         "suggested_count": 3,
         "industries": [
@@ -6359,7 +6359,7 @@
         "related_template_slug": "no-go-qualification-memo",
         "story_count": 94,
         "deployment_count": 94,
-        "strong_t1_t2_count": 65,
+        "strong_t1_t2_count": 64,
         "implemented_count": 83,
         "suggested_count": 11,
         "industries": [
@@ -6568,7 +6568,7 @@
         "related_template_slug": "autonomy-ladder-hitl-signoff",
         "story_count": 73,
         "deployment_count": 73,
-        "strong_t1_t2_count": 46,
+        "strong_t1_t2_count": 44,
         "implemented_count": 49,
         "suggested_count": 24,
         "industries": [
@@ -36100,71 +36100,6 @@
       "extraction_confidence": 0.95
     },
     {
-      "id": "abhinav-bhatia-fde-discovery",
-      "title": "Get the sponsor’s signature before the first build",
-      "org": "Abhinav Bhatia",
-      "tier": "T2",
-      "date": "2026-10-20",
-      "deployment_cluster": "abhinav-bhatia-fde-discovery",
-      "workflow": "Enterprise AI discovery, scoping, and pre-build feasibility gating",
-      "failure_mode": "Teams start building from tool-shaped executive asks without a pre-build baseline, data-owner access checks, agreed metric definitions, or a named handover owner.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [],
-      "software_types": [
-        "agentic-workflow"
-      ],
-      "root_causes": [
-        {
-          "id": "missing-sponsor-or-kill-criteria",
-          "provenance": "reported",
-          "note": "Projects launch on solution-shaped asks without a pre-build baseline, sponsor sign-off, or named post-handover owner."
-        },
-        {
-          "id": "missing-workflow-discovery",
-          "provenance": "reported",
-          "note": "Teams rely on sponsor asks instead of sitting with frontline users to observe actual decisions and workflows."
-        },
-        {
-          "id": "wrong-ai-vs-code-boundary",
-          "provenance": "reported",
-          "note": "Teams ask models to handle rule-based decisions such as permissions, approvals, and calculations that belong in code."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "signed-charter-and-baseline",
-          "fix_status": "suggested",
-          "note": "Require a signed one-page engagement brief locking the pre-build baseline, decision date, named handover owner, and out-of-scope lines before coding."
-        },
-        {
-          "id": "frontline-workflow-rehearsal",
-          "fix_status": "suggested",
-          "note": "Replay the last real case directly with operators and inspect twenty real data rows to verify workflows before building."
-        },
-        {
-          "id": "conventional-code-or-process-fix",
-          "fix_status": "suggested",
-          "note": "Keep rule-based permissions, approvals, and calculations in deterministic code and launch without ML when simple code suffices."
-        }
-      ],
-      "eval_tests": [
-        "Verify sponsor has signed the one-page brief with baseline metrics, review date, and exclusions before coding.",
-        "Verify twenty real data rows and one agreed definition exist for every required metric before build kickoff.",
-        "Confirm named data owners, security approvers, and a post-handover owner are assigned in week one."
-      ],
-      "constraints": [
-        "Do not start coding before measuring the pre-AI baseline and getting sponsor signature on scope.",
-        "Keep rule-based decisions including permissions, approvals, and calculations in deterministic code.",
-        "Include all five stakeholder groups including data owners and security in week-one discovery."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "discovery-scoping",
-      "severity": "high",
-      "extraction_confidence": 0.85
-    },
-    {
       "id": "certifying-repeatable-entry-replay-witnessesfor-cobol-to",
       "title": "How entry replay exposed COBOL-to-Java translation defects",
       "org": "American Express",
@@ -38500,73 +38435,6 @@
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.9
-    },
-    {
-      "id": "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
-      "title": "14-Day Rescue Playbook for Failing Enterprise AI Pilots",
-      "org": "Independent Engineering",
-      "tier": "T2",
-      "date": "2026-09-02",
-      "deployment_cluster": "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
-      "workflow": "Enterprise AI pilot processing legacy ERP and PostgreSQL transactions against business rules",
-      "failure_mode": "Stalled enterprise AI pilots failed on corrupt legacy tables, violated unspoken business policies, lacked deterministic checks, and triggered compliance blocks and operator resistance.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "postgres"
-      ],
-      "software_types": [
-        "agentic-workflow"
-      ],
-      "root_causes": [
-        {
-          "id": "fragile-legacy-integration",
-          "provenance": "reported",
-          "note": "Legacy ERP and PostgreSQL tables contained null byte corruptions and mixed date encodings absent from clean staging JSON."
-        },
-        {
-          "id": "undefined-business-semantics",
-          "provenance": "reported",
-          "note": "Unspoken business policies such as payout limits and deductible rules were never encoded in the pipeline."
-        },
-        {
-          "id": "missing-deterministic-validation",
-          "provenance": "reported",
-          "note": "Unconstrained LLM outputs bypassed deterministic invariant validation, causing compliance to block rollout."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "deterministic-pre-execution-validator",
-          "fix_status": "implemented",
-          "note": "Added deterministic invariant gates enforcing payout and deductible rules before any model output could proceed."
-        },
-        {
-          "id": "human-exception-routing",
-          "fix_status": "implemented",
-          "note": "Built an operator review UI pre-filling compliant fields and highlighting ambiguities, cutting review from 18 to 1.8 minutes."
-        },
-        {
-          "id": "staged-integration-and-shadow-mode",
-          "fix_status": "implemented",
-          "note": "Ran 48-hour shadow validation across 10,000 live operations before stepping canary traffic from 20 to 50 to 100 percent."
-        }
-      ],
-      "eval_tests": [
-        "Run held-out historical ERP transactions with null bytes and mixed date encodings and verify clean parsing without crashes.",
-        "Submit model outputs violating payout or deductible invariants and confirm deterministic gates block delivery and route to review.",
-        "Compare 48-hour shadow-mode outputs against human operator decisions and verify canary telemetry before each traffic increase."
-      ],
-      "constraints": [
-        "Test real historical production transactions instead of trusting clean staging JSON or synthetic benchmarks.",
-        "Enforce mandatory business invariants in deterministic code outside the model before execution.",
-        "Route ambiguous cases to a fast human review UI and validate 48-hour shadow parity before canary expansion."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "discovery-scoping",
-      "severity": "high",
-      "extraction_confidence": 0.95
     },
     {
       "id": "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
@@ -41501,77 +41369,6 @@
       ],
       "custom_glue_built": [],
       "earliest_detection_phase": "evaluation-hardening",
-      "severity": "high",
-      "extraction_confidence": 0.92
-    },
-    {
-      "id": "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
-      "title": "Stop Runaway Amazon Bedrock Agent Loops and Cost Spikes",
-      "org": "AWS",
-      "tier": "T2",
-      "date": "2026-06-26",
-      "deployment_cluster": "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
-      "workflow": "Autonomous Amazon Bedrock agent tool execution and session lifecycle",
-      "failure_mode": "Bedrock agents retried malformed tool calls with growing context and ran after user disconnect, driving runaway token cost spikes.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "aws-bedrock-agentcore",
-        "aws-bedrock",
-        "anthropic-claude",
-        "slack"
-      ],
-      "software_types": [
-        "agentic-workflow",
-        "agent-security-guardrails"
-      ],
-      "root_causes": [
-        {
-          "id": "unbounded-agent-loops-or-routing",
-          "provenance": "reported",
-          "note": "Agent treated failed tool calls as reasoning tasks to retry, compounding context tokens while disconnected sessions kept running."
-        },
-        {
-          "id": "wrong-ai-vs-code-boundary",
-          "provenance": "inferred",
-          "note": "Relying on the LLM execution layer or fixed internal retries to self-regulate loops failed to bound autonomous runs."
-        },
-        {
-          "id": "missing-day2-ownership-and-rollback",
-          "provenance": "inferred",
-          "note": "Absence of CloudWatch invocation alarms, budget alerts, and idle kill timeouts allowed runaway cost spikes to grow unchecked."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "budget-caps-loop-breakers-and-routing",
-          "fix_status": "suggested",
-          "note": "Wrap Bedrock invocation in an external runtime monitor enforcing max turns, USD/token budgets, tool timeouts, and retry limits."
-        },
-        {
-          "id": "day2-owner-runbook-and-kill-switch",
-          "fix_status": "suggested",
-          "note": "Set low idle session timeouts, CloudWatch alarms on repeated calls, and AWS Budgets cost anomaly alerts by project tag."
-        },
-        {
-          "id": "least-privilege-task-scoping",
-          "fix_status": "suggested",
-          "note": "Require explicit human approval before executing expensive or irreversible tool actions."
-        }
-      ],
-      "eval_tests": [
-        "Inject malformed tool error responses and verify the external supervisor halts execution at the configured turn or retry cap.",
-        "Verify the runtime supervisor terminates the session when token or USD spend reaches the configured ceiling.",
-        "Simulate user browser disconnect and verify the session terminates automatically at the low idle timeout."
-      ],
-      "constraints": [
-        "Enforce turn limits, token budgets, and retry caps outside the LLM execution layer.",
-        "Configure tool timeouts and low idle session timeouts so orphaned sessions cannot keep planning.",
-        "Gate expensive or irreversible tool calls behind human approval and tag-scoped budget alerts."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "prototype-poc",
       "severity": "high",
       "extraction_confidence": 0.92
     },
@@ -45921,73 +45718,6 @@
       "extraction_confidence": 0.92
     },
     {
-      "id": "hive-ooda-agent-framework-for-erp-automation",
-      "title": "Hive: OODA agent framework for ERP automation in construction",
-      "org": "Aden",
-      "tier": "T2",
-      "date": "2026-02-11",
-      "deployment_cluster": "hive-ooda-agent-framework-for-erp-automation",
-      "workflow": "Construction ERP purchase order and invoice reconciliation automation",
-      "failure_mode": "Synchronous chat/DAG agents, UI automation, and single-call inference entered infinite loops and broke on messy ERP errors",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "langchain",
-        "mcp",
-        "bigquery",
-        "langgraph",
-        "github",
-        "azure"
-      ],
-      "software_types": [
-        "agentic-workflow",
-        "finance-ap-automation",
-        "payment-reconciliation"
-      ],
-      "root_causes": [
-        {
-          "id": "fragile-legacy-integration",
-          "provenance": "reported",
-          "note": "UI-based computer use broke on UI changes and synchronous DAGs crashed on messy asynchronous ERP states."
-        },
-        {
-          "id": "unbounded-agent-loops-or-routing",
-          "provenance": "reported",
-          "note": "Agents entered infinite loops on repeated action failures with no mechanism forcing a strategy shift."
-        },
-        {
-          "id": "model-reasoning-or-context-limit",
-          "provenance": "reported",
-          "note": "Single stochastic inference calls were not reliable enough for production ERP reconciliation."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "budget-caps-loop-breakers-and-routing",
-          "fix_status": "implemented",
-          "note": "Added a failure threshold forcing a strategy shift after 3 failed actions to break infinite loops."
-        },
-        {
-          "id": "task-decomposition-and-model-distillation",
-          "fix_status": "implemented",
-          "note": "Replaced static DAGs with an OODA loop generating runtime code and a Best-of-3 verification loop over inference."
-        }
-      ],
-      "eval_tests": [
-        "Given a repeated tool failure occurring 3 times, the stress threshold triggers a strategy shift rather than an infinite loop.",
-        "Given an ERP API exception, the harness serializes the stack trace as an observation without crashing the long-running workflow."
-      ],
-      "constraints": [
-        "Use headless ERP APIs instead of brittle screenshot-based UI automation for production reconciliation.",
-        "Enforce hard failure thresholds and cost ceilings on reflection and Best-of-3 verification loops."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "prototype-poc",
-      "severity": "high",
-      "extraction_confidence": 0.85
-    },
-    {
       "id": "retrieval-pivot-attacks-in-hybrid-rag-vector-seeds",
       "title": "Retrieval Pivot Attacks in Hybrid RAG: Vector Seeds to Graph Expansion Leakage",
       "org": "Independent Research",
@@ -47083,74 +46813,6 @@
       "extraction_confidence": 0.85
     },
     {
-      "id": "zingle-ai-code-reviewer-for-data-teams-catches-cost",
-      "title": "Zingle AI code reviewer for data teams catches cost and lineage risks in PRs",
-      "org": "Zingle",
-      "tier": "T2",
-      "date": "2025-11-14",
-      "deployment_cluster": "zingle-ai-code-reviewer-for-data-teams-catches-cost",
-      "workflow": "Reviewing high-volume SQL, dbt, Airflow, and Spark pull requests",
-      "failure_mode": "AI-assisted coding overwhelmed manual review of 60+ weekly dbt PRs, letting syntactically valid SQL merge and trigger a $50k Snowflake full-refresh bill.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "snowflake",
-        "dbt",
-        "airflow",
-        "github"
-      ],
-      "software_types": [
-        "code-engineering-ai"
-      ],
-      "root_causes": [
-        {
-          "id": "missing-deterministic-validation",
-          "provenance": "reported",
-          "note": "Code reviews checked SQL syntax without pre-merge warehouse cost estimation, sandbox data diffs, or lineage impact checks."
-        },
-        {
-          "id": "missing-sme-feedback-loop",
-          "provenance": "reported",
-          "note": "Senior data engineers lacked capacity to review 60+ weekly PRs as AI-assisted coding increased volume, forcing minimal reviews."
-        },
-        {
-          "id": "undefined-business-semantics",
-          "provenance": "inferred",
-          "note": "Missing checks for merge keys, table cardinality, and downstream model lineage allowed costly full refreshes and broken dashboards."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "deterministic-pre-execution-validator",
-          "fix_status": "implemented",
-          "note": "Built pre-merge SQL parsing, warehouse cost estimation, and governance rules for PII, docs, ownership, and merge keys."
-        },
-        {
-          "id": "staged-integration-and-shadow-mode",
-          "fix_status": "implemented",
-          "note": "Executed changed SQL in a safe sandbox to compare real data diffs for duplicate rows, row growth, and exploding joins before merge."
-        },
-        {
-          "id": "verified-semantic-layer-and-rules",
-          "fix_status": "implemented",
-          "note": "Traced column and model lineage to downstream dashboards and notified affected owners before merging changes."
-        }
-      ],
-      "eval_tests": [
-        "Run changed dbt and SQL models in a sandbox and check data diffs for unexpected row growth or duplicate rows before merge.",
-        "Estimate bytes scanned and compute cost on every PR and verify downstream dashboard lineage owners are notified."
-      ],
-      "constraints": [
-        "Block or flag PRs that trigger full refreshes on large tables or break downstream dashboard lineage.",
-        "Enforce data-quality governance checks for PII, merge keys, ownership, and documentation on every data PR."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "evaluation-hardening",
-      "severity": "high",
-      "extraction_confidence": 0.9
-    },
-    {
       "id": "doordash-builds-collaborative-ai-ecosystem",
       "title": "DoorDash builds collaborative AI ecosystem from deterministic workflows to agents",
       "org": "DoorDash",
@@ -47787,71 +47449,6 @@
       "earliest_detection_phase": "prototype-poc",
       "severity": "medium",
       "extraction_confidence": 0.9
-    },
-    {
-      "id": "insurance-thought-leadership-underwriting-claims-trust",
-      "title": "What insurers learn from exceptions in claims processing",
-      "org": "Insurance Thought Leadership",
-      "tier": "T2",
-      "date": "2025-09-11",
-      "deployment_cluster": "insurance-thought-leadership-underwriting-claims-trust",
-      "workflow": "Commercial P&C insurance underwriting scoring and claims document triage",
-      "failure_mode": "Opaque AI underwriting scores with no factor context, overrides, or workflow embedding stalled rollout for months",
-      "industries": [
-        "insurance"
-      ],
-      "platforms": [],
-      "software_types": [
-        "underwriting-assistant",
-        "benefits-claims-processing",
-        "document-extraction-idp"
-      ],
-      "root_causes": [
-        {
-          "id": "missing-workflow-discovery",
-          "provenance": "inferred",
-          "note": "Pilot delivered raw scores outside underwriters' existing tools without factor explanations or override paths."
-        },
-        {
-          "id": "missing-sme-feedback-loop",
-          "provenance": "inferred",
-          "note": "Initial rollout lacked a visible feedback loop from underwriter overrides and exceptions back into model refinement."
-        },
-        {
-          "id": "wrong-latency-or-metric-instrumentation",
-          "provenance": "reported",
-          "note": "Leadership focused on ROI metrics instead of measuring pre-AI baselines, daily usage, and override frequency."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "human-exception-routing",
-          "fix_status": "implemented",
-          "note": "Added factor explanations, underwriter override controls, and decision audit trails embedded directly inside existing tools."
-        },
-        {
-          "id": "live-drift-and-override-monitoring",
-          "fix_status": "implemented",
-          "note": "Measured pre-AI baselines alongside ongoing usage rates and underwriter override frequency with customers."
-        },
-        {
-          "id": "contracted-sme-grading-cadence",
-          "fix_status": "implemented",
-          "note": "Collected practitioner feedback from overrides and exceptions to refine models visibly over time."
-        }
-      ],
-      "eval_tests": [
-        "Given an AI underwriting score, the interface displays top contributing factors and logs any underwriter override with an audit trail.",
-        "Given a claim submission document, NLP extraction populates triage fields inside the adjuster's existing workflow tool."
-      ],
-      "constraints": [
-        "Embed explanations, override controls, and audit trails inside existing underwriting tools before pilot launch.",
-        "Instrument pre-AI baseline cycle times, adoption usage, and override frequency rather than tracking abstract ROI alone."
-      ],
-      "custom_glue_built": [],
-      "earliest_detection_phase": "discovery-scoping",
-      "severity": "high",
-      "extraction_confidence": 0.85
     },
     {
       "id": "linkedin-genai-agent-stack-multi-agent-orchestration",
@@ -53018,56 +52615,6 @@
       "extraction_confidence": 0.96
     },
     {
-      "id": "how-we-cut-our-coding-agent-costs-by-50-in-production",
-      "title": "Databricks routes coding sessions by cost and task difficulty",
-      "org": "Databricks",
-      "tier": "T3",
-      "date": "2026-12-09",
-      "deployment_cluster": "how-we-cut-our-coding-agent-costs-by-50-in-production",
-      "workflow": "Databricks routes coding sessions by cost and task difficulty",
-      "failure_mode": "In the company's usage, 82% of sessions ran on a frontier model although Databricks estimated only 12% needed the most capable model.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "claude-code",
-        "openai-codex",
-        "mcp"
-      ],
-      "software_types": [
-        "model-routing",
-        "code-engineering-ai",
-        "llm-evaluation-harness"
-      ],
-      "root_causes": [
-        {
-          "id": "unbounded-agent-loops-or-routing",
-          "provenance": "inferred",
-          "note": "In the company's usage, 82% of sessions ran on a frontier model although Databricks estimated only 12% needed the most capable model. Fast model release cycles also meant that a fixed routing policy could become outdated. Public benchmarks alone offered an incomplete view of internal work involving tools and large codebases."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "budget-caps-loop-breakers-and-routing",
-          "fix_status": "implemented",
-          "note": "Databricks converted real sessions into replayable tasks that preserved tool and MCP calls. A research agent loop proposed candidate routing strategies, which went through qualification before release. In a two-week crossover study with nearly 800 engineers, participants used routing for one week and worked without it for the other. The company reports that the longest sessions cost nearly half as much and that measured productivity and code quality did not decline."
-        }
-      ],
-      "eval_tests": [
-        "Compare cost, task success and opt-out rate across routed and fixed-model sessions using the same participant cohorts."
-      ],
-      "constraints": [
-        "Routing can select only models approved by the organization."
-      ],
-      "custom_glue_built": [
-        "Replay benchmark built from real coding sessions and tool calls",
-        "Evaluation and qualification loop for candidate routing policies"
-      ],
-      "earliest_detection_phase": "evaluation-hardening",
-      "severity": "medium",
-      "extraction_confidence": 0.85
-    },
-    {
       "id": "microsoft-net-team-uses-copilot-coding-agent-for-dotnet",
       "title": "Microsoft .NET team uses Copilot coding agent for dotnet/runtime fixes",
       "org": "Microsoft",
@@ -54444,71 +53991,6 @@
       "earliest_detection_phase": "data-integration",
       "severity": "high",
       "extraction_confidence": 0.94
-    },
-    {
-      "id": "databricks-document-intelligence-pushing-the-frontier-for",
-      "title": "Handling long documents and large outputs in Databricks document extraction",
-      "org": "Databricks",
-      "tier": "T3",
-      "date": "2026-08-18",
-      "deployment_cluster": "databricks-document-intelligence",
-      "workflow": "Extracting structured fields from long, dense enterprise documents",
-      "failure_mode": "Cross-page references were missed, long outputs truncated and merged results broke the requested schema.",
-      "industries": [
-        "horizontal-enterprise"
-      ],
-      "platforms": [
-        "databricks-lakehouse"
-      ],
-      "software_types": [
-        "document-extraction-idp",
-        "agentic-workflow"
-      ],
-      "root_causes": [
-        {
-          "id": "model-reasoning-or-context-limit",
-          "provenance": "reported",
-          "note": "Long documents exceed context limits and large outputs truncate."
-        },
-        {
-          "id": "unstructured-layout-loss",
-          "provenance": "inferred",
-          "note": "Chunking separated related content across a document."
-        }
-      ],
-      "solution_patterns": [
-        {
-          "id": "task-decomposition-and-model-distillation",
-          "fix_status": "implemented",
-          "note": "Finetuned extraction models with parallel subagents."
-        },
-        {
-          "id": "fault-isolation-and-queue-design",
-          "fix_status": "implemented",
-          "note": "Intermediate results are preserved and reconciled."
-        },
-        {
-          "id": "deterministic-pre-execution-validator",
-          "fix_status": "suggested",
-          "note": "Check merged output against the schema and expected line item counts."
-        }
-      ],
-      "eval_tests": [
-        "Extract an invoice with thousands of line items and assert the item count matches.",
-        "Resolve a term redefined many pages later and compare with ground truth.",
-        "Assert every final output conforms to the requested schema."
-      ],
-      "constraints": [
-        "Documents in the benchmark reach up to 2,000 pages.",
-        "Schemas can exceed 300 nested fields."
-      ],
-      "custom_glue_built": [
-        "Agent harness that decomposes extraction, runs subagents in parallel and merges results",
-        "Custom finetuned document extraction models"
-      ],
-      "earliest_detection_phase": "evaluation-hardening",
-      "severity": "medium",
-      "extraction_confidence": 0.8
     },
     {
       "id": "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
@@ -57548,6 +57030,56 @@
       "extraction_confidence": 0.85
     },
     {
+      "id": "how-we-cut-our-coding-agent-costs-by-50-in-production",
+      "title": "Databricks routes coding sessions by cost and task difficulty",
+      "org": "Databricks",
+      "tier": "T4",
+      "date": "2026-12-09",
+      "deployment_cluster": "how-we-cut-our-coding-agent-costs-by-50-in-production",
+      "workflow": "Databricks routes coding sessions by cost and task difficulty",
+      "failure_mode": "In the company's usage, 82% of sessions ran on a frontier model although Databricks estimated only 12% needed the most capable model.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [
+        "claude-code",
+        "openai-codex",
+        "mcp"
+      ],
+      "software_types": [
+        "model-routing",
+        "code-engineering-ai",
+        "llm-evaluation-harness"
+      ],
+      "root_causes": [
+        {
+          "id": "unbounded-agent-loops-or-routing",
+          "provenance": "inferred",
+          "note": "In the company's usage, 82% of sessions ran on a frontier model although Databricks estimated only 12% needed the most capable model. Fast model release cycles also meant that a fixed routing policy could become outdated. Public benchmarks alone offered an incomplete view of internal work involving tools and large codebases."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "budget-caps-loop-breakers-and-routing",
+          "fix_status": "implemented",
+          "note": "Databricks converted real sessions into replayable tasks that preserved tool and MCP calls. A research agent loop proposed candidate routing strategies, which went through qualification before release. In a two-week crossover study with nearly 800 engineers, participants used routing for one week and worked without it for the other. The company reports that the longest sessions cost nearly half as much and that measured productivity and code quality did not decline."
+        }
+      ],
+      "eval_tests": [
+        "Compare cost, task success and opt-out rate across routed and fixed-model sessions using the same participant cohorts."
+      ],
+      "constraints": [
+        "Routing can select only models approved by the organization."
+      ],
+      "custom_glue_built": [
+        "Replay benchmark built from real coding sessions and tool calls",
+        "Evaluation and qualification loop for candidate routing policies"
+      ],
+      "earliest_detection_phase": "evaluation-hardening",
+      "severity": "medium",
+      "extraction_confidence": 0.85
+    },
+    {
       "id": "ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model",
       "title": "AI Agent Cost $0.90 Per Run Reduced to $0.12 With Model Tiering and Budgets",
       "org": "PrepStack",
@@ -57842,6 +57374,71 @@
       "extraction_confidence": 0.9
     },
     {
+      "id": "abhinav-bhatia-fde-discovery",
+      "title": "Get the sponsor’s signature before the first build",
+      "org": "Abhinav Bhatia",
+      "tier": "T4",
+      "date": "2026-10-20",
+      "deployment_cluster": "abhinav-bhatia-fde-discovery",
+      "workflow": "Enterprise AI discovery, scoping, and pre-build feasibility gating",
+      "failure_mode": "Teams start building from tool-shaped executive asks without a pre-build baseline, data-owner access checks, agreed metric definitions, or a named handover owner.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [],
+      "software_types": [
+        "agentic-workflow"
+      ],
+      "root_causes": [
+        {
+          "id": "missing-sponsor-or-kill-criteria",
+          "provenance": "reported",
+          "note": "Projects launch on solution-shaped asks without a pre-build baseline, sponsor sign-off, or named post-handover owner."
+        },
+        {
+          "id": "missing-workflow-discovery",
+          "provenance": "reported",
+          "note": "Teams rely on sponsor asks instead of sitting with frontline users to observe actual decisions and workflows."
+        },
+        {
+          "id": "wrong-ai-vs-code-boundary",
+          "provenance": "reported",
+          "note": "Teams ask models to handle rule-based decisions such as permissions, approvals, and calculations that belong in code."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "signed-charter-and-baseline",
+          "fix_status": "suggested",
+          "note": "Require a signed one-page engagement brief locking the pre-build baseline, decision date, named handover owner, and out-of-scope lines before coding."
+        },
+        {
+          "id": "frontline-workflow-rehearsal",
+          "fix_status": "suggested",
+          "note": "Replay the last real case directly with operators and inspect twenty real data rows to verify workflows before building."
+        },
+        {
+          "id": "conventional-code-or-process-fix",
+          "fix_status": "suggested",
+          "note": "Keep rule-based permissions, approvals, and calculations in deterministic code and launch without ML when simple code suffices."
+        }
+      ],
+      "eval_tests": [
+        "Verify sponsor has signed the one-page brief with baseline metrics, review date, and exclusions before coding.",
+        "Verify twenty real data rows and one agreed definition exist for every required metric before build kickoff.",
+        "Confirm named data owners, security approvers, and a post-handover owner are assigned in week one."
+      ],
+      "constraints": [
+        "Do not start coding before measuring the pre-AI baseline and getting sponsor signature on scope.",
+        "Keep rule-based decisions including permissions, approvals, and calculations in deterministic code.",
+        "Include all five stakeholder groups including data owners and security in week-one discovery."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "discovery-scoping",
+      "severity": "high",
+      "extraction_confidence": 0.85
+    },
+    {
       "id": "e2open-demand-sensing-fva",
       "title": "When planners made the forecast worse",
       "org": "e2open",
@@ -57897,6 +57494,73 @@
       "earliest_detection_phase": "evaluation-hardening",
       "severity": "high",
       "extraction_confidence": 0.88
+    },
+    {
+      "id": "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
+      "title": "14-Day Rescue Playbook for Failing Enterprise AI Pilots",
+      "org": "Independent Engineering",
+      "tier": "T4",
+      "date": "2026-09-02",
+      "deployment_cluster": "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
+      "workflow": "Enterprise AI pilot processing legacy ERP and PostgreSQL transactions against business rules",
+      "failure_mode": "Stalled enterprise AI pilots failed on corrupt legacy tables, violated unspoken business policies, lacked deterministic checks, and triggered compliance blocks and operator resistance.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [
+        "postgres"
+      ],
+      "software_types": [
+        "agentic-workflow"
+      ],
+      "root_causes": [
+        {
+          "id": "fragile-legacy-integration",
+          "provenance": "reported",
+          "note": "Legacy ERP and PostgreSQL tables contained null byte corruptions and mixed date encodings absent from clean staging JSON."
+        },
+        {
+          "id": "undefined-business-semantics",
+          "provenance": "reported",
+          "note": "Unspoken business policies such as payout limits and deductible rules were never encoded in the pipeline."
+        },
+        {
+          "id": "missing-deterministic-validation",
+          "provenance": "reported",
+          "note": "Unconstrained LLM outputs bypassed deterministic invariant validation, causing compliance to block rollout."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "deterministic-pre-execution-validator",
+          "fix_status": "implemented",
+          "note": "Added deterministic invariant gates enforcing payout and deductible rules before any model output could proceed."
+        },
+        {
+          "id": "human-exception-routing",
+          "fix_status": "implemented",
+          "note": "Built an operator review UI pre-filling compliant fields and highlighting ambiguities, cutting review from 18 to 1.8 minutes."
+        },
+        {
+          "id": "staged-integration-and-shadow-mode",
+          "fix_status": "implemented",
+          "note": "Ran 48-hour shadow validation across 10,000 live operations before stepping canary traffic from 20 to 50 to 100 percent."
+        }
+      ],
+      "eval_tests": [
+        "Run held-out historical ERP transactions with null bytes and mixed date encodings and verify clean parsing without crashes.",
+        "Submit model outputs violating payout or deductible invariants and confirm deterministic gates block delivery and route to review.",
+        "Compare 48-hour shadow-mode outputs against human operator decisions and verify canary telemetry before each traffic increase."
+      ],
+      "constraints": [
+        "Test real historical production transactions instead of trusting clean staging JSON or synthetic benchmarks.",
+        "Enforce mandatory business invariants in deterministic code outside the model before execution.",
+        "Route ambiguous cases to a fast human review UI and validate 48-hour shadow parity before canary expansion."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "discovery-scoping",
+      "severity": "high",
+      "extraction_confidence": 0.95
     },
     {
       "id": "thomson-reuters-cocounsel-capability-confidence",
@@ -57970,6 +57634,71 @@
       "earliest_detection_phase": "discovery-scoping",
       "severity": "medium",
       "extraction_confidence": 0.88
+    },
+    {
+      "id": "databricks-document-intelligence-pushing-the-frontier-for",
+      "title": "Handling long documents and large outputs in Databricks document extraction",
+      "org": "Databricks",
+      "tier": "T4",
+      "date": "2026-08-18",
+      "deployment_cluster": "databricks-document-intelligence",
+      "workflow": "Extracting structured fields from long, dense enterprise documents",
+      "failure_mode": "Cross-page references were missed, long outputs truncated and merged results broke the requested schema.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [
+        "databricks-lakehouse"
+      ],
+      "software_types": [
+        "document-extraction-idp",
+        "agentic-workflow"
+      ],
+      "root_causes": [
+        {
+          "id": "model-reasoning-or-context-limit",
+          "provenance": "reported",
+          "note": "Long documents exceed context limits and large outputs truncate."
+        },
+        {
+          "id": "unstructured-layout-loss",
+          "provenance": "inferred",
+          "note": "Chunking separated related content across a document."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "task-decomposition-and-model-distillation",
+          "fix_status": "implemented",
+          "note": "Finetuned extraction models with parallel subagents."
+        },
+        {
+          "id": "fault-isolation-and-queue-design",
+          "fix_status": "implemented",
+          "note": "Intermediate results are preserved and reconciled."
+        },
+        {
+          "id": "deterministic-pre-execution-validator",
+          "fix_status": "suggested",
+          "note": "Check merged output against the schema and expected line item counts."
+        }
+      ],
+      "eval_tests": [
+        "Extract an invoice with thousands of line items and assert the item count matches.",
+        "Resolve a term redefined many pages later and compare with ground truth.",
+        "Assert every final output conforms to the requested schema."
+      ],
+      "constraints": [
+        "Documents in the benchmark reach up to 2,000 pages.",
+        "Schemas can exceed 300 nested fields."
+      ],
+      "custom_glue_built": [
+        "Agent harness that decomposes extraction, runs subagents in parallel and merges results",
+        "Custom finetuned document extraction models"
+      ],
+      "earliest_detection_phase": "evaluation-hardening",
+      "severity": "medium",
+      "extraction_confidence": 0.8
     },
     {
       "id": "x-ando_w-2075468963098546520",
@@ -58067,6 +57796,77 @@
       "earliest_detection_phase": "security-governance",
       "severity": "critical",
       "extraction_confidence": 0.95
+    },
+    {
+      "id": "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
+      "title": "Stop Runaway Amazon Bedrock Agent Loops and Cost Spikes",
+      "org": "AWS",
+      "tier": "T4",
+      "date": "2026-06-26",
+      "deployment_cluster": "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
+      "workflow": "Autonomous Amazon Bedrock agent tool execution and session lifecycle",
+      "failure_mode": "Bedrock agents retried malformed tool calls with growing context and ran after user disconnect, driving runaway token cost spikes.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [
+        "aws-bedrock-agentcore",
+        "aws-bedrock",
+        "anthropic-claude",
+        "slack"
+      ],
+      "software_types": [
+        "agentic-workflow",
+        "agent-security-guardrails"
+      ],
+      "root_causes": [
+        {
+          "id": "unbounded-agent-loops-or-routing",
+          "provenance": "reported",
+          "note": "Agent treated failed tool calls as reasoning tasks to retry, compounding context tokens while disconnected sessions kept running."
+        },
+        {
+          "id": "wrong-ai-vs-code-boundary",
+          "provenance": "inferred",
+          "note": "Relying on the LLM execution layer or fixed internal retries to self-regulate loops failed to bound autonomous runs."
+        },
+        {
+          "id": "missing-day2-ownership-and-rollback",
+          "provenance": "inferred",
+          "note": "Absence of CloudWatch invocation alarms, budget alerts, and idle kill timeouts allowed runaway cost spikes to grow unchecked."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "budget-caps-loop-breakers-and-routing",
+          "fix_status": "suggested",
+          "note": "Wrap Bedrock invocation in an external runtime monitor enforcing max turns, USD/token budgets, tool timeouts, and retry limits."
+        },
+        {
+          "id": "day2-owner-runbook-and-kill-switch",
+          "fix_status": "suggested",
+          "note": "Set low idle session timeouts, CloudWatch alarms on repeated calls, and AWS Budgets cost anomaly alerts by project tag."
+        },
+        {
+          "id": "least-privilege-task-scoping",
+          "fix_status": "suggested",
+          "note": "Require explicit human approval before executing expensive or irreversible tool actions."
+        }
+      ],
+      "eval_tests": [
+        "Inject malformed tool error responses and verify the external supervisor halts execution at the configured turn or retry cap.",
+        "Verify the runtime supervisor terminates the session when token or USD spend reaches the configured ceiling.",
+        "Simulate user browser disconnect and verify the session terminates automatically at the low idle timeout."
+      ],
+      "constraints": [
+        "Enforce turn limits, token budgets, and retry caps outside the LLM execution layer.",
+        "Configure tool timeouts and low idle session timeouts so orphaned sessions cannot keep planning.",
+        "Gate expensive or irreversible tool calls behind human approval and tag-scoped budget alerts."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "prototype-poc",
+      "severity": "high",
+      "extraction_confidence": 0.92
     },
     {
       "id": "routing-and-guardrails-after-a-705-day-of-llm-spend",
@@ -58686,6 +58486,73 @@
       "extraction_confidence": 0.93
     },
     {
+      "id": "hive-ooda-agent-framework-for-erp-automation",
+      "title": "Hive: OODA agent framework for ERP automation in construction",
+      "org": "Aden",
+      "tier": "T4",
+      "date": "2026-02-11",
+      "deployment_cluster": "hive-ooda-agent-framework-for-erp-automation",
+      "workflow": "Construction ERP purchase order and invoice reconciliation automation",
+      "failure_mode": "Synchronous chat/DAG agents, UI automation, and single-call inference entered infinite loops and broke on messy ERP errors",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [
+        "langchain",
+        "mcp",
+        "bigquery",
+        "langgraph",
+        "github",
+        "azure"
+      ],
+      "software_types": [
+        "agentic-workflow",
+        "finance-ap-automation",
+        "payment-reconciliation"
+      ],
+      "root_causes": [
+        {
+          "id": "fragile-legacy-integration",
+          "provenance": "reported",
+          "note": "UI-based computer use broke on UI changes and synchronous DAGs crashed on messy asynchronous ERP states."
+        },
+        {
+          "id": "unbounded-agent-loops-or-routing",
+          "provenance": "reported",
+          "note": "Agents entered infinite loops on repeated action failures with no mechanism forcing a strategy shift."
+        },
+        {
+          "id": "model-reasoning-or-context-limit",
+          "provenance": "reported",
+          "note": "Single stochastic inference calls were not reliable enough for production ERP reconciliation."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "budget-caps-loop-breakers-and-routing",
+          "fix_status": "implemented",
+          "note": "Added a failure threshold forcing a strategy shift after 3 failed actions to break infinite loops."
+        },
+        {
+          "id": "task-decomposition-and-model-distillation",
+          "fix_status": "implemented",
+          "note": "Replaced static DAGs with an OODA loop generating runtime code and a Best-of-3 verification loop over inference."
+        }
+      ],
+      "eval_tests": [
+        "Given a repeated tool failure occurring 3 times, the stress threshold triggers a strategy shift rather than an infinite loop.",
+        "Given an ERP API exception, the harness serializes the stack trace as an observation without crashing the long-running workflow."
+      ],
+      "constraints": [
+        "Use headless ERP APIs instead of brittle screenshot-based UI automation for production reconciliation.",
+        "Enforce hard failure thresholds and cost ceilings on reflection and Best-of-3 verification loops."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "prototype-poc",
+      "severity": "high",
+      "extraction_confidence": 0.85
+    },
+    {
       "id": "ai-cobol-to-java-migration-failed-on-hidden-copybook",
       "title": "AI COBOL to Java Migration Failed on Hidden COPYBOOK Dependency; Knowledge Graph Fix",
       "org": "Veriprajna",
@@ -58959,6 +58826,74 @@
       "extraction_confidence": 0.9
     },
     {
+      "id": "zingle-ai-code-reviewer-for-data-teams-catches-cost",
+      "title": "Zingle AI code reviewer for data teams catches cost and lineage risks in PRs",
+      "org": "Zingle",
+      "tier": "T4",
+      "date": "2025-11-14",
+      "deployment_cluster": "zingle-ai-code-reviewer-for-data-teams-catches-cost",
+      "workflow": "Reviewing high-volume SQL, dbt, Airflow, and Spark pull requests",
+      "failure_mode": "AI-assisted coding overwhelmed manual review of 60+ weekly dbt PRs, letting syntactically valid SQL merge and trigger a $50k Snowflake full-refresh bill.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [
+        "snowflake",
+        "dbt",
+        "airflow",
+        "github"
+      ],
+      "software_types": [
+        "code-engineering-ai"
+      ],
+      "root_causes": [
+        {
+          "id": "missing-deterministic-validation",
+          "provenance": "reported",
+          "note": "Code reviews checked SQL syntax without pre-merge warehouse cost estimation, sandbox data diffs, or lineage impact checks."
+        },
+        {
+          "id": "missing-sme-feedback-loop",
+          "provenance": "reported",
+          "note": "Senior data engineers lacked capacity to review 60+ weekly PRs as AI-assisted coding increased volume, forcing minimal reviews."
+        },
+        {
+          "id": "undefined-business-semantics",
+          "provenance": "inferred",
+          "note": "Missing checks for merge keys, table cardinality, and downstream model lineage allowed costly full refreshes and broken dashboards."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "deterministic-pre-execution-validator",
+          "fix_status": "implemented",
+          "note": "Built pre-merge SQL parsing, warehouse cost estimation, and governance rules for PII, docs, ownership, and merge keys."
+        },
+        {
+          "id": "staged-integration-and-shadow-mode",
+          "fix_status": "implemented",
+          "note": "Executed changed SQL in a safe sandbox to compare real data diffs for duplicate rows, row growth, and exploding joins before merge."
+        },
+        {
+          "id": "verified-semantic-layer-and-rules",
+          "fix_status": "implemented",
+          "note": "Traced column and model lineage to downstream dashboards and notified affected owners before merging changes."
+        }
+      ],
+      "eval_tests": [
+        "Run changed dbt and SQL models in a sandbox and check data diffs for unexpected row growth or duplicate rows before merge.",
+        "Estimate bytes scanned and compute cost on every PR and verify downstream dashboard lineage owners are notified."
+      ],
+      "constraints": [
+        "Block or flag PRs that trigger full refreshes on large tables or break downstream dashboard lineage.",
+        "Enforce data-quality governance checks for PII, merge keys, ownership, and documentation on every data PR."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "evaluation-hardening",
+      "severity": "high",
+      "extraction_confidence": 0.9
+    },
+    {
       "id": "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
       "title": "LangChain Rebuilt Its Chatbot Using Docs, Knowledge Base, and Codebase Subagents",
       "org": "LangChain",
@@ -59033,6 +58968,71 @@
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.95
+    },
+    {
+      "id": "insurance-thought-leadership-underwriting-claims-trust",
+      "title": "What insurers learn from exceptions in claims processing",
+      "org": "Insurance Thought Leadership",
+      "tier": "T4",
+      "date": "2025-09-11",
+      "deployment_cluster": "insurance-thought-leadership-underwriting-claims-trust",
+      "workflow": "Commercial P&C insurance underwriting scoring and claims document triage",
+      "failure_mode": "Opaque AI underwriting scores with no factor context, overrides, or workflow embedding stalled rollout for months",
+      "industries": [
+        "insurance"
+      ],
+      "platforms": [],
+      "software_types": [
+        "underwriting-assistant",
+        "benefits-claims-processing",
+        "document-extraction-idp"
+      ],
+      "root_causes": [
+        {
+          "id": "missing-workflow-discovery",
+          "provenance": "inferred",
+          "note": "Pilot delivered raw scores outside underwriters' existing tools without factor explanations or override paths."
+        },
+        {
+          "id": "missing-sme-feedback-loop",
+          "provenance": "inferred",
+          "note": "Initial rollout lacked a visible feedback loop from underwriter overrides and exceptions back into model refinement."
+        },
+        {
+          "id": "wrong-latency-or-metric-instrumentation",
+          "provenance": "reported",
+          "note": "Leadership focused on ROI metrics instead of measuring pre-AI baselines, daily usage, and override frequency."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "human-exception-routing",
+          "fix_status": "implemented",
+          "note": "Added factor explanations, underwriter override controls, and decision audit trails embedded directly inside existing tools."
+        },
+        {
+          "id": "live-drift-and-override-monitoring",
+          "fix_status": "implemented",
+          "note": "Measured pre-AI baselines alongside ongoing usage rates and underwriter override frequency with customers."
+        },
+        {
+          "id": "contracted-sme-grading-cadence",
+          "fix_status": "implemented",
+          "note": "Collected practitioner feedback from overrides and exceptions to refine models visibly over time."
+        }
+      ],
+      "eval_tests": [
+        "Given an AI underwriting score, the interface displays top contributing factors and logs any underwriter override with an audit trail.",
+        "Given a claim submission document, NLP extraction populates triage fields inside the adjuster's existing workflow tool."
+      ],
+      "constraints": [
+        "Embed explanations, override controls, and audit trails inside existing underwriting tools before pilot launch.",
+        "Instrument pre-AI baseline cycle times, adoption usage, and override frequency rather than tracking abstract ROI alone."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "discovery-scoping",
+      "severity": "high",
+      "extraction_confidence": 0.85
     },
     {
       "id": "teaching-databricks-genie-field-jargon-for-plant-operators",
@@ -63786,5 +63786,5 @@
       "extraction_confidence": 0.85
     }
   ],
-  "generated_at": "2026-12-31T12:46:26+00:00"
+  "generated_at": "2026-12-31T12:47:48+00:00"
 }

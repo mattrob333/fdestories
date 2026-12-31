@@ -11,10 +11,10 @@ problem_types: ["data-quality-silos", "hallucination-reliability", "evaluation-m
 software_types: ["agentic-workflow"]
 platforms_used: ["postgres"]
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration", "evaluation-hardening"]
-summary: "The author describes a 14-day rescue protocol for stalled enterprise AI pilots. The protocol uses real transaction triage, deterministic invariant gates, operator review, and canary cutover. The author reports production success rose from 68.2% to 99.4% in 14 days."
+summary: "A generic practitioner rescue guide with no named customer outlining a 14-day protocol for stalled enterprise AI pilots—transaction triage, deterministic invariant gates, operator review, and canary cutover—with unverified author-reported metrics."
 key_takeaways: ["Test with real production data before debating architecture.", "Encode business invariants outside the model.", "Keep a human in the loop for ambiguous cases.", "Use shadow mode and canary rollout to earn production trust."]
-evidence_tier: "T2"
-evidence_note: "Named author presents first-hand FDE rescue framework and results."
+evidence_tier: "T4"
+evidence_note: "Generic practitioner rescue guide with no named customer; reported metrics (68.2% to 99.4%) are self-reported and unverified."
 usage_rights_status: "unknown"
 training_eligible: false
 assumption_vs_reality: "The team expected clean staging data and model accuracy to prove readiness. Production data, unspoken business rules, and compliance concerns caused failures instead."
@@ -77,7 +77,7 @@ The author describes a 14-day rescue protocol for stalled enterprise AI pilots. 
 
 ## Evidence
 
-**T2** — Named author presents first-hand FDE rescue framework and results.
+**T4** — Generic practitioner rescue guide with no named customer; reported metrics (68.2% to 99.4%) are self-reported and unverified.
 
 ## Source
 

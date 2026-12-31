@@ -7144,50 +7144,6 @@ Francisco Izaguirre of 11x states that TTFT is a model metric and perceived late
 
 ---
 
-### [Get the sponsor’s signature before the first build](https://fdestories.com/stories/abhinav-bhatia-fde-discovery)
-
-T2, horizontal-enterprise, pilot-scoping-pricing, stakeholder-alignment, evaluation-measurement, data-quality-silos, scope-creep, agentic-workflow, discovery-scoping, prototype-poc, data-integration
-
-Source: [Abhinav Bhatia](https://abhinavbhatia.co.uk/blogs/forward-deployed-engineering-part-2-discovery/) · 2026-10-20
-
-T2 — Bhatia’s example company and its figures are fictional. The one-to-three-week discovery process is his recommendation.
-
-
-
-#### Context
-
-Bhatia opens from partner work: projects struggle rarely because of the model, but because the team started building before anyone agreed what problem they were solving, for whom, and how they would know it worked. "A good prototype of the wrong thing is still the wrong thing." Discovery is defined as the work before building to find out which problem is worth solving and whether you can solve it — time-boxed (usually one to three weeks) and producing five things the customer agrees to in writing, compiled into an engagement brief the sponsor signs before the build starts. The worked example, Acme Consumer Brands, is fictional throughout, with illustrative figures.
-
-#### What went wrong
-
-- **Asks name solutions.** "We want an AI agent that joins up marketing and supply" names a tool, not a person, cost or target.
-- **Missing stakeholder groups.** Data owners rarely attend kick-offs but hold the access needed in week two; five groups are needed: sponsor, users, data owners, security/risk, platform/IT.
-- **Metrics without baselines.** Without a pre-build baseline you can show the agent is fast but not that anything improved.
-- **Impressive first use cases.** Automatic replanning and new forecasting models look valuable but need approvals, months of data work, or no owner — the first use case should be high on both value and feasibility.
-
-#### How to respond
-
-- **Problem-statement questions.** "Tell me about the last time you needed this," "Show me" (sit with the user), "What would you do differently with the answer?", "How often, and how long?" — the last two convert complaints into costs and kill tool-shaped asks with no decision behind them.
-- **Metric tree.** Technical metrics (correct figures on golden questions, routing, p95 latency, cost per question) feed adoption metrics (weekly users, questions answered without an analyst, time to decision), which feed the business outcome (fewer lost sales). Every metric needs a baseline measured first.
-- **Four feasibility checks.** Data (see twenty real rows; one agreed definition per figure), access (who approves, user vs. agent identity, grant lead time), technical (models read/write language, code makes decisions — "Don't be afraid to launch a product without machine learning"), organisation (named owner after handover, users with test time, sponsor decision date). The weakest check sets the pace.
-- **Say no with an alternative.** No owner after handover, data that does not exist or cannot be read, no decision that changes, unmeasurable success, or a model asked to make a rule-based decision (permissions, approvals, calculations belong in code).
-
-#### Playbook steps
-
-1. Time-box discovery and set the decision date on day one.
-2. Meet all five stakeholder groups in week one; any blank is a risk.
-3. Run the eight data-and-access questions per source (where, owner/approver, one definition, freshness, personal/confidential data, user vs. agent identity, grant lead time, twenty real rows).
-4. Score candidates by value × weakest feasibility check, with owner/measurability as blockers; pick read-only first.
-5. Write the one-page brief — out-of-scope is its most useful line — and get the sponsor's signature before code.
-
-#### Key takeaways
-
-- Practitioner playbook; the method and templates are the evidence, the Acme numbers are explicitly made up and must not be cited as results.
-- "An ask names a solution, while a problem statement names who has the problem, what happens today, what it costs and what better looks like."
-- Interviewing only the sponsor yields the process as it should work; users show how it actually works.
-
----
-
 ### [How entry replay exposed COBOL-to-Java translation defects](https://fdestories.com/stories/certifying-repeatable-entry-replay-witnessesfor-cobol-to)
 
 T2, financial-services, legacy-code-modernization, evaluation-measurement, evaluation-hardening
@@ -9364,73 +9320,6 @@ The team built three coordinating agents for billing and collections email. A cl
 - Shadow mode and champions drove adoption more than technical features.
 
 - Parallel RPA proof enabled a clean SAP cutover.
-
----
-
-### [14-Day Rescue Playbook for Failing Enterprise AI Pilots](https://fdestories.com/stories/14-day-rescue-playbook-for-failing-enterprise-ai-pilots)
-
-T2, horizontal-enterprise, data-quality-silos, hallucination-reliability, evaluation-measurement, security-compliance-rbac, stakeholder-alignment, agentic-workflow, postgres, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
-
-Source: [Hassan Nazir](https://hassannazir.dev/blogs/the-fde-playbook-saving-failing-enterprise-ai-pilots) · 2026-09-02
-
-T2 — Named author presents first-hand FDE rescue framework and results.
-
-The team expected clean staging data and model accuracy to prove readiness. Production data, unspoken business rules, and compliance concerns caused failures instead.
-
-#### Context
-
-The author describes a 14-day rescue protocol for stalled enterprise AI pilots. The protocol uses real transaction triage, deterministic invariant gates, operator review, and canary cutover. The author reports production success rose from 68.2% to 99.4% in 14 days.
-
-#### What went wrong
-
-- **Production data differed from clean staging data.** — *Root cause:* Legacy tables contained null byte corruptions and mixed date encodings.
-- **Model outputs violated unspoken business policies.** — *Root cause:* Business rules were not encoded in the pipeline.
-- **Compliance blocked rollout indefinitely.** — *Root cause:* Unconstrained LLM outputs lacked deterministic validation.
-- **Operators feared extra manual cleanup work.** — *Root cause:* The design aimed for full autonomy without fast human review.
-
-#### How they fixed it
-
-- **Ran 500 real historical transactions and sorted failures into ingestion, hallucination, and policy buckets.** — It exposed real failure modes instead of synthetic benchmark results. Trade-off: Requires access to real production data and ground truth.
-- **Added deterministic invariant gates before model output proceeded.** — Validation enforced limits such as payout amount and deductible rules. Trade-off: Failed outputs route to fallback or operator review.
-- **Built an operator interface that pre-filled most of a case and highlighted ambiguity.** — Operators could approve or change one field quickly. Trade-off: Human approval remains required for ambiguous cases.
-- **Used 48-hour shadow mode, then canary rollout at 20%, 50%, and 100%.** — Live comparison reduced risk before full production use. Trade-off: Cutover requires telemetry proof before each increase.
-
-#### Measured outcomes and stack
-
-- **End-to-end success rate**: 68.2% → 99.4% *(first-hand)*
-- **Operator time per case**: 18 minutes → 1.8 minutes *(first-hand)*
-- **Failure share from data ingestion**: 40% *(first-hand)*
-- **Live operations in shadow validation**: 10,000 *(first-hand)*
-- **Stack:** models=n/a | orchestration/RAG=Deterministic invariant validation gates, Operator-in-the-loop review interface, Shadow mode and canary deployment | enterprise=ERP, PostgreSQL
-
-#### Playbook steps
-
-- Disable synthetic benchmarks and run 500 real historical transactions.
-- Classify failures as ingestion, semantic hallucination, or business rule divergence.
-- Add deterministic invariant gates and route failures to fallback or review.
-- Build a fast operator review interface for ambiguous fields.
-- Run shadow mode for 48 hours against human work.
-- Roll out by canary at 20%, 50%, then 100% after telemetry checks.
-- **Trap / anti-pattern:** Trusting clean staging JSON to predict production behavior.
-- **Trap / anti-pattern:** Treating 85% accuracy as production-ready.
-- **Trap / anti-pattern:** Relying on LLM confidence instead of invariant checks.
-- **Trap / anti-pattern:** Aiming for full autonomy before operators trust the tool.
-- **Trap / anti-pattern:** Holding alignment meetings instead of testing real data.
-- **Ask on scoping call:** What real historical transactions can prove ground truth?
-- **Ask on scoping call:** Which business rules must never be violated?
-- **Ask on scoping call:** What production data corruptions appear in legacy systems?
-- **Ask on scoping call:** Who reviews ambiguous cases, and how fast must review be?
-- **Ask on scoping call:** What telemetry proves safe canary expansion?
-
-#### Key takeaways
-
-- Test with real production data before debating architecture.
-
-- Encode business invariants outside the model.
-
-- Keep a human in the loop for ambiguous cases.
-
-- Use shadow mode and canary rollout to earn production trust.
 
 ---
 
@@ -11798,70 +11687,6 @@ Rule-based transpilers compile DML well but fail on procedural database objects.
 - Execution-based diffing is required to verify equivalence.
 
 - Closed-loop repair improves complex objects where single-shot methods fail.
-
----
-
-### [Stop Runaway Amazon Bedrock Agent Loops and Cost Spikes](https://fdestories.com/stories/stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes)
-
-T2, horizontal-enterprise, runaway-cost-loops, production-monitoring-drift, latency-cost, agentic-workflow, agent-security-guardrails, aws-bedrock-agentcore, aws-bedrock, anthropic-claude, slack, prototype-poc, evaluation-hardening, security-governance, production-rollout
-
-Source: [Binod Prasad Joshi](https://builder.aws.com/content/3FemiD2KFjeKbKBfOuXWze0ILIF/woke-up-to-a-dollar10000-aws-bill-how-to-stop-runaway-amazon-bedrock-agent-loops-before-they-drain-your-wallet) · 2026-06-26
-
-T2 — Named AWS community builder author presents first-hand engineering guidance and illustrative scenarios.
-
-The team expected a failed tool call to stop execution like a normal application error. Instead, the agent reasoned about the failure and retried, creating a costly multi-turn loop.
-
-#### Context
-
-Autonomous Bedrock agents can retry failed tool calls and keep running after users disconnect. Each retry adds history and token cost. The guide adds external turn limits, token budgets, timeouts, alarms, and human approval.
-
-
-
-- **Other tools mentioned:** Amazon CloudWatch, AWS Budgets, AWS Cost Explorer, Python
-
-#### What went wrong
-
-- **Agent retried malformed tool responses instead of stopping.** — *Root cause:* The LLM treated a failed tool call as a reasoning problem and reformulated the request.
-- **Context window grew with every failed iteration.** — *Root cause:* Previous steps, outputs, and errors were carried forward into short-term memory.
-- **Sessions continued after the user closed the browser.** — *Root cause:* Background planning continued until a platform timeout.
-
-#### How they fixed it
-
-- **Wrap agent invocation in a runtime monitor with max turns and max session budget in USD.** — The supervisor terminates execution outside the LLM when a threshold is crossed. Trade-off: Hard caps can stop legitimate long tasks.
-- **Set tool timeouts, retry limits, and low idle session timeouts.** — Each external call and session gets a bounded execution window. Trade-off: Tight limits may require task redesign.
-- **Add CloudWatch alarms, AWS Budgets alerts, and cost anomaly detection.** — Spikes in invocations, tokens, and repeated calls surface before the bill grows. Trade-off: Requires metric and tag setup before rollout.
-- **Require human approval before expensive or irreversible actions.** — Prevents repeated costly execution without oversight. Trade-off: Adds manual delay to high-cost workflows.
-
-#### Measured outcomes and stack
-
-- **Stack:** models=n/a | orchestration/RAG=Amazon Bedrock AgentCore, GuardedAgentRuntime supervisor wrapper | enterprise=External ERP API, Legacy vendor PDF processing
-
-#### Playbook steps
-
-- Set a hard maximum turn count per user prompt.
-- Set a hard token and USD budget per session.
-- Enforce tool timeouts and strict retry limits.
-- Configure a low idle runtime session timeout.
-- Alert on Bedrock invocation spikes and repeated tool calls.
-- Enable AWS Budgets alerts by project tag.
-- **Trap / anti-pattern:** Trusting an autonomous agent to monitor its own loops.
-- **Trap / anti-pattern:** Enforcing budget limits inside the LLM execution layer.
-- **Trap / anti-pattern:** Using fixed retry logic as the only control for reasoning agents.
-- **Trap / anti-pattern:** Leaving sessions open after the user disconnects.
-- **Ask on scoping call:** What is the maximum safe turn count and token budget per prompt?
-- **Ask on scoping call:** Which tool calls are expensive or irreversible?
-- **Ask on scoping call:** What idle timeout should end a session?
-- **Ask on scoping call:** Which CloudWatch metrics and budget thresholds trigger alerts?
-
-#### Key takeaways
-
-- Failed tool calls can become self-sustaining reasoning loops.
-
-- Context inflation compounds token cost on every retry.
-
-- Guardrails must sit outside the LLM execution layer.
-
-- Monitoring must track invocations, tokens, repeats, and session length.
 
 ---
 
@@ -15371,75 +15196,6 @@ The author replaced the single retriever with source-specific retrieval tools th
 
 ---
 
-### [Hive: OODA agent framework for ERP automation in construction](https://fdestories.com/stories/hive-ooda-agent-framework-for-erp-automation)
-
-T2, horizontal-enterprise, legacy-integration, hallucination-reliability, latency-cost, workflow-orchestration, runaway-cost-loops, agentic-workflow, finance-ap-automation, payment-reconciliation, langchain, mcp, bigquery, langgraph, github, azure, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
-
-Source: [vincentjiang](https://news.ycombinator.com/item?id=46979781) · 2026-02-11
-
-T2 — Named founder posts first-hand production experience from Aden ERP work.
-
-The team expected synchronous chat sessions and deterministic DAGs to handle real work. Production instead required headless, asynchronous services that recover from exceptions over weeks of business state.
-
-#### Context
-
-Aden built ERP automation for construction PO and invoice reconciliation over four years. Existing chat and DAG frameworks failed in production with brittle loops and messy data. Hive uses an OODA loop, treats exceptions as observations, and adds verification loops to trade latency and tokens for reliability.
-
-
-
-- **Other tools mentioned:** Hive, AutoGPT
-
-#### What went wrong
-
-- **Chat and DAG frameworks were brittle, looping, and halted on errors in production.** — *Root cause:* Synchronous session assumption and deterministic steps treated exceptions as crashes.
-- **General Computer Use automation was slow, expensive, and fragile to UI changes.** — *Root cause:* Screenshot-based UI interaction mimics human constraints instead of using headless APIs.
-- **Single inference calls were not reliable enough for production work.** — *Root cause:* Stochastic model output varied; one call could not guarantee correctness.
-- **Agents entered infinite loops on repeated failures.** — *Root cause:* No mechanism forced a strategy shift after repeated action failures.
-
-#### How to respond
-
-- **Catch exceptions, serialize the stack trace, and feed it back into the context window as an observation for reflection and retry.** — The author reported this loop alone solved about 70% of brittleness issues in ERP production. Trade-off: Higher latency and token cost.
-- **Replace hardcoded topology with an OODA loop: Observe, Orient, Decide by generating code at runtime, then Act.** — Topology emerges from task entropy and exceptions become new state instead of crashes. Trade-off: Dynamic decomposition is harder for humans to understand than static DAGs.
-- **Wrap an 80% accurate model in a Best-of-3 verification loop.** — A system of inference with k runs converges on correctness better than one inference. Trade-off: More latency and tokens for certainty.
-- **Add a Stress metric and neuroplasticity drop after an action fails 3 times to force a strategy shift.** — It addresses perseveration and infinite loops as a control mechanism. Trade-off: Persistence and measurability of stress state across sessions were questioned in comments.
-
-#### Measured outcomes and stack
-
-- **Brittleness issues solved by exception-as-observation loop**: about 70% *(first-hand)*
-- **Base model accuracy used in Best-of-3 example**: 80% accurate model → n/a *(first-hand)*
-- **Failures before stress-driven strategy shift**: 3x *(first-hand)*
-- **Stack:** models=n/a | orchestration/RAG=OODA loop, runtime code generation, Best-of-3 verification loop | enterprise=ERP, PO and invoice reconciliation
-
-#### Playbook steps
-
-- Build headless, API-first services instead of chat sessions for long-running work.
-- Catch exceptions and feed serialized errors back as observations for reflection.
-- Use an OODA loop to generate new code at runtime instead of hardcoding topology.
-- Wrap single calls in verification loops such as Best-of-3 to raise reliability.
-- Track repeated failures and force a strategy shift after a defined threshold.
-- **Trap / anti-pattern:** Assuming synchronous chat sessions can hold weeks of asynchronous business state.
-- **Trap / anti-pattern:** Using screenshot-based General Computer Use for production automation.
-- **Trap / anti-pattern:** Treating exceptions as terminal crashes in long-running agent pipelines.
-- **Trap / anti-pattern:** Relying on one inference call for correctness guarantees.
-- **Trap / anti-pattern:** Allowing reflection loops without cost or latency ceilings.
-- **Ask on scoping call:** How long does the task run and what state must persist if the session closes?
-- **Ask on scoping call:** Which APIs exist, or must the system fall back to UI automation?
-- **Ask on scoping call:** What is the acceptable latency and token budget for verification loops?
-- **Ask on scoping call:** How will correctness be judged across parallel runs?
-- **Ask on scoping call:** What hard ceilings bound reflection loops and runaway cost?
-
-#### Key takeaways
-
-- Treat exceptions as observations, not crashes, in production agents.
-
-- Headless API-first execution is more reliable than UI-based automation.
-
-- Reliability can be bought with compute budget through verification loops.
-
-- Repeated failures need an explicit mechanism to force a strategy shift.
-
----
-
 ### [Retrieval Pivot Attacks in Hybrid RAG: Vector Seeds to Graph Expansion Leakage](https://fdestories.com/stories/retrieval-pivot-attacks-in-hybrid-rag-vector-seeds)
 
 T2, horizontal-enterprise, security-compliance-rbac, data-quality-silos, evaluation-measurement, rag-enterprise-search, llm-evaluation-harness, langchain, llamaindex, github, kubernetes, discovery-scoping, evaluation-hardening, security-governance
@@ -16290,72 +16046,6 @@ The deployed system uses fuzzy matching and embeddings for recall, followed by c
 
 ---
 
-### [Zingle AI code reviewer for data teams catches cost and lineage risks in PRs](https://fdestories.com/stories/zingle-ai-code-reviewer-for-data-teams-catches-cost)
-
-T2, horizontal-enterprise, latency-cost, data-quality-silos, evaluation-measurement, code-engineering-ai, snowflake, dbt, airflow, github, discovery-scoping, prototype-poc, production-rollout
-
-Source: [UvrajSB](https://news.ycombinator.com/item?id=45931748) · 2025-11-14
-
-T2 — Named co-founders Anant and Atishay posted first-hand account on HN.
-
-The team expected senior engineers could review rising AI-assisted code volume. In reality, reviews slowed or PRs merged with minimal review, and one PR caused a $50k Snowflake bill.
-
-#### Context
-
-Zingle reviews SQL, dbt, Airflow, and Spark changes in GitHub PRs. It predicts warehouse cost, checks lineage, and flags data-quality and governance gaps. The founders built it after managing 60+ dbt PRs per week for an enterprise client.
-
-
-
-- **Other tools mentioned:** Zingle, Spark
-
-#### What went wrong
-
-- **Senior data engineers had limited time to review 60+ dbt PRs per week.** — *Root cause:* AI-assisted coding increased code volume while review capacity stayed fixed.
-- **A PR triggered repeated full refreshes on a large model.** — *Root cause:* Review missed the refresh behavior before merge.
-- **SQL changes looked correct in code review but became wrong or expensive at scale.** — *Root cause:* Review did not account for billing behavior, table sizes, lineage, and cardinality.
-
-#### How to respond
-
-- **Predict warehouse cost impact on every PR using bytes scanned, compute, and I/O estimates.** — Flags cost regressions before merge.
-- **Run new SQL in a safe sandbox and analyze real data diffs.** — Detects duplicate rows, row-growth, and exploding joins.
-- **Trace lineage to downstream models and dashboards and notify owners.** — Catches breakages such as a column rename affecting 14 dashboards.
-- **Enforce governance rules for PII, documentation, ownership, and merge keys.** — Flags missing data-quality checks and redundant tests.
-
-#### Measured outcomes and stack
-
-- **Warehouse cost**: 37% drop *(vendor-claimed)*
-- **Data incidents**: 75% fewer *(vendor-claimed)*
-- **SQL correctness confidence**: 65% → 95% *(vendor-claimed)*
-- **Model test coverage**: 45% → 90% *(vendor-claimed)*
-- **Review cycle time**: 4 days → 1.5 days *(vendor-claimed)*
-- **Mean time to resolve**: 10h → 3h *(vendor-claimed)*
-- **Stack:** models=n/a | orchestration/RAG=SQL parser, lineage graph engine, cost estimation engine, rules engine | enterprise=github, snowflake, dbt, airflow
-
-#### Playbook steps
-
-- Parse SQL to identify predicates, merge logic, and join risks.
-- Fetch warehouse metadata for table sizes, clustering, stats, and partitions.
-- Estimate warehouse cost impact before merge.
-- Run affected logic in a sandbox and compare data diffs.
-- Trace lineage and notify downstream owners.
-- Apply governance rules for tests, docs, ownership, and merge keys.
-- **Trap / anti-pattern:** Let PRs merge with minimal review to keep pace with volume.
-- **Trap / anti-pattern:** Slow all PRs with long manual review cycles.
-- **Trap / anti-pattern:** Judge SQL only by code correctness, not cost and lineage impact.
-- **Ask on scoping call:** How many data PRs per week need review?
-- **Ask on scoping call:** Which warehouse cost patterns cause the largest bills?
-- **Ask on scoping call:** Should the reviewer block PRs or run in advisory mode only?
-
-#### Key takeaways
-
-- Data PR review must check cost, lineage, and data behavior, not only syntax.
-
-- Sandbox execution reveals row-growth and duplicate-row risks static review misses.
-
-- Founders reported $2M+ in avoided costs across users, but figures are vendor-claimed.
-
----
-
 ### [DoorDash builds collaborative AI ecosystem from deterministic workflows to agents](https://fdestories.com/stories/doordash-builds-collaborative-ai-ecosystem)
 
 T2, horizontal-enterprise, data-quality-silos, evaluation-measurement, hallucination-reliability, latency-cost, agentic-workflow, text-to-sql-analytics, rag-enterprise-search, llm-evaluation-harness, snowflake, slack, jira, mcp, aws-bedrock, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
@@ -16820,50 +16510,6 @@ thoughtbot's team ran discovery sprints for healthcare and education clients —
 - First-hand practitioner account with tool scores that are the authors' judgments from specific sprints, not benchmarks.
 - The division of labor that worked: AI processes massive qualitative data and generates testable hypotheses; humans decide process vs. technology and carry empathy.
 - "Automated processes... are not worth the cost of a shallow understanding of the opportunities at hand."
-
----
-
-### [What insurers learn from exceptions in claims processing](https://fdestories.com/stories/insurance-thought-leadership-underwriting-claims-trust)
-
-T2, insurance, stakeholder-alignment, user-adoption-change-mgmt, hallucination-reliability, model-governance-mrm, underwriting-assistant, benefits-claims-processing, document-extraction-idp, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout, adoption-training
-
-Source: [Illia Pinchuk](https://www.insurancethoughtleadership.com/ai-machine-learning/lessons-ai-underwriting-and-claims) · 2025-09-11
-
-T2 — The implementer reports a four-week prototype followed by months of delay. Underwriters wanted to see what drove each score.
-
-
-
-#### Context
-
-Illia Pinchuk (founder of Bastivo and CEO of insurtech DICEUS) reports on AI adoption barriers in underwriting and claims from his firm's client work. The headline claim is that the most frequent blockers are not technological: underwriters hesitate to rely on AI scores and claims teams worry models will influence settlement decisions.
-
-#### What went wrong
-
-- **Trust, not technology, blocked rollout.** In a commercial P&C insurer pilot, the AI model was ready in four weeks, but rollout stalled for several months because underwriters did not trust scores without context.
-- **Fear of replacement.** Underwriting and claims specialists feared AI would replace them, not assist them.
-- **Measurement drift toward ROI.** Leadership wanted ROI; the author argues impact measurement should instead build credibility with daily users.
-- **Claims automation anxiety.** Claims teams worried about using models to affect settlement decisions.
-
-#### How they fixed it
-
-- **Explainability plus control:** showed the top factors influencing AI scores, allowed underwriters to override AI outputs, kept an audit trail of all recommendations and decisions, and embedded AI results in the tools underwriters already used. The partner supplied 4,000 historical data points to train the model.
-- **Position AI as helper, not rival**, and use NLP to extract data from claim-submission documents so claim managers had 25% more time for complex cases (DICEUS-reported).
-- **Close the feedback loop:** ask for feedback, refine models from it, and let people see their feedback improve the model — "trust accelerates".
-- **Measure baseline first, then usage and overrides:** current-state triage time, claim cycle time and loss ratios before AI; usage rate and override frequency with customers; look for early wins within one quarter to scale further.
-
-#### Playbook steps
-
-1. Build the explainability, override, audit-trail, and in-tool embedding features before launch, not after the stall.
-2. Train on a defined historical corpus (here, 4,000 data points) and show the factors behind each score.
-3. Frame the system as a triage/appetite/winnability advisor that saves time for final human decision-making.
-4. Instrument baseline, usage, and override frequency jointly with the customer; seek one-quarter early wins.
-5. Treat user feedback as model input and make its effect visible.
-
-#### Key takeaways
-
-- A technically ready model in four weeks still stalled for months without trust work.
-- Success comes from addressing adoption challenges and delivering measurable results, not from integrating complex algorithms alone.
-- Credibility with the people who use AI matters more than presenting ROI to leadership.
 
 ---
 
@@ -21483,35 +21129,6 @@ Expedia moved thresholds and configuration into each agent repository. A shared 
 
 ---
 
-### [Databricks routes coding sessions by cost and task difficulty](https://fdestories.com/stories/how-we-cut-our-coding-agent-costs-by-50-in-production)
-
-T3, horizontal-enterprise, model-routing-cost, evaluation-measurement, model-routing, code-engineering-ai, llm-evaluation-harness, claude-code, openai-codex, mcp, evaluation-hardening
-
-Source: [Databricks Engineering](https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router) · 2026-12-09
-
-T3 — The vendor announcement reports internal benchmark and crossover results. The largest savings applied to longer sessions.
-
-
-
-#### Context
-
-Databricks introduced Unity Gateway Smart Router to cut the cost of running coding agents on engineering work. The system routes requests over approved models across providers and supports Claude Code and Codex. Databricks evaluated it on internal session replays and in a live crossover study.
-
-#### What went wrong
-
-In the company's usage, 82% of sessions ran on a frontier model although Databricks estimated only 12% needed the most capable model. Fast model release cycles also meant that a fixed routing policy could become outdated. Public benchmarks alone offered an incomplete view of internal work involving tools and large codebases.
-
-#### How they fixed it
-
-Databricks converted real sessions into replayable tasks that preserved tool and MCP calls. A research agent loop proposed candidate routing strategies, which went through qualification before release. In a two-week crossover study with nearly 800 engineers, participants used routing for one week and worked without it for the other. The company reports that the longest sessions cost nearly half as much and that measured productivity and code quality did not decline.
-
-#### Key takeaways
-
-- Compare routing against fixed-model behavior on the same engineering tasks.
-- Measure savings by session length and track developer opt-outs.
-
----
-
 ### [Microsoft .NET team uses Copilot coding agent for dotnet/runtime fixes](https://fdestories.com/stories/microsoft-net-team-uses-copilot-coding-agent-for-dotnet)
 
 T3, horizontal-enterprise, evaluation-measurement, latency-cost, model-capability-gaps, handoff-maintainability, code-engineering-ai, github, anthropic-claude, prototype-poc, data-integration, evaluation-hardening, production-rollout
@@ -22624,36 +22241,6 @@ GSK Global Supply Chain moved Databricks Genie from proof-of-concept to producti
 - Benchmark every space change.
 
 - Trace hops to find latency sources.
-
----
-
-### [Handling long documents and large outputs in Databricks document extraction](https://fdestories.com/stories/databricks-document-intelligence-pushing-the-frontier-for)
-
-T3, horizontal-enterprise, unstructured-documents, model-capability-gaps, latency-cost, document-extraction-idp, agentic-workflow, databricks-lakehouse, data-integration, evaluation-hardening, production-rollout
-
-Source: [Jane Zhang, Arnav Singhvi, Ivan Zhou, Archika Dogra, Matthew Ding, Nihit Desai](https://www.databricks.com/blog/databricks-document-intelligence-pushing-frontier-complex-document-extraction) · 2026-08-18
-
-T3 — A vendor product announcement with self-reported benchmarks on about 9,000 documents. Ten of the benchmark datasets are internal.
-
-
-
-#### Context
-
-Databricks Document Intelligence turns unstructured documents into structured data for production pipelines. Databricks names customers such as Panasonic, EY-Parthenon and Intercontinental Exchange. Working with customers, the team identified extraction problems where single model or rules-based solutions fell short.
-
-#### What went wrong
-
-Clauses far apart in a long lease or agreement were not resolved against each other. Invoices and bills of lading with thousands of line items had fields dropped or truncated. Reasoning-heavy schemas applied logic inconsistently. In chunk-and-merge baselines on long documents, the team observed chunk timeouts, truncated outputs and incomplete final merges that did not match the requested schema.
-
-#### How they fixed it
-
-The team trained custom extraction models on benchmarks built from difficult customer workloads and wrapped them in an agent harness that semantically decomposes large jobs, runs subtasks in parallel, preserves intermediate results and reconciles them into one structured output. This shipped as Precision Mode in the ai_extract function and the Information Extraction UI. Across its benchmarks Databricks reports 94.7% accuracy, seven points above the strongest chunk-and-merge baseline it tested.
-
-#### Key takeaways
-
-- Test extraction on the longest documents and largest outputs, where truncation appears.
-- Decompose large jobs, keep intermediate results and reconcile into one schema.
-- Benchmark against chunk-and-merge as well as single model calls.
 
 ---
 
@@ -25689,6 +25276,35 @@ Outshift's Internet of Cognition team studied multi-agent systems over the past 
 
 ---
 
+### [Databricks routes coding sessions by cost and task difficulty](https://fdestories.com/stories/how-we-cut-our-coding-agent-costs-by-50-in-production)
+
+T4, horizontal-enterprise, model-routing-cost, evaluation-measurement, model-routing, code-engineering-ai, llm-evaluation-harness, claude-code, openai-codex, mcp, evaluation-hardening
+
+Source: [Databricks Engineering](https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router) · 2026-12-09
+
+T4 — The vendor announcement reports internal benchmark and crossover results. The largest savings applied to longer sessions.
+
+
+
+#### Context
+
+Databricks introduced Unity Gateway Smart Router to cut the cost of running coding agents on engineering work. The system routes requests over approved models across providers and supports Claude Code and Codex. Databricks evaluated it on internal session replays and in a live crossover study.
+
+#### What went wrong
+
+In the company's usage, 82% of sessions ran on a frontier model although Databricks estimated only 12% needed the most capable model. Fast model release cycles also meant that a fixed routing policy could become outdated. Public benchmarks alone offered an incomplete view of internal work involving tools and large codebases.
+
+#### How they fixed it
+
+Databricks converted real sessions into replayable tasks that preserved tool and MCP calls. A research agent loop proposed candidate routing strategies, which went through qualification before release. In a two-week crossover study with nearly 800 engineers, participants used routing for one week and worked without it for the other. The company reports that the longest sessions cost nearly half as much and that measured productivity and code quality did not decline.
+
+#### Key takeaways
+
+- Compare routing against fixed-model behavior on the same engineering tasks.
+- Measure savings by session length and track developer opt-outs.
+
+---
+
 ### [AI Agent Cost $0.90 Per Run Reduced to $0.12 With Model Tiering and Budgets](https://fdestories.com/stories/ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model)
 
 T4, horizontal-enterprise, runaway-cost-loops, latency-cost, evaluation-measurement, agentic-workflow, model-routing, llm-caching, llm-evaluation-harness, anthropic-claude, mcp, prototype-poc, evaluation-hardening, production-rollout
@@ -25974,6 +25590,50 @@ Enveda built CDP to quality-check executed batch records against master batch re
 
 ---
 
+### [Get the sponsor’s signature before the first build](https://fdestories.com/stories/abhinav-bhatia-fde-discovery)
+
+T4, horizontal-enterprise, pilot-scoping-pricing, stakeholder-alignment, evaluation-measurement, data-quality-silos, scope-creep, agentic-workflow, discovery-scoping, prototype-poc, data-integration
+
+Source: [Abhinav Bhatia](https://abhinavbhatia.co.uk/blogs/forward-deployed-engineering-part-2-discovery/) · 2026-10-20
+
+T4 — Practitioner discovery guide whose example company and figures are explicitly fictional. The one-to-three-week discovery process is the author's recommendation.
+
+
+
+#### Context
+
+Bhatia opens from partner work: projects struggle rarely because of the model, but because the team started building before anyone agreed what problem they were solving, for whom, and how they would know it worked. "A good prototype of the wrong thing is still the wrong thing." Discovery is defined as the work before building to find out which problem is worth solving and whether you can solve it — time-boxed (usually one to three weeks) and producing five things the customer agrees to in writing, compiled into an engagement brief the sponsor signs before the build starts. The worked example, Acme Consumer Brands, is fictional throughout, with illustrative figures.
+
+#### What went wrong
+
+- **Asks name solutions.** "We want an AI agent that joins up marketing and supply" names a tool, not a person, cost or target.
+- **Missing stakeholder groups.** Data owners rarely attend kick-offs but hold the access needed in week two; five groups are needed: sponsor, users, data owners, security/risk, platform/IT.
+- **Metrics without baselines.** Without a pre-build baseline you can show the agent is fast but not that anything improved.
+- **Impressive first use cases.** Automatic replanning and new forecasting models look valuable but need approvals, months of data work, or no owner — the first use case should be high on both value and feasibility.
+
+#### How to respond
+
+- **Problem-statement questions.** "Tell me about the last time you needed this," "Show me" (sit with the user), "What would you do differently with the answer?", "How often, and how long?" — the last two convert complaints into costs and kill tool-shaped asks with no decision behind them.
+- **Metric tree.** Technical metrics (correct figures on golden questions, routing, p95 latency, cost per question) feed adoption metrics (weekly users, questions answered without an analyst, time to decision), which feed the business outcome (fewer lost sales). Every metric needs a baseline measured first.
+- **Four feasibility checks.** Data (see twenty real rows; one agreed definition per figure), access (who approves, user vs. agent identity, grant lead time), technical (models read/write language, code makes decisions — "Don't be afraid to launch a product without machine learning"), organisation (named owner after handover, users with test time, sponsor decision date). The weakest check sets the pace.
+- **Say no with an alternative.** No owner after handover, data that does not exist or cannot be read, no decision that changes, unmeasurable success, or a model asked to make a rule-based decision (permissions, approvals, calculations belong in code).
+
+#### Playbook steps
+
+1. Time-box discovery and set the decision date on day one.
+2. Meet all five stakeholder groups in week one; any blank is a risk.
+3. Run the eight data-and-access questions per source (where, owner/approver, one definition, freshness, personal/confidential data, user vs. agent identity, grant lead time, twenty real rows).
+4. Score candidates by value × weakest feasibility check, with owner/measurability as blockers; pick read-only first.
+5. Write the one-page brief — out-of-scope is its most useful line — and get the sponsor's signature before code.
+
+#### Key takeaways
+
+- Practitioner playbook; the method and templates are the evidence, the Acme numbers are explicitly made up and must not be cited as results.
+- "An ask names a solution, while a problem statement names who has the problem, what happens today, what it costs and what better looks like."
+- Interviewing only the sponsor yields the process as it should work; users show how it actually works.
+
+---
+
 ### [When planners made the forecast worse](https://fdestories.com/stories/e2open-demand-sensing-fva)
 
 T4, manufacturing, logistics-supply-chain, forecast-accuracy, evaluation-measurement, data-quality-silos, workflow-orchestration, user-adoption-change-mgmt, demand-sensing-forecasting, decision-intelligence-platform, e2open-demand-sensing, discovery-scoping, prototype-poc, data-integration, evaluation-hardening, production-rollout, adoption-training
@@ -26014,6 +25674,73 @@ e2open's September 28, 2026 case study describes an anonymized global industrial
 - Forecast Value Add turns 'should planners trust AI?' into a measurable discipline: compare baseline vs consensus against actual demand, segment by where judgment helps.
 - Targeted exception management — shifting effort from broad manual intervention to evidence-based exceptions — unlocks a 30–50% planner-productivity opportunity (vendor case-study estimate).
 - Governance, not model choice, is the deliverable: define when to trust AI and when business context should override the baseline.
+
+---
+
+### [14-Day Rescue Playbook for Failing Enterprise AI Pilots](https://fdestories.com/stories/14-day-rescue-playbook-for-failing-enterprise-ai-pilots)
+
+T4, horizontal-enterprise, data-quality-silos, hallucination-reliability, evaluation-measurement, security-compliance-rbac, stakeholder-alignment, agentic-workflow, postgres, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+
+Source: [Hassan Nazir](https://hassannazir.dev/blogs/the-fde-playbook-saving-failing-enterprise-ai-pilots) · 2026-09-02
+
+T4 — Generic practitioner rescue guide with no named customer; reported metrics (68.2% to 99.4%) are self-reported and unverified.
+
+The team expected clean staging data and model accuracy to prove readiness. Production data, unspoken business rules, and compliance concerns caused failures instead.
+
+#### Context
+
+The author describes a 14-day rescue protocol for stalled enterprise AI pilots. The protocol uses real transaction triage, deterministic invariant gates, operator review, and canary cutover. The author reports production success rose from 68.2% to 99.4% in 14 days.
+
+#### What went wrong
+
+- **Production data differed from clean staging data.** — *Root cause:* Legacy tables contained null byte corruptions and mixed date encodings.
+- **Model outputs violated unspoken business policies.** — *Root cause:* Business rules were not encoded in the pipeline.
+- **Compliance blocked rollout indefinitely.** — *Root cause:* Unconstrained LLM outputs lacked deterministic validation.
+- **Operators feared extra manual cleanup work.** — *Root cause:* The design aimed for full autonomy without fast human review.
+
+#### How they fixed it
+
+- **Ran 500 real historical transactions and sorted failures into ingestion, hallucination, and policy buckets.** — It exposed real failure modes instead of synthetic benchmark results. Trade-off: Requires access to real production data and ground truth.
+- **Added deterministic invariant gates before model output proceeded.** — Validation enforced limits such as payout amount and deductible rules. Trade-off: Failed outputs route to fallback or operator review.
+- **Built an operator interface that pre-filled most of a case and highlighted ambiguity.** — Operators could approve or change one field quickly. Trade-off: Human approval remains required for ambiguous cases.
+- **Used 48-hour shadow mode, then canary rollout at 20%, 50%, and 100%.** — Live comparison reduced risk before full production use. Trade-off: Cutover requires telemetry proof before each increase.
+
+#### Measured outcomes and stack
+
+- **End-to-end success rate**: 68.2% → 99.4% *(first-hand)*
+- **Operator time per case**: 18 minutes → 1.8 minutes *(first-hand)*
+- **Failure share from data ingestion**: 40% *(first-hand)*
+- **Live operations in shadow validation**: 10,000 *(first-hand)*
+- **Stack:** models=n/a | orchestration/RAG=Deterministic invariant validation gates, Operator-in-the-loop review interface, Shadow mode and canary deployment | enterprise=ERP, PostgreSQL
+
+#### Playbook steps
+
+- Disable synthetic benchmarks and run 500 real historical transactions.
+- Classify failures as ingestion, semantic hallucination, or business rule divergence.
+- Add deterministic invariant gates and route failures to fallback or review.
+- Build a fast operator review interface for ambiguous fields.
+- Run shadow mode for 48 hours against human work.
+- Roll out by canary at 20%, 50%, then 100% after telemetry checks.
+- **Trap / anti-pattern:** Trusting clean staging JSON to predict production behavior.
+- **Trap / anti-pattern:** Treating 85% accuracy as production-ready.
+- **Trap / anti-pattern:** Relying on LLM confidence instead of invariant checks.
+- **Trap / anti-pattern:** Aiming for full autonomy before operators trust the tool.
+- **Trap / anti-pattern:** Holding alignment meetings instead of testing real data.
+- **Ask on scoping call:** What real historical transactions can prove ground truth?
+- **Ask on scoping call:** Which business rules must never be violated?
+- **Ask on scoping call:** What production data corruptions appear in legacy systems?
+- **Ask on scoping call:** Who reviews ambiguous cases, and how fast must review be?
+- **Ask on scoping call:** What telemetry proves safe canary expansion?
+
+#### Key takeaways
+
+- Test with real production data before debating architecture.
+
+- Encode business invariants outside the model.
+
+- Keep a human in the loop for ambiguous cases.
+
+- Use shadow mode and canary rollout to earn production trust.
 
 ---
 
@@ -26059,6 +25786,36 @@ Thomson Reuters' blog (2026-08-21) traces CoCounsel from Casetext's March 1, 202
 - Early skills were mapped to moments of highest time pressure and error cost — timeline creation, document review, policy comparison, contract data extraction — not chosen for novelty.
 - The bar is built in from the start, not bolted on: 'easy verification, accuracy, and professional judgment gets built in from the start, not bolted on after the fact.'
 - 2026 shift: Claude SDK agentic harness lets professionals define an outcome and the system plans, delegates and orchestrates across tools/content — intent rather than instruction.
+
+---
+
+### [Handling long documents and large outputs in Databricks document extraction](https://fdestories.com/stories/databricks-document-intelligence-pushing-the-frontier-for)
+
+T4, horizontal-enterprise, unstructured-documents, model-capability-gaps, latency-cost, document-extraction-idp, agentic-workflow, databricks-lakehouse, data-integration, evaluation-hardening, production-rollout
+
+Source: [Jane Zhang, Arnav Singhvi, Ivan Zhou, Archika Dogra, Matthew Ding, Nihit Desai](https://www.databricks.com/blog/databricks-document-intelligence-pushing-frontier-complex-document-extraction) · 2026-08-18
+
+T4 — A vendor product announcement with self-reported benchmarks on about 9,000 documents. Ten of the benchmark datasets are internal.
+
+
+
+#### Context
+
+Databricks Document Intelligence turns unstructured documents into structured data for production pipelines. Databricks names customers such as Panasonic, EY-Parthenon and Intercontinental Exchange. Working with customers, the team identified extraction problems where single model or rules-based solutions fell short.
+
+#### What went wrong
+
+Clauses far apart in a long lease or agreement were not resolved against each other. Invoices and bills of lading with thousands of line items had fields dropped or truncated. Reasoning-heavy schemas applied logic inconsistently. In chunk-and-merge baselines on long documents, the team observed chunk timeouts, truncated outputs and incomplete final merges that did not match the requested schema.
+
+#### How they fixed it
+
+The team trained custom extraction models on benchmarks built from difficult customer workloads and wrapped them in an agent harness that semantically decomposes large jobs, runs subtasks in parallel, preserves intermediate results and reconciles them into one structured output. This shipped as Precision Mode in the ai_extract function and the Information Extraction UI. Across its benchmarks Databricks reports 94.7% accuracy, seven points above the strongest chunk-and-merge baseline it tested.
+
+#### Key takeaways
+
+- Test extraction on the longest documents and largest outputs, where truncation appears.
+- Decompose large jobs, keep intermediate results and reconcile into one schema.
+- Benchmark against chunk-and-merge as well as single model calls.
 
 ---
 
@@ -26162,6 +25919,70 @@ A friend's enterprise knowledge base leaked a compensation plan to a regular emp
 - Post-filtering does not guarantee unauthorized chunks stay out of model context.
 
 - Filter by ACL inside retrieval so top-k only holds authorized documents.
+
+---
+
+### [Stop Runaway Amazon Bedrock Agent Loops and Cost Spikes](https://fdestories.com/stories/stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes)
+
+T4, horizontal-enterprise, runaway-cost-loops, production-monitoring-drift, latency-cost, agentic-workflow, agent-security-guardrails, aws-bedrock-agentcore, aws-bedrock, anthropic-claude, slack, prototype-poc, evaluation-hardening, security-governance, production-rollout
+
+Source: [Binod Prasad Joshi](https://builder.aws.com/content/3FemiD2KFjeKbKBfOuXWze0ILIF/woke-up-to-a-dollar10000-aws-bill-how-to-stop-runaway-amazon-bedrock-agent-loops-before-they-drain-your-wallet) · 2026-06-26
+
+T4 — AWS community builder engineering guide with illustrative scenarios rather than a verified production incident.
+
+The team expected a failed tool call to stop execution like a normal application error. Instead, the agent reasoned about the failure and retried, creating a costly multi-turn loop.
+
+#### Context
+
+Autonomous Bedrock agents can retry failed tool calls and keep running after users disconnect. Each retry adds history and token cost. The guide adds external turn limits, token budgets, timeouts, alarms, and human approval.
+
+
+
+- **Other tools mentioned:** Amazon CloudWatch, AWS Budgets, AWS Cost Explorer, Python
+
+#### What went wrong
+
+- **Agent retried malformed tool responses instead of stopping.** — *Root cause:* The LLM treated a failed tool call as a reasoning problem and reformulated the request.
+- **Context window grew with every failed iteration.** — *Root cause:* Previous steps, outputs, and errors were carried forward into short-term memory.
+- **Sessions continued after the user closed the browser.** — *Root cause:* Background planning continued until a platform timeout.
+
+#### How they fixed it
+
+- **Wrap agent invocation in a runtime monitor with max turns and max session budget in USD.** — The supervisor terminates execution outside the LLM when a threshold is crossed. Trade-off: Hard caps can stop legitimate long tasks.
+- **Set tool timeouts, retry limits, and low idle session timeouts.** — Each external call and session gets a bounded execution window. Trade-off: Tight limits may require task redesign.
+- **Add CloudWatch alarms, AWS Budgets alerts, and cost anomaly detection.** — Spikes in invocations, tokens, and repeated calls surface before the bill grows. Trade-off: Requires metric and tag setup before rollout.
+- **Require human approval before expensive or irreversible actions.** — Prevents repeated costly execution without oversight. Trade-off: Adds manual delay to high-cost workflows.
+
+#### Measured outcomes and stack
+
+- **Stack:** models=n/a | orchestration/RAG=Amazon Bedrock AgentCore, GuardedAgentRuntime supervisor wrapper | enterprise=External ERP API, Legacy vendor PDF processing
+
+#### Playbook steps
+
+- Set a hard maximum turn count per user prompt.
+- Set a hard token and USD budget per session.
+- Enforce tool timeouts and strict retry limits.
+- Configure a low idle runtime session timeout.
+- Alert on Bedrock invocation spikes and repeated tool calls.
+- Enable AWS Budgets alerts by project tag.
+- **Trap / anti-pattern:** Trusting an autonomous agent to monitor its own loops.
+- **Trap / anti-pattern:** Enforcing budget limits inside the LLM execution layer.
+- **Trap / anti-pattern:** Using fixed retry logic as the only control for reasoning agents.
+- **Trap / anti-pattern:** Leaving sessions open after the user disconnects.
+- **Ask on scoping call:** What is the maximum safe turn count and token budget per prompt?
+- **Ask on scoping call:** Which tool calls are expensive or irreversible?
+- **Ask on scoping call:** What idle timeout should end a session?
+- **Ask on scoping call:** Which CloudWatch metrics and budget thresholds trigger alerts?
+
+#### Key takeaways
+
+- Failed tool calls can become self-sustaining reasoning loops.
+
+- Context inflation compounds token cost on every retry.
+
+- Guardrails must sit outside the LLM execution layer.
+
+- Monitoring must track invocations, tokens, repeats, and session length.
 
 ---
 
@@ -26749,6 +26570,75 @@ AWS Machine Learning Blog (February 26, 2026) argues the question is not 'should
 
 ---
 
+### [Hive: OODA agent framework for ERP automation in construction](https://fdestories.com/stories/hive-ooda-agent-framework-for-erp-automation)
+
+T4, horizontal-enterprise, legacy-integration, hallucination-reliability, latency-cost, workflow-orchestration, runaway-cost-loops, agentic-workflow, finance-ap-automation, payment-reconciliation, langchain, mcp, bigquery, langgraph, github, azure, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
+
+Source: [vincentjiang](https://news.ycombinator.com/item?id=46979781) · 2026-02-11
+
+T4 — Show HN framework launch post by Aden's founder drawing on four years of self-reported ERP automation work.
+
+The team expected synchronous chat sessions and deterministic DAGs to handle real work. Production instead required headless, asynchronous services that recover from exceptions over weeks of business state.
+
+#### Context
+
+Aden built ERP automation for construction PO and invoice reconciliation over four years. Existing chat and DAG frameworks failed in production with brittle loops and messy data. Hive uses an OODA loop, treats exceptions as observations, and adds verification loops to trade latency and tokens for reliability.
+
+
+
+- **Other tools mentioned:** Hive, AutoGPT
+
+#### What went wrong
+
+- **Chat and DAG frameworks were brittle, looping, and halted on errors in production.** — *Root cause:* Synchronous session assumption and deterministic steps treated exceptions as crashes.
+- **General Computer Use automation was slow, expensive, and fragile to UI changes.** — *Root cause:* Screenshot-based UI interaction mimics human constraints instead of using headless APIs.
+- **Single inference calls were not reliable enough for production work.** — *Root cause:* Stochastic model output varied; one call could not guarantee correctness.
+- **Agents entered infinite loops on repeated failures.** — *Root cause:* No mechanism forced a strategy shift after repeated action failures.
+
+#### How to respond
+
+- **Catch exceptions, serialize the stack trace, and feed it back into the context window as an observation for reflection and retry.** — The author reported this loop alone solved about 70% of brittleness issues in ERP production. Trade-off: Higher latency and token cost.
+- **Replace hardcoded topology with an OODA loop: Observe, Orient, Decide by generating code at runtime, then Act.** — Topology emerges from task entropy and exceptions become new state instead of crashes. Trade-off: Dynamic decomposition is harder for humans to understand than static DAGs.
+- **Wrap an 80% accurate model in a Best-of-3 verification loop.** — A system of inference with k runs converges on correctness better than one inference. Trade-off: More latency and tokens for certainty.
+- **Add a Stress metric and neuroplasticity drop after an action fails 3 times to force a strategy shift.** — It addresses perseveration and infinite loops as a control mechanism. Trade-off: Persistence and measurability of stress state across sessions were questioned in comments.
+
+#### Measured outcomes and stack
+
+- **Brittleness issues solved by exception-as-observation loop**: about 70% *(first-hand)*
+- **Base model accuracy used in Best-of-3 example**: 80% accurate model → n/a *(first-hand)*
+- **Failures before stress-driven strategy shift**: 3x *(first-hand)*
+- **Stack:** models=n/a | orchestration/RAG=OODA loop, runtime code generation, Best-of-3 verification loop | enterprise=ERP, PO and invoice reconciliation
+
+#### Playbook steps
+
+- Build headless, API-first services instead of chat sessions for long-running work.
+- Catch exceptions and feed serialized errors back as observations for reflection.
+- Use an OODA loop to generate new code at runtime instead of hardcoding topology.
+- Wrap single calls in verification loops such as Best-of-3 to raise reliability.
+- Track repeated failures and force a strategy shift after a defined threshold.
+- **Trap / anti-pattern:** Assuming synchronous chat sessions can hold weeks of asynchronous business state.
+- **Trap / anti-pattern:** Using screenshot-based General Computer Use for production automation.
+- **Trap / anti-pattern:** Treating exceptions as terminal crashes in long-running agent pipelines.
+- **Trap / anti-pattern:** Relying on one inference call for correctness guarantees.
+- **Trap / anti-pattern:** Allowing reflection loops without cost or latency ceilings.
+- **Ask on scoping call:** How long does the task run and what state must persist if the session closes?
+- **Ask on scoping call:** Which APIs exist, or must the system fall back to UI automation?
+- **Ask on scoping call:** What is the acceptable latency and token budget for verification loops?
+- **Ask on scoping call:** How will correctness be judged across parallel runs?
+- **Ask on scoping call:** What hard ceilings bound reflection loops and runaway cost?
+
+#### Key takeaways
+
+- Treat exceptions as observations, not crashes, in production agents.
+
+- Headless API-first execution is more reliable than UI-based automation.
+
+- Reliability can be bought with compute budget through verification loops.
+
+- Repeated failures need an explicit mechanism to force a strategy shift.
+
+---
+
 ### [AI COBOL to Java Migration Failed on Hidden COPYBOOK Dependency; Knowledge Graph Fix](https://fdestories.com/stories/ai-cobol-to-java-migration-failed-on-hidden-copybook)
 
 T4, financial-services, legacy-integration, legacy-code-modernization, hallucination-reliability, evaluation-measurement, handoff-maintainability, llm-evaluation-harness, openai-gpt-4, anthropic-claude, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
@@ -26975,6 +26865,72 @@ The post describes a reference design for LLM serving inside disconnected federa
 
 ---
 
+### [Zingle AI code reviewer for data teams catches cost and lineage risks in PRs](https://fdestories.com/stories/zingle-ai-code-reviewer-for-data-teams-catches-cost)
+
+T4, horizontal-enterprise, latency-cost, data-quality-silos, evaluation-measurement, code-engineering-ai, snowflake, dbt, airflow, github, discovery-scoping, prototype-poc, production-rollout
+
+Source: [UvrajSB](https://news.ycombinator.com/item?id=45931748) · 2025-11-14
+
+T4 — Show HN product launch post by named co-founders Anant and Atishay; reported savings are vendor-claimed with no independent verification.
+
+The team expected senior engineers could review rising AI-assisted code volume. In reality, reviews slowed or PRs merged with minimal review, and one PR caused a $50k Snowflake bill.
+
+#### Context
+
+Zingle reviews SQL, dbt, Airflow, and Spark changes in GitHub PRs. It predicts warehouse cost, checks lineage, and flags data-quality and governance gaps. The founders built it after managing 60+ dbt PRs per week for an enterprise client.
+
+
+
+- **Other tools mentioned:** Zingle, Spark
+
+#### What went wrong
+
+- **Senior data engineers had limited time to review 60+ dbt PRs per week.** — *Root cause:* AI-assisted coding increased code volume while review capacity stayed fixed.
+- **A PR triggered repeated full refreshes on a large model.** — *Root cause:* Review missed the refresh behavior before merge.
+- **SQL changes looked correct in code review but became wrong or expensive at scale.** — *Root cause:* Review did not account for billing behavior, table sizes, lineage, and cardinality.
+
+#### How to respond
+
+- **Predict warehouse cost impact on every PR using bytes scanned, compute, and I/O estimates.** — Flags cost regressions before merge.
+- **Run new SQL in a safe sandbox and analyze real data diffs.** — Detects duplicate rows, row-growth, and exploding joins.
+- **Trace lineage to downstream models and dashboards and notify owners.** — Catches breakages such as a column rename affecting 14 dashboards.
+- **Enforce governance rules for PII, documentation, ownership, and merge keys.** — Flags missing data-quality checks and redundant tests.
+
+#### Measured outcomes and stack
+
+- **Warehouse cost**: 37% drop *(vendor-claimed)*
+- **Data incidents**: 75% fewer *(vendor-claimed)*
+- **SQL correctness confidence**: 65% → 95% *(vendor-claimed)*
+- **Model test coverage**: 45% → 90% *(vendor-claimed)*
+- **Review cycle time**: 4 days → 1.5 days *(vendor-claimed)*
+- **Mean time to resolve**: 10h → 3h *(vendor-claimed)*
+- **Stack:** models=n/a | orchestration/RAG=SQL parser, lineage graph engine, cost estimation engine, rules engine | enterprise=github, snowflake, dbt, airflow
+
+#### Playbook steps
+
+- Parse SQL to identify predicates, merge logic, and join risks.
+- Fetch warehouse metadata for table sizes, clustering, stats, and partitions.
+- Estimate warehouse cost impact before merge.
+- Run affected logic in a sandbox and compare data diffs.
+- Trace lineage and notify downstream owners.
+- Apply governance rules for tests, docs, ownership, and merge keys.
+- **Trap / anti-pattern:** Let PRs merge with minimal review to keep pace with volume.
+- **Trap / anti-pattern:** Slow all PRs with long manual review cycles.
+- **Trap / anti-pattern:** Judge SQL only by code correctness, not cost and lineage impact.
+- **Ask on scoping call:** How many data PRs per week need review?
+- **Ask on scoping call:** Which warehouse cost patterns cause the largest bills?
+- **Ask on scoping call:** Should the reviewer block PRs or run in advisory mode only?
+
+#### Key takeaways
+
+- Data PR review must check cost, lineage, and data behavior, not only syntax.
+
+- Sandbox execution reveals row-growth and duplicate-row risks static review misses.
+
+- Founders reported $2M+ in avoided costs across users, but figures are vendor-claimed.
+
+---
+
 ### [LangChain Rebuilt Its Chatbot Using Docs, Knowledge Base, and Codebase Subagents](https://fdestories.com/stories/langchain-rebuilt-its-chatbot-using-docs-knowledge-base)
 
 T4, horizontal-enterprise, enterprise-search-permissions, evaluation-measurement, latency-cost, production-monitoring-drift, rag-enterprise-search, agentic-workflow, copilot-assistant, llm-evaluation-harness, langchain, langgraph, langsmith, anthropic-claude, openai, claude-code, google-gemini, notion-ai, discovery-scoping, prototype-poc, data-integration, evaluation-hardening
@@ -27034,6 +26990,50 @@ LangChain rebuilt chat.langchain.com after support engineers did not use the ori
 - Subagents prevent context bloat by filtering results before synthesis.
 
 - Model choice and tool-call discipline drive documentation Q&A speed.
+
+---
+
+### [What insurers learn from exceptions in claims processing](https://fdestories.com/stories/insurance-thought-leadership-underwriting-claims-trust)
+
+T4, insurance, stakeholder-alignment, user-adoption-change-mgmt, hallucination-reliability, model-governance-mrm, underwriting-assistant, benefits-claims-processing, document-extraction-idp, discovery-scoping, prototype-poc, evaluation-hardening, production-rollout, adoption-training
+
+Source: [Illia Pinchuk](https://www.insurancethoughtleadership.com/ai-machine-learning/lessons-ai-underwriting-and-claims) · 2025-09-11
+
+T4 — Vendor founder thought-leadership article citing unnamed insurer client work and DICEUS-reported figures.
+
+
+
+#### Context
+
+Illia Pinchuk (founder of Bastivo and CEO of insurtech DICEUS) reports on AI adoption barriers in underwriting and claims from his firm's client work. The headline claim is that the most frequent blockers are not technological: underwriters hesitate to rely on AI scores and claims teams worry models will influence settlement decisions.
+
+#### What went wrong
+
+- **Trust, not technology, blocked rollout.** In a commercial P&C insurer pilot, the AI model was ready in four weeks, but rollout stalled for several months because underwriters did not trust scores without context.
+- **Fear of replacement.** Underwriting and claims specialists feared AI would replace them, not assist them.
+- **Measurement drift toward ROI.** Leadership wanted ROI; the author argues impact measurement should instead build credibility with daily users.
+- **Claims automation anxiety.** Claims teams worried about using models to affect settlement decisions.
+
+#### How they fixed it
+
+- **Explainability plus control:** showed the top factors influencing AI scores, allowed underwriters to override AI outputs, kept an audit trail of all recommendations and decisions, and embedded AI results in the tools underwriters already used. The partner supplied 4,000 historical data points to train the model.
+- **Position AI as helper, not rival**, and use NLP to extract data from claim-submission documents so claim managers had 25% more time for complex cases (DICEUS-reported).
+- **Close the feedback loop:** ask for feedback, refine models from it, and let people see their feedback improve the model — "trust accelerates".
+- **Measure baseline first, then usage and overrides:** current-state triage time, claim cycle time and loss ratios before AI; usage rate and override frequency with customers; look for early wins within one quarter to scale further.
+
+#### Playbook steps
+
+1. Build the explainability, override, audit-trail, and in-tool embedding features before launch, not after the stall.
+2. Train on a defined historical corpus (here, 4,000 data points) and show the factors behind each score.
+3. Frame the system as a triage/appetite/winnability advisor that saves time for final human decision-making.
+4. Instrument baseline, usage, and override frequency jointly with the customer; seek one-quarter early wins.
+5. Treat user feedback as model input and make its effect visible.
+
+#### Key takeaways
+
+- A technically ready model in four weeks still stalled for months without trust work.
+- Success comes from addressing adoption challenges and delivering measurable results, not from integrating complex algorithms alone.
+- Credibility with the people who use AI matters more than presenting ROI to leadership.
 
 ---
 

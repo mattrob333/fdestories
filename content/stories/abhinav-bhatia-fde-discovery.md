@@ -11,10 +11,10 @@ problem_types: ["pilot-scoping-pricing", "stakeholder-alignment", "evaluation-me
 software_types: ["agentic-workflow"]
 platforms_used: []
 engagement_phases: ["discovery-scoping", "prototype-poc", "data-integration"]
-summary: "Bhatia uses a fictional consumer brand to show how to scope an engagement. The sponsor wants an agent. Nobody has named the decision it should change or measured the cost of making it today."
+summary: "In this discovery guide using a fictional consumer brand example (Acme Consumer Brands) and made-up figures, Bhatia outlines how to scope an FDE engagement before writing code when a sponsor asks for an agent without naming the decision or baseline cost."
 key_takeaways: ["Ask a user to replay the last case. Put the decision, baseline, access requirements and exclusions on one page.", "Get a named owner and a review date before writing code."]
-evidence_tier: "T2"
-evidence_note: "Bhatia’s example company and its figures are fictional. The one-to-three-week discovery process is his recommendation."
+evidence_tier: "T4"
+evidence_note: "Practitioner discovery guide whose example company and figures are explicitly fictional. The one-to-three-week discovery process is the author's recommendation."
 usage_rights_status: "unknown"
 training_eligible: false
 ---
@@ -53,7 +53,7 @@ Bhatia opens from partner work: projects struggle rarely because of the model, b
 
 ## Evidence
 
-**T2** — Bhatia’s example company and its figures are fictional. The one-to-three-week discovery process is his recommendation.
+**T4** — Practitioner discovery guide whose example company and figures are explicitly fictional. The one-to-three-week discovery process is the author's recommendation.
 
 ## Source
 

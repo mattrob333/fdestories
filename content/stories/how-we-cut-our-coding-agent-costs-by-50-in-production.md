@@ -11,9 +11,9 @@ problem_types: ["model-routing-cost", "evaluation-measurement"]
 software_types: ["model-routing", "code-engineering-ai", "llm-evaluation-harness"]
 platforms_used: ["claude-code", "openai-codex", "mcp"]
 engagement_phases: ["evaluation-hardening"]
-summary: "Databricks introduced Unity Gateway Smart Router to cut the cost of running coding agents on engineering work."
+summary: "In a vendor product announcement for Unity Gateway Smart Router, Databricks describes routing coding-agent sessions across models by task difficulty and presents self-reported internal replay and crossover results."
 key_takeaways: ["Compare routing against fixed-model behavior on the same engineering tasks.", "Measure savings by session length and track developer opt-outs."]
-evidence_tier: "T3"
+evidence_tier: "T4"
 evidence_note: "The vendor announcement reports internal benchmark and crossover results. The largest savings applied to longer sessions."
 usage_rights_status: "unknown"
 training_eligible: false
@@ -38,7 +38,7 @@ Databricks converted real sessions into replayable tasks that preserved tool and
 
 ## Evidence
 
-**T3**. The vendor announcement reports internal benchmark and crossover results. The largest savings applied to longer sessions.
+**T4**. The vendor announcement reports internal benchmark and crossover results. The largest savings applied to longer sessions.
 
 ## Source
 

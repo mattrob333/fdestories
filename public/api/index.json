@@ -129,15 +129,15 @@
         "data-integration",
         "evaluation-hardening"
       ],
-      "summary": "The author describes a 14-day rescue protocol for stalled enterprise AI pilots. The protocol uses real transaction triage, deterministic invariant gates, operator review, and canary cutover. The author reports production success rose from 68.2% to 99.4% in 14 days.",
+      "summary": "A generic practitioner rescue guide with no named customer outlining a 14-day protocol for stalled enterprise AI pilots—transaction triage, deterministic invariant gates, operator review, and canary cutover—with unverified author-reported metrics.",
       "key_takeaways": [
         "Test with real production data before debating architecture.",
         "Encode business invariants outside the model.",
         "Keep a human in the loop for ambiguous cases.",
         "Use shadow mode and canary rollout to earn production trust."
       ],
-      "evidence_tier": "T2",
-      "evidence_note": "Named author presents first-hand FDE rescue framework and results.",
+      "evidence_tier": "T4",
+      "evidence_note": "Generic practitioner rescue guide with no named customer; reported metrics (68.2% to 99.4%) are self-reported and unverified.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "assumption_vs_reality": "The team expected clean staging data and model accuracy to prove readiness. Production data, unspoken business rules, and compliance concerns caused failures instead.",
@@ -147,7 +147,7 @@
       "markdown_url": "https://fdestories.com/stories/14-day-rescue-playbook-for-failing-enterprise-ai-pilots.md",
       "html_url": "https://fdestories.com/stories/14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
       "source_url": "https://hassannazir.dev/blogs/the-fde-playbook-saving-failing-enterprise-ai-pilots",
-      "word_count": 561,
+      "word_count": 569,
       "reading_time_min": 3
     },
     {
@@ -613,13 +613,13 @@
         "prototype-poc",
         "data-integration"
       ],
-      "summary": "Bhatia uses a fictional consumer brand to show how to scope an engagement. The sponsor wants an agent. Nobody has named the decision it should change or measured the cost of making it today.",
+      "summary": "In this discovery guide using a fictional consumer brand example (Acme Consumer Brands) and made-up figures, Bhatia outlines how to scope an FDE engagement before writing code when a sponsor asks for an agent without naming the decision or baseline cost.",
       "key_takeaways": [
         "Ask a user to replay the last case. Put the decision, baseline, access requirements and exclusions on one page.",
         "Get a named owner and a review date before writing code."
       ],
-      "evidence_tier": "T2",
-      "evidence_note": "Bhatia’s example company and its figures are fictional. The one-to-three-week discovery process is his recommendation.",
+      "evidence_tier": "T4",
+      "evidence_note": "Practitioner discovery guide whose example company and figures are explicitly fictional. The one-to-three-week discovery process is the author's recommendation.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "slug": "abhinav-bhatia-fde-discovery",
@@ -628,7 +628,7 @@
       "markdown_url": "https://fdestories.com/stories/abhinav-bhatia-fde-discovery.md",
       "html_url": "https://fdestories.com/stories/abhinav-bhatia-fde-discovery",
       "source_url": "https://abhinavbhatia.co.uk/blogs/forward-deployed-engineering-part-2-discovery/",
-      "word_count": 607,
+      "word_count": 611,
       "reading_time_min": 3,
       "assumption_vs_reality": ""
     },
@@ -7014,13 +7014,13 @@
         "evaluation-hardening",
         "production-rollout"
       ],
-      "summary": "Databricks describes extraction failures on cross-page references, very long outputs and reasoning-heavy schemas. Its Precision Mode pairs finetuned extraction models with a harness that decomposes work and reconciles results.",
+      "summary": "In a vendor product announcement for Precision Mode, Databricks describes extraction failures on cross-page references, long outputs, and reasoning-heavy schemas, pairing fine-tuned extraction models with a decomposition harness and self-reported benchmarks.",
       "key_takeaways": [
         "Test extraction on the longest documents and largest outputs, where truncation appears.",
         "Decompose large jobs, keep intermediate results and reconcile into one schema.",
         "Benchmark against chunk-and-merge as well as single model calls."
       ],
-      "evidence_tier": "T3",
+      "evidence_tier": "T4",
       "evidence_note": "A vendor product announcement with self-reported benchmarks on about 9,000 documents. Ten of the benchmark datasets are internal.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
@@ -7074,7 +7074,7 @@
         "adoption-training",
         "handoff-maintenance"
       ],
-      "summary": "Databricks describes a migration that involved petabytes of data and hundreds of notebooks. Old pipelines and duplicate stores made it hard to identify dependable inputs.",
+      "summary": "In a Databricks launch post introducing its Forward Deployed Engineering organization, the vendor highlights customer work—including a JPMorganChase migration across petabytes of data and hundreds of notebooks—where legacy pipelines had to be modernized before building AI.",
       "key_takeaways": [
         "Inventory consumers and retire redundant pipelines as each replacement passes comparison tests.",
         "Reconcile a downstream report before shutting off the old feed."
@@ -12747,15 +12747,15 @@
         "data-integration",
         "evaluation-hardening"
       ],
-      "summary": "Aden built ERP automation for construction PO and invoice reconciliation over four years. Existing chat and DAG frameworks failed in production with brittle loops and messy data. Hive uses an OODA loop, treats exceptions as observations, and adds verification loops to trade latency and tokens for reliability.",
+      "summary": "In a Show HN framework launch for Hive, Aden's founder shares four years of ERP automation lessons from construction PO and invoice reconciliation—replacing brittle chat and DAG pipelines with headless OODA loops, serialized exception reflection, and verification loops.",
       "key_takeaways": [
         "Treat exceptions as observations, not crashes, in production agents.",
         "Headless API-first execution is more reliable than UI-based automation.",
         "Reliability can be bought with compute budget through verification loops.",
         "Repeated failures need an explicit mechanism to force a strategy shift."
       ],
-      "evidence_tier": "T2",
-      "evidence_note": "Named founder posts first-hand production experience from Aden ERP work.",
+      "evidence_tier": "T4",
+      "evidence_note": "Show HN framework launch post by Aden's founder drawing on four years of self-reported ERP automation work.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "assumption_vs_reality": "The team expected synchronous chat sessions and deterministic DAGs to handle real work. Production instead required headless, asynchronous services that recover from exceptions over weeks of business state.",
@@ -12765,8 +12765,8 @@
       "markdown_url": "https://fdestories.com/stories/hive-ooda-agent-framework-for-erp-automation.md",
       "html_url": "https://fdestories.com/stories/hive-ooda-agent-framework-for-erp-automation",
       "source_url": "https://news.ycombinator.com/item?id=46979781",
-      "word_count": 660,
-      "reading_time_min": 3
+      "word_count": 667,
+      "reading_time_min": 4
     },
     {
       "id": "how-agentforce-data-library-powers-rag-with-99-99-uptime",
@@ -13770,12 +13770,12 @@
       "engagement_phases": [
         "evaluation-hardening"
       ],
-      "summary": "Databricks introduced Unity Gateway Smart Router to cut the cost of running coding agents on engineering work.",
+      "summary": "In a vendor product announcement for Unity Gateway Smart Router, Databricks describes routing coding-agent sessions across models by task difficulty and presents self-reported internal replay and crossover results.",
       "key_takeaways": [
         "Compare routing against fixed-model behavior on the same engineering tasks.",
         "Measure savings by session length and track developer opt-outs."
       ],
-      "evidence_tier": "T3",
+      "evidence_tier": "T4",
       "evidence_note": "The vendor announcement reports internal benchmark and crossover results. The largest savings applied to longer sessions.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
@@ -14456,13 +14456,13 @@
         "production-rollout",
         "adoption-training"
       ],
-      "summary": "The insurer had a working model in four weeks. Underwriters spent months waiting for a way to understand and challenge its scores.",
+      "summary": "In a vendor founder thought-leadership piece, DICEUS CEO Illia Pinchuk describes an unnamed insurer pilot where a model was ready in four weeks but underwriters spent months waiting for explainability, overrides, and audit trails before trusting scores.",
       "key_takeaways": [
         "Show the factors behind a score, let the underwriter override it and keep a record of the decision.",
         "Use recurring exceptions to choose the next workflow to automate."
       ],
-      "evidence_tier": "T2",
-      "evidence_note": "The implementer reports a four-week prototype followed by months of delay. Underwriters wanted to see what drove each score.",
+      "evidence_tier": "T4",
+      "evidence_note": "Vendor founder thought-leadership article citing unnamed insurer client work and DICEUS-reported figures.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "slug": "insurance-thought-leadership-underwriting-claims-trust",
@@ -14471,8 +14471,8 @@
       "markdown_url": "https://fdestories.com/stories/insurance-thought-leadership-underwriting-claims-trust.md",
       "html_url": "https://fdestories.com/stories/insurance-thought-leadership-underwriting-claims-trust",
       "source_url": "https://www.insurancethoughtleadership.com/ai-machine-learning/lessons-ai-underwriting-and-claims",
-      "word_count": 443,
-      "reading_time_min": 3,
+      "word_count": 436,
+      "reading_time_min": 2,
       "assumption_vs_reality": ""
     },
     {
@@ -23821,15 +23821,15 @@
         "security-governance",
         "production-rollout"
       ],
-      "summary": "Autonomous Bedrock agents can retry failed tool calls and keep running after users disconnect. Each retry adds history and token cost. The guide adds external turn limits, token budgets, timeouts, alarms, and human approval.",
+      "summary": "An AWS community engineering guide with illustrative scenarios showing how autonomous Bedrock agents retry failed tool calls and keep running after users disconnect, adding external turn limits, token budgets, timeouts, alarms, and human approval.",
       "key_takeaways": [
         "Failed tool calls can become self-sustaining reasoning loops.",
         "Context inflation compounds token cost on every retry.",
         "Guardrails must sit outside the LLM execution layer.",
         "Monitoring must track invocations, tokens, repeats, and session length."
       ],
-      "evidence_tier": "T2",
-      "evidence_note": "Named AWS community builder author presents first-hand engineering guidance and illustrative scenarios.",
+      "evidence_tier": "T4",
+      "evidence_note": "AWS community builder engineering guide with illustrative scenarios rather than a verified production incident.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "assumption_vs_reality": "The team expected a failed tool call to stop execution like a normal application error. Instead, the agent reasoned about the failure and retried, creating a costly multi-turn loop.",
@@ -23839,7 +23839,7 @@
       "markdown_url": "https://fdestories.com/stories/stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes.md",
       "html_url": "https://fdestories.com/stories/stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
       "source_url": "https://builder.aws.com/content/3FemiD2KFjeKbKBfOuXWze0ILIF/woke-up-to-a-dollar10000-aws-bill-how-to-stop-runaway-amazon-bedrock-agent-loops-before-they-drain-your-wallet",
-      "word_count": 497,
+      "word_count": 499,
       "reading_time_min": 3
     },
     {
@@ -32606,14 +32606,14 @@
         "prototype-poc",
         "production-rollout"
       ],
-      "summary": "Zingle reviews SQL, dbt, Airflow, and Spark changes in GitHub PRs. It predicts warehouse cost, checks lineage, and flags data-quality and governance gaps. The founders built it after managing 60+ dbt PRs per week for an enterprise client.",
+      "summary": "In a Show HN product launch post, Zingle's founders describe an AI code reviewer for SQL, dbt, Airflow, and Spark PRs that predicts warehouse cost, checks lineage, and flags data-quality gaps. Built after managing 60+ dbt PRs per week for an enterprise client; reported savings are vendor-claimed.",
       "key_takeaways": [
         "Data PR review must check cost, lineage, and data behavior, not only syntax.",
         "Sandbox execution reveals row-growth and duplicate-row risks static review misses.",
         "Founders reported $2M+ in avoided costs across users, but figures are vendor-claimed."
       ],
-      "evidence_tier": "T2",
-      "evidence_note": "Named co-founders Anant and Atishay posted first-hand account on HN.",
+      "evidence_tier": "T4",
+      "evidence_note": "Show HN product launch post by named co-founders Anant and Atishay; reported savings are vendor-claimed with no independent verification.",
       "usage_rights_status": "unknown",
       "training_eligible": false,
       "assumption_vs_reality": "The team expected senior engineers could review rising AI-assisted code volume. In reality, reviews slowed or PRs merged with minimal review, and one PR caused a $50k Snowflake bill.",
@@ -32623,7 +32623,7 @@
       "markdown_url": "https://fdestories.com/stories/zingle-ai-code-reviewer-for-data-teams-catches-cost.md",
       "html_url": "https://fdestories.com/stories/zingle-ai-code-reviewer-for-data-teams-catches-cost",
       "source_url": "https://news.ycombinator.com/item?id=45931748",
-      "word_count": 493,
+      "word_count": 502,
       "reading_time_min": 3
     }
   ],
@@ -41854,7 +41854,6 @@
       "T2": [
         "1-500-prs-later-spotify-s-journey-with-our-background",
         "12-mistakes-we-made-building-an-agent-platform-for-100",
-        "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
         "200-ok-is-dead-as-an-ai-agent-health-signal-here-s-what",
         "30-cves-in-60-days-mcp-attack-surface-analysis",
         "80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch",
@@ -41863,7 +41862,6 @@
         "a-practical-blueprint-for-evaluating-conversational-ai-at",
         "a-pragmatic-randomized-trial-of-an-ehr-integrated",
         "a2a-attack-adversarial-evaluation-of-127-production",
-        "abhinav-bhatia-fde-discovery",
         "adr-agentic-detection-system-for-enterprise-mcp-agent",
         "agent-cache-hit-fell-from-92-0-to-3-7-after-a-tool-choice",
         "agent-platform-part-1-how-we-help-grab-build-and-run-ai",
@@ -41999,7 +41997,6 @@
         "harvey-legal-engineers-180",
         "hill-climbing-how-we-built-enterprise-ai-agents-workflow",
         "hill-climbing-inkling-2-mini-inference-on-one-rtx-pro-6000",
-        "hive-ooda-agent-framework-for-erp-automation",
         "how-agentforce-data-library-powers-rag-with-99-99-uptime",
         "how-ai-driven-refactoring-cut-legacy-code-migration-to",
         "how-ai-driven-testing-enabled-sub-second-latency-for",
@@ -42026,7 +42023,6 @@
         "inside-doordash-s-one-click-simulation-and-evaluation",
         "instacart-built-maple-for-large-scale-llm-batch-processing",
         "institutional-knowledge-doesn-t-scale-building-an-agentic",
-        "insurance-thought-leadership-underwriting-claims-trust",
         "intercom-replaced-gpt-4-summarization-with-fine-tuned",
         "interruptions-barge-in-and-turn-taking-the-hardest",
         "jmir-preprints-118890-prospective-silent-trial-evaluation",
@@ -42136,7 +42132,6 @@
         "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77",
         "splunk-soc-delegate-guide-bound",
         "stop-means-stop-enforcement-gap-in-agent-framework",
-        "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
         "stripe-minions-and-orbit-9-000-agent-pull-requests-per",
         "stripe-minions-part-2-devboxes-blueprints-and-unattended",
         "stripe-payment-method-factory-reusable-agent-prompts",
@@ -42250,7 +42245,49 @@
         "x-trq212-2027463795355095314",
         "x-vanstriendaniel-2127748354524279193",
         "x-vidit_shrimali-2138256344641855679",
-        "x-whosmarianiq-2127434177473650716",
+        "x-whosmarianiq-2127434177473650716"
+      ],
+      "T4": [
+        "14-day-rescue-playbook-for-failing-enterprise-ai-pilots",
+        "abhinav-bhatia-fde-discovery",
+        "ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model",
+        "ai-agent-evaluation-pipeline-with-braintrust-and-github",
+        "ai-cobol-to-java-migration-failed-on-hidden-copybook",
+        "ai-engagement-came-in-at-94-of-budget-after-pre-quote",
+        "air-gapped-ai-deploying-enterprise-llms-in-defense",
+        "atlassian-forward-deployed-engineering-playbook",
+        "aws-cobol-modernization-learnings",
+        "aws-llm-caching-cost-latency",
+        "catch-llm-drift-by-comparing-production-sessions-before",
+        "cdp-language-model-quality-review-of-executed",
+        "cisco-outshift-agent-costs",
+        "databricks-document-intelligence-pushing-the-frontier-for",
+        "databricks-fde-launch",
+        "domino-air-gapped-ai",
+        "e2open-demand-sensing-fva",
+        "flexion-cobol-ai-explainability",
+        "glean-enterprise-ai-assistant-lessons",
+        "great-expectations-validation-gates-in-a-lakehouse",
+        "hive-ooda-agent-framework-for-erp-automation",
+        "how-we-cut-our-coding-agent-costs-by-50-in-production",
+        "insurance-thought-leadership-underwriting-claims-trust",
+        "io4-microsoft-365-copilot-sharepoint-readiness",
+        "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
+        "on-prem-llm-deployment-for-air-gapped-federal-environments",
+        "rebuilding-langsmith-chat-into-a-persistent-agent",
+        "returns-voice-agent-with-server-side-refund-caps",
+        "rl-fine-tuning-gemma-4-for-bigquery-conversational",
+        "routing-and-guardrails-after-a-705-day-of-llm-spend",
+        "salesforce-agentforce-debugging-reduced-from-two-weeks",
+        "snowflake-cortex-analyst",
+        "stop-runaway-amazon-bedrock-agent-loops-and-cost-spikes",
+        "teaching-databricks-genie-field-jargon-for-plant-operators",
+        "thomson-reuters-cocounsel-capability-confidence",
+        "thoughtworks-automotive-mainframe-modernization",
+        "x-ando_w-2075048886972907736",
+        "x-ando_w-2075468963098546520",
+        "x-lintilla369-2125728121974358173",
+        "x-thmslj-2131907047390409112",
         "zingle-ai-code-reviewer-for-data-teams-catches-cost"
       ],
       "T1": [
@@ -42423,7 +42460,6 @@
         "cost-optimizing-assemblyai-speech-to-text-inference-on",
         "crowdstrike-infios-agentic-soc",
         "cve-2026-44336-praisonai-mcp-path-traversal-critical",
-        "databricks-document-intelligence-pushing-the-frontier-for",
         "databricks-genie-accuracy-improved-with-metric-views",
         "dataiku-digikey-payment-reconciliation",
         "deterministic-by-design-code-wrappers",
@@ -42444,7 +42480,6 @@
         "how-pagerduty-monitors-production-ai-agents-arize-ai",
         "how-revolut-runs-ai-at-scale-with-one-gateway",
         "how-the-bmw-group-governs-hundreds-of-agents-across",
-        "how-we-cut-our-coding-agent-costs-by-50-in-production",
         "hyperplane-five-failed-rag-pocs-langchain-custom",
         "impel-enhances-automotive-dealership-customer-experience",
         "intercom-fin-65-resolution-rate-through-context",
@@ -42499,41 +42534,6 @@
         "x-simonw-2113484746999411051",
         "x-simonw-2113484950460870846",
         "zendesk-claude-custom-agents"
-      ],
-      "T4": [
-        "ai-agent-cost-0-90-per-run-reduced-to-0-12-with-model",
-        "ai-agent-evaluation-pipeline-with-braintrust-and-github",
-        "ai-cobol-to-java-migration-failed-on-hidden-copybook",
-        "ai-engagement-came-in-at-94-of-budget-after-pre-quote",
-        "air-gapped-ai-deploying-enterprise-llms-in-defense",
-        "atlassian-forward-deployed-engineering-playbook",
-        "aws-cobol-modernization-learnings",
-        "aws-llm-caching-cost-latency",
-        "catch-llm-drift-by-comparing-production-sessions-before",
-        "cdp-language-model-quality-review-of-executed",
-        "cisco-outshift-agent-costs",
-        "databricks-fde-launch",
-        "domino-air-gapped-ai",
-        "e2open-demand-sensing-fva",
-        "flexion-cobol-ai-explainability",
-        "glean-enterprise-ai-assistant-lessons",
-        "great-expectations-validation-gates-in-a-lakehouse",
-        "io4-microsoft-365-copilot-sharepoint-readiness",
-        "langchain-rebuilt-its-chatbot-using-docs-knowledge-base",
-        "on-prem-llm-deployment-for-air-gapped-federal-environments",
-        "rebuilding-langsmith-chat-into-a-persistent-agent",
-        "returns-voice-agent-with-server-side-refund-caps",
-        "rl-fine-tuning-gemma-4-for-bigquery-conversational",
-        "routing-and-guardrails-after-a-705-day-of-llm-spend",
-        "salesforce-agentforce-debugging-reduced-from-two-weeks",
-        "snowflake-cortex-analyst",
-        "teaching-databricks-genie-field-jargon-for-plant-operators",
-        "thomson-reuters-cocounsel-capability-confidence",
-        "thoughtworks-automotive-mainframe-modernization",
-        "x-ando_w-2075048886972907736",
-        "x-ando_w-2075468963098546520",
-        "x-lintilla369-2125728121974358173",
-        "x-thmslj-2131907047390409112"
       ]
     }
   },
@@ -42819,12 +42819,12 @@
       "community-discussion": 45
     },
     "evidence_tier": {
-      "T2": 400,
+      "T2": 394,
+      "T4": 41,
       "T1": 56,
       "T5": 92,
-      "T3": 93,
-      "T4": 33
+      "T3": 91
     }
   },
-  "generated_at": "2026-12-31T12:47:07+00:00"
+  "generated_at": "2026-12-31T12:47:48+00:00"
 }

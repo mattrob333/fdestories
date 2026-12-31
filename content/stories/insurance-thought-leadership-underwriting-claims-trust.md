@@ -11,10 +11,10 @@ problem_types: ["stakeholder-alignment", "user-adoption-change-mgmt", "hallucina
 software_types: ["underwriting-assistant", "benefits-claims-processing", "document-extraction-idp"]
 platforms_used: []
 engagement_phases: ["discovery-scoping", "prototype-poc", "evaluation-hardening", "production-rollout", "adoption-training"]
-summary: "The insurer had a working model in four weeks. Underwriters spent months waiting for a way to understand and challenge its scores."
+summary: "In a vendor founder thought-leadership piece, DICEUS CEO Illia Pinchuk describes an unnamed insurer pilot where a model was ready in four weeks but underwriters spent months waiting for explainability, overrides, and audit trails before trusting scores."
 key_takeaways: ["Show the factors behind a score, let the underwriter override it and keep a record of the decision.", "Use recurring exceptions to choose the next workflow to automate."]
-evidence_tier: "T2"
-evidence_note: "The implementer reports a four-week prototype followed by months of delay. Underwriters wanted to see what drove each score."
+evidence_tier: "T4"
+evidence_note: "Vendor founder thought-leadership article citing unnamed insurer client work and DICEUS-reported figures."
 usage_rights_status: "unknown"
 training_eligible: false
 ---
@@ -53,7 +53,7 @@ Illia Pinchuk (founder of Bastivo and CEO of insurtech DICEUS) reports on AI ado
 
 ## Evidence
 
-**T2** — The implementer reports a four-week prototype followed by months of delay. Underwriters wanted to see what drove each score.
+**T4** — Vendor founder thought-leadership article citing unnamed insurer client work and DICEUS-reported figures.
 
 ## Source
 

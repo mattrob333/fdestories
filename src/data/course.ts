@@ -27,7 +27,7 @@ export const COURSE_MODULES: CourseModule[] = [
       'Qualify out early when master data is broken or deterministic SQL/rules solve 80%+ of the job.',
     ],
     stories: [
-      { id: 'abhinav-bhatia-fde-discovery', title: "Get the sponsor's signature before the first build", tier: 'T2' },
+      { id: 'abhinav-bhatia-fde-discovery', title: "Get the sponsor's signature before the first build", tier: 'T4' },
       { id: 'palantir-bootcamps-qualifying-out', title: 'Who belongs in a Palantir bootcamp?', tier: 'T2' },
       { id: 'e2open-demand-sensing-fva', title: 'When planners made the forecast worse', tier: 'T4' },
     ],

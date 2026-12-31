@@ -11,7 +11,7 @@ problem_types: ["data-quality-silos", "legacy-integration", "stakeholder-alignme
 software_types: ["agentic-workflow", "text-to-sql-analytics", "copilot-assistant", "decision-intelligence-platform"]
 platforms_used: ["databricks-lakehouse", "databricks-genie", "databricks-apps", "databricks-unity-catalog"]
 engagement_phases: ["discovery-scoping", "data-integration", "prototype-poc", "production-rollout", "adoption-training", "handoff-maintenance"]
-summary: "Databricks describes a migration that involved petabytes of data and hundreds of notebooks. Old pipelines and duplicate stores made it hard to identify dependable inputs."
+summary: "In a Databricks launch post introducing its Forward Deployed Engineering organization, the vendor highlights customer work—including a JPMorganChase migration across petabytes of data and hundreds of notebooks—where legacy pipelines had to be modernized before building AI."
 key_takeaways: ["Inventory consumers and retire redundant pipelines as each replacement passes comparison tests.", "Reconcile a downstream report before shutting off the old feed."]
 evidence_tier: "T4"
 evidence_note: "Databricks highlights a migration at JPMorganChase. The reported data volume measures migration work alone."

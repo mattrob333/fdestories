@@ -279,7 +279,7 @@ function Compiler({ index }: { index: EvalIndex }) {
 
       <section className="eval-results" aria-labelledby="eval-count">
         <div className="eval-result-head">
-          <h2 className="h3 nums" id="eval-count" aria-live="polite" aria-atomic="true">
+          <h2 className="h3" id="eval-count" aria-live="polite" aria-atomic="true">
             {plural(tests.length, 'test')} from {plural(stories.length, 'story', 'stories')}
           </h2>
           {tests.length > 0 && (
@@ -288,9 +288,9 @@ function Compiler({ index }: { index: EvalIndex }) {
                 setChosen(null); setOnlyChosen(false); setLimit(40);
               }}>Reset selection</button>}
               {pack.length > 0 && (
-                <button type="button" className="btn btn-sm nums" aria-pressed={onlyChosen}
+                <button type="button" className="btn btn-sm" aria-pressed={onlyChosen}
                   onClick={() => { setOnlyChosen(!onlyChosen); setLimit(40); }}>
-                  {onlyChosen ? 'Show all tests' : <>Review <span className="eval-selected-label">selected</span>({pack.length})</>}
+                  {onlyChosen ? 'Show all tests' : <span>Review <span className="eval-selected-label">selected </span>({pack.length})</span>}
                 </button>
               )}
             </div>

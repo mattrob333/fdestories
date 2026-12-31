@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "groups": [
+    {
+      "id": "models-inference",
+      "label": "Models and inference",
+      "platforms": [
+        "anthropic-claude", "aws-bedrock", "azure-gov-openai", "cohere-command", "deepgram", "elevenlabs",
+        "google-gemini", "huggingface", "krisp", "lmsys-routellm", "ollama", "openai", "openai-whisper", "roboflow",
+        "vertex-ai", "vllm"
+      ]
+    },
+    {
+      "id": "agents-orchestration",
+      "label": "Agents and orchestration",
+      "platforms": [
+        "ask-sage", "autogen", "aws-bedrock-agentcore", "aws-bedrock-agents", "cohere-north", "crewai", "dspy",
+        "haystack", "langchain", "langgraph", "livekit", "llamaindex", "mcp", "microsoft-agent-framework",
+        "microsoft-copilot-studio", "microsoft-power-platform", "n8n", "palantir-aip", "pipecat", "power-automate",
+        "pydantic-ai", "sierra-agent-os", "strands-agents", "vapi", "zapier"
+      ]
+    },
+    {
+      "id": "data-retrieval",
+      "label": "Data and retrieval",
+      "platforms": [
+        "airflow", "amazon-msk", "amazon-opensearch-serverless", "aws-textract", "azure-databricks", "bigquery",
+        "bm25", "databricks", "databricks-apps", "databricks-genie", "dataiku", "dataverse", "dbt",
+        "domino-enterprise-ai", "elasticsearch", "glean", "google-cloud-sql", "google-cloud-storage", "kafka",
+        "microsoft-fabric", "palantir-foundry", "pdfminer", "pinecone", "postgres", "pymupdf", "qdrant", "redshift",
+        "salesforce-data-cloud", "snorkel", "snowflake", "snowflake-cortex", "supabase", "teradata-vantagecloud",
+        "weaviate"
+      ]
+    },
+    {
+      "id": "cloud-devtools",
+      "label": "Cloud and developer tools",
+      "platforms": [
+        "aws-eks", "aws-lambda", "aws-transform", "azure", "bitbucket", "cursor", "docker", "git", "github",
+        "github-copilot-cli", "google-cloud-run", "kubernetes", "openai-codex", "playwright", "railway", "replit",
+        "thoughtworks-ai-works"
+      ]
+    },
+    {
+      "id": "observability-security",
+      "label": "Observability, evals and security",
+      "platforms": [
+        "braintrust", "crowdstrike-charlotte-ai", "crowdstrike-falcon", "datadog", "datadog-bits-investigation",
+        "fiddler-ai", "langsmith", "microsoft-defender-xdr", "microsoft-purview", "microsoft-security-copilot",
+        "microsoft-sentinel", "palo-alto-cortex-xsiam", "splunk-enterprise-security", "splunk-soar"
+      ]
+    },
+    {
+      "id": "business-systems",
+      "label": "Business and industry systems",
+      "platforms": [
+        "abridge", "actiumhealth", "ambience", "atlassian-rovo", "bill-com", "box", "confluence", "coupa",
+        "duck-creek", "dynamics-365-finance", "e2open-demand-sensing", "epic", "freshdesk", "greenhouse", "guidewire",
+        "happy-returns", "harvey", "hl7-fhir", "hubspot", "ibm-maximo", "ibm-maximo-fsm", "intercom", "ironclad",
+        "jira", "linear", "microsoft-365-copilot", "microsoft-dragon-copilot", "microsoft-onedrive",
+        "microsoft-sharepoint", "microsoft-teams", "netsuite", "notion-ai", "obsidian", "oracle", "pactum",
+        "palantir-gotham", "practical-law", "quickbooks", "rakuten-symphony", "riskified", "salesforce", "sap-ariba",
+        "sap-btp", "sap-document-ai", "sap-ecc", "sap-s4hana", "servicenow", "shopify", "slack", "softpak",
+        "squadstack", "stripe", "tonkean-procurementworks", "twilio", "westlaw", "whatsapp", "wns-malkom",
+        "wns-skense", "workday", "workday-adaptive-planning", "workday-financials", "workday-paradox", "zendesk"
+      ]
+    }
+  ]
+}

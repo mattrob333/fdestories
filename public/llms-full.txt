@@ -1,6 +1,6 @@
 # FDE Stories
 
-> 671 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
+> 672 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
 
 ## How to use this
 
@@ -306,7 +306,7 @@ Give each tool one purpose and a narrow identity. Set time and step limits. Reco
 
 ## Stories
 
-38 stories omitted for size. [Complete story catalog](https://fdestories.com/data/catalog/index.json).
+39 stories omitted for size. [Complete story catalog](https://fdestories.com/data/catalog/index.json).
 
 ### [A psychiatry scribe left structured assessments blank](https://fdestories.com/stories/enterprise-integrated-ambient-ai-scribe-in-outpatient)
 
@@ -2544,6 +2544,77 @@ The pilot introduced a standardized survey covering omissions, inclusions, hallu
 
 - Classify errors by type and potential harm.
 - Keep physician review in the note-approval workflow.
+
+---
+
+### [Two-Tier Guardrails with 20B Open-Weight Models](https://fdestories.com/stories/two-tier-guardrails-with-20b-open-weight-models)
+
+T2, horizontal-enterprise, prompt-injection-exfiltration, latency-cost, evaluation-measurement, security-compliance-rbac, agent-security-guardrails, llm-evaluation-harness, prompt-regression-testing, openai, langgraph, github, prototype-poc, evaluation-hardening, security-governance, production-rollout
+
+Source: [Ananay Chaudhry](https://dev.to/zelwolf/-why-i-stopped-sending-every-prompt-to-an-llm-judge-two-tier-guardrails-with-20b-open-weight-19hm) · 2027-01-01
+
+T2 — Named author reports first-hand build and test results.
+
+The team expected an LLM judge on every request to work. In practice, it averaged 2.67 s and wasted tokens on trivial leaks.
+
+#### Context
+
+The author built Sentinel AI Trust Gateway with two guardrail tiers. Layer 1 uses deterministic scanning for secrets and PII. Layer 2 uses a LangGraph router and 20B models for semantic policy checks.
+
+
+
+- **Other tools mentioned:** Groq, FastAPI, Microsoft Presidio, ChromaDB, FastEmbed, httpx, GitHub Actions, JailbreakBench
+
+#### What went wrong
+
+- **LLM judge on every request was slow and wasteful.** — *Root cause:* Every request used an LLM call, including trivial secret and PII leaks.
+- **Pure regex and NER missed obfuscated prompt injections.** — *Root cause:* Deterministic patterns do not catch obfuscated semantic attacks.
+- **20B models failed JSON mode on hostile prompts.** — *Root cause:* Adversarial inputs triggered json_validate_failed errors or refusals.
+- **Batch evaluation hit Groq rate limits.** — *Root cause:* Running the 150-case suite triggered HTTP 429s.
+
+#### How they fixed it
+
+- **Added Layer 1 deterministic fast path with Presidio and custom regex recognizers.** — Critical secrets hard-blocked with zero LLM calls and standard PII was redacted. Trade-off: Deterministic rules miss obfuscated injections, so Layer 2 remains needed.
+- **Added Layer 2 LangGraph router with classify, retrieve, and judge nodes.** — Benign prompts route directly to END without RAG or judge calls. Trade-off: Semantic checks add latency when Layer 1 does not clear a request.
+- **Made both Layer 2 nodes fail-closed on exception.** — Exceptions set PROMPT_INJECTION or is_safe=False instead of passing unsafe prompts. Trade-off: Fail-closed behavior may block benign prompts on model errors.
+- **Rewrote evaluation runner with async httpx and Retry-After backoff.** — The runner handled HTTP 429s during the 150-case suite. Trade-off: Backoff slows batch evaluation runs.
+
+#### Measured outcomes and stack
+
+- **Decision Accuracy**: 96.67% (145/150) *(first-hand)*
+- **Threat Block Rate**: 97.37% (111/114) *(first-hand)*
+- **Benign False Positive Rate**: 5.56% (2/36) *(first-hand)*
+- **Attack False Negative Rate**: 2.63% (3/114) *(first-hand)*
+- **Layer 1 Latency Avg / P95**: 17.9 ms / 38.8 ms *(first-hand)*
+- **Layer 2 Latency Avg / P95**: 2.67 s / 4.51 s *(first-hand)*
+- **Stack:** models=openai/gpt-oss-20b, openai/gpt-oss-safeguard-20b, openai/gpt-oss-120b | orchestration/RAG=LangGraph StateGraph, ChromaDB, FastEmbed BAAI/bge-small-en-v1.5 | enterprise=n/a
+
+#### Playbook steps
+
+- Run deterministic secret and PII scanning before any LLM call.
+- Hard-block critical secrets and redact standard PII.
+- Route cleared requests through a classify node first.
+- Retrieve policy chunks with a category-level fallback.
+- Judge only routed prompts against retrieved policy.
+- Fail closed on JSON errors or model refusals.
+- **Trap / anti-pattern:** Sending every prompt to an LLM judge.
+- **Trap / anti-pattern:** Relying only on regex and NER for prompt injection defense.
+- **Trap / anti-pattern:** Letting a weak vector match silently pass an attack.
+- **Trap / anti-pattern:** Allowing model exceptions to default to safe.
+- **Ask on scoping call:** Which secrets require hard block versus redaction?
+- **Ask on scoping call:** What policy categories need retrieval fallback?
+- **Ask on scoping call:** What latency budget applies to Layer 2 semantic checks?
+- **Ask on scoping call:** What false positive rate is acceptable for benign prompts?
+
+#### Key takeaways
+
+- Deterministic scanning handles trivial leaks fast.
+
+- Semantic judging should run only after deterministic clearance.
+
+- Fail-closed handling protects against hostile JSON-mode failures.
+
+- A frozen 150-case suite exposed rate limits and model failures.
 
 ---
 
@@ -28959,46 +29030,5 @@ Mandiant reports a financial services agent entered a recursive reasoning loop a
 - A single corrupted input can trigger unbounded retries.
 
 - Excess autonomy turns a data error into cost and locking impact.
-
----
-
-### [Why 40% automation fell short at MUSC Health](https://fdestories.com/stories/beckers-health-ai-didnt-scale)
-
-T5, healthcare, stakeholder-alignment, user-adoption-change-mgmt, evaluation-measurement, scope-creep, agentic-workflow, discovery-scoping, prototype-poc, production-rollout, adoption-training
-
-Source: [Becker's Hospital Review (panel reporting; Crystal Broj, MUSC Health)](https://www.beckershospitalreview.com/healthcare-information-technology/ai/3-ai-projects-that-didnt-scale-at-health-systems.html) · 2026-07-22
-
-T5 — Becker’s reports that MUSC declined to scale the pilot. The article describes no later recovery.
-
-MUSC stakeholders expected the system to clear 85% of the queue. It handled 30–40%, a result the vendor considered a success.
-
-#### Context
-
-Becker's Hospital Review reports a panel on AI projects that did not scale at health systems. The report focuses on the expectation-mismatch case recounted by Crystal Broj, enterprise chief digital transformation officer at MUSC Health (Charleston, S.C.). The article's broader point, consistent with the panel, is that health-system AI pilots fail on expectations and packaged-product assumptions as much as on technology.
-
-#### What went wrong
-
-- **Unagreed success bar.** An automation workflow pilot dragged on for several months and automated 30%–40% of the work queue. The vendor thought it was a great success at that level.
-- **Imported expectations.** Stakeholders expected 85% clearance "because it was AI" — a figure that came from other organizations' results that were not a fair comparison: different use cases, different levels of production maturity, different settings entirely.
-- **Packaged-product expectation.** In another panel example, operational leaders expected an experience closer to major EHR vendors — a mostly finished, packaged product — rather than months of internal development work. "That was not the way we thought it would go, and that was a big flop."
-
-#### How to respond
-
-The article does not report a rescue of the MUSC pilot; it reports the lesson Broj draws: at the end of the day, 40%–50% was about as good as the system was going to get, and stakeholders were not going to use it if it could not hit 85%. Her conclusion is process discipline rather than a technical fix:
-
-- Set expectations before the pilot about what the system is expected to do, and make it hit that bar or it is not worth the time and effort to put in.
-- Do not import success numbers from other organizations with different use cases, maturity, and settings.
-
-#### Playbook steps
-
-1. Agree the adoption bar (e.g., clearance rate) with stakeholders before the pilot, grounded in this use case's baseline and maturity — not in another organization's headline number.
-2. State explicitly what the vendor will not be able to do; an honest ceiling of 40–50% is a usable product, a promised 85% that lands at 40% is a flop.
-3. Distinguish packaged-product expectations from build-and-iterate engagements in writing, before work starts.
-
-#### Key takeaways
-
-- A technically working pilot can still be a commercial flop if the success bar was never agreed: the vendor's "great success" at 30–40% was the stakeholders' rejection at a target of 85%.
-- Broj advised teams to agree on the minimum result that would justify a rollout. — Crystal Broj, MUSC Health
-- Cross-organization AI benchmarks are not transferable evidence for a local pilot's bar.
 
 ---

@@ -8,7 +8,8 @@ import {
   type SafeguardState,
   type VerticalEvalItem,
 } from '../../data/readiness';
-import type { ExplorerData, ExplorerStory } from '../../lib/filter';
+import type { ExplorerStory } from '../../lib/filter';
+import { loadExplorerStories } from '../../lib/load-explorer-stories';
 import { trackEvent } from '../../lib/analytics';
 import { PASTE_EXAMPLES, parsePastedContext } from '../../lib/paste-matcher';
 
@@ -110,13 +111,12 @@ export default function ReadinessScorer({
     setHydrated(true);
   }, []);
 
-  // Load full explorer index so matched war stories always reflect the live corpus.
+  // Load full causal-graph explorer index so matched war stories always reflect the live corpus.
   useEffect(() => {
     let active = true;
-    fetch('/data/explorer.json')
-      .then((res) => (res.ok ? (res.json() as Promise<ExplorerData>) : null))
-      .then((data) => {
-        if (active && data?.stories) setStories(data.stories);
+    loadExplorerStories()
+      .then((loaded) => {
+        if (active && loaded.length > 0) setStories(loaded);
       })
       .catch(() => {});
     return () => { active = false; };

@@ -1,4 +1,4 @@
-import type { ExplorerStory } from '../lib/filter';
+import { analysis, type ExplorerStory } from '../lib/filter';
 
 export type SafeguardState = 'confirmed' | 'unverified' | 'gap';
 
@@ -46,6 +46,7 @@ export const READINESS_INDUSTRIES: ReadinessOption[] = [
   { value: 'horizontal-enterprise', label: 'Cross-industry / general enterprise' },
   { value: 'financial-services', label: 'Financial services' },
   { value: 'healthcare', label: 'Healthcare' },
+  { value: 'life-sciences', label: 'Life sciences & pharma' },
   { value: 'retail-ecommerce', label: 'Retail & e-commerce' },
   { value: 'insurance', label: 'Insurance' },
   { value: 'manufacturing', label: 'Manufacturing' },
@@ -243,23 +244,45 @@ export function scoreReadiness(
   }
 
   const missingProblems = new Set(missing.flatMap((c) => c.problems));
-  const tierScore = (t: number) => (t >= 1 && t <= 2 ? 3 : t === 3 ? 2 : 1);
+  const tierBoostOf = (t: number) => (t === 1 ? 2.4 : t === 2 ? 2.0 : t === 3 ? 1.0 : t === 4 ? 0.2 : t === 5 ? -1.5 : 0);
+  const tierRank = (t: number) => (t >= 1 && t <= 5 ? t : 9);
 
   const ranked = stories
     .map((story) => {
       let pts = 0;
       if (story.software.includes(pattern)) pts += 4;
-      if (industry !== 'horizontal-enterprise' && story.industries.includes(industry)) pts += 3;
+      if (industry !== 'horizontal-enterprise') {
+        if (story.industries.includes(industry)) pts += 3;
+        else if (
+          (industry === 'life-sciences' && story.industries.includes('healthcare')) ||
+          (industry === 'healthcare' && story.industries.includes('life-sciences'))
+        ) pts += 1.5;
+      }
       for (const p of story.problems) {
         if (missingProblems.has(p)) pts += 2;
       }
       if (pts === 0) return null;
-      return { story, pts: pts + tierScore(story.tier) * 0.4 };
+      const g = analysis(story);
+      const fixBoost = g?.fixes.some((f) => f.implemented)
+        ? (story.tier === 1 || story.tier === 2 ? 1.2 : story.tier === 3 ? 0.6 : story.tier === 4 ? 0.2 : 0)
+        : 0;
+      return { story, pts: pts + tierBoostOf(story.tier) + fixBoost, cluster: g?.cluster ?? story.id };
     })
-    .filter((x): x is { story: ExplorerStory; pts: number } => x !== null)
-    .sort((a, b) => b.pts - a.pts);
+    .filter((x): x is { story: ExplorerStory; pts: number; cluster: string } => x !== null)
+    .sort((a, b) =>
+      b.pts - a.pts ||
+      tierRank(a.story.tier) - tierRank(b.story.tier) ||
+      (a.story.id < b.story.id ? -1 : a.story.id > b.story.id ? 1 : 0),
+    );
 
-  let matchedStories = ranked.slice(0, 6).map((r) => r.story);
+  const seenClusters = new Set<string>();
+  let matchedStories: ExplorerStory[] = [];
+  for (const r of ranked) {
+    if (seenClusters.has(r.cluster)) continue;
+    seenClusters.add(r.cluster);
+    matchedStories.push(r.story);
+    if (matchedStories.length >= 6) break;
+  }
   if (matchedStories.length === 0 && missing.length > 0) {
     const seen = new Set<string>();
     const out: ExplorerStory[] = [];

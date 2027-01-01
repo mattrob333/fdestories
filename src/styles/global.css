@@ -2191,6 +2191,13 @@
     padding-top: 12px;
     border-top: 1px solid var(--border);
   }
+  .risk-brief-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+  }
   .risk-brief-list {
     display: grid;
     gap: 10px;
@@ -2409,11 +2416,14 @@
     .eval-export .eval-actions .btn { padding-inline: 6px; }
   }
   @media (pointer: coarse) {
-    .eval-input .jobs-pill, .eval-choice, .eval-tier, .eval-source a { min-height: 44px; }
+    .eval-input .jobs-pill, .eval-chips .chip, .eval-chips .btn-sm, .eval-choice, .eval-tier, .eval-source a { min-height: 44px; }
     .eval-source a { display: inline-flex; align-items: center; }
     .ai-files-table .link, main a.link[href^="/evals"], main a.link[href="/data/catalog/index.json"] {
       display: inline-flex; align-items: center; min-height: 44px; max-width: 100%;
     }
+  }
+  @media (max-width: 639px) {
+    .review-telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   /* --- Mobile typography floors & 375px overflow guards --- */

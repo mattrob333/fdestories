@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import type { ExplorerData, ExplorerStory } from '../../lib/filter';
+import type { ExplorerStory } from '../../lib/filter';
+import { loadExplorerStories } from '../../lib/load-explorer-stories';
 import { trackEvent } from '../../lib/analytics';
-import { PASTE_EXAMPLES, parsePastedContext } from '../../lib/paste-matcher';
+import { PASTE_EXAMPLES, buildEvalsHref, parsePastedContext } from '../../lib/paste-matcher';
 
 export default function RiskBriefBox() {
   const [text, setText] = useState('');
@@ -13,10 +14,9 @@ export default function RiskBriefBox() {
 
   useEffect(() => {
     let active = true;
-    fetch('/data/explorer.json')
-      .then((res) => (res.ok ? (res.json() as Promise<ExplorerData>) : null))
-      .then((data) => {
-        if (active && data?.stories) setStories(data.stories);
+    loadExplorerStories()
+      .then((loaded) => {
+        if (active && loaded.length > 0) setStories(loaded);
       })
       .catch(() => {});
     return () => { active = false; };
@@ -86,6 +86,8 @@ export default function RiskBriefBox() {
   }
 
   const visibleStories = parsed.matchedStories.slice(0, 6);
+  const visibleCauses = parsed.detectedCauses.slice(0, 3);
+  const evalsHref = useMemo(() => buildEvalsHref(parsed, stories, '/evals'), [parsed, stories]);
 
   return (
     <section className="risk-brief-panel" aria-labelledby="risk-brief-title">
@@ -145,9 +147,21 @@ export default function RiskBriefBox() {
             </span>
           </div>
 
+          {visibleCauses.length > 0 && (
+            <div className="paste-detected">
+              <span className="small muted strong">Likely causes:</span>
+              {visibleCauses.map((c) => (
+                <span key={c.id} className="tag">{c.label}</span>
+              ))}
+            </div>
+          )}
+
           {visibleStories.length > 0 && (
             <div className="stack-8">
-              <p className="rail-title">Top matched war stories</p>
+              <div className="risk-brief-head">
+                <p className="rail-title">Top matched war stories</p>
+                <a className="link small" href={evalsHref}>Open matching test plan in /evals →</a>
+              </div>
               <ul className="risk-brief-list">
                 {visibleStories.map((s) => (
                   <li key={s.id} className="risk-brief-item">

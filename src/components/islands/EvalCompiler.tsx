@@ -180,6 +180,7 @@ function Compiler({ index }: { index: EvalIndex }) {
   const query = serializeFilters(filters);
   const hasFilters = FACETS.some((key) => filters[key].length) || filters.tier === 'all';
   const addIndustry = detected.industry && !filters.industry.includes(detected.industry) ? detected.industry : '';
+  const addCauses = (detected.causes ?? []).filter((slug) => !filters.cause.includes(slug)).slice(0, 2);
   const body = exportPlan(filters, index, stories, pack);
 
   function filter(next: EvalFilters) {
@@ -265,10 +266,17 @@ function Compiler({ index }: { index: EvalIndex }) {
               );
             }))}
             {stack.trim() && !detected.software.length &&
-              <span className="small muted">No software detected. Choose a filter above.</span>}
+              <span className="small muted">
+                {addCauses.length ? 'No software detected. Add a cause below or choose a filter above.' : 'No software detected. Choose a filter above.'}
+              </span>}
             {addIndustry && <button className="btn btn-sm" type="button" onClick={() => toggleFacet('industry', addIndustry)}>
               Add {tagLabel('industry', addIndustry)}
             </button>}
+            {addCauses.map((slug) => (
+              <button key={slug} className="btn btn-sm" type="button" onClick={() => toggleFacet('cause', slug)}>
+                Add cause: {labelFor(index, 'cause', slug)}
+              </button>
+            ))}
             {tests.length > 0 && <button className="btn-text small" type="button" onClick={clear}>Clear filters</button>}
           </div>
         )}

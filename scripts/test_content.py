@@ -451,5 +451,251 @@ class IntakeTests(unittest.TestCase):
                         gate.load_graph(root, self.docs, self.tax, "https://example.org")
 
 
+class GrokQualityGateTests(unittest.TestCase):
+    def setUp(self):
+        self.docs, self.tax, self.routes = gate.load()
+        self.report = dict(examined=0, unchanged=0, quarantined=0)
+        self.changes = {}
+        cache = sync.ROOT / ".autopilot"
+        cache.mkdir(exist_ok=True)
+        temp = tempfile.TemporaryDirectory(dir=cache)
+        self.addCleanup(temp.cleanup)
+        self.out = Path(temp.name)
+        state = patch.object(sync, "STATE", self.out)
+        state.start()
+        self.addCleanup(state.stop)
+
+    def test_grok_strict_quality_gate(self):
+        base = sample()
+        # Reject every structured strict negative flag
+        for flag in sync.STRICT_NEGATIVE_FLAGS:
+            with self.subTest(neg_flag=flag), self.assertRaises(ValueError):
+                sync.grok({**base, flag: True}, self.tax)
+        # Reject every structured strict positive flag explicitly False
+        for flag in sync.STRICT_POSITIVE_FLAGS:
+            with self.subTest(pos_flag=flag), self.assertRaises(ValueError):
+                sync.grok({**base, flag: False}, self.tax)
+        for gate_flag in ("publish_ready", "critic_approved"):
+            with self.subTest(gate_flag=gate_flag), self.assertRaises(ValueError):
+                sync.grok({**base, gate_flag: False}, self.tax)
+
+        bad_summaries = [
+            ("commentary", "Commentary, not an incident report about a production failure."),
+            ("illustrative", "Framed as an illustrative scenario; not stated as a specific incident."),
+            ("opinion", "Opinion, no metrics provided by the author on this system."),
+            ("promo", "Promotes the vendor's browser checkers; metrics are self-reported."),
+            ("unlinked", "Original source not linked in post text; quotes a founder."),
+            ("founder_promo", "Named deployment by a founder/account; no volume or catch-rate metrics."),
+            ("truncated", "Pricing figures in the post (e.g. for dense tables"),
+            ("no_fix", "No fix stated for the production incident in the thread."),
+        ]
+        for label, bad_sum in bad_summaries:
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                sync.grok({**base, "evidence_tier": "T5", "text_summary": bad_sum}, self.tax)
+
+        # Secondary T5 lacking concrete empirical evidence is rejected
+        with self.assertRaises(ValueError):
+            sync.grok({
+                **base,
+                "evidence_tier": "T5",
+                "text_summary": "A secondary summary describing a general workflow retry issue without numbers.",
+            }, self.tax)
+
+        # Strong T5 empirical post passes, with zero boilerplate takeaways
+        good_t5, body_t5 = sync.candidate("github", {
+            **base,
+            "evidence_tier": "T5",
+            "topic": "Secondary report: 12 of 40 refund runs failed after timeout",
+            "text_summary": "Secondary summary of a refund deployment: 12 of 40 runs retried after a 504 timeout and paid twice.",
+            "failure_mode": "Non-idempotent refund tool triggered duplicate payouts after HTTP timeouts.",
+            "fix": "Pass a deterministic orchestrator idempotency key on every refund call.",
+            "takeaways": [
+                "Generate idempotency keys deterministically from run and order IDs.",
+                "Verify the payout ledger before sending a second refund request.",
+            ],
+        }, self.tax)
+        self.assertEqual(good_t5["evidence_tier"], "T5")
+        self.assertEqual(good_t5["key_takeaways"], [
+            "Generate idempotency keys deterministically from run and order IDs.",
+            "Verify the payout ledger before sending a second refund request.",
+        ])
+        self.assertNotIn("Replay the failed case", body_t5)
+        self.assertNotIn("Reconcile the result against a control total", body_t5)
+        self.assertIn("- Generate idempotency keys deterministically", body_t5)
+
+        # Default takeaway uses fix (never canned boilerplate)
+        f_def, body_def = sync.candidate("github", base, self.tax)
+        self.assertEqual(f_def["key_takeaways"], [base["fix"]])
+        self.assertNotIn("Replay the failed case", body_def)
+
+        # prose() does not split mid-abbreviation (e.g.) or with unbalanced parens
+        long_text = (
+            "First clean sentence about a real outage. "
+            "Pricing figures in the post (e.g. dense tables and OCR calls) exceed the limit "
+            + ("word " * 120)
+        )
+        truncated = sync.prose(long_text, 90)
+        self.assertEqual(truncated, "First clean sentence about a real outage.")
+        self.assertEqual(truncated.count("("), truncated.count(")"))
+
+    def test_grok_enhanced_dedupe(self):
+        existing = {
+            "/stories/x-alice-100": ({
+                "id": "x-alice-100",
+                "title": "ICU dictated-progress-note pilot with hard EHR safety gates",
+                "author": "@alice",
+                "date": "2026-12-28",
+                "summary": "Ambient scribes ignore longitudinal chart data in high-complexity ICU care; zero blind EHR writes.",
+            }, ""),
+            "/stories/cve-sample": ({
+                "id": "cve-sample",
+                "title": "Kong MCP server CVE-2026-13341 header injection flaw",
+                "author": "Security Lab",
+                "date": "2026-05-01",
+                "summary": "Prompt injection via User-Agent header in Kong MCP server.",
+            }, ""),
+            "/stories/study-sample": ({
+                "id": "study-sample",
+                "title": "NEJM AI ambient scribe study: 11.8% major errors, 45.2% ASR",
+                "author": "@respirdoc",
+                "date": "2026-12-19",
+                "summary": "Hospital clinicians flagged major errors in 11.8% of scribe notes, with 45.2% originating in speech recognition.",
+            }, ""),
+        }
+        # Same-author same-day reworded duplicate -> blocked
+        same_day = {
+            "id": "x-alice-101",
+            "title": "ICU flips ambient-scribe order with chart-first safety gates",
+            "author": "@alice",
+            "date": "2026-12-28",
+            "summary": "High-complexity ICU pilot blocks blind EHR writes because ambient scribes miss chart data.",
+        }
+        self.assertIn("same-author", sync.duplicate_story_reason(same_day, existing))
+
+        # Distinct follow-up >2 days later -> allowed
+        later = {
+            **same_day,
+            "id": "x-alice-102",
+            "date": "2027-01-03",
+            "title": "Async background call note fixes voice latency trade-off",
+            "summary": "Follow-up architecture keeps voice turns fast with a compact background state note.",
+        }
+        self.assertIsNone(sync.duplicate_story_reason(later, existing))
+
+        # Same CVE in title -> blocked
+        same_cve = {
+            "id": "x-bob-200",
+            "title": "Another look at CVE-2026-13341 in Kong MCP server",
+            "author": "@bob",
+            "date": "2026-12-30",
+            "summary": "Header-based prompt injection issue.",
+        }
+        self.assertIn("same-CVE", sync.duplicate_story_reason(same_cve, existing))
+
+        # Same study metric signature -> blocked
+        same_study = {
+            "id": "x-carol-300",
+            "title": "AI scribe notes had 11.8% major error rate at hospital",
+            "author": "@carol",
+            "date": "2026-12-31",
+            "summary": "Hospital clinicians reported 11.8% major errors across scribe notes and 45.2% started in ASR.",
+        }
+        self.assertIn("same-study", sync.duplicate_story_reason(same_study, existing))
+
+    def test_grok_glimmer_screen_and_cache(self):
+        item1 = sample()
+        item2 = {
+            **sample(),
+            "url": "https://x.com/Bravo/status/22345678",
+            "author_handle": "@Bravo",
+            "date": "2026-10-25T10:00:00.000Z",
+            "topic": "Postgres connection pool exhausted during overnight batch sync",
+            "text_summary": "A nightly loader opened unbounded worker connections against the primary database.",
+            "failure_mode": "Database connections saturated and dropped live checkout requests.",
+            "fix": "Cap pool size behind PgBouncer and add backpressure on batch workers.",
+        }
+        item3 = {
+            **sample(),
+            "url": "https://x.com/Charlie/status/32345678",
+            "author_handle": "@Charlie",
+            "date": "2026-10-26T10:00:00.000Z",
+            "topic": "Kubernetes OOM rollback triggered by oversized embedding batch",
+            "text_summary": "Embedding workers allocated full PDF page arrays in RAM before chunking.",
+            "failure_mode": "Pods hit OOMKill under peak ingestion and stalled downstream indexing.",
+            "fix": "Stream pages incrementally and enforce memory-bounded micro-batches.",
+        }
+
+        # 1. Accept publishes and caches (second run skips screener)
+        calls = []
+        def accept_screener(cand):
+            calls.append(cand["url"])
+            return {"decision": "accept", "reason": "Concrete prod failure and fix."}
+
+        sync.collect("github", [item1], self.docs, self.tax, self.routes, self.changes, self.report, False, screen_grok=accept_screener)
+        self.assertEqual(len(self.changes), 1)
+        self.assertEqual(len(calls), 1)
+
+        # Reload fresh docs/changes so item1 is screened again via cache (no second call)
+        docs2, tax2, routes2 = gate.load()
+        changes2, report2 = {}, dict(examined=0, unchanged=0, quarantined=0)
+        sync.collect("github", [item1], docs2, tax2, routes2, changes2, report2, False, screen_grok=accept_screener)
+        self.assertEqual(len(changes2), 1)
+        self.assertEqual(len(calls), 1)
+
+        # 2. Reject quarantines and caches
+        rej_calls = []
+        def reject_screener(cand):
+            rej_calls.append(cand["url"])
+            return {"decision": "reject", "reason": "Opinion tweet."}
+
+        sync.collect("github", [item2], docs2, tax2, routes2, changes2, report2, False, screen_grok=reject_screener)
+        self.assertEqual(report2["quarantined"], 1)
+        self.assertEqual(len(rej_calls), 1)
+        sync.collect("github", [item2], docs2, tax2, routes2, changes2, report2, False, screen_grok=reject_screener)
+        self.assertEqual(report2["quarantined"], 2)
+        self.assertEqual(len(rej_calls), 1)
+
+        # 3. Borderline quarantines fail-closed and caches
+        def border_screener(cand):
+            return {"decision": "borderline", "reason": "Missing provenance."}
+
+        sync.collect("github", [item3], docs2, tax2, routes2, changes2, report2, False, screen_grok=border_screener)
+        self.assertEqual(report2["quarantined"], 3)
+        self.assertEqual(len(changes2), 1)
+
+        # 4. Transient error fails closed and does NOT cache (retry succeeds)
+        item4 = {
+            **sample(),
+            "url": "https://x.com/Delta/status/42345678",
+            "author_handle": "@Delta",
+            "date": "2026-10-27T10:00:00.000Z",
+            "topic": "Redis cache stampede dropped checkout availability during flash sale",
+            "text_summary": "Synchronized TTL expiry pushed thousands of cold reads onto the order database.",
+            "failure_mode": "Order queries spiked simultaneously after hot catalog keys expired together.",
+            "fix": "Add randomized TTL jitter and single-flight request coalescing per key.",
+        }
+        attempts = {"n": 0}
+        def flaky_screener(cand):
+            attempts["n"] += 1
+            if attempts["n"] == 1:
+                raise TimeoutError("ssh timeout")
+            return {"decision": "accept", "reason": "Recovered and approved."}
+
+        sync.collect("github", [item4], docs2, tax2, routes2, changes2, report2, False, screen_grok=flaky_screener)
+        self.assertEqual(attempts["n"], 1)
+        self.assertEqual(len(changes2), 1)
+        sync.collect("github", [item4], docs2, tax2, routes2, changes2, report2, False, screen_grok=flaky_screener)
+        self.assertEqual(attempts["n"], 2)
+        self.assertEqual(len(changes2), 2)
+
+    def test_max_github_cap(self):
+        item1 = sample()
+        item2 = {**sample(), "url": "https://x.com/Other/status/52345678", "author_handle": "@Other",
+                 "topic": "Distinct payment webhook duplicate charge bug"}
+        sync.collect("github", [item1, item2], self.docs, self.tax, self.routes, self.changes, self.report, False, max_new=1)
+        self.assertEqual(len(self.changes), 1)
+        self.assertEqual(self.report.get("capped"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

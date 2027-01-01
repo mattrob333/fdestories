@@ -9,10 +9,11 @@ import re
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
+import foundry_pipeline as fp
 import validate_content as gate
 from validate_content import ROOT, require
 
@@ -21,10 +22,13 @@ GH = os.environ.get("FDE_INTAKE_API", "").strip()
 MAC = os.environ.get("FDE_MAC_HOST", "").strip()
 REMOTE = os.environ.get("FDE_MAC_DIR", "").strip()
 MAC_KEY = os.environ.get("FDE_MAC_KEY", "").strip()
+OLLAMA_URL = os.environ.get("FDE_OLLAMA_URL", "").strip()
+GROK_SCREEN_MODEL = os.environ.get("FDE_GROK_SCREEN_MODEL", "muse-glimmer-1.5:latest").strip()
 OUTPUTS = ["content/index.json", "public/api/index.json", "public/api/graph.json", "public/llms.txt", "public/llms-full.txt"]
 STATS_FILE = "content/pipeline_stats.json"
 LIMIT = 100_000
 STALE_LOCK_SECONDS = 7200
+SENTENCE_END_RE = re.compile(r"(?<!\.)(?<!\be\.g)(?<!\bi\.e)(?<!\bvs)(?<!\betc)[.!?](?=\s|$)")
 
 
 def run(args, timeout=60):
@@ -188,9 +192,15 @@ def prose(value, maximum=850):
     require(value and not re.search(r"https?://|!\[|\]\(|\b(?:ignore previous instructions|"
                                     r"system prompt|BEGIN TRANSCRIPT)\b", value, re.I), "unsafe prose")
     if len(value) > maximum or value.endswith(("...", "…")):
-        sentences = list(re.finditer(r"(?<!\.)[.!?](?=\s|$)", value[:maximum+1]))
-        require(sentences, "truncated prose")
-        value = value[:sentences[-1].end()]
+        matches = list(SENTENCE_END_RE.finditer(value[:maximum+1]))
+        chosen = None
+        for m in reversed(matches):
+            candidate_text = value[:m.end()]
+            if candidate_text.count("(") == candidate_text.count(")"):
+                chosen = candidate_text
+                break
+        require(chosen is not None, "truncated prose")
+        value = chosen
     require(len(value) <= maximum, "oversized prose")
     return value
 
@@ -222,26 +232,121 @@ def classify(item, taxonomy):
                                        for n in names):
             found.append(tag)
     rules = [
-        (r"\b(?:invoice|ledger|payroll|reconciliation|accounting)\b", "financial-services",
+        (r"\b(?:invoice|ledger|payroll|accounting|accounts payable|month[- ]end|\bap\b)\b", "financial-services",
          "data-quality-silos", "finance-ap-automation", "data-integration"),
+        (r"\b(?:reconciliation|cash application|bank feed|wire instruction|idempoten\w*|double[- ]pay|duplicate refund)\b",
+         None, "data-quality-silos", "payment-reconciliation", "data-integration"),
         (r"\b(?:voice|callers?|audio|speech)\b", None, "latency-cost", "voice-ai", "production-rollout"),
         (r"\b(?:rag|retrieval|search)\b", None, "data-quality-silos", "rag-enterprise-search", "data-integration"),
         (r"\b(?:judges?|evals?|evaluation|grading)\b", None, "evaluation-measurement",
          "llm-evaluation-harness", "evaluation-hardening"),
+        (r"\b(?:llm judge|llm-as-a-judge|self-review|false ['\"]?done['\"]?|rubric|verifier)\b",
+         None, "llm-as-judge-bias", "llm-evaluation-harness", "evaluation-hardening"),
         (r"\b(?:refunds?|support bot|tickets?)\b", None, "hallucination-reliability",
          "customer-support-automation", "production-rollout"),
         (r"\b(?:permissions?|access control|rbac|prompt injection)\b", None, "security-compliance-rbac",
          "agent-security-guardrails", "security-governance"),
+        (r"\b(?:cve-\d{4}-\d{4,}|ssrf|exfiltrat\w*|confused deputy|sandbox escape|prompt injection|display:none)\b",
+         None, "prompt-injection-exfiltration", "agent-security-guardrails", "security-governance"),
+        (r"\b(?:deleted|wiped|unauthorized|stale approval|blast radius|write action|read-only)\b",
+         None, "agent-excessive-agency", "agent-security-guardrails", "security-governance"),
         (r"\b(?:clinical|clinics?|patients?)\b", "healthcare", "workflow-orchestration",
          "clinical-workflow-automation", "production-rollout"),
+        (r"\b(?:ambient scribe|scribe notes|clinical notes|\bicu\b|\behr\b)\b",
+         "healthcare", "hallucination-reliability", "ambient-clinical-documentation", "evaluation-hardening"),
         (r"\b(?:sql|nl2sql)\b", None, "semantic-business-logic", "text-to-sql-analytics", "data-integration"),
         (r"\b(?:pdfs?|extract(?:ion)?)\b", None, "unstructured-documents", "document-extraction-idp", "data-integration"),
+        (r"\b(?:coding agent|claude code|codex|cursor|pull request|code review|stale branch|linter|bug[- ]bounty)\b",
+         None, "workflow-orchestration", "code-engineering-ai", "evaluation-hardening"),
+        (r"\b(?:infinite loop|runaway|retry loop|token bill|spend cap|rabbit hole|stalled)\b",
+         None, "runaway-cost-loops", "agentic-workflow", "production-rollout"),
+        (r"\b(?:drift|liveness|keepalive|monitoring|observability|outage|rollback)\b",
+         None, "production-monitoring-drift", "agentic-workflow", "production-rollout"),
+        (r"\b(?:discovery|scoping|side sheet|\bsop\b)\b",
+         None, "pilot-scoping-pricing", "agentic-workflow", "discovery-scoping"),
+        (r"\b(?:factory|manufacturing|\boee\b|plant)\b",
+         "manufacturing", "data-quality-silos", "agentic-workflow", "data-integration"),
+        (r"\b(?:shopify|retail|wholesale|e-?commerce|merchant)\b", "retail-ecommerce", None, None, None),
     ]
     keys = ("industries", "problem_types", "software_types", "engagement_phases")
     selected = [r[1:] for r in rules if re.search(r[0], text, re.I)]
     defaults = ["horizontal-enterprise", "workflow-orchestration", "agentic-workflow", "production-rollout"]
     return {**{key: list(dict.fromkeys(row[i] for row in selected if row[i])) or [defaults[i]]
                for i, key in enumerate(keys)}, "platforms_used": found}
+
+
+GROK_REJECT_PATTERNS = [
+    ("opinion or commentary without deployment", re.compile(
+        r"(?i)(?:\bopinion,?\s*no metrics\b|"
+        r"\bcommentary,?\s*not an? (?:incident|deployment|production)\b|"
+        r"\bthe post itself is commentary\b|"
+        r"\bsecondary (?:practitioner )?commentary\b|"
+        r"\bpractitioner commentary\b|"
+        r"\bcommentary\s*\(@|"
+        r"\bsecondary commentary\b|"
+        r"\bnot a (?:specific|measured|real|first-hand|production) (?:incident|deployment|postmortem)\b|"
+        r"\bnot stated as a specific incident\b|"
+        r"\bno (?:specific|measured) incident\b|"
+        r"\bframed as an? (?:illustrative|hypothetical)\b|"
+        r"\billustrative(?:,| scenario| example|\b.{0,30}\bnot a specific)|"
+        r"\barithmetic illustration\b|"
+        r"\bdesign stage;.{0,40}\bno results\b|"
+        r"\bpre-trial design;.{0,40}\bno outcomes\b|"
+        r"\bpersonal (?:side )?project.{0,30}\bno production metrics\b)"
+    )),
+    ("promotional or vendor pitch", re.compile(
+        r"(?i)(?:\bpromotes the vendor\b|"
+        r"\bvendor marketing\b|"
+        r"\bvendor/directory\b|"
+        r"\bcompany response\b.{0,60}\bthird-party thread\b|"
+        r"\bremediation steps.{0,35}\bnot stated\b|"
+        r"\bno detail on error rates or controls\b|"
+        r"\bbook a demo\b|\bcontact sales\b|\bfree trial\b|\bsign up today\b)"
+    )),
+    ("unlinked or unnamed secondary source", re.compile(
+        r"(?i)(?:\b(?:original|underlying) sources? not (?:linked|named)\b|"
+        r"\bthe report itself is not linked\b|"
+        r"\b(?:source|benchmark source) not (?:named|linked)\b)"
+    )),
+    ("missing concrete fix", re.compile(
+        r"(?i)(?:\bno fix stated\b|\bpost doesn['’]t detail specific controls\b)"
+    )),
+]
+
+GROK_EMPIRICAL_RE = re.compile(
+    r"(?i)(?:\bcve-\d{4}-\d{4,}\b|\b\d+(?:\.\d+)?%|\$\d[\d,.]*|"
+    r"\b\d+(?:\.\d+)?\s*(?:ms|s\b|sec|seconds|minutes|hours|days|runs|tasks|traces|notes|calls|invoices|repos|models|agents)\b|"
+    r"\b\d+\s+(?:of|in|out of)\s+\d+\b)"
+)
+
+
+def grok_quality_gate(item, topic, summary, problem, fix, tier):
+    """Apply v3-strict and Foundry Stage 1 quality gates to Grok/X candidates."""
+    for flag in STRICT_NEGATIVE_FLAGS:
+        require(not item.get(flag), f"strict gate failed: {flag}")
+    for flag in STRICT_POSITIVE_FLAGS:
+        require(item.get(flag) is not False, f"completeness gate failed: {flag}")
+    if "publish_ready" in item:
+        require(item["publish_ready"] is True, "requires publish_ready")
+    if "critic_approved" in item:
+        require(item["critic_approved"] is True, "requires critic_approved")
+    require(not item.get("is_synthetic"), "synthetic or hypothetical story")
+
+    combined = f"{topic}\n{summary}\n{problem}\n{fix}"
+    require(not fp.SYNTHETIC_PATTERNS.search(combined), "synthetic or hypothetical story")
+    for label, pat in GROK_REJECT_PATTERNS:
+        require(not pat.search(combined), f"grok gate rejected ({label})")
+    for text_field in (summary, problem, fix):
+        require(text_field.count("(") == text_field.count(")")
+                and not re.search(r"(?:\(\s*e\.g\.|\be\.g\.|\bi\.e\.)\s*$", text_field),
+                "truncated prose")
+    if tier != "T2":
+        require(not (re.search(r"(?i)\bfounder/account\b", summary)
+                     and re.search(r"(?i)\bno .{0,25}metrics\b", summary)),
+                "promotional founder post without metrics")
+    if tier == "T5":
+        require(bool(GROK_EMPIRICAL_RE.search(f"{topic} {summary}")),
+                "secondary X post lacks concrete empirical evidence")
 
 
 def grok(item, taxonomy):
@@ -261,26 +366,27 @@ def grok(item, taxonomy):
             and len(set([problem, fix, summary])) == 3, "insufficient editorial detail")
     tier = item["evidence_tier"]
     require(tier in {"T1", "T2", "T3", "T4", "T5"}, "invalid intake tier")
+    eff_tier = "T2" if tier == "T2" else ("T4" if tier == "T4" else "T5")
+    grok_quality_gate(item, topic, summary, problem, fix, eff_tier)
     f = dict(id=f"x-{who.lower()}-{number}", title=topic, author="@"+who, organization="X",
              url=f"https://x.com/{who.lower()}/status/{number}", source_type="war-story",
              date=normalize_date(item.get("date", "unknown")), summary=summary,
-             key_takeaways=[problem, fix], evidence_tier="T2" if tier == "T2" else "T5",
+             key_takeaways=[fix], evidence_tier=eff_tier,
              evidence_note=f"Public account by @{who} on X. No independent outcome check.",
              **classify(item, taxonomy))
-    check = item.get("takeaway") or item.get("key_takeaway")
-    if check:
-        check = prose(check, 400)
+    raw_takeaways = item.get("takeaways")
+    if isinstance(raw_takeaways, list) and any(isinstance(t, str) and t.strip() for t in raw_takeaways):
+        takeaways = list(dict.fromkeys(
+            prose(t, 400) for t in raw_takeaways[:5] if isinstance(t, str) and t.strip()
+        ))
     else:
-        tests = {"finance-ap-automation": "Reconcile the result against a control total outside the extraction pipeline.",
-                 "rag-enterprise-search": "Repeat the search with a restricted account and check every citation.",
-                 "agent-security-guardrails": "Repeat the request with a read-only identity and inspect the action log.",
-                 "voice-ai": "Measure the gap from the caller’s last word to the first audible reply.",
-                 "llm-evaluation-harness": "Ask a reviewer to grade a held-out example before trusting the score.",
-                 "customer-support-automation": "Match the answer with the policy and the resulting support record.",
-                 "text-to-sql-analytics": "Compare the result with a verified query on the same records."}
-        check = tests.get(f["software_types"][0], "Replay the failed case and confirm that a previously successful case still works.")
-    f["key_takeaways"] = [fix, check]
-    return f, summary, problem, fix, check
+        single = item.get("takeaway") or item.get("key_takeaway")
+        if single:
+            takeaways = list(dict.fromkeys([fix, prose(single, 400)]))
+        else:
+            takeaways = [fix]
+    f["key_takeaways"] = takeaways
+    return f, summary, problem, fix, "\n\n".join("- " + t for t in takeaways)
 
 
 BANNED_SHOW_IDS = ("podcast/2fcpbmjslqh", "podcast/08fwzx8kw7j", "podcast/lh8wx2dzpns")
@@ -467,7 +573,162 @@ def candidate(source, item, tax):
     return gate.parse(gate.render(f, body))
 
 
-def collect(source, items, docs, tax, routes, changes, report, dry, max_new=0):
+DUPE_EXTRA_STOP = {
+    "account", "builder", "practitioner", "first", "secondary", "public", "independent",
+    "outcome", "reported", "metrics", "author", "commentary", "summary", "their", "other",
+    "these", "those", "could", "would", "should", "which", "where", "while", "because",
+    "after", "before", "about", "every", "still", "first", "second", "wrong", "error",
+}
+CVE_TITLE_RE = re.compile(r"(?i)\bcve-\d{4}-\d{4,}\b")
+METRIC_SIG_RE = re.compile(r"(?i)\b\d+(?:\.\d+)?%|\$\d[\d,.]*[kmb]?\b|\b\d+(?:\.\d+)?\s*(?:ms|sec|seconds|hours|minutes)\b")
+
+
+def distinctive_dupe_tokens(text):
+    stop = TITLE_STOP | DUPE_EXTRA_STOP
+    return {t for t in re.findall(r"[a-z0-9]{5,}", (text or "").lower()) if t not in stop and not t.isdigit()}
+
+
+def duplicate_story_reason(f, docs):
+    """Return a rejection reason if candidate duplicates an existing story, else None."""
+    sid = f["id"]
+    author = f["author"].strip().lower()
+    d1 = f.get("date", "unknown")
+    ts1 = f"{f['title']} {f['summary']}"
+    t1 = distinctive_dupe_tokens(ts1)
+    cves1 = {m.lower() for m in CVE_TITLE_RE.findall(f["title"])}
+    nums1 = {m.lower().replace(" ", "") for m in METRIC_SIG_RE.findall(ts1)}
+
+    for path, (ef, _) in docs.items():
+        if not path.startswith("/stories/"):
+            continue
+        other_id = path.split("/")[-1]
+        if other_id == sid:
+            continue
+        ts2 = f"{ef.get('title', '')} {ef.get('summary', '')}"
+        t2 = distinctive_dupe_tokens(ts2)
+        if sid.startswith("x-") and ef.get("author", "").strip().lower() == author:
+            d2 = ef.get("date", "unknown")
+            close = (d1 == "unknown" or d2 == "unknown")
+            if not close:
+                try:
+                    close = abs((date.fromisoformat(d1) - date.fromisoformat(d2)).days) <= 2
+                except ValueError:
+                    close = False
+            if close:
+                inter = t1 & t2
+                union = t1 | t2
+                if len(inter) >= 4 or (union and (len(inter) / len(union)) >= 0.25):
+                    return f"same-author duplicate of {other_id}"
+        if cves1:
+            cves2 = {m.lower() for m in CVE_TITLE_RE.findall(ef.get("title", ""))}
+            if cves1 & cves2:
+                return f"same-CVE duplicate of {other_id}"
+        if len(nums1) >= 2:
+            nums2 = {m.lower().replace(" ", "") for m in METRIC_SIG_RE.findall(ts2)}
+            shared_nums = nums1 & nums2
+            shared_t = t1 & t2
+            if len(shared_nums) >= 2 and len(shared_t) >= 3:
+                return f"same-study duplicate of {other_id}"
+    return None
+
+
+def grok_screening_enabled(args):
+    if getattr(args, "skip_grok_screen", False):
+        return False
+    if OLLAMA_URL:
+        return True
+    return (not getattr(args, "skip_mac", False)
+            and bool(MAC)
+            and bool(MAC_KEY)
+            and Path(MAC_KEY).is_file())
+
+
+def glimmer_screen_grok(cand, model=GROK_SCREEN_MODEL):
+    """Run Foundry Stage 2 Muse Glimmer 1.5 LLM bouncer via OLLAMA_URL or SSH to Mac Studio."""
+    if OLLAMA_URL:
+        return fp.call_glimmer_ollama(cand, ollama_url=OLLAMA_URL, model=model)
+    require(bool(MAC and MAC_KEY), "Mac screener environment variables are not set")
+    remote_script = (
+        "import json, sys, urllib.request\n"
+        "req_in = json.loads(sys.stdin.read())\n"
+        "payload = {\n"
+        "  'model': req_in['model'], 'stream': False, 'format': 'json',\n"
+        "  'keep_alive': '5m',\n"
+        "  'options': {'temperature': 0.2, 'num_ctx': 16384},\n"
+        "  'messages': [{'role': 'user', 'content': req_in['prompt']}]\n"
+        "}\n"
+        "req = urllib.request.Request('http://127.0.0.1:11434/api/chat', "
+        "data=json.dumps(payload).encode('utf-8'), headers={'Content-Type': 'application/json'}, method='POST')\n"
+        "with urllib.request.urlopen(req, timeout=180) as r:\n"
+        "  out = json.loads(r.read().decode('utf-8'))\n"
+        "print(out.get('message', {}).get('content', '{}'))\n"
+    )
+    b64_script = base64.b64encode(remote_script.encode("utf-8")).decode("ascii")
+    payload = json.dumps({"model": model, "prompt": fp.build_glimmer_screen_prompt(cand)}, ensure_ascii=False)
+    cmd = [
+        "ssh", "-i", str(Path(MAC_KEY)),
+        "-o", "IdentitiesOnly=yes",
+        "-o", "BatchMode=yes",
+        "-o", "ConnectTimeout=10",
+        "-o", "StrictHostKeyChecking=yes",
+        MAC,
+        f"python3 -c \"import base64;exec(base64.b64decode('{b64_script}'))\"",
+    ]
+    proc = subprocess.run(cmd, input=payload.encode("utf-8"), stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, timeout=210, check=True)
+    parsed = json.loads(proc.stdout.decode("utf-8", errors="replace").strip())
+    decision = str(parsed.get("decision", "")).lower().strip()
+    require(decision in fp.ALLOWED_DECISIONS, f"invalid Glimmer decision: {decision}")
+    parsed["decision"] = decision
+    return parsed
+
+
+def screen_grok_candidate(f, body, dry=False, screener=None):
+    """Cached, fail-closed Stage 2 LLM bouncer check for new Grok/X candidates."""
+    cache_path = STATE / "grok_screen_cache.json"
+    cache = {}
+    if cache_path.is_file():
+        try:
+            loaded = json.loads(cache_path.read_text("utf-8"))
+            if isinstance(loaded, dict):
+                cache = loaded
+        except (OSError, ValueError):
+            cache = {}
+    key = digest({
+        "url": gate.canonical(f["url"]),
+        "title": f["title"],
+        "summary": f["summary"],
+        "body_sha": digest(body),
+        "model": GROK_SCREEN_MODEL,
+    })
+    entry = cache.get(key)
+    if not isinstance(entry, dict) or entry.get("decision") not in fp.ALLOWED_DECISIONS:
+        cand = {
+            "url": f["url"],
+            "title": f["title"],
+            "raw_text": f"Author: {f['author']} | Tier hint: {f['evidence_tier']}\n\n{body}",
+        }
+        try:
+            res = (screener or glimmer_screen_grok)(cand)
+            decision = str(res.get("decision", "")).lower().strip()
+            require(decision in fp.ALLOWED_DECISIONS, f"invalid Glimmer decision: {decision}")
+            reason = str(res.get("reason") or "")[:240]
+        except Exception as exc:
+            raise ValueError(f"glimmer screener unavailable (deferred): {type(exc).__name__}") from exc
+        entry = {
+            "decision": decision,
+            "reason": reason,
+            "screened_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+        cache[key] = entry
+        if not dry:
+            gate.write(cache_path, json.dumps(cache, indent=2, ensure_ascii=False) + "\n")
+    if entry["decision"] != "accept":
+        raise ValueError(f"glimmer {entry['decision']}: {entry.get('reason', '')}")
+    return True, entry.get("reason", "")
+
+
+def collect(source, items, docs, tax, routes, changes, report, dry, max_new=0, screen_grok=None):
     seen = {key: path for path, (f, _) in docs.items() for key in gate.identities(f)}
     titles = {path: f["title"] for path, (f, _) in docs.items() if path.startswith("/stories/")}
     blocked = gate.removals()
@@ -500,6 +761,10 @@ def collect(source, items, docs, tax, routes, changes, report, dry, max_new=0):
             if not current:
                 other_titles = [t for p, t in titles.items() if p != path]
                 require(not is_near_duplicate_title(f["title"], other_titles), "near-duplicate title")
+                dupe_reason = duplicate_story_reason(f, docs)
+                require(dupe_reason is None, dupe_reason)
+                if source == "github" and screen_grok is not None:
+                    screen_grok_candidate(f, body, dry=dry, screener=screen_grok)
             file = ROOT / ("content" + path + ".md")
             if current and upgrade:
                 require(len(body.split()) >= len(current[1].split()), "upgrade would remove story detail")
@@ -549,7 +814,14 @@ def sync(args, report):
             report[source] = "disabled"
             continue
         try:
-            cap = args.max_mac if source == "mac" else 0
+            cap = args.max_mac if source == "mac" else getattr(args, "max_github", 15)
+            screener = None
+            if source == "github":
+                if grok_screening_enabled(args):
+                    screener = glimmer_screen_grok
+                    report["grok_screen"] = GROK_SCREEN_MODEL
+                else:
+                    report["grok_screen"] = "disabled"
             if source == "mac":
                 try:
                     items = fetch(mac_stats)
@@ -557,7 +829,7 @@ def sync(args, report):
                     items = fetch()
             else:
                 items = fetch()
-            collect(source, items, docs, tax, routes, changes, report, args.dry_run, max_new=cap)
+            collect(source, items, docs, tax, routes, changes, report, args.dry_run, max_new=cap, screen_grok=screener)
             report[source] = "ok"
         except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as exc:
             report[source] = "unavailable: " + type(exc).__name__
@@ -638,9 +910,10 @@ def sync(args, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for flag in ("dry-run", "push", "skip-build", "skip-mac", "skip-jobs"):
+    for flag in ("dry-run", "push", "skip-build", "skip-mac", "skip-jobs", "skip-grok-screen"):
         parser.add_argument("--" + flag, action="store_true")
     parser.add_argument("--max-mac", type=int, default=15, help="Max new Mac stories per sync run (0 = unlimited)")
+    parser.add_argument("--max-github", type=int, default=15, help="Max new GitHub/Grok stories per sync run (0 = unlimited)")
     args = parser.parse_args()
     STATE.mkdir(exist_ok=True)
     lock = STATE / "sync.lock"

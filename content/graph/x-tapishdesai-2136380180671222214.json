@@ -1,0 +1,38 @@
+{
+  "story_id": "x-tapishdesai-2136380180671222214",
+  "deployment_cluster": "x-tapishdesai-2136380180671222214",
+  "workflow": "Watcher monitoring 30+ parallel coding-agent sessions for ones blocked at permission prompts",
+  "failure_mode": "A socket-count liveness heuristic missed every blocked Grok CLI session because keepalive connections stay open while it waits.",
+  "root_causes": [
+    {
+      "id": "wrong-latency-or-metric-instrumentation",
+      "provenance": "reported",
+      "note": "The watcher used established socket count as a proxy for being blocked, an assumption that did not hold."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "implemented",
+      "note": "Detect stalls from the orchestrator's native protocol signal instead of operating system heuristics."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Use a deterministic detector that spends no LLM tokens across harnesses."
+    }
+  ],
+  "eval_tests": [
+    "Block each supported agent CLI at a permission prompt and assert the watcher reports it as stalled.",
+    "Keep idle keepalive sockets open on a blocked session and assert detection still succeeds."
+  ],
+  "constraints": [
+    "Stall detection must rely on an explicit protocol state, not network or process heuristics."
+  ],
+  "custom_glue_built": [
+    "Deterministic zero-token stall detector for multiple coding-agent harnesses"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.75
+}

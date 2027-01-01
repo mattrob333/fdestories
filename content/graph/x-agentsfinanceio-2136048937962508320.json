@@ -1,0 +1,41 @@
+{
+  "story_id": "x-agentsfinanceio-2136048937962508320",
+  "deployment_cluster": "x-agentsfinanceio-2136048937962508320",
+  "workflow": "Month-end close: investigating reconciliation breaks across accounting systems",
+  "failure_mode": "Letting a model post entries or own tie-outs risks unreconciled or miscoded books.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "Tie-out and posting should not be delegated to a language model."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Without a zero-difference tie-out control, model output could reach the ledger unchecked."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Keep deterministic tie-out controls at a 0.00 difference."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Agent investigates breaks while a person performs posting."
+    }
+  ],
+  "eval_tests": [
+    "Seed a one-cent mismatch and assert the tie-out control fails the close.",
+    "Assert the agent has no path to post journal entries without human action."
+  ],
+  "constraints": [
+    "Reconciliation tolerance is 0.00.",
+    "Posting stays with a human."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.4
+}

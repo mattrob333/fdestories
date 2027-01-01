@@ -1,0 +1,5 @@
+{
+  "story_id": "x-aman_unsiloed-2138252483202011545",
+  "skip": true,
+  "reason": "Vendor statement about mistakenly public container images; a registry exposure with disputed production impact, not an AI system failure, and no remediation or prevention pattern is given."
+}

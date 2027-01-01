@@ -1,0 +1,5 @@
+{
+  "story_id": "x-nvjkkartik-2136816803586465806",
+  "skip": true,
+  "reason": "Scripted crash-recovery durability test with no LLM in the loop and no reported AI failure; verifies SQLite side-effect logging under forced kill -9 restarts."
+}

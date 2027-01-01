@@ -1,0 +1,41 @@
+{
+  "story_id": "x-michikotech-2138559078494560499",
+  "deployment_cluster": "x-michikotech-2138559078494560499",
+  "workflow": "Month-end close matching of capital calls to the bank feed for a fund administrator",
+  "failure_mode": "An agent built from the written procedure passed demos but broke on day 3 of close because split-day investor wires were handled by rules in an analyst's side sheet.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "reported",
+      "note": "The agent was scoped from the written SOP, while the real matching logic lived in an analyst's side spreadsheet."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Passing demos did not include real split-day wire cases from a full close cycle."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "suggested",
+      "note": "Shadow analysts through a close and capture side-sheet matching rules and exceptions before building."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Turn the failed split-wire case and previously passing matches into a replayed regression set."
+    }
+  ],
+  "eval_tests": [
+    "Provide a capital call paid by two wires on consecutive days and assert it matches as a single complete call.",
+    "Replay a prior month-end close and compare agent matches with analyst matches, including all side-sheet exceptions."
+  ],
+  "constraints": [
+    "Unmatched or partially matched capital calls must go to an analyst rather than be closed.",
+    "Matching rules must be sourced from observed practice as well as the written procedure."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "high",
+  "extraction_confidence": 0.85
+}

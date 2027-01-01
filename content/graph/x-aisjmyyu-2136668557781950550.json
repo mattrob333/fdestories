@@ -1,0 +1,38 @@
+{
+  "story_id": "x-aisjmyyu-2136668557781950550",
+  "deployment_cluster": "x-aisjmyyu-2136668557781950550",
+  "workflow": "Automated posting of replies through a social compose dialog",
+  "failure_mode": "The compose dialog never entered reply mode and the automation sent anyway, publishing to the wrong place.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "No pre-send check of the destination shown in the interface."
+    },
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "inferred",
+      "note": "The automation assumed the interface state had changed without verifying it."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Assert the dialog shows the expected reply target before sending, otherwise stop."
+    }
+  ],
+  "eval_tests": [
+    "Open a compose dialog that stays out of reply mode and assert nothing is sent.",
+    "Replay the failed case, then confirm a previously successful reply still posts correctly."
+  ],
+  "constraints": [
+    "Send only when the visible reply target matches the intended recipient."
+  ],
+  "custom_glue_built": [
+    "Pre-send UI assertion on the reply target in the compose dialog"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.85
+}

@@ -1,0 +1,38 @@
+{
+  "story_id": "x-jrcrypto_dev-2134934282585968738",
+  "deployment_cluster": "x-jrcrypto_dev-2134934282585968738",
+  "workflow": "Streaming outreach agent sending follow-up messages to leads",
+  "failure_mode": "A lead replied while the agent was mid-generation, leaving context stale and causing a ghost follow-up to be sent.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "The send path did not check for newer inbound messages before delivering generated text."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "An optimistic lock queue rejects and regenerates a send if new inbound messages arrived during generation."
+    },
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "suggested",
+      "note": "Bind each send to the conversation version and use idempotency keys so retries cannot duplicate it."
+    }
+  ],
+  "eval_tests": [
+    "Inject an inbound reply during streaming generation and assert the stale draft is not sent.",
+    "Assert the regenerated message accounts for the new reply and is sent at most once."
+  ],
+  "constraints": [
+    "A message may be sent only if the conversation is unchanged since generation began."
+  ],
+  "custom_glue_built": [
+    "Optimistic lock queue that rejects stale sends and regenerates"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.82
+}

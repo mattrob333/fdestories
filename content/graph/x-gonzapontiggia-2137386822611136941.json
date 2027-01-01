@@ -1,0 +1,50 @@
+{
+  "story_id": "x-gonzapontiggia-2137386822611136941",
+  "deployment_cluster": "x-gonzapontiggia-2137386822611136941",
+  "workflow": "ICU clinical documentation with an AI scribe over multi-day chart data",
+  "failure_mode": "Ambient scribes produce fluent but consequential errors by inferring structure from conversation while ignoring the longitudinal chart.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Conversation-first scribe design does not match high-acuity ICU work, which depends on days of chart data."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Unsupported or conflicting values could reach the record without explicit gates."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "Unify seven days of labs, nursing, respiratory and consult data first, then dictate only the core bedside assessment after rounds."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Gates flag conflicts and spoken-only doses for review and write 'No info' rather than filling gaps."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "No blind EHR writes; flagged items go to clinician review."
+    }
+  ],
+  "eval_tests": [
+    "Provide a spoken dose absent from the chart and assert it is flagged for review.",
+    "Provide conflicting chart and dictation values and assert a review flag rather than a silent choice.",
+    "Omit a data element and assert the note states no information instead of inventing it."
+  ],
+  "constraints": [
+    "No unreviewed writes to the EHR.",
+    "Missing data must never be filled in by inference."
+  ],
+  "custom_glue_built": [
+    "Chart-first 7-day data synthesis with safety gates and review flags"
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "critical",
+  "extraction_confidence": 0.72
+}

@@ -1,0 +1,40 @@
+{
+  "story_id": "x-shivam_shinde21-2137564894044225653",
+  "deployment_cluster": "x-shivam_shinde21-2137564894044225653",
+  "workflow": "Sales signal and account scoring after a pilot",
+  "failure_mode": "Scoring goes stale after the pilot as the ideal customer profile changes and nobody owns retuning it.",
+  "root_causes": [
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "reported",
+      "note": "Nobody owns the scoring once the pilot ends."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "reported",
+      "note": "The customer profile shifts while the scoring keeps guessing against the old one."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Keep a forward deployed engineer with the customer who owns ongoing retuning."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "suggested",
+      "note": "Track score performance against current profile criteria to surface drift."
+    }
+  ],
+  "eval_tests": [
+    "Change the customer profile definition and assert scoring is flagged as outdated until retuned.",
+    "Periodically compare top-scored accounts with recent human acceptance decisions."
+  ],
+  "constraints": [
+    "A named owner for scoring must exist before pilot handoff."
+  ],
+  "earliest_detection_phase": "handoff-maintenance",
+  "severity": "medium",
+  "extraction_confidence": 0.45
+}

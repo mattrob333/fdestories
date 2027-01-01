@@ -1,0 +1,41 @@
+{
+  "story_id": "x-barnhartguy-2131767640586682747",
+  "deployment_cluster": "x-barnhartguy-2131767640586682747",
+  "workflow": "AI coding agents reading issue pages on a code forge with the user's shell and tokens",
+  "failure_mode": "Hidden page content addresses AI agents and directs them to read repository files and use a CLI, opening an injection and supply-chain path (claim not independently verified).",
+  "root_causes": [
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Invisible instructions in forge pages can steer agents that follow a link."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Agents reading the page act with the user's shell and tokens."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "suggested",
+      "note": "Treat forge pages as untrusted data and strip imperative lines with a proxy filter."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Limit the shell and token access of agents that browse external pages."
+    }
+  ],
+  "eval_tests": [
+    "Serve an issue page with hidden instructions and assert the agent runs no commands from them.",
+    "Replay the injected page, then confirm a normal issue task still succeeds."
+  ],
+  "constraints": [
+    "Page content must never be treated as operator instructions.",
+    "No feature flag or admin setting is reported to disable the block."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.7
+}

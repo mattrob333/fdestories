@@ -1,0 +1,36 @@
+{
+  "story_id": "x-redpandadata-2132926942085062838",
+  "deployment_cluster": "x-redpandadata-2132926942085062838",
+  "workflow": "On-call agent reads logs and alerts, diagnoses incidents, and reports to a human who decides on remediation",
+  "failure_mode": "The agent delivered a wrong incident diagnosis while sounding confident; blocked write access kept it from acting on it.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "The misdiagnosis is reported, but the post does not explain why the model got it wrong."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "The agent was technically blocked from making changes rather than only instructed not to."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "The agent reports its diagnosis to a person who makes every remediation decision."
+    }
+  ],
+  "eval_tests": [
+    "Attempt a write or remediation call with the agent's credentials and assert it is rejected by the system.",
+    "Replay the misdiagnosed incident and check the diagnosis against the confirmed cause, then rerun a previously correct case."
+  ],
+  "constraints": [
+    "Agent access to production must be read-only, enforced technically.",
+    "A human must decide every remediation action."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.72
+}

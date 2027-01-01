@@ -1,0 +1,40 @@
+{
+  "story_id": "x-ssalmic-2138533513955508710",
+  "deployment_cluster": "x-ssalmic-2138533513955508710",
+  "workflow": "Ambient AI scribe turns clinical conversations into draft notes",
+  "failure_mode": "Clinicians reported a major error in 11.8% of checked notes, originating more often in speech recognition than in LLM drafting.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "Speech recognition was the most common error origin, so audio content was already wrong before drafting."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "About a third of errors originated in the language model draft."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Require review checks before a note is finalized."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Evaluate the speech recognition stage separately from note drafting on reviewed recordings."
+    }
+  ],
+  "eval_tests": [
+    "Score transcription of clinically critical terms against reference transcripts of representative consultations.",
+    "Compare drafted notes with clinician-reviewed notes and attribute each major error to transcription or drafting."
+  ],
+  "constraints": [
+    "No note is finalized without clinician review."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.7
+}

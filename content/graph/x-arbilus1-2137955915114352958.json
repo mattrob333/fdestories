@@ -1,0 +1,40 @@
+{
+  "story_id": "x-arbilus1-2137955915114352958",
+  "deployment_cluster": "x-arbilus1-2137955915114352958",
+  "workflow": "Rerunning agent routines after a multi-hour agent platform outage",
+  "failure_mode": "Half-finished routines may already have opened pull requests or sent messages, so a blind rerun duplicates actions.",
+  "root_causes": [
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "inferred",
+      "note": "Completion state of side effects is unknown unless checked against the target system."
+    },
+    {
+      "id": "missing-day2-ownership-and-rollback",
+      "provenance": "inferred",
+      "note": "No stated recovery procedure for partially executed routines."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "suggested",
+      "note": "Check whether work already happened and make agents safely re-runnable."
+    },
+    {
+      "id": "day2-owner-runbook-and-kill-switch",
+      "fix_status": "suggested",
+      "note": "Define how to recover routines after an outage before rerunning them."
+    }
+  ],
+  "eval_tests": [
+    "Interrupt a routine after its side effect, rerun it, and assert no duplicate pull request or message.",
+    "Interrupt before the side effect and assert the rerun completes it exactly once."
+  ],
+  "constraints": [
+    "Reruns must verify existing state before any mutating action."
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.65
+}

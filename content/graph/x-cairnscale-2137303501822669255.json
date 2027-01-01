@@ -1,0 +1,44 @@
+{
+  "story_id": "x-cairnscale-2137303501822669255",
+  "deployment_cluster": "x-cairnscale-2137303501822669255",
+  "workflow": "Validation of UK statutory finance and e-invoicing edge cases",
+  "failure_mode": "Floating-point and regex checks missed statutory edge cases, mostly through one-penny rounding drift and boundary traps (vendor self-reported test).",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Finance and compliance values need exact rule checks before any probabilistic model output is trusted."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "The account advises keeping the LLM to drafting and triage, with exact arithmetic and identifier checks done in code."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "BigInt integer-penny validators reportedly passed all 100 edge cases, versus 70 for floats and 65 for regex."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Use exact code for money math and check digits, limiting the LLM to drafting and triage."
+    }
+  ],
+  "eval_tests": [
+    "Run statutory edge cases including reverse-charge VAT and CIS splits and assert totals match to the penny.",
+    "Submit identifiers with invalid check digits and assert the validator rejects them."
+  ],
+  "constraints": [
+    "Monetary arithmetic must use integer minor units, not floating point.",
+    "Deterministic validation runs before any LLM processes finance data."
+  ],
+  "custom_glue_built": [
+    "BigInt integer-penny validators for UK statutory finance checks"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.6
+}

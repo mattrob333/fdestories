@@ -1,0 +1,32 @@
+{
+  "story_id": "x-bianhai123-2136887714675134828",
+  "deployment_cluster": "x-bianhai123-2136887714675134828",
+  "workflow": "Ingesting PDFs with multi-column layouts and financial tables into a RAG pipeline",
+  "failure_mode": "Naive text extraction scrambles columns and flattens tables, and the resulting wrong context looks like model hallucination.",
+  "root_causes": [
+    {
+      "id": "unstructured-layout-loss",
+      "provenance": "reported",
+      "note": "The basic PDF library reads across columns and flattens tables before the model sees them."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "layout-aware-document-parsing",
+      "fix_status": "suggested",
+      "note": "Route pages by type to layout-aware parsers, OCR or page-image embeddings."
+    }
+  ],
+  "eval_tests": [
+    "Parse two-column pages and assert reading order matches the source.",
+    "Extract financial tables and assert row and column values match a hand-checked sample.",
+    "Check that answers cite passages that actually support them."
+  ],
+  "constraints": [
+    "Parser choice depends on page type, such as clean digital, scanned or chart-heavy.",
+    "Upgrading the model does not repair corrupted retrieval context."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "medium",
+  "extraction_confidence": 0.65
+}

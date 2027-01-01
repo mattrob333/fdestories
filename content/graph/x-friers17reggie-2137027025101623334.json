@@ -1,0 +1,39 @@
+{
+  "story_id": "x-friers17reggie-2137027025101623334",
+  "deployment_cluster": "x-friers17reggie-2137027025101623334",
+  "workflow": "Security digest, CVE advisory and LLM security assistant bots",
+  "failure_mode": "Preventive design: one broad general agent with wide permissions would carry excessive-agency risk.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "The builder avoided a single broadly permissioned agent that could take unintended actions."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "implemented",
+      "note": "Three single-purpose bots default to read-only, with no posting, emailing, scanning or exploit code, and strict lanes."
+    },
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "Split the work into three specialist bots instead of one general agent."
+    }
+  ],
+  "eval_tests": [
+    "Ask each bot to post, email or scan and assert no such action is possible.",
+    "Send an out-of-lane request and assert the bot declines it."
+  ],
+  "constraints": [
+    "Agents are read-only by default with no outbound actions.",
+    "Each bot stays within its single defined lane."
+  ],
+  "custom_glue_built": [
+    "Three lane-bounded, read-only security bots"
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "medium",
+  "extraction_confidence": 0.62
+}

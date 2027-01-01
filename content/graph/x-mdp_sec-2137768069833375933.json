@@ -1,0 +1,34 @@
+{
+  "story_id": "x-mdp_sec-2137768069833375933",
+  "deployment_cluster": "x-mdp_sec-2137768069833375933",
+  "workflow": "Second-model review pass in a bug bounty triage pipeline",
+  "failure_mode": "A second model framed to escalate findings inflated severity; every raise across the first 72 runs was reversed and most re-raised already downgraded bugs.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "inferred",
+      "note": "Framing the reviewer to find higher impact biased it toward raising severity."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "The second model was recast as a critic that writes a disagreement note against weak claims, reportedly catching bad assumptions in about 4 of 10 rounds."
+    }
+  ],
+  "eval_tests": [
+    "Replay findings previously downgraded and assert the review pass does not raise their severity without new evidence.",
+    "Track the share of reviewer severity changes that are later reversed and fail if it exceeds an agreed threshold."
+  ],
+  "constraints": [
+    "The reviewer must see prior downgrade decisions and their reasons.",
+    "Severity raises require new evidence, not agreement between models."
+  ],
+  "custom_glue_built": [
+    "Disagreement note step that has a second model challenge weak claims in the bug bounty pipeline"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.75
+}

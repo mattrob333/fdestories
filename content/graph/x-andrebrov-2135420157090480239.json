@@ -1,0 +1,40 @@
+{
+  "story_id": "x-andrebrov-2135420157090480239",
+  "deployment_cluster": "x-andrebrov-2135420157090480239",
+  "workflow": "LLM monitoring agent watching e-commerce webhooks and paging a team chat on anomalies",
+  "failure_mode": "A percentage-only trigger paged a critical alert for a large relative rise in returns that amounted to about ten dollars.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "No absolute-magnitude floor accompanied the relative-change trigger."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Alert severity thresholds belong in explicit rules rather than model judgment."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Require both a relative change and an absolute floor before paging or acting."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "suggested",
+      "note": "Encode the small-denominator guard as a plain rule."
+    }
+  ],
+  "eval_tests": [
+    "Feed a 350 percent rise on a tiny baseline and assert no critical page.",
+    "Feed a large absolute and relative spike and assert the alert still fires."
+  ],
+  "constraints": [
+    "Relative-change alerts must also clear an absolute-value floor."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.65
+}

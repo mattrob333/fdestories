@@ -1,0 +1,29 @@
+{
+  "story_id": "x-theagenticdaily-2138071259187699984",
+  "deployment_cluster": "x-theagenticdaily-2138071259187699984",
+  "workflow": "Devin coding agent running a first paying customer's workflows in production",
+  "failure_mode": "The agent broke in production on customer-specific workflows, requiring on-site line-by-line debugging.",
+  "root_causes": [
+    {
+      "id": "missing-workflow-discovery",
+      "provenance": "inferred",
+      "note": "Customer-specific workflows apparently were not covered before production use; the post states no cause."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "frontline-workflow-rehearsal",
+      "fix_status": "implemented",
+      "note": "The company debugged and customized for the customer's workflows on site after the failure."
+    }
+  ],
+  "eval_tests": [
+    "Run the customer's representative workflows end to end before production and assert each completes."
+  ],
+  "constraints": [
+    "General agent capability must not be assumed to cover a new customer's workflows without testing them."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.4
+}

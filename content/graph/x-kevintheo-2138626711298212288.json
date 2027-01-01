@@ -1,0 +1,39 @@
+{
+  "story_id": "x-kevintheo-2138626711298212288",
+  "deployment_cluster": "x-kevintheo-2138626711298212288",
+  "workflow": "Persistent memory for coding agents across many projects",
+  "failure_mode": "Automatically captured agent memory filled with mostly low-value entries, and load-size cutoffs limited what the agent could actually read.",
+  "root_causes": [
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "inferred",
+      "note": "The author reports 97.8% of 10,134 automatically stored memories were junk, which implies no curation of what entered retrieval."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "The post mentions a 25 KB cutoff that bounds how much memory gets loaded."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "implemented",
+      "note": "Memory moved to one repository with about 100 folders, with no database or memory MCP server."
+    }
+  ],
+  "eval_tests": [
+    "Sample stored memory entries and fail if the share judged useful by a reviewer falls below an agreed threshold.",
+    "Seed a required fact near the end of a memory index larger than the load cutoff and verify the agent can still retrieve it."
+  ],
+  "constraints": [
+    "Memory loaded by default must fit within the harness size cutoff.",
+    "Entries need a curation step before they become part of persistent agent memory."
+  ],
+  "custom_glue_built": [
+    "Repository and folder based agent memory layout used in place of a memory database or MCP server"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.6
+}

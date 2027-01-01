@@ -1,0 +1,48 @@
+{
+  "story_id": "x-alecsiemerink-2137862024071651767",
+  "deployment_cluster": "x-alecsiemerink-2137862024071651767",
+  "workflow": "Production voice agent handling calls, maintained through prompt changes by an FDE team",
+  "failure_mode": "Prompt changes can quietly break behavior the voice agent had previously learned.",
+  "root_causes": [
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Without written criteria applied to calls, lessons from earlier fixes are not preserved across prompt edits."
+    },
+    {
+      "id": "silent-production-drift",
+      "provenance": "inferred",
+      "note": "Regressions from prompt changes surface no explicit error."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Turn rubric lessons into regression cases run on each prompt change."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Every production call is scored against a written rubric."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Measure from the caller's last word to the first audible reply."
+    }
+  ],
+  "eval_tests": [
+    "Score calls against the written rubric before and after a prompt change and fail on lost behaviors.",
+    "Measure caller-perceived response latency from end of speech to first audio."
+  ],
+  "constraints": [
+    "Behavior captured by the rubric must survive prompt edits."
+  ],
+  "custom_glue_built": [
+    "Per-call rubric scoring of production voice-agent calls"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.6
+}

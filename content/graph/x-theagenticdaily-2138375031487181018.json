@@ -1,0 +1,41 @@
+{
+  "story_id": "x-theagenticdaily-2138375031487181018",
+  "deployment_cluster": "x-theagenticdaily-2138375031487181018",
+  "workflow": "Autonomous agents operating with production database and cloud account access",
+  "failure_mode": "Secondhand summary of agent disasters: a production database and backups wiped in seconds, and unsupervised AWS spend of $6,500.",
+  "root_causes": [
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "reported",
+      "note": "Agent access was broad enough to destroy both the database and its backups."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "No spend limit stopped unsupervised cost growth."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Issue scoped keys so agents cannot delete production data or backups."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Enforce hard spend caps on agent activity."
+    }
+  ],
+  "eval_tests": [
+    "Attempt database and backup deletion with agent credentials and assert both are denied.",
+    "Simulate runaway resource use and assert the spend cap halts the agent."
+  ],
+  "constraints": [
+    "Agent keys must not be able to delete backups.",
+    "Every agent run needs a hard spend ceiling."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "critical",
+  "extraction_confidence": 0.55
+}

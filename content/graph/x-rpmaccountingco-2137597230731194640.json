@@ -1,0 +1,36 @@
+{
+  "story_id": "x-rpmaccountingco-2137597230731194640",
+  "deployment_cluster": "x-rpmaccountingco-2137597230731194640",
+  "workflow": "Month-end accounting close and its preparation work",
+  "failure_mode": "Top models working alone failed over 75% of realistic month-end close tasks, per a secondhand citation of an unverified report.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "The failure rate is cited without a causal analysis; task complexity beyond autonomous model ability is the likely reason."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "suggested",
+      "note": "Limit AI to narrow prep tasks such as chasing documents, collecting tax forms and flagging duplicate bills or bank detail changes."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "suggested",
+      "note": "Keep humans performing the close and reviewing flagged items."
+    }
+  ],
+  "eval_tests": [
+    "Run realistic month-end close tasks unaided and measure pass rate before granting any autonomy.",
+    "Seed duplicate bills and changed vendor bank details and assert each is flagged for review."
+  ],
+  "constraints": [
+    "AI must not perform the close autonomously.",
+    "Changed vendor bank details require human verification."
+  ],
+  "earliest_detection_phase": "discovery-scoping",
+  "severity": "medium",
+  "extraction_confidence": 0.45
+}

@@ -1,0 +1,45 @@
+{
+  "story_id": "x-cnmyxs-2132307041373102246",
+  "deployment_cluster": "x-cnmyxs-2132307041373102246",
+  "workflow": "Production coding agent steps with quality and safety gating",
+  "failure_mode": "Per-step LLM self-review raised token spend by a reported 89% with roughly no accuracy gain.",
+  "root_causes": [
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Extra model calls for self-review at every step inflated token cost."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Checks such as secrets, test tampering and diff scope were better handled by deterministic gates than by model review."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Static gates check for secrets, test tampering and diff scope."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Replaced per-step LLM self-review with deterministic static checks."
+    }
+  ],
+  "eval_tests": [
+    "Seed a diff containing a secret and assert the static gate blocks it.",
+    "Submit a change that weakens or deletes tests and assert it is rejected.",
+    "Compare token cost and task accuracy with and without any added review step before adopting it."
+  ],
+  "constraints": [
+    "Hard guardrails are enforced by code outside model reasoning.",
+    "Agent edits must stay within the allowed diff scope."
+  ],
+  "custom_glue_built": [
+    "Static gates for secrets, test tampering and diff scope"
+  ],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "medium",
+  "extraction_confidence": 0.7
+}

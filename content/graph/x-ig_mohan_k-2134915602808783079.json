@@ -1,0 +1,45 @@
+{
+  "story_id": "x-ig_mohan_k-2134915602808783079",
+  "deployment_cluster": "x-ig_mohan_k-2134915602808783079",
+  "workflow": "Live voice agent conversations that must follow call rules",
+  "failure_mode": "A fast non-reasoning model forgot rules after a few turns, while a reasoning model added 2-3 second silences that lost calls.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "The fast model did not keep following instructions across turns."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "inferred",
+      "note": "Synchronous reasoning-model routing introduced dead air that ended calls."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "task-decomposition-and-model-distillation",
+      "fix_status": "implemented",
+      "note": "A fast talker model replies while a background model updates a short call note for the next turn."
+    },
+    {
+      "id": "end-to-end-user-telemetry",
+      "fix_status": "suggested",
+      "note": "Measure the gap from the caller's last word to the first audible reply."
+    }
+  ],
+  "eval_tests": [
+    "Run multi-turn calls and assert rules are still followed in later turns.",
+    "Measure caller-heard reply gap with the background model running and assert no added delay.",
+    "Test fast caller interjections where the background note is not yet updated."
+  ],
+  "constraints": [
+    "Reasoning must not block the spoken reply path.",
+    "The live call note stays compact."
+  ],
+  "custom_glue_built": [
+    "Async background LLM maintaining a 3-line call note for the talker model"
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "medium",
+  "extraction_confidence": 0.72
+}

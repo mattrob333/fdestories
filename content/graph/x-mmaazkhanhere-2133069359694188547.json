@@ -1,0 +1,41 @@
+{
+  "story_id": "x-mmaazkhanhere-2133069359694188547",
+  "deployment_cluster": "x-mmaazkhanhere-2133069359694188547",
+  "workflow": "LLM invoice extraction feeding a finance backend",
+  "failure_mode": "A correctly extracted amount passed schema validation but was read by the backend as cents, storing a value about 100 times too small (illustrative example).",
+  "root_causes": [
+    {
+      "id": "undefined-business-semantics",
+      "provenance": "reported",
+      "note": "The unit of the amount field was implicit and differed between extraction output and backend."
+    },
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "reported",
+      "note": "Type and schema checks could not detect the unit mismatch."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-semantic-layer-and-rules",
+      "fix_status": "suggested",
+      "note": "Name units and currency explicitly in the schema and convert explicitly at each boundary."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Use decimal arithmetic and check line items against invoice totals before storing."
+    }
+  ],
+  "eval_tests": [
+    "Extract an invoice amount of 125.50 and assert the stored minor-unit value is 12550 with the correct currency.",
+    "Reconcile stored totals against a control total produced outside the extraction pipeline."
+  ],
+  "constraints": [
+    "Every numeric field crossing a system boundary must declare its unit.",
+    "Money must be handled with decimal or integer minor units, not floating point."
+  ],
+  "earliest_detection_phase": "data-integration",
+  "severity": "high",
+  "extraction_confidence": 0.6
+}

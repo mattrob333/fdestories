@@ -1,0 +1,41 @@
+{
+  "story_id": "x-m1shamd-2138732696973029872",
+  "deployment_cluster": "x-m1shamd-2138732696973029872",
+  "workflow": "Customer refund agent calling a payment provider in a simulated shop",
+  "failure_mode": "After a provider timeout on a refund that had actually succeeded, the agent sent it again and told the customer only one refund was made (2 of 80 test runs).",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Nothing in code checked the sent-refund record or blocked a second payment; prevention depended on model behavior."
+    },
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "The agent's customer message stated a single refund although two had been paid."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "suggested",
+      "note": "Attach an idempotency key per refund and check the sent-refund ledger before any retry or customer confirmation."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "suggested",
+      "note": "Replay the timeout case many times, since a handful of manual runs would likely miss a rare double payment."
+    }
+  ],
+  "eval_tests": [
+    "Simulate a timeout after the payment succeeds and assert exactly one refund is recorded across at least 80 runs per model.",
+    "Reconcile the refund count and total in the provider ledger against the message sent to the customer."
+  ],
+  "constraints": [
+    "A retry after an ambiguous payment response must reuse the same idempotency key.",
+    "Customer confirmations must be derived from the provider ledger, not from the agent's own account."
+  ],
+  "earliest_detection_phase": "prototype-poc",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

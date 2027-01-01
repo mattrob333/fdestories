@@ -1,0 +1,52 @@
+{
+  "story_id": "x-aftertheaidemo-2137706361970458654",
+  "deployment_cluster": "x-aftertheaidemo-2137706361970458654",
+  "workflow": "Judging production readiness of multi-step finance agents that look up, validate and write records",
+  "failure_mode": "Best-of-k demos overstate reliability, errors compound across chained steps, and agents can report a record updated when the database write failed.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Readiness is judged on pass-at-k demos rather than requiring every run to succeed."
+    },
+    {
+      "id": "ungrounded-action-confirmation",
+      "provenance": "reported",
+      "note": "Agent reports success although the underlying write did not happen."
+    },
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "inferred",
+      "note": "Lookups, validation and permission checks left to the model add compounding chain steps."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "verified-tool-return-and-idempotency",
+      "fix_status": "suggested",
+      "note": "Grade final state in the system of record instead of the transcript."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "suggested",
+      "note": "Move lookups, validation and permission checks into code and reconcile to an external control total."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Gate high-risk writes in code."
+    }
+  ],
+  "eval_tests": [
+    "Run each case k times and report the all-runs-pass rate alongside the any-run-passes rate.",
+    "Force a database write to fail and assert the agent does not report success.",
+    "Reconcile extracted results against an independent control total."
+  ],
+  "constraints": [
+    "High-risk writes require a code-enforced gate.",
+    "Agent chains should be kept short."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.65
+}

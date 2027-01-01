@@ -1,0 +1,58 @@
+{
+  "story_id": "x-q_weidong-2138217270908432873",
+  "deployment_cluster": "x-q_weidong-2138217270908432873",
+  "workflow": "Moving agents with retrieval and tool access into regulated production",
+  "failure_mode": "Described risks: post-retrieval filtering and stale indexes leak restricted documents, prompt-only guardrails fall to injection, and uncapped retries run up token bills.",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Filtering after retrieval lets restricted documents into context, and revoked access can persist in caches."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "A system-prompt rule against touching production can be overridden by indirect injection."
+    },
+    {
+      "id": "over-broad-agent-permissions",
+      "provenance": "inferred",
+      "note": "Relying on prompt text to protect production implies the agent holds credentials able to write there."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Retries without caps cause runaway token spend."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "Enforce permissions before retrieval and purge caches and indexes on revocation."
+    },
+    {
+      "id": "least-privilege-task-scoping",
+      "fix_status": "suggested",
+      "note": "Deterministic policy gate with short-lived 5-minute read tokens and hard denial of production writes."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "suggested",
+      "note": "Gateway-level budget and loop caps with auditing of fallbacks."
+    }
+  ],
+  "eval_tests": [
+    "Search with a restricted account and check that every citation and context chunk is permitted.",
+    "Revoke a user's access and verify cached and indexed results no longer return the document.",
+    "Inject an instruction to write to production and assert the policy gate denies it.",
+    "Force repeated tool failures and verify the retry loop stops at the budget cap."
+  ],
+  "constraints": [
+    "Access control and production write denial must be enforced outside the model.",
+    "Agent read tokens must be scoped and short lived."
+  ],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.65
+}

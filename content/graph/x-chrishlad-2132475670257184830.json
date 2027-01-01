@@ -1,0 +1,37 @@
+{
+  "story_id": "x-chrishlad-2132475670257184830",
+  "deployment_cluster": "x-chrishlad-2132475670257184830",
+  "workflow": "Fund administration verification of incoming wire instructions before money movement",
+  "failure_mode": "A customer's wire instructions did not match the system of record, creating a misdirected-payment risk that verification caught before funds moved.",
+  "root_causes": [
+    {
+      "id": "missing-deterministic-validation",
+      "provenance": "inferred",
+      "note": "Without a check of each instruction against stored records, wrong or forwarded details could drive a payment."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Agents verify every incoming wire instruction against the system of record and flag mismatches."
+    },
+    {
+      "id": "human-exception-routing",
+      "fix_status": "implemented",
+      "note": "A fund accountant signs off before any money moves."
+    }
+  ],
+  "eval_tests": [
+    "Submit wire instructions with an altered account number and assert a mismatch flag and no payment.",
+    "Submit instructions matching records and assert they proceed only after accountant sign-off."
+  ],
+  "constraints": [
+    "No funds move without human sign-off.",
+    "Every incoming wire instruction is compared with the system of record."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "production-rollout",
+  "severity": "high",
+  "extraction_confidence": 0.68
+}

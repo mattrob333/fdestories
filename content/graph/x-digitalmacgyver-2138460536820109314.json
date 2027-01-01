@@ -1,0 +1,42 @@
+{
+  "story_id": "x-digitalmacgyver-2138460536820109314",
+  "deployment_cluster": "x-digitalmacgyver-2138460536820109314",
+  "workflow": "Generating an AI knowledge base from SharePoint content for assistant answers",
+  "failure_mode": "Practitioner concern: the previewed knowledge base may not carry over source permissions or sensitivity labels and may not auto-sync, risking exposure and stale answers.",
+  "root_causes": [
+    {
+      "id": "post-retrieval-acl-leak",
+      "provenance": "reported",
+      "note": "Source permissions and sensitivity labels are said not to carry over to the generated knowledge base."
+    },
+    {
+      "id": "stale-or-unversioned-knowledge",
+      "provenance": "reported",
+      "note": "Content reportedly does not auto-sync with sources, so outdated knowledge can surface in answers."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "pre-retrieval-acl-filtering",
+      "fix_status": "suggested",
+      "note": "Plan access and labeling explicitly and enforce them before content is retrievable."
+    },
+    {
+      "id": "versioned-curated-knowledge-store",
+      "fix_status": "suggested",
+      "note": "Set a review and refresh process before enabling the knowledge base."
+    }
+  ],
+  "eval_tests": [
+    "Query as a user lacking source access and assert restricted content is not returned.",
+    "Update a source document and assert answers reflect the change or flag the content as stale."
+  ],
+  "constraints": [
+    "Restricted source content must not become visible to broader audiences through derived knowledge.",
+    "Derived knowledge needs a named refresh cadence before enablement."
+  ],
+  "custom_glue_built": [],
+  "earliest_detection_phase": "security-governance",
+  "severity": "high",
+  "extraction_confidence": 0.55
+}

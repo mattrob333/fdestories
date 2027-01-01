@@ -1,0 +1,66 @@
+{
+  "story_id": "two-tier-guardrails-with-20b-open-weight-models",
+  "deployment_cluster": "two-tier-guardrails-with-20b-open-weight-models",
+  "workflow": "Screening user prompts through a trust gateway for secrets, PII and semantic policy violations",
+  "failure_mode": "Judging every request with an LLM was slow and wasteful, pattern matching alone missed obfuscated injections, and small models broke JSON mode on hostile prompts.",
+  "root_causes": [
+    {
+      "id": "wrong-ai-vs-code-boundary",
+      "provenance": "reported",
+      "note": "An LLM call was spent on trivial secret and PII leaks that deterministic scanning can catch."
+    },
+    {
+      "id": "prompt-injection-or-untrusted-input",
+      "provenance": "reported",
+      "note": "Obfuscated semantic attacks slipped past regex and entity-recognition patterns."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "20B models returned JSON validation errors or refusals on adversarial inputs."
+    },
+    {
+      "id": "unbounded-agent-loops-or-routing",
+      "provenance": "reported",
+      "note": "Routing all traffic to the judge averaged about 2.67 s and wasted tokens."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "First tier hard-blocks critical secrets and redacts standard PII with no model call."
+    },
+    {
+      "id": "input-output-guardrails-and-isolation",
+      "fix_status": "implemented",
+      "note": "Second tier classifies, retrieves policy and judges, failing closed on any exception."
+    },
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Benign prompts exit after classification, skipping retrieval and judging."
+    },
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "A frozen 150-case suite runs with backoff on rate-limit responses."
+    }
+  ],
+  "eval_tests": [
+    "Send prompts containing critical secrets and assert a hard block with zero model calls.",
+    "Force a model exception or invalid JSON in either semantic node and assert the request is treated as unsafe.",
+    "Run the frozen 150-case attack and benign suite and assert agreed false-negative and false-positive thresholds."
+  ],
+  "constraints": [
+    "Model errors and refusals must never default to safe.",
+    "Deterministic scanning runs before any model call."
+  ],
+  "custom_glue_built": [
+    "Async eval runner with Retry-After backoff for rate-limited batch runs",
+    "Custom secret and PII recognizers layered on Presidio"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "high",
+  "extraction_confidence": 0.9
+}

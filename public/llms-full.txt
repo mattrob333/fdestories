@@ -1,6 +1,6 @@
 # FDE Stories
 
-> 672 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
+> 673 stories, 5 playbooks, and 10 field templates for forward-deployed engineers working on enterprise AI.
 
 ## How to use this
 
@@ -2699,6 +2699,34 @@ Build from the spreadsheets beside the process, not the process doc; shadow the 
 #### Key takeaways
 
 Replay the failed case and confirm that a previously successful case still works.
+
+---
+
+### [LLM judge burned 1,152 of 1,200 output tokens reasoning and returned no verdict](https://fdestories.com/stories/x-spatialthinker8-2138698553736433872)
+
+T2, horizontal-enterprise, evaluation-measurement, llm-as-judge-bias, llm-evaluation-harness, evaluation-hardening
+
+Source: [@spatialthinker8](https://x.com/spatialthinker8/status/2138698553736433872) · 2026-12-31
+
+T2 — Public account by @spatialthinker8 on X. No independent outcome check.
+
+
+
+#### Context
+
+First-hand team account (X Article). Their LLM-as-a-judge had a 1,200 output-token budget; with the reasoning model's default effort, reasoning tokens counted against the output budget and consumed 1,152 tokens, so no usable verdict came back. The pipeline raised an error rather than accepting a partial score.
+
+#### What went wrong
+
+Reasoning tokens silently exhausting the judge's output budget; validation tooling around the judge (schema builder, parser, LLM log analysis) itself buggy; run-to-run nondeterminism hidden by single passing evals.
+
+#### How to respond
+
+Lowered reasoning effort, raised minimum output budget to 4,000 tokens, retry truncated responses with 2x budget at lowest effort; treat missing/truncated/unreadable verdicts as evaluation errors that block release; schema-constrained judge responses behind a feature flag; calibrate judge against held-out expert accept/reject examples; evaluate each scenario over multiple trials with confidence intervals.
+
+#### Key takeaways
+
+- Lowered reasoning effort, raised minimum output budget to 4,000 tokens, retry truncated responses with 2x budget at lowest effort; treat missing/truncated/unreadable verdicts as evaluation errors that block release; schema-constrained judge responses behind a feature flag; calibrate judge against held-out expert accept/reject examples; evaluate each scenario over multiple trials with confidence intervals.
 
 ---
 

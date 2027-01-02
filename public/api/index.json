@@ -31520,6 +31520,46 @@
       "assumption_vs_reality": ""
     },
     {
+      "id": "x-spatialthinker8-2138698553736433872",
+      "title": "LLM judge burned 1,152 of 1,200 output tokens reasoning and returned no verdict",
+      "author": "@spatialthinker8",
+      "organization": "X",
+      "date": "2026-12-31",
+      "url": "https://x.com/spatialthinker8/status/2138698553736433872",
+      "source_type": "war-story",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "problem_types": [
+        "evaluation-measurement",
+        "llm-as-judge-bias"
+      ],
+      "software_types": [
+        "llm-evaluation-harness"
+      ],
+      "platforms_used": [],
+      "engagement_phases": [
+        "evaluation-hardening"
+      ],
+      "summary": "First-hand team account (X Article). Their LLM-as-a-judge had a 1,200 output-token budget; with the reasoning model's default effort, reasoning tokens counted against the output budget and consumed 1,152 tokens, so no usable verdict came back. The pipeline raised an error rather than accepting a partial score.",
+      "key_takeaways": [
+        "Lowered reasoning effort, raised minimum output budget to 4,000 tokens, retry truncated responses with 2x budget at lowest effort; treat missing/truncated/unreadable verdicts as evaluation errors that block release; schema-constrained judge responses behind a feature flag; calibrate judge against held-out expert accept/reject examples; evaluate each scenario over multiple trials with confidence intervals."
+      ],
+      "evidence_tier": "T2",
+      "evidence_note": "Public account by @spatialthinker8 on X. No independent outcome check.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "slug": "x-spatialthinker8-2138698553736433872",
+      "path": "/stories/x-spatialthinker8-2138698553736433872",
+      "site_url": "https://fdestories.com/stories/x-spatialthinker8-2138698553736433872",
+      "markdown_url": "https://fdestories.com/stories/x-spatialthinker8-2138698553736433872.md",
+      "html_url": "https://fdestories.com/stories/x-spatialthinker8-2138698553736433872",
+      "source_url": "https://x.com/spatialthinker8/status/2138698553736433872",
+      "word_count": 211,
+      "reading_time_min": 1,
+      "assumption_vs_reality": ""
+    },
+    {
       "id": "x-ssalmic-2138533513955508710",
       "title": "NEJM AI: 11.8% of AI scribe notes had a major error; more began in speech recognition than the LLM",
       "author": "@ssalmic",
@@ -33000,7 +33040,7 @@
   ],
   "site": "https://fdestories.com",
   "counts": {
-    "stories": 672,
+    "stories": 673,
     "playbooks": 5,
     "templates": 10,
     "platforms": 157,
@@ -33011,7 +33051,7 @@
     "content": "CC-BY-4.0",
     "notice": "Original editorial material only. Linked works belong to their respective owners."
   },
-  "total_stories": 672,
+  "total_stories": 673,
   "total_playbooks": 5,
   "total_templates": 10,
   "by_tag": {
@@ -33451,6 +33491,7 @@
         "x-simonw-2131033941788524745",
         "x-singhvishaal21-2124135212363964651",
         "x-siuharry202601-2137896427846271477",
+        "x-spatialthinker8-2138698553736433872",
         "x-ssalmic-2138533513955508710",
         "x-sumanyu-2137596952615272496",
         "x-tactoapp-2129135056559980546",
@@ -34860,6 +34901,7 @@
         "x-simonw-1804263008878887034",
         "x-simonw-2113484950460870846",
         "x-simonw-2131033941788524745",
+        "x-spatialthinker8-2138698553736433872",
         "x-thmslj-2131907047390409112",
         "x-timconsolazio-2138001953867108374",
         "x-w15038510619-2138102158662787469",
@@ -35246,6 +35288,7 @@
         "x-goankan-2128541021818786023",
         "x-loopandbuild-2137976851880628347",
         "x-sahkho-2131060524104249508",
+        "x-spatialthinker8-2138698553736433872",
         "x-zjemmaa-2138336238201450908"
       ],
       "prompt-injection-exfiltration": [
@@ -36548,6 +36591,7 @@
         "x-sh_reya-2128318167797637121",
         "x-signalfrontiera-2136235668347171038",
         "x-simonw-2113484950460870846",
+        "x-spatialthinker8-2138698553736433872",
         "x-thmslj-2131907047390409112",
         "x-w15038510619-2138102158662787469",
         "x-whosmarianiq-2127434177473650716",
@@ -40714,6 +40758,7 @@
         "x-simonw-1804263008878887034",
         "x-simonw-2113484950460870846",
         "x-simonw-2131033941788524745",
+        "x-spatialthinker8-2138698553736433872",
         "x-thmslj-2131907047390409112",
         "x-timconsolazio-2138001953867108374",
         "x-trq212-2027463795355095314",
@@ -41341,6 +41386,7 @@
         "x-signalfrontiera-2136235668347171038",
         "x-singhvishaal21-2124135212363964651",
         "x-siuharry202601-2137896427846271477",
+        "x-spatialthinker8-2138698553736433872",
         "x-ssalmic-2138533513955508710",
         "x-sumanyu-2137596952615272496",
         "x-tactoapp-2129135056559980546",
@@ -41882,6 +41928,7 @@
         "x-simonw-1804263008878887034",
         "x-simonw-2131033941788524745",
         "x-singhvishaal21-2124135212363964651",
+        "x-spatialthinker8-2138698553736433872",
         "x-tactoapp-2129135056559980546",
         "x-tapishdesai-2136380180671222214",
         "x-timconsolazio-2138001953867108374",
@@ -42199,7 +42246,7 @@
     "industries": {
       "media-entertainment": 12,
       "telecom": 16,
-      "horizontal-enterprise": 421,
+      "horizontal-enterprise": 422,
       "retail-ecommerce": 47,
       "healthcare": 88,
       "financial-services": 80,
@@ -42217,11 +42264,11 @@
       "user-adoption-change-mgmt": 93,
       "data-quality-silos": 163,
       "hallucination-reliability": 204,
-      "evaluation-measurement": 401,
+      "evaluation-measurement": 402,
       "security-compliance-rbac": 144,
       "stakeholder-alignment": 59,
       "production-monitoring-drift": 138,
-      "llm-as-judge-bias": 30,
+      "llm-as-judge-bias": 31,
       "prompt-injection-exfiltration": 31,
       "agent-excessive-agency": 62,
       "dependency-lock-in": 14,
@@ -42249,7 +42296,7 @@
       "agentic-workflow": 248,
       "legacy-code-modernization": 26,
       "customer-support-automation": 66,
-      "llm-evaluation-harness": 187,
+      "llm-evaluation-harness": 188,
       "agent-security-guardrails": 68,
       "document-extraction-idp": 51,
       "audit-agent-assurance": 5,
@@ -42455,7 +42502,7 @@
       "adoption-training": 63,
       "discovery-scoping": 225,
       "data-integration": 219,
-      "evaluation-hardening": 485,
+      "evaluation-hardening": 486,
       "security-governance": 92
     },
     "source_type": {
@@ -42463,18 +42510,18 @@
       "postmortem": 40,
       "playbook": 16,
       "research-paper": 136,
-      "war-story": 122,
+      "war-story": 123,
       "case-study": 74,
       "interview-podcast": 30,
       "community-discussion": 42
     },
     "evidence_tier": {
-      "T2": 378,
+      "T2": 379,
       "T3": 90,
       "T4": 45,
       "T1": 52,
       "T5": 107
     }
   },
-  "generated_at": "2027-01-01T12:26:12+00:00"
+  "generated_at": "2027-01-02T06:32:27+00:00"
 }

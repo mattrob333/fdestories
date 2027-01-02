@@ -1,0 +1,48 @@
+{
+  "story_id": "x-spatialthinker8-2138698553736433872",
+  "deployment_cluster": "spatialthinker8-llm-judge",
+  "workflow": "LLM-as-a-judge evaluation harness gating releases",
+  "failure_mode": "Reasoning tokens consumed 1,152 of the judge's 1,200 output-token budget, so no usable verdict was returned and the pipeline raised an error.",
+  "root_causes": [
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "Judge design gave too small an output budget at default reasoning effort, and single passing evals hid run-to-run nondeterminism."
+    },
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "inferred",
+      "note": "The reasoning model counted reasoning tokens against the output limit, leaving too little room for the verdict itself."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "budget-caps-loop-breakers-and-routing",
+      "fix_status": "implemented",
+      "note": "Lowered reasoning effort, raised the minimum output budget to 4,000 tokens, and retried truncated responses with double the budget at lowest effort."
+    },
+    {
+      "id": "deterministic-pre-execution-validator",
+      "fix_status": "implemented",
+      "note": "Missing, truncated, or unreadable verdicts count as evaluation errors that block release; schema-constrained responses sit behind a feature flag."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "suggested",
+      "note": "Calibrate the judge against held-out expert accept or reject examples and run multiple trials with confidence intervals; completion is not confirmed."
+    }
+  ],
+  "eval_tests": [
+    "Force a truncated judge response and assert it is recorded as an evaluation error that blocks release, never a partial score.",
+    "Run the judge with its configured reasoning effort and assert a complete, parseable verdict within the output budget.",
+    "Run each scenario over multiple trials and report confidence intervals instead of accepting a single pass.",
+    "Compare judge verdicts with held-out expert accept or reject labels and fail below the agreed agreement threshold."
+  ],
+  "constraints": [
+    "Reasoning tokens count against the judge's output-token budget.",
+    "A release must not proceed on a missing, truncated, or unreadable verdict."
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.8
+}

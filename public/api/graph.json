@@ -4,15 +4,15 @@
   "site_url": "https://fdestories.com",
   "counts": {
     "stories_total": 674,
-    "stories_extracted": 605,
+    "stories_extracted": 607,
     "stories_skipped": 67,
-    "independent_deployments": 593,
+    "independent_deployments": 595,
     "root_causes": 20,
     "solution_patterns": 22,
-    "edges": 1551,
-    "reported_cause_links": 897,
-    "implemented_solution_links": 914,
-    "eval_tests_total": 1381
+    "edges": 1554,
+    "reported_cause_links": 900,
+    "implemented_solution_links": 920,
+    "eval_tests_total": 1389
   },
   "skipped_stories": [
     {
@@ -291,11 +291,11 @@
         "label": "Missing offline evals & golden sets",
         "category": "measurement",
         "description": "Teams shipped or tuned prompts and models without a curated, real-case evaluation dataset or CI regression suite.",
-        "story_count": 107,
-        "deployment_count": 107,
-        "strong_t1_t2_count": 77,
+        "story_count": 108,
+        "deployment_count": 108,
+        "strong_t1_t2_count": 78,
         "reported_count": 49,
-        "inferred_count": 58,
+        "inferred_count": 59,
         "industries": [
           "defense-gov",
           "energy-utilities",
@@ -332,6 +332,7 @@
           "docker",
           "dspy",
           "elasticsearch",
+          "elevenlabs",
           "epic",
           "git",
           "github",
@@ -437,6 +438,7 @@
           "fast-memory-slow-weights-how-a-production-agent-system",
           "fin-ai-code-review-agent-approves-over-78-of-prs",
           "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "gemini-kv-cache-and-multi-agent-cost-postmortem-after-2",
           "golden-dataset-for-sec-filing-rag-212-questions-exposed",
           "google-luxia-agro-import-automation",
@@ -2267,10 +2269,10 @@
         "label": "LLM-judge bias or flawed eval design",
         "category": "measurement",
         "description": "Automated judges, test leakage, synthetic benchmarks, or position bias masked real-world failures and regressions.",
-        "story_count": 112,
-        "deployment_count": 111,
-        "strong_t1_t2_count": 81,
-        "reported_count": 92,
+        "story_count": 114,
+        "deployment_count": 113,
+        "strong_t1_t2_count": 83,
+        "reported_count": 94,
         "inferred_count": 20,
         "industries": [
           "defense-gov",
@@ -2303,6 +2305,7 @@
           "docker",
           "dspy",
           "elasticsearch",
+          "elevenlabs",
           "epic",
           "fiddler-ai",
           "git",
@@ -2401,6 +2404,7 @@
           "expanding-on-what-we-missed-with-sycophancy",
           "fiddler-llm-as-judge-production",
           "fine-tuned-small-models-match-frontier-llms-on-fixed",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "four-eval-engineering-lessons-google-cloud-blog",
           "google-cloud-multi-agent-coding-guardrails",
           "healthcare-fax-intake-with-document-ai-case-study",
@@ -2473,6 +2477,7 @@
           "x-sahkho-2131060530592829854",
           "x-saiteja00018-2138481116898353362",
           "x-selvvm-2137852688125857913",
+          "x-spatialthinker8-2138698553736433872",
           "x-w15038510619-2138102158662787469",
           "x-whosmarianiq-2127434177473650716",
           "x-yeemio-2134616677153145236",
@@ -3020,11 +3025,11 @@
         "label": "Model reasoning or context limit",
         "category": "model",
         "description": "Base model struggled with domain complexity, long-context needle loss, multi-hop reasoning, or instruction adherence.",
-        "story_count": 155,
-        "deployment_count": 152,
-        "strong_t1_t2_count": 112,
-        "reported_count": 99,
-        "inferred_count": 56,
+        "story_count": 157,
+        "deployment_count": 154,
+        "strong_t1_t2_count": 114,
+        "reported_count": 100,
+        "inferred_count": 57,
         "industries": [
           "defense-gov",
           "financial-services",
@@ -3060,6 +3065,7 @@
           "datadog-bits-investigation",
           "docker",
           "dspy",
+          "elevenlabs",
           "epic",
           "fiddler-ai",
           "git",
@@ -3119,8 +3125,8 @@
         "top_solutions": [
           "golden-eval-ci-gate",
           "task-decomposition-and-model-distillation",
-          "human-exception-routing",
           "human-calibrated-eval-audits",
+          "human-exception-routing",
           "deterministic-pre-execution-validator"
         ],
         "top_detection_phase": "evaluation-hardening",
@@ -3197,6 +3203,7 @@
           "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
           "fine-tuning-a-4b-llm-for-stripe-risk-assessment",
           "fine-tuning-qwen3-5-9b-for-change-attribution",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "flexion-cobol-ai-explainability",
           "flow-generation-through-natural-language-an-agentic",
           "from-conversation-to-chart-an-analysis-of-clinician-edits",
@@ -3286,6 +3293,7 @@
           "x-rpmaccountingco-2137597230731194640",
           "x-selvvm-2137852688125857913",
           "x-simonw-2131033941788524745",
+          "x-spatialthinker8-2138698553736433872",
           "x-ssalmic-2138533513955508710",
           "x-trq212-2027463795355095314"
         ]
@@ -3449,10 +3457,10 @@
         "level": "deterministic",
         "description": "Curate real redacted cases including edge cases and past incidents, and run binary pass/fail regression gates on every change.",
         "related_template_slug": "golden-eval-and-guardrail-kit",
-        "story_count": 165,
-        "deployment_count": 163,
-        "strong_t1_t2_count": 114,
-        "implemented_count": 92,
+        "story_count": 166,
+        "deployment_count": 164,
+        "strong_t1_t2_count": 115,
+        "implemented_count": 93,
         "suggested_count": 73,
         "industries": [
           "defense-gov",
@@ -3491,6 +3499,7 @@
           "docker",
           "dspy",
           "elasticsearch",
+          "elevenlabs",
           "epic",
           "git",
           "github",
@@ -3614,6 +3623,7 @@
           "fast-memory-slow-weights-how-a-production-agent-system",
           "fin-ai-code-review-agent-approves-over-78-of-prs",
           "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "flexion-cobol-ai-explainability",
           "gemini-kv-cache-and-multi-agent-cost-postmortem-after-2",
           "golden-dataset-for-sec-filing-rag-212-questions-exposed",
@@ -3730,10 +3740,10 @@
         "level": "deterministic",
         "description": "Verify schemas, business rules, policy thresholds, totals, and output consistency with non-AI code before acting or replying.",
         "related_template_slug": "golden-eval-and-guardrail-kit",
-        "story_count": 134,
-        "deployment_count": 132,
-        "strong_t1_t2_count": 87,
-        "implemented_count": 92,
+        "story_count": 135,
+        "deployment_count": 133,
+        "strong_t1_t2_count": 88,
+        "implemented_count": 93,
         "suggested_count": 42,
         "industries": [
           "defense-gov",
@@ -3828,8 +3838,8 @@
         ],
         "top_causes": [
           "missing-deterministic-validation",
-          "wrong-ai-vs-code-boundary",
           "model-reasoning-or-context-limit",
+          "wrong-ai-vs-code-boundary",
           "llm-judge-or-eval-bias",
           "over-broad-agent-permissions"
         ],
@@ -3969,6 +3979,7 @@
           "x-realjpgalvao-2136885739891667076",
           "x-richardabish_ai-2136379053149921762",
           "x-robin_yan_ai-2136813396573954255",
+          "x-spatialthinker8-2138698553736433872",
           "x-tactoapp-2129135056559980546",
           "x-thmslj-2131907047390409112",
           "x-upwindmdr-2132490649240813642",
@@ -5003,10 +5014,10 @@
         "level": "deterministic",
         "description": "Set hard spend ceilings, max-step circuit breakers, caching, and lightweight routing to smaller models where sufficient.",
         "related_template_slug": "production-readiness-checklist",
-        "story_count": 92,
-        "deployment_count": 92,
-        "strong_t1_t2_count": 55,
-        "implemented_count": 67,
+        "story_count": 93,
+        "deployment_count": 93,
+        "strong_t1_t2_count": 56,
+        "implemented_count": 68,
         "suggested_count": 25,
         "industries": [
           "financial-services",
@@ -5181,6 +5192,7 @@
           "x-q_weidong-2138217270908432873",
           "x-richardabish_ai-2136379053149921762",
           "x-sh_reya-2128318167797637121",
+          "x-spatialthinker8-2138698553736433872",
           "x-theagenticdaily-2138375031487181018",
           "x-yeemio-2134616677153145236",
           "zendesk-claude-custom-agents"
@@ -5390,11 +5402,11 @@
         "level": "bounded-ai",
         "description": "Calibrate LLM judges against blind human labels, randomize order, and audit disagreements and unlabeled cohorts regularly.",
         "related_template_slug": "golden-eval-and-guardrail-kit",
-        "story_count": 103,
-        "deployment_count": 102,
-        "strong_t1_t2_count": 80,
-        "implemented_count": 68,
-        "suggested_count": 35,
+        "story_count": 105,
+        "deployment_count": 104,
+        "strong_t1_t2_count": 82,
+        "implemented_count": 69,
+        "suggested_count": 36,
         "industries": [
           "defense-gov",
           "financial-services",
@@ -5426,6 +5438,7 @@
           "dbt",
           "docker",
           "dspy",
+          "elevenlabs",
           "fiddler-ai",
           "github",
           "glean",
@@ -5516,6 +5529,7 @@
           "evaluation-driven-customer-support-ai-agents-at-nubank",
           "evaluation-of-electronic-health-record-integrated",
           "fiddler-llm-as-judge-production",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "four-eval-engineering-lessons-google-cloud-blog",
           "google-cloud-multi-agent-coding-guardrails",
           "hill-climbing-how-we-built-enterprise-ai-agents-workflow",
@@ -5577,6 +5591,7 @@
           "x-sahkho-2131060524104249508",
           "x-sahkho-2131060530592829854",
           "x-simonw-2131033941788524745",
+          "x-spatialthinker8-2138698553736433872",
           "x-w15038510619-2138102158662787469",
           "x-whosmarianiq-2127434177473650716",
           "x-zjemmaa-2138336238201450908"
@@ -5729,10 +5744,10 @@
         "level": "architecture",
         "description": "Alert on shifts in input distributions, confidence, error rates, and operator overrides/rejections after deployment.",
         "related_template_slug": "production-readiness-checklist",
-        "story_count": 39,
-        "deployment_count": 39,
-        "strong_t1_t2_count": 27,
-        "implemented_count": 19,
+        "story_count": 40,
+        "deployment_count": 40,
+        "strong_t1_t2_count": 28,
+        "implemented_count": 20,
         "suggested_count": 20,
         "industries": [
           "defense-gov",
@@ -5741,6 +5756,7 @@
           "horizontal-enterprise",
           "insurance",
           "legal",
+          "life-sciences",
           "logistics-supply-chain",
           "manufacturing",
           "media-entertainment",
@@ -5761,6 +5777,7 @@
           "dbt",
           "dspy",
           "e2open-demand-sensing",
+          "elevenlabs",
           "epic",
           "git",
           "github",
@@ -5805,6 +5822,7 @@
           "deploying-chartwatch-early-warning-system-into-clinical",
           "e2open-demand-sensing-fva",
           "epic-sepsis-model-falls-validation",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "from-conversation-to-chart-an-analysis-of-clinician-edits",
           "grading-every-voice-turn-the-production-loop-that-catches",
           "great-expectations-validation-gates-in-a-lakehouse",
@@ -6326,10 +6344,10 @@
         "level": "deterministic",
         "description": "Replace unnecessary LLM steps with deterministic code, SQL, regex, workflows, or direct organizational process changes.",
         "related_template_slug": "no-go-qualification-memo",
-        "story_count": 90,
-        "deployment_count": 90,
-        "strong_t1_t2_count": 58,
-        "implemented_count": 77,
+        "story_count": 91,
+        "deployment_count": 91,
+        "strong_t1_t2_count": 59,
+        "implemented_count": 78,
         "suggested_count": 13,
         "industries": [
           "defense-gov",
@@ -6364,6 +6382,7 @@
           "domino-enterprise-ai",
           "dspy",
           "elasticsearch",
+          "elevenlabs",
           "fiddler-ai",
           "git",
           "github",
@@ -6455,6 +6474,7 @@
           "fiddler-llm-as-judge-production",
           "fin-ai-agent-degraded-eu-hosting-status",
           "fine-tuned-small-models-match-frontier-llms-on-fixed",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "flow-generation-through-natural-language-an-agentic",
           "happyreturns-everlane-return-fraud",
           "how-signal-found-two-hidden-retry-loops-in-alyx",
@@ -6912,9 +6932,9 @@
       {
         "from": "missing-offline-evals",
         "to": "golden-eval-ci-gate",
-        "story_count": 81,
-        "deployment_count": 81,
-        "implemented_count": 45,
+        "story_count": 82,
+        "deployment_count": 82,
+        "implemented_count": 46,
         "story_ids": [
           "80-prompts-zero-evals-fixing-an-llm-pipeline-after-launch",
           "a2a-attack-adversarial-evaluation-of-127-production",
@@ -6949,6 +6969,7 @@
           "fast-memory-slow-weights-how-a-production-agent-system",
           "fin-ai-code-review-agent-approves-over-78-of-prs",
           "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "gemini-kv-cache-and-multi-agent-cost-postmortem-after-2",
           "golden-dataset-for-sec-filing-rag-212-questions-exposed",
           "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
@@ -7084,6 +7105,84 @@
         ]
       },
       {
+        "from": "llm-judge-or-eval-bias",
+        "to": "human-calibrated-eval-audits",
+        "story_count": 69,
+        "deployment_count": 69,
+        "implemented_count": 39,
+        "story_ids": [
+          "a-practical-blueprint-for-evaluating-conversational-ai-at",
+          "agent-quality-flywheel-production-evals-for-gemini",
+          "ai-agent-evaluation-pipeline-with-braintrust-and-github",
+          "ai-sre-agent-fabricated-incident-evidence-safety-came",
+          "airbnb-made-llm-evaluation-deterministic-and-fast-enough",
+          "anthropic-multi-agent-research-system",
+          "auditing-and-repairing-llm-as-judge-failures",
+          "automated-clinical-summary-generation-from-interrai",
+          "automating-evaluation-of-ai-text-generation-in-healthcare",
+          "benchaudit-auditing-construct-validity-and-oracle",
+          "braintrust-five-lessons-evals",
+          "building-the-ai-agent-is-easy-proving-it-s-safe-isn-t",
+          "case-aware-llm-as-a-judge-evaluation-for-enterprise-multi",
+          "case-study-putting-evals-into-production-hamel-s-blog",
+          "citation-grounding-detecting-and-reducing-llm-citation",
+          "continuous-process-level-evaluation-for-evolving",
+          "cross-paradigm-audit-of-large-language-model-judges-for",
+          "datadog-bits-ai-eval-platform",
+          "distyl-feedback-loop-eval-infrastructure",
+          "dropbox-uses-llms-to-amplify-human-labeling-for-dash",
+          "ermis-voice-cpu-telephone-voice-agents-bounded",
+          "evaluating-netflix-show-synopses-with-llm-as-a-judge",
+          "evaluation-driven-customer-support-ai-agents-at-nubank",
+          "fiddler-llm-as-judge-production",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
+          "four-eval-engineering-lessons-google-cloud-blog",
+          "google-cloud-multi-agent-coding-guardrails",
+          "leveraging-llms-for-legacy-code-modernization-challenges",
+          "linkedin-sql-bot-practical-text-to-sql-in-darwin",
+          "llm-assisted-retro-documentation-for-legacy-cobol",
+          "llm-human-collaboration-for-search-clarification",
+          "longitudinal-aware-rag-evaluation-for-evolving-credit",
+          "magicschool-cuts-llm-as-judge-false-positives-by-99",
+          "maven-clinic-assistant-healthcare-agent-evals",
+          "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
+          "netflix-human-grounded-llm-as-a-judge-for-recommendation",
+          "objectify-don-t-delete-complaint-derived-evaluation-of",
+          "one-note-in-three-a-verified-census-of-three-deployed-ai",
+          "precision-federal-scoping-pilot",
+          "rag-production-case-studies-corpus-fixes-and-evaluation",
+          "ramp-financial-llm-benchmarks-for-ocr-policy-and-routing",
+          "recast-pre-registered-test-of-agent-built-cobol",
+          "salesforce-agentforce-team-automates-atlas-reasoning",
+          "seven-failure-points-when-engineering-a-retrieval",
+          "shopify-fine-tuning-and-inference-perf-capacity-planning",
+          "silent-instruction-overrides-across-15-enterprise",
+          "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77",
+          "teaching-sidekick-to-say-no-automated-data-curation-with",
+          "timetox-an-llm-based-pipeline-for-automated-extraction-of",
+          "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
+          "x-alexfengr-2138281456552018027",
+          "x-calderbuild-2132818837103866185",
+          "x-coreygallon-2129276674302935076",
+          "x-danshapiro-2130325035122618787",
+          "x-eugeneyan-1960148508495020234",
+          "x-eugeneyan-1964103249230774682",
+          "x-eugeneyan-1964334356006391882",
+          "x-eugeneyan-2125418696248095188",
+          "x-hamelhusain-2107486073987219784",
+          "x-hamelhusain-2107848442177364155",
+          "x-loopandbuild-2137976851880628347",
+          "x-lotte_verheyden-2132553225635336285",
+          "x-pradeep891730-2133582271651123622",
+          "x-sahkho-2131060524104249508",
+          "x-sahkho-2131060530592829854",
+          "x-spatialthinker8-2138698553736433872",
+          "x-w15038510619-2138102158662787469",
+          "x-whosmarianiq-2127434177473650716",
+          "x-zjemmaa-2138336238201450908"
+        ]
+      },
+      {
         "from": "wrong-latency-or-metric-instrumentation",
         "to": "end-to-end-user-telemetry",
         "story_count": 68,
@@ -7161,87 +7260,11 @@
         ]
       },
       {
-        "from": "llm-judge-or-eval-bias",
-        "to": "human-calibrated-eval-audits",
-        "story_count": 67,
-        "deployment_count": 67,
-        "implemented_count": 38,
-        "story_ids": [
-          "a-practical-blueprint-for-evaluating-conversational-ai-at",
-          "agent-quality-flywheel-production-evals-for-gemini",
-          "ai-agent-evaluation-pipeline-with-braintrust-and-github",
-          "ai-sre-agent-fabricated-incident-evidence-safety-came",
-          "airbnb-made-llm-evaluation-deterministic-and-fast-enough",
-          "anthropic-multi-agent-research-system",
-          "auditing-and-repairing-llm-as-judge-failures",
-          "automated-clinical-summary-generation-from-interrai",
-          "automating-evaluation-of-ai-text-generation-in-healthcare",
-          "benchaudit-auditing-construct-validity-and-oracle",
-          "braintrust-five-lessons-evals",
-          "building-the-ai-agent-is-easy-proving-it-s-safe-isn-t",
-          "case-aware-llm-as-a-judge-evaluation-for-enterprise-multi",
-          "case-study-putting-evals-into-production-hamel-s-blog",
-          "citation-grounding-detecting-and-reducing-llm-citation",
-          "continuous-process-level-evaluation-for-evolving",
-          "cross-paradigm-audit-of-large-language-model-judges-for",
-          "datadog-bits-ai-eval-platform",
-          "distyl-feedback-loop-eval-infrastructure",
-          "dropbox-uses-llms-to-amplify-human-labeling-for-dash",
-          "ermis-voice-cpu-telephone-voice-agents-bounded",
-          "evaluating-netflix-show-synopses-with-llm-as-a-judge",
-          "evaluation-driven-customer-support-ai-agents-at-nubank",
-          "fiddler-llm-as-judge-production",
-          "four-eval-engineering-lessons-google-cloud-blog",
-          "google-cloud-multi-agent-coding-guardrails",
-          "leveraging-llms-for-legacy-code-modernization-challenges",
-          "linkedin-sql-bot-practical-text-to-sql-in-darwin",
-          "llm-assisted-retro-documentation-for-legacy-cobol",
-          "llm-human-collaboration-for-search-clarification",
-          "longitudinal-aware-rag-evaluation-for-evolving-credit",
-          "magicschool-cuts-llm-as-judge-false-positives-by-99",
-          "maven-clinic-assistant-healthcare-agent-evals",
-          "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
-          "netflix-human-grounded-llm-as-a-judge-for-recommendation",
-          "objectify-don-t-delete-complaint-derived-evaluation-of",
-          "one-note-in-three-a-verified-census-of-three-deployed-ai",
-          "precision-federal-scoping-pilot",
-          "rag-production-case-studies-corpus-fixes-and-evaluation",
-          "ramp-financial-llm-benchmarks-for-ocr-policy-and-routing",
-          "recast-pre-registered-test-of-agent-built-cobol",
-          "salesforce-agentforce-team-automates-atlas-reasoning",
-          "seven-failure-points-when-engineering-a-retrieval",
-          "shopify-fine-tuning-and-inference-perf-capacity-planning",
-          "silent-instruction-overrides-across-15-enterprise",
-          "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77",
-          "teaching-sidekick-to-say-no-automated-data-curation-with",
-          "timetox-an-llm-based-pipeline-for-automated-extraction-of",
-          "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
-          "x-alexfengr-2138281456552018027",
-          "x-calderbuild-2132818837103866185",
-          "x-coreygallon-2129276674302935076",
-          "x-danshapiro-2130325035122618787",
-          "x-eugeneyan-1960148508495020234",
-          "x-eugeneyan-1964103249230774682",
-          "x-eugeneyan-1964334356006391882",
-          "x-eugeneyan-2125418696248095188",
-          "x-hamelhusain-2107486073987219784",
-          "x-hamelhusain-2107848442177364155",
-          "x-loopandbuild-2137976851880628347",
-          "x-lotte_verheyden-2132553225635336285",
-          "x-pradeep891730-2133582271651123622",
-          "x-sahkho-2131060524104249508",
-          "x-sahkho-2131060530592829854",
-          "x-w15038510619-2138102158662787469",
-          "x-whosmarianiq-2127434177473650716",
-          "x-zjemmaa-2138336238201450908"
-        ]
-      },
-      {
         "from": "model-reasoning-or-context-limit",
         "to": "golden-eval-ci-gate",
-        "story_count": 66,
-        "deployment_count": 66,
-        "implemented_count": 44,
+        "story_count": 67,
+        "deployment_count": 67,
+        "implemented_count": 45,
         "story_ids": [
           "ambient-ai-scribes-reduce-documentation-time-but-show",
           "anterior-domain-native-llm-application-for-healthcare",
@@ -7269,6 +7292,7 @@
           "fast-memory-slow-weights-how-a-production-agent-system",
           "fin-ai-code-review-agent-approves-over-78-of-prs",
           "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "flexion-cobol-ai-explainability",
           "governed-semantic-layer-at-36-billion-rows",
           "gsk-scales-databricks-genie-across-37-manufacturing-sites",
@@ -7513,9 +7537,9 @@
       {
         "from": "llm-judge-or-eval-bias",
         "to": "golden-eval-ci-gate",
-        "story_count": 49,
-        "deployment_count": 49,
-        "implemented_count": 25,
+        "story_count": 50,
+        "deployment_count": 50,
+        "implemented_count": 26,
         "story_ids": [
           "a-systematic-review-and-meta-analysis-of-externally",
           "agent-quality-flywheel-production-evals-for-gemini",
@@ -7534,6 +7558,7 @@
           "epic-sepsis-model-cribbing-clinicians",
           "evaluation-driven-customer-support-ai-agents-at-nubank",
           "evaluation-of-agentic-products-powered-by-langsmith-at",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "google-cloud-multi-agent-coding-guardrails",
           "how-ramp-built-expense-policy-agents-users-trust",
           "intercom-replaced-gpt-4-summarization-with-fine-tuned",
@@ -7660,6 +7685,49 @@
       },
       {
         "from": "model-reasoning-or-context-limit",
+        "to": "human-calibrated-eval-audits",
+        "story_count": 34,
+        "deployment_count": 34,
+        "implemented_count": 22,
+        "story_ids": [
+          "ai-sre-agent-fabricated-incident-evidence-safety-came",
+          "anthropic-multi-agent-research-system",
+          "assessing-the-quality-of-ai-generated-clinical-notes",
+          "auditing-and-repairing-llm-as-judge-failures",
+          "automated-clinical-summary-generation-from-interrai",
+          "braintrust-five-lessons-evals",
+          "continuous-process-level-evaluation-for-evolving",
+          "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
+          "dlthub-debugging-docs-rag",
+          "enhancing-clinical-documentation-with-voice-processing",
+          "evaluating-netflix-show-synopses-with-llm-as-a-judge",
+          "evaluating-the-quality-and-safety-of-ambient-digital",
+          "evaluating-the-usability-technical-performance-and",
+          "evaluation-of-electronic-health-record-integrated",
+          "fiddler-llm-as-judge-production",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
+          "iterate-on-an-llm-serve-on-an-slm-distilling-a-home-care",
+          "leveraging-llms-for-legacy-code-modernization-challenges",
+          "llm-assisted-retro-documentation-for-legacy-cobol",
+          "llm-augmented-reverse-engineering-of-business",
+          "llm-human-collaboration-for-search-clarification",
+          "maven-clinic-assistant-healthcare-agent-evals",
+          "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
+          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
+          "salesforce-agentic-testing-evolved-through-four-phases",
+          "silent-instruction-overrides-across-15-enterprise",
+          "simulation-screening-for-nubank-card-management-cx-agent",
+          "thoughtbot-ai-discovery-lessons",
+          "verifying-facts-in-patient-care-documents-generated-by",
+          "x-aiwithyogi-2122404839359426610",
+          "x-danshapiro-2130325035122618787",
+          "x-pradeep891730-2133582271651123622",
+          "x-simonw-2131033941788524745",
+          "x-spatialthinker8-2138698553736433872"
+        ]
+      },
+      {
+        "from": "model-reasoning-or-context-limit",
         "to": "human-exception-routing",
         "story_count": 33,
         "deployment_count": 33,
@@ -7742,47 +7810,6 @@
         ]
       },
       {
-        "from": "model-reasoning-or-context-limit",
-        "to": "human-calibrated-eval-audits",
-        "story_count": 32,
-        "deployment_count": 32,
-        "implemented_count": 21,
-        "story_ids": [
-          "ai-sre-agent-fabricated-incident-evidence-safety-came",
-          "anthropic-multi-agent-research-system",
-          "assessing-the-quality-of-ai-generated-clinical-notes",
-          "auditing-and-repairing-llm-as-judge-failures",
-          "automated-clinical-summary-generation-from-interrai",
-          "braintrust-five-lessons-evals",
-          "continuous-process-level-evaluation-for-evolving",
-          "datadog-bits-ai-postmortem-drafts-cost-quality-and-safety",
-          "dlthub-debugging-docs-rag",
-          "enhancing-clinical-documentation-with-voice-processing",
-          "evaluating-netflix-show-synopses-with-llm-as-a-judge",
-          "evaluating-the-quality-and-safety-of-ambient-digital",
-          "evaluating-the-usability-technical-performance-and",
-          "evaluation-of-electronic-health-record-integrated",
-          "fiddler-llm-as-judge-production",
-          "iterate-on-an-llm-serve-on-an-slm-distilling-a-home-care",
-          "leveraging-llms-for-legacy-code-modernization-challenges",
-          "llm-assisted-retro-documentation-for-legacy-cobol",
-          "llm-augmented-reverse-engineering-of-business",
-          "llm-human-collaboration-for-search-clarification",
-          "maven-clinic-assistant-healthcare-agent-evals",
-          "n8n-orchestrated-llm-agent-for-wazuh-alert-triage",
-          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
-          "salesforce-agentic-testing-evolved-through-four-phases",
-          "silent-instruction-overrides-across-15-enterprise",
-          "simulation-screening-for-nubank-card-management-cx-agent",
-          "thoughtbot-ai-discovery-lessons",
-          "verifying-facts-in-patient-care-documents-generated-by",
-          "x-aiwithyogi-2122404839359426610",
-          "x-danshapiro-2130325035122618787",
-          "x-pradeep891730-2133582271651123622",
-          "x-simonw-2131033941788524745"
-        ]
-      },
-      {
         "from": "wrong-ai-vs-code-boundary",
         "to": "conventional-code-or-process-fix",
         "story_count": 31,
@@ -7862,6 +7889,44 @@
         ]
       },
       {
+        "from": "model-reasoning-or-context-limit",
+        "to": "deterministic-pre-execution-validator",
+        "story_count": 29,
+        "deployment_count": 29,
+        "implemented_count": 20,
+        "story_ids": [
+          "agentmigrate-agentic-database-migration-with-execution",
+          "ai-agent-debugging-four-tips-for-deployments-that-endure",
+          "airbnb-dynamic-response-agentic-orchestration-replaces",
+          "an-llm-agent-harness-for-plan-execution-question",
+          "aws-cobol-modernization-learnings",
+          "bayezian-limited-deploying-agentic-ai-for-clinical-trial",
+          "building-investigations-what-it-takes-to-build-an-ai-sre",
+          "building-secure-mobile-apps-in-the-agentic-era",
+          "databricks-document-intelligence-pushing-the-frontier-for",
+          "debugging-production-with-ai-agents-context-evidence",
+          "depwaretrans-dependency-aware-incremental-repository",
+          "fact-consistency-evaluation-of-text-to-sql-generation-for",
+          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
+          "fin-ai-code-review-agent-approves-over-78-of-prs",
+          "flexion-cobol-ai-explainability",
+          "llm-augmented-reverse-engineering-of-business",
+          "mechanically-enforced-specs-for-agentic-app-rebuilds",
+          "microsoft-net-team-uses-copilot-coding-agent-for-dotnet",
+          "optimizing-agent-reliability-and-tool-calling-efficiency",
+          "portable-skill-agentic-rag-for-customer-support",
+          "rippling-built-multi-agent-ai-across-hr-it-payroll",
+          "safety-of-a-large-language-model-based-clinical-decision",
+          "silent-instruction-overrides-across-15-enterprise",
+          "snowflake-cortex-analyst",
+          "two-tier-guardrails-with-20b-open-weight-models",
+          "verimig-verification-gated-llm-translation-from-sybase",
+          "what-breaks-when-you-switch-models-on-320-production",
+          "who-checks-the-citations-benchmarking-legal-hallucination",
+          "x-spatialthinker8-2138698553736433872"
+        ]
+      },
+      {
         "from": "wrong-ai-vs-code-boundary",
         "to": "deterministic-pre-execution-validator",
         "story_count": 29,
@@ -7937,40 +8002,39 @@
         ]
       },
       {
-        "from": "model-reasoning-or-context-limit",
-        "to": "deterministic-pre-execution-validator",
-        "story_count": 28,
-        "deployment_count": 28,
-        "implemented_count": 19,
+        "from": "missing-offline-evals",
+        "to": "human-calibrated-eval-audits",
+        "story_count": 27,
+        "deployment_count": 27,
+        "implemented_count": 21,
         "story_ids": [
-          "agentmigrate-agentic-database-migration-with-execution",
-          "ai-agent-debugging-four-tips-for-deployments-that-endure",
-          "airbnb-dynamic-response-agentic-orchestration-replaces",
-          "an-llm-agent-harness-for-plan-execution-question",
-          "aws-cobol-modernization-learnings",
-          "bayezian-limited-deploying-agentic-ai-for-clinical-trial",
-          "building-investigations-what-it-takes-to-build-an-ai-sre",
-          "building-secure-mobile-apps-in-the-agentic-era",
-          "databricks-document-intelligence-pushing-the-frontier-for",
-          "debugging-production-with-ai-agents-context-evidence",
-          "depwaretrans-dependency-aware-incremental-repository",
-          "fact-consistency-evaluation-of-text-to-sql-generation-for",
-          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
-          "fin-ai-code-review-agent-approves-over-78-of-prs",
-          "flexion-cobol-ai-explainability",
-          "llm-augmented-reverse-engineering-of-business",
-          "mechanically-enforced-specs-for-agentic-app-rebuilds",
-          "microsoft-net-team-uses-copilot-coding-agent-for-dotnet",
-          "optimizing-agent-reliability-and-tool-calling-efficiency",
-          "portable-skill-agentic-rag-for-customer-support",
-          "rippling-built-multi-agent-ai-across-hr-it-payroll",
-          "safety-of-a-large-language-model-based-clinical-decision",
-          "silent-instruction-overrides-across-15-enterprise",
-          "snowflake-cortex-analyst",
-          "two-tier-guardrails-with-20b-open-weight-models",
-          "verimig-verification-gated-llm-translation-from-sybase",
-          "what-breaks-when-you-switch-models-on-320-production",
-          "who-checks-the-citations-benchmarking-legal-hallucination"
+          "agent-quality-flywheel-production-evals-for-gemini",
+          "ai-agent-evaluation-pipeline-with-braintrust-and-github",
+          "airbnb-made-llm-evaluation-deterministic-and-fast-enough",
+          "auditing-and-repairing-llm-as-judge-failures",
+          "braintrust-five-lessons-evals",
+          "building-ask-doordash-evaluation-harness",
+          "costar-how-we-ship-ai-agents-at-databricks-fast-without",
+          "datadog-bits-ai-eval-platform",
+          "dlthub-debugging-docs-rag",
+          "dropbox-uses-llms-to-amplify-human-labeling-for-dash",
+          "evaluation-driven-customer-support-ai-agents-at-nubank",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
+          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
+          "roboflow-florida-crystals-visual-ai",
+          "salesforce-agentforce-team-automates-atlas-reasoning",
+          "salesforce-agentic-testing-evolved-through-four-phases",
+          "semantic-layer-document-improves-text-to-sql-accuracy",
+          "simulation-screening-for-nubank-card-management-cx-agent",
+          "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77",
+          "ufonia-safe-deployment-of-clinical-conversational-ai",
+          "x-_lumenio-2121187952705593780",
+          "x-alexfengr-2138281456552018027",
+          "x-barnhartguy-2136857096029102509",
+          "x-eugeneyan-1960148508495020234",
+          "x-gastronomy-2137815926649028796",
+          "x-hamelhusain-2107486073987219784",
+          "x-sahkho-2131060530592829854"
         ]
       },
       {
@@ -8007,41 +8071,6 @@
           "x-ig_mohan_k-2134915602808783079",
           "x-moeidsaleem-2124865561406427476",
           "zendesk-claude-custom-agents"
-        ]
-      },
-      {
-        "from": "missing-offline-evals",
-        "to": "human-calibrated-eval-audits",
-        "story_count": 26,
-        "deployment_count": 26,
-        "implemented_count": 20,
-        "story_ids": [
-          "agent-quality-flywheel-production-evals-for-gemini",
-          "ai-agent-evaluation-pipeline-with-braintrust-and-github",
-          "airbnb-made-llm-evaluation-deterministic-and-fast-enough",
-          "auditing-and-repairing-llm-as-judge-failures",
-          "braintrust-five-lessons-evals",
-          "building-ask-doordash-evaluation-harness",
-          "costar-how-we-ship-ai-agents-at-databricks-fast-without",
-          "datadog-bits-ai-eval-platform",
-          "dlthub-debugging-docs-rag",
-          "dropbox-uses-llms-to-amplify-human-labeling-for-dash",
-          "evaluation-driven-customer-support-ai-agents-at-nubank",
-          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
-          "roboflow-florida-crystals-visual-ai",
-          "salesforce-agentforce-team-automates-atlas-reasoning",
-          "salesforce-agentic-testing-evolved-through-four-phases",
-          "semantic-layer-document-improves-text-to-sql-accuracy",
-          "simulation-screening-for-nubank-card-management-cx-agent",
-          "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77",
-          "ufonia-safe-deployment-of-clinical-conversational-ai",
-          "x-_lumenio-2121187952705593780",
-          "x-alexfengr-2138281456552018027",
-          "x-barnhartguy-2136857096029102509",
-          "x-eugeneyan-1960148508495020234",
-          "x-gastronomy-2137815926649028796",
-          "x-hamelhusain-2107486073987219784",
-          "x-sahkho-2131060530592829854"
         ]
       },
       {
@@ -8150,6 +8179,40 @@
         ]
       },
       {
+        "from": "llm-judge-or-eval-bias",
+        "to": "deterministic-pre-execution-validator",
+        "story_count": 25,
+        "deployment_count": 25,
+        "implemented_count": 17,
+        "story_ids": [
+          "building-investigations-what-it-takes-to-build-an-ai-sre",
+          "catch-llm-regressions-before-a-model-upgrade-ships",
+          "fine-tuned-small-models-match-frontier-llms-on-fixed",
+          "healthcare-fax-intake-with-document-ai-case-study",
+          "llm-as-a-judge-is-not-an-oracle-deterministic-guardrails",
+          "llm-upgrade-regression-testing-detecting-task-level",
+          "mechanically-enforced-specs-for-agentic-app-rebuilds",
+          "microsoft-text-to-sql-frontier",
+          "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
+          "netflix-human-grounded-llm-as-a-judge-for-recommendation",
+          "pre-registered-fail-plausible-observer-for-production-llm",
+          "rag-assistant-hallucinated-on-one-in-three-queries-due-to",
+          "rag-production-case-studies-corpus-fixes-and-evaluation",
+          "servicenow-case-resolution-agents",
+          "silent-instruction-overrides-across-15-enterprise",
+          "the-silent-hallucination-loop-how-our-autonomous-data",
+          "timetox-an-llm-based-pipeline-for-automated-extraction-of",
+          "what-breaks-when-you-switch-models-on-320-production",
+          "x-aftertheaidemo-2137706361970458654",
+          "x-booksandbotsai-2109816158727619040",
+          "x-calderbuild-2132818837103866185",
+          "x-kkleoxx-2136213243941278079",
+          "x-spatialthinker8-2138698553736433872",
+          "x-whosmarianiq-2127434177473650716",
+          "x-yeemio-2134616677153145236"
+        ]
+      },
+      {
         "from": "unstructured-layout-loss",
         "to": "layout-aware-document-parsing",
         "story_count": 25,
@@ -8184,36 +8247,36 @@
         ]
       },
       {
-        "from": "llm-judge-or-eval-bias",
-        "to": "deterministic-pre-execution-validator",
+        "from": "model-reasoning-or-context-limit",
+        "to": "budget-caps-loop-breakers-and-routing",
         "story_count": 24,
         "deployment_count": 24,
-        "implemented_count": 16,
+        "implemented_count": 20,
         "story_ids": [
-          "building-investigations-what-it-takes-to-build-an-ai-sre",
-          "catch-llm-regressions-before-a-model-upgrade-ships",
-          "fine-tuned-small-models-match-frontier-llms-on-fixed",
-          "healthcare-fax-intake-with-document-ai-case-study",
-          "llm-as-a-judge-is-not-an-oracle-deterministic-guardrails",
-          "llm-upgrade-regression-testing-detecting-task-level",
-          "mechanically-enforced-specs-for-agentic-app-rebuilds",
-          "microsoft-text-to-sql-frontier",
-          "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
-          "netflix-human-grounded-llm-as-a-judge-for-recommendation",
-          "pre-registered-fail-plausible-observer-for-production-llm",
-          "rag-assistant-hallucinated-on-one-in-three-queries-due-to",
-          "rag-production-case-studies-corpus-fixes-and-evaluation",
-          "servicenow-case-resolution-agents",
-          "silent-instruction-overrides-across-15-enterprise",
-          "the-silent-hallucination-loop-how-our-autonomous-data",
-          "timetox-an-llm-based-pipeline-for-automated-extraction-of",
-          "what-breaks-when-you-switch-models-on-320-production",
-          "x-aftertheaidemo-2137706361970458654",
-          "x-booksandbotsai-2109816158727619040",
-          "x-calderbuild-2132818837103866185",
-          "x-kkleoxx-2136213243941278079",
-          "x-whosmarianiq-2127434177473650716",
-          "x-yeemio-2134616677153145236"
+          "ai-agent-debugging-four-tips-for-deployments-that-endure",
+          "anthropic-multi-agent-research-system",
+          "ceecil-slack-support-teammate-with-layered-memory",
+          "dont-let-your-agent-freelance-against-the-warehouse",
+          "doordash-ask-doordash-platform-for-domain-agents",
+          "doordash-rag-support-chatbot-with-three-layer-verification",
+          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
+          "fiddler-llm-as-judge-production",
+          "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
+          "genai-agent-for-partner-guest-messaging-at-booking-com",
+          "gsk-scales-databricks-genie-across-37-manufacturing-sites",
+          "hive-ooda-agent-framework-for-erp-automation",
+          "intercom-replaced-gpt-4-summarization-with-fine-tuned",
+          "monday-com-sidekick-rebuilding-a-general-agent",
+          "redactor-llm-framework-for-clinical-data-de-identification",
+          "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
+          "shipping-an-ai-mentor-that-hallucinates-to-production",
+          "stripe-ai-agent-compliance-review-automation",
+          "stripe-security-agents-threat-modeling-and-routing",
+          "three-joule-agents-for-cash-application-in-s-4hana-finance",
+          "two-tier-guardrails-with-20b-open-weight-models",
+          "uber-querygpt-multi-agent-text-to-sql-system",
+          "x-frontiercheck-2138005952670630016",
+          "x-spatialthinker8-2138698553736433872"
         ]
       },
       {
@@ -8246,38 +8309,6 @@
           "x-shivam_shinde21-2137564894044225653",
           "x-thmslj-2131907047390409112",
           "zenity-pocketos-agent-database-deletion"
-        ]
-      },
-      {
-        "from": "model-reasoning-or-context-limit",
-        "to": "budget-caps-loop-breakers-and-routing",
-        "story_count": 23,
-        "deployment_count": 23,
-        "implemented_count": 19,
-        "story_ids": [
-          "ai-agent-debugging-four-tips-for-deployments-that-endure",
-          "anthropic-multi-agent-research-system",
-          "ceecil-slack-support-teammate-with-layered-memory",
-          "dont-let-your-agent-freelance-against-the-warehouse",
-          "doordash-ask-doordash-platform-for-domain-agents",
-          "doordash-rag-support-chatbot-with-three-layer-verification",
-          "ferryman-verified-oracle-pl-sql-to-postgresql-translation",
-          "fiddler-llm-as-judge-production",
-          "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
-          "genai-agent-for-partner-guest-messaging-at-booking-com",
-          "gsk-scales-databricks-genie-across-37-manufacturing-sites",
-          "hive-ooda-agent-framework-for-erp-automation",
-          "intercom-replaced-gpt-4-summarization-with-fine-tuned",
-          "monday-com-sidekick-rebuilding-a-general-agent",
-          "redactor-llm-framework-for-clinical-data-de-identification",
-          "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
-          "shipping-an-ai-mentor-that-hallucinates-to-production",
-          "stripe-ai-agent-compliance-review-automation",
-          "stripe-security-agents-threat-modeling-and-routing",
-          "three-joule-agents-for-cash-application-in-s-4hana-finance",
-          "two-tier-guardrails-with-20b-open-weight-models",
-          "uber-querygpt-multi-agent-text-to-sql-system",
-          "x-frontiercheck-2138005952670630016"
         ]
       },
       {
@@ -8466,6 +8497,36 @@
         ]
       },
       {
+        "from": "model-reasoning-or-context-limit",
+        "to": "conventional-code-or-process-fix",
+        "story_count": 21,
+        "deployment_count": 21,
+        "implemented_count": 19,
+        "story_ids": [
+          "agentmigrate-agentic-database-migration-with-execution",
+          "aws-cobol-modernization-learnings",
+          "braintrust-five-lessons-evals",
+          "cohere-fdes-capability-not-dependency",
+          "doordash-ask-doordash-ai-shopping-assistant-architecture",
+          "edge-hosted-llm-assisted-nicu-discharge-summary",
+          "fiddler-llm-as-judge-production",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
+          "flow-generation-through-natural-language-an-agentic",
+          "llm-augmented-reverse-engineering-of-business",
+          "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
+          "microsoft-net-team-uses-copilot-coding-agent-for-dotnet",
+          "modernising-legacy-code-using-ai-smals-research-cases",
+          "nomore-engineering-building-and-evaluating-production",
+          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
+          "redactor-llm-framework-for-clinical-data-de-identification",
+          "stripe-payment-method-factory-reusable-agent-prompts",
+          "x-colintjarvis-2113264496512762130",
+          "x-dbreunig-2137418775905587434",
+          "x-ig_mohan_k-2133522430576701891",
+          "x-trq212-2027463795355095314"
+        ]
+      },
+      {
         "from": "wrong-latency-or-metric-instrumentation",
         "to": "budget-caps-loop-breakers-and-routing",
         "story_count": 21,
@@ -8522,35 +8583,6 @@
           "x-overshadowed_x-2128203798774493522",
           "x-richardabish_ai-2136379053149921762",
           "x-yeemio-2134616677153145236"
-        ]
-      },
-      {
-        "from": "model-reasoning-or-context-limit",
-        "to": "conventional-code-or-process-fix",
-        "story_count": 20,
-        "deployment_count": 20,
-        "implemented_count": 18,
-        "story_ids": [
-          "agentmigrate-agentic-database-migration-with-execution",
-          "aws-cobol-modernization-learnings",
-          "braintrust-five-lessons-evals",
-          "cohere-fdes-capability-not-dependency",
-          "doordash-ask-doordash-ai-shopping-assistant-architecture",
-          "edge-hosted-llm-assisted-nicu-discharge-summary",
-          "fiddler-llm-as-judge-production",
-          "flow-generation-through-natural-language-an-agentic",
-          "llm-augmented-reverse-engineering-of-business",
-          "mapping-a-35-million-line-mainframe-in-4-days-with-a-code",
-          "microsoft-net-team-uses-copilot-coding-agent-for-dotnet",
-          "modernising-legacy-code-using-ai-smals-research-cases",
-          "nomore-engineering-building-and-evaluating-production",
-          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
-          "redactor-llm-framework-for-clinical-data-de-identification",
-          "stripe-payment-method-factory-reusable-agent-prompts",
-          "x-colintjarvis-2113264496512762130",
-          "x-dbreunig-2137418775905587434",
-          "x-ig_mohan_k-2133522430576701891",
-          "x-trq212-2027463795355095314"
         ]
       },
       {
@@ -9078,6 +9110,29 @@
       },
       {
         "from": "missing-offline-evals",
+        "to": "conventional-code-or-process-fix",
+        "story_count": 14,
+        "deployment_count": 14,
+        "implemented_count": 13,
+        "story_ids": [
+          "agent-platform-part-1-how-we-help-grab-build-and-run-ai",
+          "automotive-manufacturing-defect-detection-ai-sequere-ai",
+          "braintrust-five-lessons-evals",
+          "building-ask-doordash-evaluation-harness",
+          "doordash-ask-doordash-ai-shopping-assistant-architecture",
+          "duplex-conversation-for-telephone-customer-service",
+          "em-dash-in-http-header-caused-24-hour-chat-outage",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
+          "modernising-legacy-code-using-ai-smals-research-cases",
+          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
+          "we-let-ai-run-a-mid-market-isp-s-noc-for-90-days-here-s",
+          "what-actually-breaks-agentic-rag-in-production-yoshi-man",
+          "x-colintjarvis-2113264496512762130",
+          "x-shantinaimilti-2125466285756792860"
+        ]
+      },
+      {
+        "from": "missing-offline-evals",
         "to": "human-exception-routing",
         "story_count": 14,
         "deployment_count": 14,
@@ -9325,24 +9380,24 @@
       },
       {
         "from": "missing-offline-evals",
-        "to": "conventional-code-or-process-fix",
+        "to": "live-drift-and-override-monitoring",
         "story_count": 13,
         "deployment_count": 13,
-        "implemented_count": 12,
+        "implemented_count": 6,
         "story_ids": [
-          "agent-platform-part-1-how-we-help-grab-build-and-run-ai",
-          "automotive-manufacturing-defect-detection-ai-sequere-ai",
-          "braintrust-five-lessons-evals",
-          "building-ask-doordash-evaluation-harness",
-          "doordash-ask-doordash-ai-shopping-assistant-architecture",
-          "duplex-conversation-for-telephone-customer-service",
-          "em-dash-in-http-header-caused-24-hour-chat-outage",
-          "modernising-legacy-code-using-ai-smals-research-cases",
-          "rag-degrades-metallurgical-root-cause-analysis-for-mimo",
-          "we-let-ai-run-a-mid-market-isp-s-noc-for-90-days-here-s",
-          "what-actually-breaks-agentic-rag-in-production-yoshi-man",
-          "x-colintjarvis-2113264496512762130",
-          "x-shantinaimilti-2125466285756792860"
+          "agent-quality-flywheel-production-evals-for-gemini",
+          "building-a-production-llm-evaluation-pipeline-that-caught",
+          "catch-llm-drift-by-comparing-production-sessions-before",
+          "costar-how-we-ship-ai-agents-at-databricks-fast-without",
+          "epic-sepsis-model-falls-validation",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
+          "greenhouse-ai-recruiting-governance",
+          "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
+          "performance-drift-from-model-switching-in-multi-turn-llm",
+          "prism-continuous-simulation-and-monitoring-for-enterprise",
+          "roboflow-florida-crystals-visual-ai",
+          "shipping-an-ai-mentor-that-hallucinates-to-production",
+          "x-alecsiemerink-2137862024071651767"
         ]
       },
       {
@@ -9433,6 +9488,27 @@
         ]
       },
       {
+        "from": "llm-judge-or-eval-bias",
+        "to": "conventional-code-or-process-fix",
+        "story_count": 12,
+        "deployment_count": 12,
+        "implemented_count": 10,
+        "story_ids": [
+          "braintrust-five-lessons-evals",
+          "edge-ai-for-manufacturing-quality-inspection-why-it-fails",
+          "ermis-voice-cpu-telephone-voice-agents-bounded",
+          "fiddler-llm-as-judge-production",
+          "fine-tuned-small-models-match-frontier-llms-on-fixed",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
+          "modernising-legacy-code-using-ai-smals-research-cases",
+          "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
+          "the-silent-hallucination-loop-how-our-autonomous-data",
+          "x-calderbuild-2132818837103866185",
+          "x-coreygallon-2129276674302935076",
+          "x-goankan-2128541021818786023"
+        ]
+      },
+      {
         "from": "missing-deterministic-validation",
         "to": "human-calibrated-eval-audits",
         "story_count": 12,
@@ -9472,27 +9548,6 @@
           "what-actually-breaks-agentic-rag-in-production-yoshi-man",
           "x-andrewleeward-2130382576594325558",
           "zendesk-claude-custom-agents"
-        ]
-      },
-      {
-        "from": "missing-offline-evals",
-        "to": "live-drift-and-override-monitoring",
-        "story_count": 12,
-        "deployment_count": 12,
-        "implemented_count": 5,
-        "story_ids": [
-          "agent-quality-flywheel-production-evals-for-gemini",
-          "building-a-production-llm-evaluation-pipeline-that-caught",
-          "catch-llm-drift-by-comparing-production-sessions-before",
-          "costar-how-we-ship-ai-agents-at-databricks-fast-without",
-          "epic-sepsis-model-falls-validation",
-          "greenhouse-ai-recruiting-governance",
-          "how-arize-tests-ai-agents-with-traces-evals-and-ci-cd",
-          "performance-drift-from-model-switching-in-multi-turn-llm",
-          "prism-continuous-simulation-and-monitoring-for-enterprise",
-          "roboflow-florida-crystals-visual-ai",
-          "shipping-an-ai-mentor-that-hallucinates-to-production",
-          "x-alecsiemerink-2137862024071651767"
         ]
       },
       {
@@ -9643,22 +9698,22 @@
       },
       {
         "from": "llm-judge-or-eval-bias",
-        "to": "conventional-code-or-process-fix",
+        "to": "budget-caps-loop-breakers-and-routing",
         "story_count": 11,
         "deployment_count": 11,
         "implemented_count": 9,
         "story_ids": [
-          "braintrust-five-lessons-evals",
-          "edge-ai-for-manufacturing-quality-inspection-why-it-fails",
-          "ermis-voice-cpu-telephone-voice-agents-bounded",
+          "anthropic-multi-agent-research-system",
           "fiddler-llm-as-judge-production",
-          "fine-tuned-small-models-match-frontier-llms-on-fixed",
-          "modernising-legacy-code-using-ai-smals-research-cases",
-          "mortgage-doc-rag-layered-evals-for-messy-pdf-loan-files",
-          "the-silent-hallucination-loop-how-our-autonomous-data",
-          "x-calderbuild-2132818837103866185",
-          "x-coreygallon-2129276674302935076",
-          "x-goankan-2128541021818786023"
+          "intercom-replaced-gpt-4-summarization-with-fine-tuned",
+          "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
+          "production-agent-fleet-cost-cache-writes-dominated-model",
+          "safe-and-sufficient-caching-for-production-rag",
+          "servicenow-case-resolution-agents",
+          "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
+          "x-kkleoxx-2136213243941278079",
+          "x-spatialthinker8-2138698553736433872",
+          "x-yeemio-2134616677153145236"
         ]
       },
       {
@@ -9679,6 +9734,26 @@
           "x-sahkho-2131060530592829854",
           "x-simonw-2131033941788524745",
           "x-zjemmaa-2138336238201450908"
+        ]
+      },
+      {
+        "from": "model-reasoning-or-context-limit",
+        "to": "live-drift-and-override-monitoring",
+        "story_count": 11,
+        "deployment_count": 11,
+        "implemented_count": 3,
+        "story_ids": [
+          "a-pragmatic-randomized-trial-of-an-ehr-integrated",
+          "deeptriage-automated-incident-transfer-for-azure-cloud",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
+          "from-conversation-to-chart-an-analysis-of-clinician-edits",
+          "grading-every-voice-turn-the-production-loop-that-catches",
+          "jmir-preprints-118890-prospective-silent-trial-evaluation",
+          "performance-drift-from-model-switching-in-multi-turn-llm",
+          "rapid-comparative-evaluation-of-two-ambient-ai",
+          "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
+          "shipping-an-ai-mentor-that-hallucinates-to-production",
+          "stripe-payment-method-factory-reusable-agent-prompts"
         ]
       },
       {
@@ -9783,25 +9858,6 @@
       },
       {
         "from": "llm-judge-or-eval-bias",
-        "to": "budget-caps-loop-breakers-and-routing",
-        "story_count": 10,
-        "deployment_count": 10,
-        "implemented_count": 8,
-        "story_ids": [
-          "anthropic-multi-agent-research-system",
-          "fiddler-llm-as-judge-production",
-          "intercom-replaced-gpt-4-summarization-with-fine-tuned",
-          "migrating-a-production-ai-agent-from-claude-opus-to-gpt-5",
-          "production-agent-fleet-cost-cache-writes-dominated-model",
-          "safe-and-sufficient-caching-for-production-rag",
-          "servicenow-case-resolution-agents",
-          "unifi-cut-ai-agent-costs-95-by-consolidating-sub-agents",
-          "x-kkleoxx-2136213243941278079",
-          "x-yeemio-2134616677153145236"
-        ]
-      },
-      {
-        "from": "llm-judge-or-eval-bias",
         "to": "human-exception-routing",
         "story_count": 10,
         "deployment_count": 10,
@@ -9817,25 +9873,6 @@
           "small-fine-tuned-qwen3-4b-vs-claude-opus-on-banking77",
           "the-silent-hallucination-loop-how-our-autonomous-data",
           "x-yeemio-2134616677153145236"
-        ]
-      },
-      {
-        "from": "model-reasoning-or-context-limit",
-        "to": "live-drift-and-override-monitoring",
-        "story_count": 10,
-        "deployment_count": 10,
-        "implemented_count": 2,
-        "story_ids": [
-          "a-pragmatic-randomized-trial-of-an-ehr-integrated",
-          "deeptriage-automated-incident-transfer-for-azure-cloud",
-          "from-conversation-to-chart-an-analysis-of-clinician-edits",
-          "grading-every-voice-turn-the-production-loop-that-catches",
-          "jmir-preprints-118890-prospective-silent-trial-evaluation",
-          "performance-drift-from-model-switching-in-multi-turn-llm",
-          "rapid-comparative-evaluation-of-two-ambient-ai",
-          "routenlp-closed-loop-llm-routing-cuts-pilot-inference",
-          "shipping-an-ai-mentor-that-hallucinates-to-production",
-          "stripe-payment-method-factory-reusable-agent-prompts"
         ]
       },
       {
@@ -12025,6 +12062,18 @@
       },
       {
         "from": "llm-judge-or-eval-bias",
+        "to": "live-drift-and-override-monitoring",
+        "story_count": 3,
+        "deployment_count": 3,
+        "implemented_count": 2,
+        "story_ids": [
+          "agent-quality-flywheel-production-evals-for-gemini",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
+          "netflix-human-grounded-llm-as-a-judge-for-recommendation"
+        ]
+      },
+      {
+        "from": "llm-judge-or-eval-bias",
         "to": "signed-charter-and-baseline",
         "story_count": 3,
         "deployment_count": 3,
@@ -12510,17 +12559,6 @@
         "story_ids": [
           "rl-fine-tuning-gemma-4-for-bigquery-conversational",
           "the-silent-hallucination-loop-how-our-autonomous-data"
-        ]
-      },
-      {
-        "from": "llm-judge-or-eval-bias",
-        "to": "live-drift-and-override-monitoring",
-        "story_count": 2,
-        "deployment_count": 2,
-        "implemented_count": 1,
-        "story_ids": [
-          "agent-quality-flywheel-production-evals-for-gemini",
-          "netflix-human-grounded-llm-as-a-judge-for-recommendation"
         ]
       },
       {
@@ -13735,8 +13773,8 @@
       {
         "from": "anthropic-claude",
         "to": "model-reasoning-or-context-limit",
-        "story_count": 38,
-        "deployment_count": 38,
+        "story_count": 39,
+        "deployment_count": 39,
         "story_ids": [
           "agentmigrate-agentic-database-migration-with-execution",
           "anthropic-multi-agent-research-system",
@@ -13753,6 +13791,7 @@
           "fin-ai-code-review-agent-approves-over-78-of-prs",
           "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
           "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "flexion-cobol-ai-explainability",
           "ip-preserving-enterprise-system-modernization-via-llm",
           "langchain-engineering-principles-for-production-llm",
@@ -13903,8 +13942,8 @@
       {
         "from": "anthropic-claude",
         "to": "missing-offline-evals",
-        "story_count": 30,
-        "deployment_count": 30,
+        "story_count": 31,
+        "deployment_count": 31,
         "story_ids": [
           "ai-agent-evaluation-pipeline-with-braintrust-and-github",
           "ai-cobol-to-java-migration-failed-on-hidden-copybook",
@@ -13920,6 +13959,7 @@
           "faro-os-failure-analysis-restart-losses-and-supervision",
           "fin-ai-code-review-agent-approves-over-78-of-prs",
           "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "ip-preserving-enterprise-system-modernization-via-llm",
           "llm-features-in-multi-tenant-saas-capacity-schema-drift",
           "longitudinal-taxonomy-of-silent-failures-in-a-production",
@@ -14013,8 +14053,8 @@
       {
         "from": "anthropic-claude",
         "to": "llm-judge-or-eval-bias",
-        "story_count": 25,
-        "deployment_count": 25,
+        "story_count": 26,
+        "deployment_count": 26,
         "story_ids": [
           "ai-agent-evaluation-pipeline-with-braintrust-and-github",
           "anthropic-multi-agent-research-system",
@@ -14023,6 +14063,7 @@
           "continuous-process-level-evaluation-for-evolving",
           "fiddler-llm-as-judge-production",
           "fine-tuned-small-models-match-frontier-llms-on-fixed",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
           "google-cloud-multi-agent-coding-guardrails",
           "intercom-fin-65-resolution-rate-through-context",
           "langchain-engineering-principles-for-production-llm",
@@ -20858,6 +20899,33 @@
         ]
       },
       {
+        "from": "elevenlabs",
+        "to": "llm-judge-or-eval-bias",
+        "story_count": 1,
+        "deployment_count": 1,
+        "story_ids": [
+          "fixing-australian-accent-drift-in-forgecall-voice-agent"
+        ]
+      },
+      {
+        "from": "elevenlabs",
+        "to": "missing-offline-evals",
+        "story_count": 1,
+        "deployment_count": 1,
+        "story_ids": [
+          "fixing-australian-accent-drift-in-forgecall-voice-agent"
+        ]
+      },
+      {
+        "from": "elevenlabs",
+        "to": "model-reasoning-or-context-limit",
+        "story_count": 1,
+        "deployment_count": 1,
+        "story_ids": [
+          "fixing-australian-accent-drift-in-forgecall-voice-agent"
+        ]
+      },
+      {
         "from": "epic",
         "to": "silent-production-drift",
         "story_count": 1,
@@ -24547,8 +24615,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "model-reasoning-or-context-limit",
-        "story_count": 80,
-        "deployment_count": 78,
+        "story_count": 81,
+        "deployment_count": 79,
         "story_ids": [
           "agentmigrate-agentic-database-migration-with-execution",
           "ai-agent-debugging-four-tips-for-deployments-that-endure",
@@ -24628,6 +24696,7 @@
           "x-redpandadata-2132926942085062838",
           "x-selvvm-2137852688125857913",
           "x-simonw-2131033941788524745",
+          "x-spatialthinker8-2138698553736433872",
           "x-ssalmic-2138533513955508710",
           "x-trq212-2027463795355095314"
         ]
@@ -24635,8 +24704,8 @@
       {
         "from": "horizontal-enterprise",
         "to": "llm-judge-or-eval-bias",
-        "story_count": 77,
-        "deployment_count": 76,
+        "story_count": 78,
+        "deployment_count": 77,
         "story_ids": [
           "a-practical-blueprint-for-evaluating-conversational-ai-at",
           "agent-quality-flywheel-production-evals-for-gemini",
@@ -24711,6 +24780,7 @@
           "x-sahkho-2131060530592829854",
           "x-saiteja00018-2138481116898353362",
           "x-selvvm-2137852688125857913",
+          "x-spatialthinker8-2138698553736433872",
           "x-w15038510619-2138102158662787469",
           "x-whosmarianiq-2127434177473650716",
           "x-yeemio-2134616677153145236",
@@ -26001,6 +26071,20 @@
         ]
       },
       {
+        "from": "life-sciences",
+        "to": "model-reasoning-or-context-limit",
+        "story_count": 6,
+        "deployment_count": 6,
+        "story_ids": [
+          "automating-adjudication-of-cardiovascular-events-using",
+          "bayezian-limited-deploying-agentic-ai-for-clinical-trial",
+          "cdp-language-model-quality-review-of-executed",
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
+          "gsk-scales-databricks-genie-across-37-manufacturing-sites",
+          "openai-fde-what-fde-means"
+        ]
+      },
+      {
         "from": "logistics-supply-chain",
         "to": "missing-deterministic-validation",
         "story_count": 6,
@@ -26092,19 +26176,6 @@
           "silent-instruction-overrides-across-15-enterprise",
           "who-checks-the-citations-benchmarking-legal-hallucination",
           "why-we-validate-llm-citations-on-the-server-lessons-from"
-        ]
-      },
-      {
-        "from": "life-sciences",
-        "to": "model-reasoning-or-context-limit",
-        "story_count": 5,
-        "deployment_count": 5,
-        "story_ids": [
-          "automating-adjudication-of-cardiovascular-events-using",
-          "bayezian-limited-deploying-agentic-ai-for-clinical-trial",
-          "cdp-language-model-quality-review-of-executed",
-          "gsk-scales-databricks-genie-across-37-manufacturing-sites",
-          "openai-fde-what-fde-means"
         ]
       },
       {
@@ -26512,6 +26583,17 @@
       },
       {
         "from": "life-sciences",
+        "to": "llm-judge-or-eval-bias",
+        "story_count": 3,
+        "deployment_count": 3,
+        "story_ids": [
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
+          "openai-fde-what-fde-means",
+          "timetox-an-llm-based-pipeline-for-automated-extraction-of"
+        ]
+      },
+      {
+        "from": "life-sciences",
         "to": "missing-sme-feedback-loop",
         "story_count": 3,
         "deployment_count": 3,
@@ -26721,12 +26803,12 @@
       },
       {
         "from": "life-sciences",
-        "to": "llm-judge-or-eval-bias",
+        "to": "missing-offline-evals",
         "story_count": 2,
         "deployment_count": 2,
         "story_ids": [
-          "openai-fde-what-fde-means",
-          "timetox-an-llm-based-pipeline-for-automated-extraction-of"
+          "fixing-australian-accent-drift-in-forgecall-voice-agent",
+          "llm-features-in-multi-tenant-saas-capacity-schema-drift"
         ]
       },
       {
@@ -27163,15 +27245,6 @@
       },
       {
         "from": "life-sciences",
-        "to": "missing-offline-evals",
-        "story_count": 1,
-        "deployment_count": 1,
-        "story_ids": [
-          "llm-features-in-multi-tenant-saas-capacity-schema-drift"
-        ]
-      },
-      {
-        "from": "life-sciences",
         "to": "missing-sponsor-or-kill-criteria",
         "story_count": 1,
         "deployment_count": 1,
@@ -27439,8 +27512,8 @@
     {
       "root_cause_id": "model-reasoning-or-context-limit",
       "label": "Model reasoning or context limit",
-      "deployment_count": 152,
-      "story_count": 155,
+      "deployment_count": 154,
+      "story_count": 157,
       "industry_count": 12,
       "industries": [
         "defense-gov",
@@ -27459,16 +27532,16 @@
       "top_solutions": [
         "golden-eval-ci-gate",
         "task-decomposition-and-model-distillation",
-        "human-exception-routing",
         "human-calibrated-eval-audits",
+        "human-exception-routing",
         "deterministic-pre-execution-validator"
       ]
     },
     {
       "root_cause_id": "llm-judge-or-eval-bias",
       "label": "LLM-judge bias or flawed eval design",
-      "deployment_count": 111,
-      "story_count": 112,
+      "deployment_count": 113,
+      "story_count": 114,
       "industry_count": 12,
       "industries": [
         "defense-gov",
@@ -27495,8 +27568,8 @@
     {
       "root_cause_id": "missing-offline-evals",
       "label": "Missing offline evals & golden sets",
-      "deployment_count": 107,
-      "story_count": 107,
+      "deployment_count": 108,
+      "story_count": 108,
       "industry_count": 12,
       "industries": [
         "defense-gov",
@@ -30127,6 +30200,83 @@
       "extraction_confidence": 0.92
     },
     {
+      "id": "fixing-australian-accent-drift-in-forgecall-voice-agent",
+      "title": "Fixing Australian Accent Drift in ForgeCall Voice Agent",
+      "org": "ForgeCall",
+      "tier": "T2",
+      "date": "2027-01-02",
+      "deployment_cluster": "forgecall-voice-agent",
+      "workflow": "Recruiter cold-call practice against AI voice candidates",
+      "failure_mode": "AI candidate voices lost their Australian accent on live calls, often from the first greeting, even though vendor samples sounded correct.",
+      "industries": [
+        "life-sciences"
+      ],
+      "platforms": [
+        "elevenlabs",
+        "anthropic-claude"
+      ],
+      "software_types": [
+        "voice-ai",
+        "recruiting-conversational-ai"
+      ],
+      "root_causes": [
+        {
+          "id": "model-reasoning-or-context-limit",
+          "provenance": "reported",
+          "note": "One model and stability setting for all voices did not hold accent, and the first word had no prior audio so the model guessed an accent."
+        },
+        {
+          "id": "missing-offline-evals",
+          "provenance": "inferred",
+          "note": "Reliance on sample audio suggests there was no same-call replay set covering every voice before the drift appeared in real use."
+        },
+        {
+          "id": "llm-judge-or-eval-bias",
+          "provenance": "reported",
+          "note": "The automated accent classifier had no Arabic class, so its pass and fail results for Arabic voices were wrong."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "golden-eval-ci-gate",
+          "fix_status": "implemented",
+          "note": "All 13 voices were replayed on the same call to compare accent retention; no automated CI gate is reported."
+        },
+        {
+          "id": "conventional-code-or-process-fix",
+          "fix_status": "implemented",
+          "note": "Set model and stability per voice, replaced the bare greeting with a fuller one, quoted the exact accent tag in the prompt, and retired 3 failing voices."
+        },
+        {
+          "id": "human-calibrated-eval-audits",
+          "fix_status": "implemented",
+          "note": "The author listened to voices manually after the classifier proved unusable for Arabic."
+        },
+        {
+          "id": "live-drift-and-override-monitoring",
+          "fix_status": "implemented",
+          "note": "Added a flag button after every call so users can report voice problems."
+        }
+      ],
+      "eval_tests": [
+        "Replay every voice on the same real call and fail any voice whose accent changes on any reply.",
+        "Score the first greeting separately across repeated generations and assert it matches the target accent.",
+        "Assert that every reply begins with the exact configured accent tag.",
+        "Verify the accent classifier has a class for each target accent before using its pass or fail results."
+      ],
+      "constraints": [
+        "Voices must hold the target accent for a whole live call, not only in a sample.",
+        "Accent measurement consumes paid voice credits, about 42,000 in this case."
+      ],
+      "custom_glue_built": [
+        "Per-voice model and stability settings for the practice candidates",
+        "Post-call flag button for reporting voice problems"
+      ],
+      "earliest_detection_phase": "evaluation-hardening",
+      "severity": "medium",
+      "extraction_confidence": 0.86
+    },
+    {
       "id": "two-tier-guardrails-with-20b-open-weight-models",
       "title": "Two-Tier Guardrails with 20B Open-Weight Models",
       "org": "Independent Engineering",
@@ -30368,6 +30518,66 @@
       "earliest_detection_phase": "discovery-scoping",
       "severity": "high",
       "extraction_confidence": 0.85
+    },
+    {
+      "id": "x-spatialthinker8-2138698553736433872",
+      "title": "LLM judge burned 1,152 of 1,200 output tokens reasoning and returned no verdict",
+      "org": "X",
+      "tier": "T2",
+      "date": "2026-12-31",
+      "deployment_cluster": "spatialthinker8-llm-judge",
+      "workflow": "LLM-as-a-judge evaluation harness gating releases",
+      "failure_mode": "Reasoning tokens consumed 1,152 of the judge's 1,200 output-token budget, so no usable verdict was returned and the pipeline raised an error.",
+      "industries": [
+        "horizontal-enterprise"
+      ],
+      "platforms": [],
+      "software_types": [
+        "llm-evaluation-harness"
+      ],
+      "root_causes": [
+        {
+          "id": "llm-judge-or-eval-bias",
+          "provenance": "reported",
+          "note": "Judge design gave too small an output budget at default reasoning effort, and single passing evals hid run-to-run nondeterminism."
+        },
+        {
+          "id": "model-reasoning-or-context-limit",
+          "provenance": "inferred",
+          "note": "The reasoning model counted reasoning tokens against the output limit, leaving too little room for the verdict itself."
+        }
+      ],
+      "solution_patterns": [
+        {
+          "id": "budget-caps-loop-breakers-and-routing",
+          "fix_status": "implemented",
+          "note": "Lowered reasoning effort, raised the minimum output budget to 4,000 tokens, and retried truncated responses with double the budget at lowest effort."
+        },
+        {
+          "id": "deterministic-pre-execution-validator",
+          "fix_status": "implemented",
+          "note": "Missing, truncated, or unreadable verdicts count as evaluation errors that block release; schema-constrained responses sit behind a feature flag."
+        },
+        {
+          "id": "human-calibrated-eval-audits",
+          "fix_status": "suggested",
+          "note": "Calibrate the judge against held-out expert accept or reject examples and run multiple trials with confidence intervals; completion is not confirmed."
+        }
+      ],
+      "eval_tests": [
+        "Force a truncated judge response and assert it is recorded as an evaluation error that blocks release, never a partial score.",
+        "Run the judge with its configured reasoning effort and assert a complete, parseable verdict within the output budget.",
+        "Run each scenario over multiple trials and report confidence intervals instead of accepting a single pass.",
+        "Compare judge verdicts with held-out expert accept or reject labels and fail below the agreed agreement threshold."
+      ],
+      "constraints": [
+        "Reasoning tokens count against the judge's output-token budget.",
+        "A release must not proceed on a missing, truncated, or unreadable verdict."
+      ],
+      "custom_glue_built": [],
+      "earliest_detection_phase": "evaluation-hardening",
+      "severity": "medium",
+      "extraction_confidence": 0.8
     },
     {
       "id": "x-alexfengr-2138281456552018027",
@@ -64224,5 +64434,5 @@
       "extraction_confidence": 0.85
     }
   ],
-  "generated_at": "2027-01-02T12:26:13+00:00"
+  "generated_at": "2027-01-02T14:17:57+00:00"
 }

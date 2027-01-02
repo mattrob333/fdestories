@@ -1,0 +1,62 @@
+{
+  "story_id": "fixing-australian-accent-drift-in-forgecall-voice-agent",
+  "deployment_cluster": "forgecall-voice-agent",
+  "workflow": "Recruiter cold-call practice against AI voice candidates",
+  "failure_mode": "AI candidate voices lost their Australian accent on live calls, often from the first greeting, even though vendor samples sounded correct.",
+  "root_causes": [
+    {
+      "id": "model-reasoning-or-context-limit",
+      "provenance": "reported",
+      "note": "One model and stability setting for all voices did not hold accent, and the first word had no prior audio so the model guessed an accent."
+    },
+    {
+      "id": "missing-offline-evals",
+      "provenance": "inferred",
+      "note": "Reliance on sample audio suggests there was no same-call replay set covering every voice before the drift appeared in real use."
+    },
+    {
+      "id": "llm-judge-or-eval-bias",
+      "provenance": "reported",
+      "note": "The automated accent classifier had no Arabic class, so its pass and fail results for Arabic voices were wrong."
+    }
+  ],
+  "solution_patterns": [
+    {
+      "id": "golden-eval-ci-gate",
+      "fix_status": "implemented",
+      "note": "All 13 voices were replayed on the same call to compare accent retention; no automated CI gate is reported."
+    },
+    {
+      "id": "conventional-code-or-process-fix",
+      "fix_status": "implemented",
+      "note": "Set model and stability per voice, replaced the bare greeting with a fuller one, quoted the exact accent tag in the prompt, and retired 3 failing voices."
+    },
+    {
+      "id": "human-calibrated-eval-audits",
+      "fix_status": "implemented",
+      "note": "The author listened to voices manually after the classifier proved unusable for Arabic."
+    },
+    {
+      "id": "live-drift-and-override-monitoring",
+      "fix_status": "implemented",
+      "note": "Added a flag button after every call so users can report voice problems."
+    }
+  ],
+  "eval_tests": [
+    "Replay every voice on the same real call and fail any voice whose accent changes on any reply.",
+    "Score the first greeting separately across repeated generations and assert it matches the target accent.",
+    "Assert that every reply begins with the exact configured accent tag.",
+    "Verify the accent classifier has a class for each target accent before using its pass or fail results."
+  ],
+  "constraints": [
+    "Voices must hold the target accent for a whole live call, not only in a sample.",
+    "Accent measurement consumes paid voice credits, about 42,000 in this case."
+  ],
+  "custom_glue_built": [
+    "Per-voice model and stability settings for the practice candidates",
+    "Post-call flag button for reporting voice problems"
+  ],
+  "earliest_detection_phase": "evaluation-hardening",
+  "severity": "medium",
+  "extraction_confidence": 0.86
+}

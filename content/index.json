@@ -10566,6 +10566,56 @@
       "reading_time_min": 3
     },
     {
+      "id": "fixing-australian-accent-drift-in-forgecall-voice-agent",
+      "title": "Fixing Australian Accent Drift in ForgeCall Voice Agent",
+      "author": "Abdelmoula Bilel",
+      "organization": "ForgeCall",
+      "date": "2027-01-02",
+      "url": "https://dev.to/abdelmoula_bilel/how-do-you-make-an-ai-voice-agent-sound-human-44o1",
+      "source_type": "engineering-blog",
+      "industries": [
+        "life-sciences"
+      ],
+      "problem_types": [
+        "model-capability-gaps",
+        "evaluation-measurement",
+        "user-adoption-change-mgmt"
+      ],
+      "software_types": [
+        "voice-ai",
+        "recruiting-conversational-ai"
+      ],
+      "platforms_used": [
+        "elevenlabs",
+        "anthropic-claude"
+      ],
+      "engagement_phases": [
+        "prototype-poc",
+        "evaluation-hardening",
+        "production-rollout"
+      ],
+      "summary": "ForgeCall recruiters practise cold calls on AI candidates. Australian voices lost their accent on real calls. The team changed models and stability per voice and fixed greeting and accent-tag prompts. Ten of 13 voices then held their accent.",
+      "key_takeaways": [
+        "Accent drift appears on live calls even when samples sound correct.",
+        "Per-voice model and stability settings beat one global setting.",
+        "Exact quoted instructions work better than described instructions.",
+        "Verify evaluation tools before spending credits on tests."
+      ],
+      "evidence_tier": "T2",
+      "evidence_note": "Named first-hand account by the builder who tested the voices.",
+      "usage_rights_status": "unknown",
+      "training_eligible": false,
+      "assumption_vs_reality": "The team expected sample voices and a single model setting to hold an accent on live calls. In reality, 11 of 13 voices lost the accent, and the first word often set the wrong accent.",
+      "slug": "fixing-australian-accent-drift-in-forgecall-voice-agent",
+      "path": "/stories/fixing-australian-accent-drift-in-forgecall-voice-agent",
+      "site_url": "https://fdestories.com/stories/fixing-australian-accent-drift-in-forgecall-voice-agent",
+      "markdown_url": "https://fdestories.com/stories/fixing-australian-accent-drift-in-forgecall-voice-agent.md",
+      "html_url": "https://fdestories.com/stories/fixing-australian-accent-drift-in-forgecall-voice-agent",
+      "source_url": "https://dev.to/abdelmoula_bilel/how-do-you-make-an-ai-voice-agent-sound-human-44o1",
+      "word_count": 597,
+      "reading_time_min": 3
+    },
+    {
       "id": "flexion-cobol-ai-explainability",
       "title": "Flexion tested ten models on COBOL explanations",
       "author": "Flexion",
@@ -33040,10 +33090,10 @@
   ],
   "site": "https://fdestories.com",
   "counts": {
-    "stories": 673,
+    "stories": 674,
     "playbooks": 5,
     "templates": 10,
-    "platforms": 157,
+    "platforms": 158,
     "industries": 13
   },
   "license": {
@@ -33051,7 +33101,7 @@
     "content": "CC-BY-4.0",
     "notice": "Original editorial material only. Linked works belong to their respective owners."
   },
-  "total_stories": 673,
+  "total_stories": 674,
   "total_playbooks": 5,
   "total_templates": 10,
   "by_tag": {
@@ -33832,6 +33882,7 @@
         "cdp-language-model-quality-review-of-executed",
         "distyl-learning-where-to-begin",
         "domino-air-gapped-ai",
+        "fixing-australian-accent-drift-in-forgecall-voice-agent",
         "gsk-scales-databricks-genie-across-37-manufacturing-sites",
         "llm-features-in-multi-tenant-saas-capacity-schema-drift",
         "openai-fde-what-fde-means",
@@ -34085,6 +34136,7 @@
         "fdeclub-fde-first-months-field-notes",
         "field-experiment-on-github-copilot-productivity",
         "fin-ai-code-review-agent-approves-over-78-of-prs",
+        "fixing-australian-accent-drift-in-forgecall-voice-agent",
         "from-conversation-to-chart-an-analysis-of-clinician-edits",
         "gsk-scales-databricks-genie-across-37-manufacturing-sites",
         "harvey-legal-engineers-180",
@@ -34664,6 +34716,7 @@
         "fine-tuned-small-models-match-frontier-llms-on-fixed",
         "fine-tuning-a-4b-llm-for-stripe-risk-assessment",
         "fine-tuning-qwen3-5-9b-for-change-attribution",
+        "fixing-australian-accent-drift-in-forgecall-voice-agent",
         "flexion-cobol-ai-explainability",
         "flow-generation-through-natural-language-an-agentic",
         "fortune-replit-database-deletion",
@@ -35905,6 +35958,7 @@
         "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
         "fine-tuned-small-models-match-frontier-llms-on-fixed",
         "fine-tuning-a-4b-llm-for-stripe-risk-assessment",
+        "fixing-australian-accent-drift-in-forgecall-voice-agent",
         "flow-generation-through-natural-language-an-agentic",
         "gisting-compressing-llm-agent-context-to-throughput-and",
         "how-we-built-an-ai-sre-agent-that-investigates-like-a",
@@ -36931,6 +36985,7 @@
         "enhancing-clinical-documentation-with-voice-processing",
         "ermis-voice-cpu-telephone-voice-agents-bounded",
         "evaluating-the-performance-of-artificial-intelligence",
+        "fixing-australian-accent-drift-in-forgecall-voice-agent",
         "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
         "grading-every-voice-turn-the-production-loop-that-catches",
         "how-ai-driven-testing-enabled-sub-second-latency-for",
@@ -37289,6 +37344,7 @@
       ],
       "recruiting-conversational-ai": [
         "eval-predicted-15-cheaper-production-cost-2-1x-due",
+        "fixing-australian-accent-drift-in-forgecall-voice-agent",
         "greenhouse-ai-recruiting-governance",
         "linkedin-genai-agent-stack-multi-agent-orchestration",
         "we-built-an-llm-auditor-for-our-agents-then-killed-it",
@@ -37642,6 +37698,7 @@
         "fine-tuned-modernbert-outperforms-claude-haiku-for-case",
         "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
         "fine-tuned-small-models-match-frontier-llms-on-fixed",
+        "fixing-australian-accent-drift-in-forgecall-voice-agent",
         "flexion-cobol-ai-explainability",
         "google-cloud-multi-agent-coding-guardrails",
         "governed-ai-agentic-platform-on-legacy-sap-ecc",
@@ -38664,6 +38721,9 @@
         "x-hannes_2p-2137920567869116528",
         "x-mardehaym-2135287980155982095"
       ],
+      "elevenlabs": [
+        "fixing-australian-accent-drift-in-forgecall-voice-agent"
+      ],
       "shopify": [
         "flow-generation-through-natural-language-an-agentic",
         "generative-search-and-recommendation-at-shopify-with-sid",
@@ -39015,6 +39075,7 @@
         "fine-tuned-small-models-match-frontier-llms-on-fixed",
         "fine-tuning-a-4b-llm-for-stripe-risk-assessment",
         "fine-tuning-qwen3-5-9b-for-change-attribution",
+        "fixing-australian-accent-drift-in-forgecall-voice-agent",
         "flexion-cobol-ai-explainability",
         "flow-generation-through-natural-language-an-agentic",
         "fujitsu-four-stage-pipeline-cuts-after-call-work-from-6-3",
@@ -39358,6 +39419,7 @@
         "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
         "fine-tuned-small-models-match-frontier-llms-on-fixed",
         "fine-tuning-qwen3-5-9b-for-change-attribution",
+        "fixing-australian-accent-drift-in-forgecall-voice-agent",
         "flow-generation-through-natural-language-an-agentic",
         "fortune-replit-database-deletion",
         "from-conversation-to-chart-an-analysis-of-clinician-edits",
@@ -40463,6 +40525,7 @@
         "fine-tuned-small-models-match-frontier-llms-on-fixed",
         "fine-tuning-a-4b-llm-for-stripe-risk-assessment",
         "fine-tuning-qwen3-5-9b-for-change-attribution",
+        "fixing-australian-accent-drift-in-forgecall-voice-agent",
         "flexion-cobol-ai-explainability",
         "flow-generation-through-natural-language-an-agentic",
         "fortune-replit-database-deletion",
@@ -40955,6 +41018,7 @@
         "fine-tuned-small-models-match-frontier-llms-on-fixed",
         "fine-tuning-a-4b-llm-for-stripe-risk-assessment",
         "fine-tuning-qwen3-5-9b-for-change-attribution",
+        "fixing-australian-accent-drift-in-forgecall-voice-agent",
         "flow-generation-through-natural-language-an-agentic",
         "four-eval-engineering-lessons-google-cloud-blog",
         "genai-agent-for-partner-guest-messaging-at-booking-com",
@@ -41678,6 +41742,7 @@
         "fine-tuned-modernbert-vs-claude-haiku-on-banking77-intent",
         "fine-tuning-a-4b-llm-for-stripe-risk-assessment",
         "fine-tuning-qwen3-5-9b-for-change-attribution",
+        "fixing-australian-accent-drift-in-forgecall-voice-agent",
         "flow-generation-through-natural-language-an-agentic",
         "four-eval-engineering-lessons-google-cloud-blog",
         "from-conversation-to-chart-an-analysis-of-clinician-edits",
@@ -42255,16 +42320,16 @@
       "insurance": 13,
       "energy-utilities": 3,
       "manufacturing": 29,
-      "life-sciences": 10,
+      "life-sciences": 11,
       "legal": 11
     },
     "problem_types": {
       "workflow-orchestration": 129,
       "handoff-maintainability": 55,
-      "user-adoption-change-mgmt": 93,
+      "user-adoption-change-mgmt": 94,
       "data-quality-silos": 163,
       "hallucination-reliability": 204,
-      "evaluation-measurement": 402,
+      "evaluation-measurement": 403,
       "security-compliance-rbac": 144,
       "stakeholder-alignment": 59,
       "production-monitoring-drift": 138,
@@ -42282,7 +42347,7 @@
       "runaway-cost-loops": 19,
       "semantic-business-logic": 54,
       "enterprise-search-permissions": 12,
-      "model-capability-gaps": 40,
+      "model-capability-gaps": 41,
       "visual-inspection-quality": 5,
       "model-routing-cost": 11,
       "soc-alert-triage": 8,
@@ -42303,7 +42368,7 @@
       "copilot-assistant": 63,
       "rag-enterprise-search": 96,
       "clinical-workflow-automation": 29,
-      "voice-ai": 44,
+      "voice-ai": 45,
       "itsm-case-resolution": 9,
       "llm-caching": 20,
       "underwriting-assistant": 4,
@@ -42324,7 +42389,7 @@
       "soc-triage-automation": 8,
       "demand-sensing-forecasting": 1,
       "erp-data-foundation": 3,
-      "recruiting-conversational-ai": 5,
+      "recruiting-conversational-ai": 6,
       "customs-document-processing": 3,
       "contract-review-redlining": 4,
       "clm-contract-intelligence": 3,
@@ -42342,7 +42407,7 @@
       "github": 66,
       "postgres": 29,
       "datadog": 13,
-      "anthropic-claude": 137,
+      "anthropic-claude": 138,
       "github-copilot-cli": 4,
       "google-gemini": 48,
       "docker": 18,
@@ -42433,6 +42498,7 @@
       "fiddler-ai": 1,
       "lmsys-routellm": 2,
       "stripe": 12,
+      "elevenlabs": 1,
       "shopify": 15,
       "weaviate": 1,
       "google-cloud-sql": 1,
@@ -42496,17 +42562,17 @@
       "railway": 1
     },
     "engagement_phases": {
-      "prototype-poc": 307,
-      "production-rollout": 440,
+      "prototype-poc": 308,
+      "production-rollout": 441,
       "handoff-maintenance": 108,
       "adoption-training": 63,
       "discovery-scoping": 225,
       "data-integration": 219,
-      "evaluation-hardening": 486,
+      "evaluation-hardening": 487,
       "security-governance": 92
     },
     "source_type": {
-      "engineering-blog": 212,
+      "engineering-blog": 213,
       "postmortem": 40,
       "playbook": 16,
       "research-paper": 136,
@@ -42516,12 +42582,12 @@
       "community-discussion": 42
     },
     "evidence_tier": {
-      "T2": 379,
+      "T2": 380,
       "T3": 90,
       "T4": 45,
       "T1": 52,
       "T5": 107
     }
   },
-  "generated_at": "2027-01-02T06:32:27+00:00"
+  "generated_at": "2027-01-02T12:26:14+00:00"
 }
